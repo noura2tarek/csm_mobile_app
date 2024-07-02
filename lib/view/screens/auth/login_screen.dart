@@ -156,6 +156,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           log(AppStringsEn.validData);
                           // login function
 
+                          // after login success , save key to shared pref
+
                           // nav to home
                           Get.offNamed(AppRoutes.homeRoute);
                         }
