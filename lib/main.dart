@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'core/lists/lists.dart';
 import 'core/utils/app_routes.dart';
 
-
 void main() {
   runApp(const CSM());
 }
@@ -15,10 +14,13 @@ class CSM extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'C S M',
+      title: 'CSM App',
       debugShowCheckedModeBanner: false,
-      theme: englishTheme,  // default in the begining
-      initialRoute: AppRoutes.homeRoute,
+      // default locale
+      locale: const Locale("en"),
+      // default in the beginning
+      theme: englishTheme,
+      initialRoute: AppRoutes.loginRoute,
       getPages: getPages,
     );
   }

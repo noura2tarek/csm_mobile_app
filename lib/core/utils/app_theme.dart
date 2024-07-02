@@ -8,8 +8,8 @@ ThemeData englishTheme = ThemeData(
   primaryColorLight: AppColors.primaryColor,
   colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryColor.withOpacity(0.9)),
   useMaterial3: true,
-  fontFamily: "Muli",
-  scaffoldBackgroundColor: AppColors.scaffoldBackgroundColor,
+  fontFamily: "Poppins",
+  scaffoldBackgroundColor: AppColors.white,
   appBarTheme: AppBarTheme(
     backgroundColor: AppColors.primaryColor,
     centerTitle: true,
@@ -17,16 +17,15 @@ ThemeData englishTheme = ThemeData(
   ),
   inputDecorationTheme: InputDecorationTheme(
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(25.0),
-      borderSide: BorderSide(color: AppColors.grey),
+      borderRadius: BorderRadius.circular(0.0),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(25.0),
-      borderSide: BorderSide(color: AppColors.grey),
+      borderRadius: BorderRadius.circular(0.0),
+      borderSide: BorderSide(color: AppColors.primaryColor.withOpacity(0.5)),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(25.0),
-      borderSide: BorderSide(color: AppColors.primaryColor),
+      borderRadius: BorderRadius.circular(0.0),
+      borderSide: BorderSide(color: AppColors.primaryColor.withOpacity(0.5)),
     ),
   ),
   textTheme: TextTheme(
@@ -68,7 +67,7 @@ ThemeData arabicTheme = ThemeData(
   colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryColor.withOpacity(0.9)),
   useMaterial3: true,
   fontFamily: "Cairo",
-  scaffoldBackgroundColor: AppColors.scaffoldBackgroundColor,
+  scaffoldBackgroundColor: AppColors.white,
   appBarTheme: AppBarTheme(
     backgroundColor: AppColors.primaryColor,
     centerTitle: true,
@@ -76,28 +75,27 @@ ThemeData arabicTheme = ThemeData(
   ),
   inputDecorationTheme: InputDecorationTheme(
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(25.0),
-      borderSide: BorderSide(color: AppColors.grey),
+      borderRadius: BorderRadius.circular(0.0),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(25.0),
-      borderSide: BorderSide(color: AppColors.grey),
+      borderRadius: BorderRadius.circular(0.0),
+      borderSide: BorderSide(color: AppColors.primaryColor.withOpacity(0.5)),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(25.0),
-      borderSide: BorderSide(color: AppColors.primaryColor),
+      borderRadius: BorderRadius.circular(0.0),
+      borderSide: BorderSide(color: AppColors.primaryColor.withOpacity(0.5)),
     ),
   ),
   textTheme: TextTheme(
     headlineMedium: TextStyle(
       fontSize: 25.0,
       fontWeight: FontWeight.bold,
-      color: AppColors.primaryColor, //black
+      color: AppColors.primaryColor,
     ),
     headlineLarge: TextStyle(
       fontSize: 26.0,
       fontWeight: FontWeight.w600,
-      color: AppColors.primaryColor, //black
+      color: AppColors.primaryColor,
     ),
     bodyLarge: const TextStyle(
       fontSize: 16.0,

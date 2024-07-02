@@ -1,7 +1,7 @@
 class AppRoutes{
   //auth
   static const String loginRoute = "/login";
-  static const String forgetPasswordRoute = "/forgetpassword";
+  static const String forgotPasswordRoute = "/forgotpassword";
   static const String verifyCodeRoute = "/verifycode";
   static const String resetPasswordRoute = "/resetpassword";
   static const String successResetPasswordRoute = "/successreset";

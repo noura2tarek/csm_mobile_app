@@ -1,6 +1,10 @@
-class AppAssets {
-  AppAssets._();
+class Assets {
+  Assets._();
   
+  /// Assets for imagesAitbLogo
+  /// assets/images/aitb-logo.png
+  static const String imagesAitbLogo = "assets/images/aitb-logo.png";
+
   /// Assets for imagesChat
   /// assets/images/chat.png
   static const String imagesChat = "assets/images/chat.png";

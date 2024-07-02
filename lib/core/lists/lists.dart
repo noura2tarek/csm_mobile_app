@@ -3,6 +3,7 @@ import 'package:csm_app/view/screens/auth/login_screen.dart';
 import 'package:csm_app/view/screens/home/home_screen.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 
+// get pages routes list
 List<GetPage<dynamic>>? getPages =[
    GetPage(name: AppRoutes.loginRoute, page: () => LoginScreen(),),
    GetPage(name: AppRoutes.homeRoute, page: () => HomeScreen(),),
