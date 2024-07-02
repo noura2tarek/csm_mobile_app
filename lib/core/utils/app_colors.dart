@@ -10,26 +10,45 @@ class AppColors {
 
   //status text color & reject color
   static Color redColor = const Color(0xffff2b2b);
+  //light red color (create ticket background)
+  static Color lightRedColor = const Color(0xfff7dfe1);
 
   // approve color
   static Color approveColor = const Color(0xff40bf54);
 
+  //orange
+  static const Color orange = Color(0xffff5000);
+
+  //purple (icon of quick request)
+  static const Color Purple = Color(0xff8989ff);
+
+  //light purple
+  static const Color lightPurple = Color(0xffececf8);
   //white
   static const Color white =  Color(0xffffffff);
+  //light  white
+  static const Color lightWhite =  Color(0xfff8f8f8);
+
+  //light white 2 (back ground color of bottom nav)
+  static const Color lightWhite2 =  Color(0xfff6f6f6);
 
   //black
   static const Color black =  Color(0xff000000);
 
+  //title color
+  static const Color black2 = Color(0xff343d48);
   //grey border
   static const Color grey =  Color(0xffdadada);
+  static const Color grey2 =  Color(0xff8a909c);
+
+
 
 //////////////////////////
   static Color? scaffoldBackgroundColor = const Color(0xffffffff);
   static Color secondColor = const Color(0xff00F4A7);
-  static Color grey2 = Colors.grey.shade600;
+  static Color grey22 = Colors.grey.shade600;
   static Color grey3 = Colors.grey.shade400;
   static const Color darkGrey = Color.fromRGBO(88, 88, 88, 1);
-  static Color? black2 = const Color(0xff202416);
   static Color? lightBlack1 = Colors.black54;
   static Color lightBlack = Colors.black38;
 

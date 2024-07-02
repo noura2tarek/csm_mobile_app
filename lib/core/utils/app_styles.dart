@@ -13,13 +13,18 @@ abstract class AppStyles {
       fontWeight: FontWeight.w400,
       fontSize: 10,
       fontFamily: 'Poppins');
-  static const TextStyle poppinsRegularStyle12 = TextStyle(
-      color: Color(0xff000000),
+  static  TextStyle poppinsRegularStyle12({Color color = AppColors.white}) => TextStyle(
+      color: color,
       fontWeight: FontWeight.w400,
       fontSize: 12,
       fontFamily: 'Poppins');
-  static const TextStyle poppinsRegularStyle14 = TextStyle(
-      color: Color(0xff000000),
+  static  TextStyle poppinsRegularStyle13({Color color = AppColors.white}) => TextStyle(
+      color: color,
+      fontWeight: FontWeight.w400,
+      fontSize: 13,
+      fontFamily: 'Poppins');
+  static  TextStyle poppinsRegularStyle14({Color color = AppColors.primaryColor}) => TextStyle(
+      color: color,
       fontWeight: FontWeight.w400,
       fontSize: 14,
       fontFamily: 'Poppins');
@@ -36,6 +41,16 @@ abstract class AppStyles {
 
 
   /* ----------------- poppins Medium style ------------------ */
+  static  TextStyle poppinsMediumStyle13({Color color = AppColors.black}) => TextStyle(
+      color: color,
+      fontWeight: FontWeight.w500,
+      fontSize: 13,
+      fontFamily: 'Poppins');
+  static const TextStyle poppinsMediumStyle14 = TextStyle(
+      color: Color(0xff0D0D0D),
+      fontWeight: FontWeight.w500,
+      fontSize: 14,
+      fontFamily: 'Poppins');
   static const TextStyle poppinsMediumStyle16 = TextStyle(
       color: Color(0xffffffff),
       fontWeight: FontWeight.w500,
@@ -46,10 +61,12 @@ abstract class AppStyles {
       fontWeight: FontWeight.w500,
       fontSize: 18,
       fontFamily: 'Poppins');
-  static const TextStyle poppinsMediumStyle14 = TextStyle(
-      color: Color(0xff0D0D0D),
-      fontWeight: FontWeight.w500,
-      fontSize: 14,
+
+  /* ----------------- poppins Semi Bold style ------------------ */
+  static const TextStyle poppinsStyle18 = TextStyle(
+      color: AppColors.black2,
+      fontWeight: FontWeight.w600,
+      fontSize: 18,
       fontFamily: 'Poppins');
 
 /* ----------------- Cairo light style ------------------ */
@@ -59,5 +76,12 @@ abstract class AppStyles {
     fontSize: 11,
     fontFamily: 'Cairo',
   );
+
+/* ----------------- DM_Sans regular style ------------------ */
+  static  TextStyle dmSansRegularStyle14({Color color = AppColors.white}) => TextStyle(
+      color: color,
+      fontWeight: FontWeight.w400,
+      fontSize: 14,
+      fontFamily: 'DM_Sans');
 
 }

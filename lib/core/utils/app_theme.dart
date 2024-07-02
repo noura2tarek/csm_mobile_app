@@ -60,6 +60,12 @@ ThemeData englishTheme = ThemeData(
       color: AppColors.black2, //AppColors.grey.withOpacity(0.8)
     ),
   ),
+  bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+    backgroundColor: AppColors.lightWhite2,
+    type: BottomNavigationBarType.fixed,
+    selectedItemColor: AppColors.orange,
+    unselectedItemColor: AppColors.grey2,
+  ),
 );
 
 
@@ -119,5 +125,11 @@ ThemeData arabicTheme = ThemeData(
       height: 1.4,
       color: AppColors.black2, //AppColors.grey.withOpacity(0.8)
     ),
+  ),
+  bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+    backgroundColor: AppColors.lightWhite2,
+    type: BottomNavigationBarType.fixed,
+    selectedItemColor: AppColors.orange,
+    unselectedItemColor: AppColors.grey2,
   ),
 );

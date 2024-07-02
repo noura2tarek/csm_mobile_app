@@ -20,5 +20,9 @@ class Assets {
   /// Assets for imagesRequestIcon
   /// assets/images/request_icon.png
   static const String imagesRequestIcon = "assets/images/request_icon.png";
+
+  /// Assets for imagesBookIcon
+  /// assets/images/request_icon.png
+  static const String imagesBookIcon = "assets/images/book.png";
 }
 
