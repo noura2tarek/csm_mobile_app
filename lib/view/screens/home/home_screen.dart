@@ -12,13 +12,12 @@ class HomeScreen extends StatelessWidget {
         // user name
         title: Text(
           "Hello,  Noura",
-          style: TextStyle(color: AppColors.white, fontSize: 16.0),
         ),
         leading: Padding(
           padding: const EdgeInsets.only(left: 18.0),
           child: GestureDetector(
             child: Image.asset(
-              AppAssets.imagesChat,
+              Assets.imagesChat,
               width: 23.0,
               height: 23.0,
             ),
@@ -35,7 +34,7 @@ class HomeScreen extends StatelessWidget {
                 // navigate to profile screen
               },
               child: Image.asset(
-                AppAssets.imagesProfileIcon,
+                Assets.imagesProfileIcon,
                 width: 32.0,
                 height: 32.0,
               ),

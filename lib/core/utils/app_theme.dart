@@ -1,3 +1,4 @@
+import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
@@ -10,10 +11,12 @@ ThemeData englishTheme = ThemeData(
   useMaterial3: true,
   fontFamily: "Poppins",
   scaffoldBackgroundColor: AppColors.white,
-  appBarTheme: AppBarTheme(
+  appBarTheme: const AppBarTheme(
     backgroundColor: AppColors.primaryColor,
     centerTitle: true,
-    elevation: 0.0,
+    titleTextStyle: AppStyles.poppinsMediumStyle18,
+    iconTheme:  IconThemeData(color: AppColors.white),
+    elevation: 4.0,
   ),
   inputDecorationTheme: InputDecorationTheme(
     border: OutlineInputBorder(
@@ -68,10 +71,12 @@ ThemeData arabicTheme = ThemeData(
   useMaterial3: true,
   fontFamily: "Cairo",
   scaffoldBackgroundColor: AppColors.white,
-  appBarTheme: AppBarTheme(
+  appBarTheme: const AppBarTheme(
     backgroundColor: AppColors.primaryColor,
     centerTitle: true,
-    elevation: 0.0,
+    titleTextStyle: AppStyles.poppinsMediumStyle18,
+    iconTheme:  IconThemeData(color: AppColors.white),
+    elevation: 4.0,
   ),
   inputDecorationTheme: InputDecorationTheme(
     border: OutlineInputBorder(

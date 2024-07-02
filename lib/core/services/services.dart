@@ -10,13 +10,13 @@ class MyServices extends GetxService {
   // put here any function need to be done in the beginning
   Future<MyServices> init() async {
     sharedPreferences = await SharedPreferences.getInstance();
-    String? loginToken = sharedPreferences.getString("token");
+    //String? loginToken = sharedPreferences.getString("token");
 
-    if (loginToken != null) {
-      initialRoute = AppRoutes.homeRoute;
-    } else {
-      initialRoute = AppRoutes.loginRoute;
-    }
+    // if (loginToken != null) {
+    //   initialRoute = AppRoutes.homeRoute;
+    // } else {
+    //   initialRoute = AppRoutes.loginRoute;
+    // }
     return this;
   }
 }

@@ -11,4 +11,8 @@ class AppStringsEn {
   static const String enterValidName = 'please enter valid name';
   static const String passwordCantBeEmpt = 'password can\'t be empty';
   static const String validData = 'valid data';
+  static const String chooseType = "Choose Type";
+  static const String chooseTicketType = 'Choose Ticket Type';
+  static const String request = "Request";
+  static const String incident = "Incident";
 }

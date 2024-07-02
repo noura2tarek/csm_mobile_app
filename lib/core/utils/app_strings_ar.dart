@@ -10,4 +10,8 @@ class AppStringsAr {
   static const String enterValidName = 'من فضلك ادخل الاسم';
   static const String passwordCantBeEmpt = 'لا يمكن ان تكون كلمة المرور فارغة!';
   static const String validData = 'بيانات صحيحة';
+  static const String chooseType = "اختر النوع";
+  static const String chooseTicketType = 'اختر نوع التذكرة';
+  static const String request = "طلب";
+  static const String incident = "حدث";
 }

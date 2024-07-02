@@ -9,7 +9,8 @@ class AppRoutes{
 
   //home
   static const String homeRoute = "/home";
-
+  //ticket
+  static const String chooseTicketTypeRoute = "/chooseTicketType";
 
 }
 

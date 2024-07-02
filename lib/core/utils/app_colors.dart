@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AppColors {
   /*------------- Light theme  ----------*/
   //primary color (dark blue)
-  static Color primaryColor = const Color(0xff113a72);
+  static const Color primaryColor =  Color(0xff113a72);
 
   //status back ground color
   static Color statusColor = const Color(0xff50001a);
@@ -15,15 +15,17 @@ class AppColors {
   static Color approveColor = const Color(0xff40bf54);
 
   //white
-  static Color? white = const Color(0xffffffff);
+  static const Color white =  Color(0xffffffff);
 
   //black
-  static Color? black = const Color(0xff000000);
+  static const Color black =  Color(0xff000000);
+
+  //grey border
+  static const Color grey =  Color(0xffdadada);
 
 //////////////////////////
   static Color? scaffoldBackgroundColor = const Color(0xffffffff);
   static Color secondColor = const Color(0xff00F4A7);
-  static Color grey = Colors.grey.shade500;
   static Color grey2 = Colors.grey.shade600;
   static Color grey3 = Colors.grey.shade400;
   static const Color darkGrey = Color.fromRGBO(88, 88, 88, 1);

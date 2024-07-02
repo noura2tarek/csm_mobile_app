@@ -1,3 +1,6 @@
+import 'dart:ui';
+
+import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 abstract class AppStyles {
@@ -25,21 +28,21 @@ abstract class AppStyles {
       fontWeight: FontWeight.w400,
       fontSize: 16,
       fontFamily: 'Poppins');
-  static const TextStyle poppinsRegularStyle18 = TextStyle(
-      color: Color(0xff000000),
-      fontWeight: FontWeight.w400,
-      fontSize: 18,
+  static  TextStyle poppinsRegularStyle18({Color color = AppColors.black, FontWeight fontWeight = FontWeight.w600}) => TextStyle(
+      color: color,
+      fontWeight: fontWeight,
+      fontSize: 18.0,
       fontFamily: 'Poppins');
 
 
   /* ----------------- poppins Medium style ------------------ */
   static const TextStyle poppinsMediumStyle16 = TextStyle(
-      color: Color(0xff0D0D0D),
+      color: Color(0xffffffff),
       fontWeight: FontWeight.w500,
       fontSize: 16,
       fontFamily: 'Poppins');
   static const TextStyle poppinsMediumStyle18 = TextStyle(
-      color: Color(0xff0D0D0D),
+      color: Color(0xffffffff),
       fontWeight: FontWeight.w500,
       fontSize: 18,
       fontFamily: 'Poppins');
