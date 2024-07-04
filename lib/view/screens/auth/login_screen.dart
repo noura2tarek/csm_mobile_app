@@ -10,6 +10,7 @@ import '../../widgets/auth/custom_form_field.dart';
 import '../../widgets/custom_button.dart';
 
 // tdo: make it with getx controller and complete logic
+// methods: login, change password visibility
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -20,6 +21,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   bool check = true;
   final formKey = GlobalKey<FormState>();
+  bool obsecurePassword = true;
+  IconData icon = Icons.visibility_outlined;
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +45,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 /* ------------- Strings ------------- */
-                Padding(
-                  padding: const EdgeInsets.only(left: 30.0),
+                const Padding(
+                  padding: EdgeInsets.only(left: 30.0),
                   child: Text(
                     AppStringsEn.welcomeTo,
                     style: TextStyle(
@@ -53,8 +56,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 30.0),
+                const Padding(
+                  padding: EdgeInsets.only(left: 30.0),
                   child: Text(
                     AppStringsEn.cssServicesPortal,
                     style: TextStyle(
@@ -67,8 +70,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(
                   height: 10.0,
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(
+                const Padding(
+                  padding: EdgeInsets.only(
                     left: 30.0,
                   ),
                   child: Text(
@@ -109,7 +112,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: CustomFormField(
                     hintText: AppStringsEn.password,
                     keyboardType: TextInputType.visiblePassword,
-                    obsecure: true,
+                    obsecure: obsecurePassword,
+                    suffixIcon: IconButton(
+                      icon: Icon(obsecurePassword
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined),
+                      onPressed: () {
+                        // change password visibility
+                        setState(() {
+                          obsecurePassword = !obsecurePassword;
+                        });
+                      },
+                    ),
                     validatorMethod: (value) {
                       if (value!.isEmpty) {
                         return AppStringsEn.passwordCantBeEmpt;
@@ -134,7 +148,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           });
                         },
                       ),
-                      Text(
+                      const Text(
                         AppStringsEn.rememberMe,
                         style: TextStyle(
                           color: AppColors.black,
@@ -159,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           // after login success , save key to shared pref
 
                           // nav to home
-                          Get.offNamed(AppRoutes.homeRoute);
+                          Get.offNamed(AppRoutes.homeLayoutRoute);
                         }
                       });
                     },

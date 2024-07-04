@@ -7,12 +7,14 @@ class CustomFormField extends StatelessWidget {
     this.keyboardType,
     this.obsecure = false,
     required this.validatorMethod,
+    this.suffixIcon,
   });
 
   final String hintText;
   final TextInputType? keyboardType;
   final bool obsecure;
   final String? Function(String?)? validatorMethod;
+  final Widget? suffixIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,8 @@ class CustomFormField extends StatelessWidget {
         obscureText: obsecure,
         validator: validatorMethod,
         decoration: InputDecoration(
-          hintText: hintText,
+            hintText: hintText,
+            suffixIcon: suffixIcon,
         ),
       ),
     );
