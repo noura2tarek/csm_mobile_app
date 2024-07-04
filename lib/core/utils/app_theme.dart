@@ -119,17 +119,19 @@ ThemeData arabicTheme = ThemeData(
       color: AppColors.grey.withOpacity(0.8),
       fontWeight: FontWeight.w500,
     ),
-    bodySmall: TextStyle(
+    bodySmall: const TextStyle(
       fontSize: 13.2,
       fontWeight: FontWeight.w500,
       height: 1.4,
       color: AppColors.black2, //AppColors.grey.withOpacity(0.8)
     ),
   ),
-  bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-    backgroundColor: AppColors.lightWhite2,
+  bottomNavigationBarTheme:  BottomNavigationBarThemeData(
+    backgroundColor: AppColors.lightWhite2.withOpacity(0.6),
     type: BottomNavigationBarType.fixed,
     selectedItemColor: AppColors.orange,
-    unselectedItemColor: AppColors.grey2,
+    selectedIconTheme: const IconThemeData(color: AppColors.orange),
+    unselectedItemColor: AppColors.grey2.withOpacity(0.8),
+    unselectedIconTheme: IconThemeData(color:AppColors.grey2.withOpacity(0.8)),
   ),
 );

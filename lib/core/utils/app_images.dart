@@ -5,6 +5,14 @@ class Assets {
   /// assets/images/aitb-logo.png
   static const String imagesAitbLogo = "assets/images/aitb-logo.png";
 
+  /// Assets for imagesAnnouncementIcon
+  /// assets/images/announcement_icon.png
+  static const String imagesAnnouncementIcon = "assets/images/announcement_icon.png";
+
+  /// Assets for imagesBook
+  /// assets/images/book.png
+  static const String imagesBook = "assets/images/book.png";
+
   /// Assets for imagesChat
   /// assets/images/chat.png
   static const String imagesChat = "assets/images/chat.png";
@@ -13,6 +21,14 @@ class Assets {
   /// assets/images/incident_icon.png
   static const String imagesIncidentIcon = "assets/images/incident_icon.png";
 
+  /// Assets for imagesNotifyIcon
+  /// assets/images/notify_icon.png
+  static const String imagesNotifyIcon = "assets/images/notify_icon.png";
+
+  /// Assets for imagesOutageIcon
+  /// assets/images/outage_icon.png
+  static const String imagesOutageIcon = "assets/images/outage_icon.png";
+
   /// Assets for imagesProfileIcon
   /// assets/images/profile_icon.png
   static const String imagesProfileIcon = "assets/images/profile_icon.png";
@@ -20,9 +36,5 @@ class Assets {
   /// Assets for imagesRequestIcon
   /// assets/images/request_icon.png
   static const String imagesRequestIcon = "assets/images/request_icon.png";
-
-  /// Assets for imagesBookIcon
-  /// assets/images/request_icon.png
-  static const String imagesBookIcon = "assets/images/book.png";
 }
 

@@ -14,4 +14,7 @@ class AppStringsAr {
   static const String chooseTicketType = 'اختر نوع التذكرة';
   static const String request = "طلب";
   static const String incident = "حدث";
+  static const String createTicket = "انشاء\nتذكرة";
+  static const String quickTicket = "تذكرة\n سريعة";
+  static const String knowledgeBase = "قاعدة\nالمعرفة";
 }

@@ -15,4 +15,25 @@ class AppStringsEn {
   static const String chooseTicketType = 'Choose Ticket Type';
   static const String request = "Request";
   static const String incident = "Incident";
+  static const String createTicket = "Create\nTicket";
+  static const String quickTicket = "Quick\nTicket";
+  static const String knowledgeBase = "Knowledge\nBase";
+  static const String hello = "Hello,  Noura";
+  static const String searchForServices =  "Search for services and knowledge base";
+  static const String myOpenTickets =   "My Open Tickets";
+  static const String viewAll =   "View All";
+  static const String pending =  "Pending";
+  static const String pendingApproval =  "Pending Approval";
+  static const String randomId =  "INC0000000";
+  static const String randomRequest =  "Cannot open Microsoft Office";
+  static const String opened = "Opened: ";
+  static const String randomDate = "13-Feb-2021";
+  static const String myApprovals = "My Approvals";
+  static const String laptopRequest =  "Laptop request";
+  static const String submitted =  'Submitted: ';
+  static const String home =  "Home";
+  static const String announcements =  "Announcements";
+  static const String outages =  "Outages";
+  static const String notification =  "Notifications";
+  static const String more =  "More";
 }
