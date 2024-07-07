@@ -1,11 +1,11 @@
 class AppRoutes{
   //auth
   static const String loginRoute = "/login";   // '/'
-  static const String forgotPasswordRoute = "/forgotpassword";
-  static const String verifyCodeRoute = "/verifycode";
-  static const String resetPasswordRoute = "/resetpassword";
-  static const String successResetPasswordRoute = "/successreset";
-  static const String checkEmailRoute = "/checkemail";
+  // static const String forgotPasswordRoute = "/forgotpassword";
+  // static const String verifyCodeRoute = "/verifycode";
+  // static const String resetPasswordRoute = "/resetpassword";
+  // static const String successResetPasswordRoute = "/successreset";
+  // static const String checkEmailRoute = "/checkemail";
 
   //home
   static const String homeLayoutRoute = "/homeLayout";
@@ -22,6 +22,7 @@ class AppRoutes{
 
   //ticket
   static const String chooseTicketTypeRoute = "/chooseTicketType";
+  static const String quickTicketRoute = "/quickTicket";
 
 }
 

@@ -36,5 +36,13 @@ class Assets {
   /// Assets for imagesRequestIcon
   /// assets/images/request_icon.png
   static const String imagesRequestIcon = "assets/images/request_icon.png";
+
+  /// Assets for imagesAttachmentIcon
+  /// assets/images/attachment.png
+  static const String imagesAttachmentIcon = "assets/images/attachment.png";
+
+  /// Assets for imagesAttachmentIcon
+  /// assets/images/attachment.png
+  static const String imagesPdfIcon = "assets/images/pdf.png";
 }
 

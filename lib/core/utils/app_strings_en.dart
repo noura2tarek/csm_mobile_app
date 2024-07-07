@@ -44,6 +44,7 @@ class AppStringsEn {
   static const String high =   "HIGH";
   static const String addAttachment =   "Add Attachment";
   static const String submit =  "Submit";
+  static const String cancel =  "Cancel";
 
 
 }

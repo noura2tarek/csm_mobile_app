@@ -47,6 +47,7 @@ class MyTranslations extends Translations {
           '40': AppStringsEn.submit,
           '41': AppStringsEn.enterValidName,
           '42': AppStringsEn.passwordCantBeEmpt,
+          '43': AppStringsEn.cancel,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -90,6 +91,7 @@ class MyTranslations extends Translations {
           '40': AppStringsAr.submit,
           '41': AppStringsAr.enterValidName,
           '42': AppStringsAr.passwordCantBeEmpt,
+          '43':AppStringsAr.cancel,
         },
       };
 }

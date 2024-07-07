@@ -2,6 +2,7 @@ import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/view/screens/announcements/announcements.dart';
 import 'package:csm_app/view/screens/auth/login_screen.dart';
 import 'package:csm_app/view/screens/home/home_screen.dart';
+import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket.dart';
 import 'package:csm_app/view/screens/layout/home_layout.dart';
 import 'package:csm_app/view/screens/more/morePage.dart';
 import 'package:csm_app/view/screens/notifications/notifications.dart';
@@ -28,6 +29,10 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.chooseTicketTypeRoute,
     page: () => ChooseTicketType(),
+  ),
+  GetPage(
+    name: AppRoutes.quickTicketRoute,
+    page: () => QuickTicketScreen(),
   ),
 ];
 

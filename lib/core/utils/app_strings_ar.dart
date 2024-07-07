@@ -13,7 +13,6 @@ class AppStringsAr {
   static const String validData = 'بيانات صحيحة';
   static const String chooseType = "اختر النوع";
   static const String chooseTicketType = 'اختر نوع التذكرة';
-
   static const String request = "طلب";
   static const String incident = "حدث";
   static const String createTicket = "انشاء\nتذكرة";
@@ -44,4 +43,6 @@ class AppStringsAr {
   static const String high = "عالي";
   static const String addAttachment = "اضافة مرفق";
   static const String submit = "إرسال";
+  static const String cancel =  "إالغاء";
+
 }

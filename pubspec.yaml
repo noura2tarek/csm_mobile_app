@@ -38,6 +38,7 @@ dependencies:
   #Getx package
   get: ^4.6.6
   shared_preferences: ^2.2.3
+  file_picker: ^8.0.5
 
 dev_dependencies:
   flutter_test:

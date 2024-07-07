@@ -9,12 +9,14 @@ class CustomButton extends StatelessWidget {
       this.height = 50.0,
       this.borderRadius,
       required this.onPressed,
-      this.width = double.infinity});
+      this.width = double.infinity,
+      this.bgColor = AppColors.primaryColor});
 
   final String buttonText;
   final double height;
   final double width;
   final double? borderRadius;
+  final Color bgColor;
   final void Function()? onPressed;
 
   @override
@@ -23,14 +25,18 @@ class CustomButton extends StatelessWidget {
       width: width,
       height: 50.0,
       decoration: BoxDecoration(
-        color: AppColors.primaryColor,
+        color: bgColor,
         borderRadius:
             borderRadius != null ? BorderRadius.circular(borderRadius!) : null,
       ),
       child: MaterialButton(
         shape: borderRadius != null
             ? OutlineInputBorder(
-                borderRadius: BorderRadius.circular(borderRadius!))
+                borderRadius: BorderRadius.circular(
+                  borderRadius!,
+                ),
+                borderSide: BorderSide.none,
+              )
             : null,
         height: height,
         onPressed: onPressed,
