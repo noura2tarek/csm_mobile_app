@@ -3,8 +3,7 @@ import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
@@ -27,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           /* ----------- choose create ticket, quick ticket or knowledge. row ---------- */
           Padding(
-            padding: const EdgeInsets.only(left: 21.0, top: 21.0),
+            padding: const EdgeInsetsDirectional.only(start: 21.0, top: 21.0),
             child: Row(
               children: [
                 CustomColumn(
@@ -37,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                   circleBackGroundColor: AppColors.lightRedColor,
                   imageLink: Assets.imagesRequestIcon,
-                  text: AppStringsEn.createTicket,
+                  text: '11'.tr,
                 ),
                 const SizedBox(
                   width: 15.0,
@@ -45,10 +44,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 CustomColumn(
                   onTab: () {
                     // nav to quick ticket page
+                    Get.toNamed(AppRoutes.quickTicketRoute);
                   },
                   circleBackGroundColor: AppColors.lightPurple,
                   imageLink: Assets.imagesIncidentIcon,
-                  text: AppStringsEn.quickTicket,
+                  text: '12'.tr,
                 ),
                 const SizedBox(
                   width: 15.0,
@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                   circleBackGroundColor: AppColors.lightPurple,
                   imageLink: Assets.imagesBook,
-                  text: AppStringsEn.knowledgeBase,
+                  text: '13'.tr,
                 ),
               ],
             ),
@@ -74,11 +74,11 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 25.0),
           /* ------------ My open Tickets & view all Texts ----------- */
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 21.0),
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: Row(
               children: [
-                const Text(
-                  AppStringsEn.myOpenTickets,
+                 Text(
+                  '14'.tr,
                   style: AppStyles.poppinsStyle18,
                 ),
                 const Spacer(),
@@ -87,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       // nav to my open tickets page
                     },
                     child: Text(
-                      AppStringsEn.viewAll,
+                      '15'.tr,
                       style: AppStyles.poppinsRegularStyle14(),
                     )),
               ],
@@ -96,18 +96,19 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 25.0),
           /* ----------- list view horizontal of my open tickets ---------- */
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 21.0),
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: SizedBox(
-              height: 149.0,
+              height: 149.0,  //149
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
+                shrinkWrap: true,
                 itemBuilder: (context, index) {
                   return TicketContainer(
-                    ticketStatus: AppStringsEn.pending,
+                    ticketStatus: '16'.tr,
                     ticketId: AppStringsEn.randomId,
-                    title: AppStringsEn.randomRequest,
+                    title: '17'.tr,
                     date: AppStringsEn.randomDate,
-                    beforeDate: AppStringsEn.opened,
+                    beforeDate: '18'.tr,
                     widthStatusContainer: 84.0,
                     onTab: () {
                       // nav to request details
@@ -134,20 +135,21 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 25.0),
           /* ------------ My Approvals & view all Texts ----------- */
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 21.0),
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  AppStringsEn.myApprovals,
+                 Text(
+                  '19'.tr,
                   style: AppStyles.poppinsStyle18,
                 ),
-                const Spacer(),
+
                 TextButton(
                     onPressed: () {
                       // nav to my Approvals page for manager of customer
                     },
                     child: Text(
-                      AppStringsEn.viewAll,
+                      '15'.tr,
                       style: AppStyles.poppinsRegularStyle14(),
                     )),
               ],
@@ -156,19 +158,19 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 25.0),
           /* ----------- List horizontal of my Approvals ---------- */
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 21.0),
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: SizedBox(
               height: 149.0,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
+                shrinkWrap: true,
                 itemBuilder: (context, index) {
-                  // separate this item
                   return TicketContainer(
                     ticketId: AppStringsEn.randomId,
-                    ticketStatus: AppStringsEn.pendingApproval,
-                    title: AppStringsEn.laptopRequest,
+                    ticketStatus: '20'.tr,
+                    title: '21'.tr,
                     date: AppStringsEn.randomDate,
-                    beforeDate: AppStringsEn.submitted,
+                    beforeDate: '22'.tr,
                     widthStatusContainer: 127.0,
                     onTab: () {
                       // nav to request details

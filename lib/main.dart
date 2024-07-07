@@ -1,3 +1,4 @@
+import 'package:csm_app/core/localization/translations.dart';
 import 'package:csm_app/core/utils/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -24,6 +25,8 @@ class CSM extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       // default locale
       locale: const Locale("en"),
+      //translations
+      translations: MyTranslations(),
       // default in the beginning
       theme: englishTheme,
       initialRoute: initialRoute,

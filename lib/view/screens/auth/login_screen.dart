@@ -1,9 +1,9 @@
 import 'dart:developer';
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/core/utils/app_images.dart';
+import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get.dart';
 import '../../../core/utils/app_routes.dart';
 import '../../../core/utils/app_strings_en.dart';
 import '../../widgets/auth/custom_form_field.dart';
@@ -36,8 +36,8 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 /* ------------ logo photo ----------- */
                 Padding(
-                  padding: const EdgeInsets.only(
-                      left: 30.0, top: 30.0, bottom: 40.0),
+                  padding: const EdgeInsetsDirectional.only(
+                      start: 30.0, top: 30.0, bottom: 40.0, ),
                   child: Image.asset(
                     Assets.imagesAitbLogo,
                     height: 100.0,
@@ -45,42 +45,28 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 /* ------------- Strings ------------- */
-                const Padding(
-                  padding: EdgeInsets.only(left: 30.0),
+                 Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
-                    AppStringsEn.welcomeTo,
-                    style: TextStyle(
-                      color: AppColors.primaryColor,
-                      fontSize: 24.0,
-                      fontWeight: FontWeight.normal,
-                    ),
+                    '1'.tr,
+                    style: AppStyles.poppinsRegularStyle24(),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(left: 30.0),
+                 Padding(
+                  padding: const  EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
-                    AppStringsEn.cssServicesPortal,
-                    style: TextStyle(
-                      color: AppColors.primaryColor,
-                      fontSize: 24.0,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    '2'.tr,
+                    style: AppStyles.poppinsRegularStyle24(fontWeight: FontWeight.bold),
                   ),
                 ),
                 const SizedBox(
                   height: 10.0,
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(
-                    left: 30.0,
-                  ),
+                 Padding(
+                  padding: const  EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
-                    AppStringsEn.loginToRequest,
-                    style: TextStyle(
-                      color: AppColors.primaryColor,
-                      fontSize: 15.0,
-                      fontWeight: FontWeight.normal,
-                    ),
+                    '3'.tr,
+                    style:AppStyles.poppinsRegularStyle15(),
                   ),
                 ),
                 const SizedBox(
@@ -88,15 +74,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 /* ------------ User Name Text Field ---------- */
                 Padding(
-                  padding: const EdgeInsets.symmetric(
+                  padding: const EdgeInsetsDirectional.symmetric(
                     horizontal: 30.0,
                   ),
                   child: CustomFormField(
-                    hintText: AppStringsEn.userName,
+                    hintText: '4'.tr,
                     keyboardType: TextInputType.text,
                     validatorMethod: (value) {
                       if (value!.isEmpty) {
-                        return AppStringsEn.enterValidName;
+                        return '41'.tr;
                       } else {
                         return null;
                       }
@@ -108,9 +94,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 /* ------------  Password Text Field ---------- */
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                  padding: const EdgeInsetsDirectional.symmetric(horizontal: 30.0),
                   child: CustomFormField(
-                    hintText: AppStringsEn.password,
+                    hintText: '5'.tr,
                     keyboardType: TextInputType.visiblePassword,
                     obsecure: obsecurePassword,
                     suffixIcon: IconButton(
@@ -126,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     validatorMethod: (value) {
                       if (value!.isEmpty) {
-                        return AppStringsEn.passwordCantBeEmpt;
+                        return '42'.tr;
                       } else {
                         return null;
                       }
@@ -135,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 /* ----------- Remember me Button ---------- */
                 Padding(
-                  padding: const EdgeInsets.symmetric(
+                  padding: const  EdgeInsetsDirectional.symmetric(
                       vertical: 10.0, horizontal: 15.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -148,13 +134,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           });
                         },
                       ),
-                      const Text(
-                        AppStringsEn.rememberMe,
-                        style: TextStyle(
-                          color: AppColors.black,
-                          fontSize: 13.0,
-                          fontWeight: FontWeight.normal,
-                        ),
+                       Text(
+                         '6'.tr,
+                        style: AppStyles.poppinsRegularStyle13(color: AppColors.black),
                       ),
                     ],
                   ),
@@ -162,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 /* ----------- Login Button ---------- */
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                  padding: const EdgeInsetsDirectional.symmetric(horizontal: 30.0),
                   child: CustomButton(
                     onPressed: () {
                       setState(() {
@@ -177,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         }
                       });
                     },
-                    buttonText: AppStringsEn.login,
+                    buttonText: '7'.tr,
                   ),
                 ),
                 const SizedBox(
@@ -185,7 +167,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 /* ----------- Forgot password Button ---------- */
                 Padding(
-                  padding: const EdgeInsets.only(right: 18.0),
+                  padding: const EdgeInsetsDirectional.only(start: 18.0),
                   child: Align(
                     alignment: Alignment.bottomRight,
                     child: TextButton(
@@ -193,12 +175,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         // forget password method call
                       },
                       child: Text(
-                        AppStringsEn.forgotPassword,
-                        style: TextStyle(
-                          color: AppColors.black,
-                          fontSize: 13.0,
-                          fontWeight: FontWeight.w500, //medium
-                        ),
+                        '8'.tr,
+                        style: AppStyles.poppinsMediumStyle13(),
                       ),
                     ),
                   ),

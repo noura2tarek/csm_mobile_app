@@ -28,7 +28,7 @@ class TicketContainer extends StatelessWidget {
         child: AnimatedContainer(
           curve: Curves.easeInOut,
           height: 149.0,
-          padding: const EdgeInsets.symmetric(
+          padding: const EdgeInsetsDirectional.symmetric(
             horizontal: 18.0,
             vertical: 20.0,
           ),
@@ -54,6 +54,7 @@ class TicketContainer extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   ///// request id
                   Text(
@@ -61,12 +62,11 @@ class TicketContainer extends StatelessWidget {
                     style:
                     AppStyles.poppinsRegularStyle14(color: AppColors.grey3),
                   ),
-                  const Spacer(),
                   Container(
                     height: 24.0,
                     width: widthStatusContainer,
                     alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         vertical: 4.0, horizontal: 5.0),
                     decoration: BoxDecoration(
                       color: AppColors.orange.withOpacity(0.22),
@@ -82,7 +82,7 @@ class TicketContainer extends StatelessWidget {
                 ],
               ),
               const SizedBox(
-                height: 20.0,
+                height: 15.0,
               ),
               Text(
                 title,
@@ -100,6 +100,7 @@ class TicketContainer extends StatelessWidget {
                   ),
                   Text(
                     date,
+                    textDirection:  TextDirection.ltr,
                     style:
                     AppStyles.poppinsRegularStyle12(color: AppColors.black),
                   ),

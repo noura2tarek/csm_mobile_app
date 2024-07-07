@@ -61,6 +61,7 @@ ThemeData englishTheme = ThemeData(
     ),
   ),
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+    elevation: 1.0,
     backgroundColor: AppColors.lightWhite2,
     type: BottomNavigationBarType.fixed,
     selectedItemColor: AppColors.orange,
@@ -97,36 +98,37 @@ ThemeData arabicTheme = ThemeData(
       borderSide: BorderSide(color: AppColors.primaryColor.withOpacity(0.5)),
     ),
   ),
-  textTheme: TextTheme(
-    headlineMedium: TextStyle(
-      fontSize: 25.0,
-      fontWeight: FontWeight.bold,
-      color: AppColors.primaryColor,
-    ),
-    headlineLarge: TextStyle(
-      fontSize: 26.0,
-      fontWeight: FontWeight.w600,
-      color: AppColors.primaryColor,
-    ),
-    bodyLarge: const TextStyle(
-      fontSize: 16.0,
-      fontWeight: FontWeight.w500,
-      height: 1.66,
-      color: AppColors.darkGrey,
-    ),
-    bodyMedium: TextStyle(
-      fontSize: 15.0,
-      color: AppColors.grey.withOpacity(0.8),
-      fontWeight: FontWeight.w500,
-    ),
-    bodySmall: const TextStyle(
-      fontSize: 13.2,
-      fontWeight: FontWeight.w500,
-      height: 1.4,
-      color: AppColors.black2, //AppColors.grey.withOpacity(0.8)
-    ),
-  ),
+  // textTheme: TextTheme(
+  //   headlineMedium: TextStyle(
+  //     fontSize: 25.0,
+  //     fontWeight: FontWeight.bold,
+  //     color: AppColors.primaryColor,
+  //   ),
+  //   headlineLarge: TextStyle(
+  //     fontSize: 26.0,
+  //     fontWeight: FontWeight.w600,
+  //     color: AppColors.primaryColor,
+  //   ),
+  //   bodyLarge: const TextStyle(
+  //     fontSize: 16.0,
+  //     fontWeight: FontWeight.w500,
+  //     height: 1.66,
+  //     color: AppColors.darkGrey,
+  //   ),
+  //   bodyMedium: TextStyle(
+  //     fontSize: 15.0,
+  //     color: AppColors.grey.withOpacity(0.8),
+  //     fontWeight: FontWeight.w500,
+  //   ),
+  //   bodySmall: const TextStyle(
+  //     fontSize: 13.2,
+  //     fontWeight: FontWeight.w500,
+  //     height: 1.4,
+  //     color: AppColors.black2, //AppColors.grey.withOpacity(0.8)
+  //   ),
+  // ),
   bottomNavigationBarTheme:  BottomNavigationBarThemeData(
+    elevation: 1.0,
     backgroundColor: AppColors.lightWhite2.withOpacity(0.6),
     type: BottomNavigationBarType.fixed,
     selectedItemColor: AppColors.orange,

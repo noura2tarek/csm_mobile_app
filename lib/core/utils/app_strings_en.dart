@@ -13,10 +13,12 @@ class AppStringsEn {
   static const String validData = 'valid data';
   static const String chooseType = "Choose Type";
   static const String chooseTicketType = 'Choose Ticket Type';
+  static const String chooseTicketTypesm = 'Choose ticket type';
   static const String request = "Request";
   static const String incident = "Incident";
   static const String createTicket = "Create\nTicket";
   static const String quickTicket = "Quick\nTicket";
+  static const String quickTicketn = "Quick Ticket";
   static const String knowledgeBase = "Knowledge\nBase";
   static const String hello = "Hello,  Noura";
   static const String searchForServices =  "Search for services and knowledge base";
@@ -36,4 +38,12 @@ class AppStringsEn {
   static const String outages =  "Outages";
   static const String notification =  "Notifications";
   static const String more =  "More";
+  static const String description =  "Description";
+  static const String urgency =   "Urgency";
+  static const String low =   "LOW";
+  static const String high =   "HIGH";
+  static const String addAttachment =   "Add Attachment";
+  static const String submit =  "Submit";
+
+
 }

@@ -1,3 +1,4 @@
+import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import '../../core/utils/app_colors.dart';
 
@@ -27,15 +28,15 @@ class CustomButton extends StatelessWidget {
             borderRadius != null ? BorderRadius.circular(borderRadius!) : null,
       ),
       child: MaterialButton(
+        shape: borderRadius != null
+            ? OutlineInputBorder(
+                borderRadius: BorderRadius.circular(borderRadius!))
+            : null,
         height: height,
         onPressed: onPressed,
         child: Text(
           buttonText,
-          style: TextStyle(
-            color: AppColors.white,
-            fontSize: 15.0,
-            fontWeight: FontWeight.normal,
-          ),
+          style: AppStyles.poppinsRegularStyle15(color: AppColors.white),
         ),
       ),
     );

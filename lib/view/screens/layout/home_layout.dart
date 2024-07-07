@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../core/lists/lists.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
-import '../../../core/utils/app_strings_en.dart';
 import '../../../core/utils/app_styles.dart';
-
 
 // make it with Getx controller
 class HomeLayout extends StatefulWidget {
@@ -16,16 +15,17 @@ class HomeLayout extends StatefulWidget {
 
 class _HomeLayoutState extends State<HomeLayout> {
   int currentIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         // user name
-        title: const Text(
-          AppStringsEn.hello,
+        title: Text(
+          '9'.tr,
         ),
         leading: Padding(
-          padding: const EdgeInsets.only(left: 18.0),
+          padding: const EdgeInsetsDirectional.only(start: 18.0),
           child: GestureDetector(
             child: Image.asset(
               Assets.imagesChat,
@@ -40,7 +40,7 @@ class _HomeLayoutState extends State<HomeLayout> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 18.0),
+            padding: const EdgeInsetsDirectional.only(end: 18.0), ///
             child: GestureDetector(
               onTap: () {
                 // navigate to profile screen
@@ -59,14 +59,14 @@ class _HomeLayoutState extends State<HomeLayout> {
             color: AppColors.primaryColor,
             alignment: Alignment.center,
             padding:
-            const EdgeInsets.symmetric(horizontal: 14.0, vertical: 14.0),
+                const EdgeInsetsDirectional.symmetric(horizontal: 14.0, vertical: 14.0),
             child: GestureDetector(
               onTap: () {
                 // nav to search screen
               },
               child: Container(
                 padding:
-                const EdgeInsets.only(left: 14.0, top: 14.0, bottom: 14.0),
+                    const EdgeInsetsDirectional.only(start: 14.0, top: 14.0, bottom: 14.0),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16.0),
                   color: AppColors.white.withOpacity(0.2),
@@ -81,7 +81,7 @@ class _HomeLayoutState extends State<HomeLayout> {
                       width: 10.0,
                     ),
                     Text(
-                      AppStringsEn.searchForServices,
+                      '10'.tr,
                       style: AppStyles.dmSansRegularStyle14(
                           color: AppColors.white.withOpacity(0.7)),
                     ),
@@ -109,26 +109,26 @@ class _HomeLayoutState extends State<HomeLayout> {
                     ? AppColors.orange
                     : AppColors.grey2.withOpacity(0.8),
               ),
-              label: AppStringsEn.home),
+              label: '23'.tr),
           BottomNavigationBarItem(
               icon: Image.asset(
                 Assets.imagesAnnouncementIcon,
                 filterQuality: FilterQuality.high,
                 color: currentIndex == 1 ? AppColors.orange : AppColors.grey2,
               ),
-              label: AppStringsEn.announcements),
+              label: '24'.tr),
           BottomNavigationBarItem(
               icon: Image.asset(
                 Assets.imagesOutageIcon,
                 color: currentIndex == 2 ? AppColors.orange : AppColors.grey2,
               ),
-              label: AppStringsEn.outages),
+              label: '25'.tr),
           BottomNavigationBarItem(
               icon: Image.asset(
                 Assets.imagesNotifyIcon,
                 color: currentIndex == 3 ? AppColors.orange : AppColors.grey2,
               ),
-              label: AppStringsEn.notification),
+              label: '26'.tr),
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.menu,
@@ -136,12 +136,9 @@ class _HomeLayoutState extends State<HomeLayout> {
                     ? AppColors.orange
                     : AppColors.grey2.withOpacity(0.8),
               ),
-              label: AppStringsEn.more),
+              label: '27'.tr),
         ],
       ),
-
-
-
     );
   }
 }
