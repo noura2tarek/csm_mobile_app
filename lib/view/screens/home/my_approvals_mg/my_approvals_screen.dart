@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/utils/app_routes.dart';
 import '../../../../core/utils/app_strings_en.dart';
 import '../../../widgets/create_ticket/custom_scaffold.dart';
 
@@ -19,6 +20,7 @@ class MyApprovalsScreen extends StatelessWidget {
       itemCount: 5,
       onTab: () {
         // nav to approval details
+        Get.toNamed(AppRoutes.approvalDetailsRoute);
       },
     );
   }

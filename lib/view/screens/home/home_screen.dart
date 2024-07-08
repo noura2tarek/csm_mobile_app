@@ -126,8 +126,9 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: CustomRow(
                 title: '19'.tr,
+                // nav to my Approvals page for manager of customer
                 onPressed:
-                    () => // nav to my Approvals page for manager of customer
+                    () =>
                         Get.toNamed(AppRoutes.myApprovalsRoute)),
           ),
           const SizedBox(height: 10.0),
@@ -149,6 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     widthStatusContainer: 127.0,
                     onTab: () {
                       // nav to request details
+                      Get.toNamed(AppRoutes.approvalDetailsRoute);
                     },
                   );
                 },

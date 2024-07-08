@@ -1,6 +1,7 @@
 import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/view/screens/announcements/announcements.dart';
 import 'package:csm_app/view/screens/auth/login_screen.dart';
+import 'package:csm_app/view/screens/home/my_approvals_mg/approval_details_screen.dart';
 import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets.dart';
 import 'package:csm_app/view/screens/home/home_screen.dart';
 import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart';
@@ -48,6 +49,10 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.requestDetailsRoute,
     page: () => RequestDetailsScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.approvalDetailsRoute,
+    page: () => ApprovalDetailsScreen(),
   ),
 ];
 
