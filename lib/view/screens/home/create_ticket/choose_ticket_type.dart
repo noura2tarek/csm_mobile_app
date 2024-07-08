@@ -7,14 +7,14 @@ import '../../../widgets/create_ticket/choose_ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
 
 // tdo: make it with choose ticket getx controller
-class ChooseTicketType extends StatefulWidget {
-  const ChooseTicketType({super.key});
+class ChooseTicketTypeScreen extends StatefulWidget {
+  const ChooseTicketTypeScreen({super.key});
 
   @override
-  State<ChooseTicketType> createState() => _ChooseTicketTypeState();
+  State<ChooseTicketTypeScreen> createState() => _ChooseTicketTypeScreenState();
 }
 
-class _ChooseTicketTypeState extends State<ChooseTicketType> {
+class _ChooseTicketTypeScreenState extends State<ChooseTicketTypeScreen> {
   bool? request;
 
   @override

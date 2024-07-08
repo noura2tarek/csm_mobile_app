@@ -1,0 +1,48 @@
+
+import 'package:csm_app/view/widgets/create_ticket/ticket_container.dart';
+import 'package:flutter/material.dart';
+
+class TicketsCustomList extends StatelessWidget {
+  const TicketsCustomList({
+    super.key,
+    required this.ticketStatus,
+    required this.ticketId,
+    required this.title,
+    required this.date,
+    required this.beforeDate,
+    required this.widthStatusContainer,
+  });
+
+  final String ticketStatus;
+  final String ticketId;
+  final String title;
+  final String date;
+  final String beforeDate;
+  final double widthStatusContainer;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: 10.0, vertical: 10.0),
+      child: ListView.builder(
+        scrollDirection: Axis.vertical,
+        itemBuilder: (context, index) {
+          return TicketContainer(
+            ticketStatus: ticketStatus,
+            ticketId: ticketId,
+            title: title,
+            date: date,
+            beforeDate: beforeDate,
+            widthStatusContainer: widthStatusContainer,
+            onTab: () {
+              // nav to request details
+            },
+          );
+        },
+        // change the count according to the list of tickets
+        itemCount: 5,
+      ),
+    );
+  }
+}

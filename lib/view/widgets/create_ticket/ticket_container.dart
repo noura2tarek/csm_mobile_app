@@ -25,6 +25,7 @@ class TicketContainer extends StatelessWidget {
     return InkWell(
       onTap: onTab,
       child: Card(
+        elevation: 0.0,
         child: AnimatedContainer(
           curve: Curves.easeInOut,
           height: 149.0,
@@ -36,17 +37,15 @@ class TicketContainer extends StatelessWidget {
               .of(context)
               .size
               .width / 1.25,
-          duration: const Duration(milliseconds: 350),
-          decoration: BoxDecoration(
+          duration:  const Duration(milliseconds: 350),
+          decoration:  BoxDecoration(
             color: AppColors.white,
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.2), // Shadow color
-                spreadRadius: 2, // Spread radius
-                blurRadius: 4, // Blur radius
-                offset: const Offset(
-                    0, 3), // Offset in x and y axes from the container
+                color: Colors.grey.withOpacity(0.1), // Shadow color //grey.withOpacity(0.2)
+                spreadRadius: 3, // Spread radius
+                blurRadius: 5,
               ),
             ],
           ),

@@ -1,6 +1,6 @@
 class AppRoutes{
   //auth
-  static const String loginRoute = "/login";   // '/'
+  static const String loginRoute = "/";   // '/'
   // static const String forgotPasswordRoute = "/forgotpassword";
   // static const String verifyCodeRoute = "/verifycode";
   // static const String resetPasswordRoute = "/resetpassword";
@@ -23,6 +23,10 @@ class AppRoutes{
   //ticket
   static const String chooseTicketTypeRoute = "/chooseTicketType";
   static const String quickTicketRoute = "/quickTicket";
+  static const String myOpenTicketsRoute = "/myOpenTickets";
+
+  // approvals
+  static const String myApprovalsRoute = "/myApprovals";
 
 }
 

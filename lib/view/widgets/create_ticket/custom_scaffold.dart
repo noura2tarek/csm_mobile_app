@@ -1,0 +1,40 @@
+import 'package:csm_app/view/widgets/create_ticket/tickets_custom_list.dart';
+import 'package:flutter/material.dart';
+import '../custom_appBar.dart';
+
+class CustomScaffold extends StatelessWidget {
+  const CustomScaffold(
+      {super.key,
+      required this.pageTitle,
+      required this.ticketStatus,
+      required this.ticketId,
+      required this.title,
+      required this.date,
+      required this.beforeDate,
+      required this.widthStatusContainer});
+
+  final String pageTitle;
+  final String ticketStatus;
+  final String ticketId;
+  final String title;
+  final String date;
+  final String beforeDate;
+  final double widthStatusContainer;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: pageTitle,
+      ),
+      body: TicketsCustomList(
+        ticketStatus: ticketStatus,
+        ticketId: ticketId,
+        title: title,
+        date: date,
+        beforeDate: beforeDate,
+        widthStatusContainer: widthStatusContainer,
+      ),
+    );
+  }
+}

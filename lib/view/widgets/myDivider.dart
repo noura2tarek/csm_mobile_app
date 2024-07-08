@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import '../../core/utils/app_colors.dart';
 
 class MyDivider extends StatelessWidget {
-  const MyDivider({super.key});
+  const MyDivider({super.key,  this.thickness = 1});
 
+   final double thickness;
   @override
   Widget build(BuildContext context) {
-    return  Divider(
-      height: 1,
-      color: AppColors.grey.withOpacity(0.7),
+    return Divider(
+
+     thickness: thickness,
+      color: Color(0xffDDDDDD),
     );
   }
 }

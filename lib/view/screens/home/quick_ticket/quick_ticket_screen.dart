@@ -7,6 +7,7 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../widgets/custom_appBar.dart';
 import '../../../widgets/myDivider.dart';
+import '../../../widgets/quick_ticket/custom_drop_down_button.dart';
 import '../../../widgets/quick_ticket/custom_row.dart';
 
 // make it with getx controller
@@ -65,33 +66,16 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             /*-------- Drop down button - Choose Ticket type  -------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 18.0),
-              child: SizedBox(
-                width: 139.0,
-                height: 59.0,
-                child: DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
-                    border: InputBorder.none,
-                  ),
-                  value: ticketTypeValue,
-                  items: ticketOptions
-                      .map(
-                        (item) => DropdownMenuItem<String>(
-                          value: item,
-                          child: Text(
-                            item,
-                            style: const TextStyle(fontSize: 14),
-                          ),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) {
-                    if (value != null) {
-                      setState(() {
-                        ticketTypeValue = value;
-                      });
-                    }
-                  },
-                ),
+              child: CustomDropDownButton(
+                value: ticketTypeValue,
+                options: ticketOptions,
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() {
+                      ticketTypeValue = value;
+                    });
+                  }
+                },
               ),
             ),
             const SizedBox(
@@ -169,33 +153,16 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             /*--------- Urgency Drop down button --------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 18.0),
-              child: SizedBox(
-                width: 139.0,
-                height: 59.0,
-                child: DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
-                    border: InputBorder.none,
-                  ),
-                  value: urgencyValue,
-                  items: urgencyOptions
-                      .map(
-                        (item) => DropdownMenuItem<String>(
-                          value: item,
-                          child: Text(
-                            item,
-                            style: const TextStyle(fontSize: 14),
-                          ),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) {
-                    if (value != null) {
-                      setState(() {
-                        urgencyValue = value;
-                      });
-                    }
-                  },
-                ),
+              child: CustomDropDownButton(
+                value: urgencyValue,
+                options: urgencyOptions,
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() {
+                      urgencyValue = value;
+                    });
+                  }
+                },
               ),
             ),
             const SizedBox(
@@ -205,45 +172,43 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             /*--------- Add Attachment button --------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(
-                  start: 18.0, top: 10.0, bottom: 10.0),
+                  start: 18.0, top: 5.0, bottom: 5.0),
               child: InkWell(
                 splashColor: AppColors.grey.withOpacity(0.2),
                 onTap: () async {
                   // pick file from phone
-                  FilePickerResult? result =
-                      await FilePicker.platform.pickFiles();
-
-                  if (result != null) {
-                    PlatformFile file = result.files.first;
-                    print(file.name);
-                    //print(file.bytes?.cast<Int>());
-                    // MB =bytes / 1000000
-                    String formattedSize = getFileSizeString(bytes: file.size);
-                    print(formattedSize);
-                    //print(file.size);
-                    print(file.extension);
-                    print(file.path);
-                    setState(() {
-                      pickedFiles.add(file);
-                      filesSizes.add(formattedSize);
-                    });
-                  } else {
-                    // User canceled the picker
-                  }
+                  pickFile().then((file) {
+                    if (file != null) {
+                      print(file.name);
+                      // MB =bytes / 1000000
+                      String formattedSize =
+                          getFileSizeString(bytes: file.size);
+                      print(formattedSize);
+                      print(file.extension);
+                      print(file.path);
+                      setState(() {
+                        pickedFiles.add(file);
+                        filesSizes.add(formattedSize);
+                      });
+                    }
+                  });
                 },
                 child: SizedBox(
-                  height: 45.0,
-                  child: Row(
-                    children: [
-                      Image.asset(Assets.imagesAttachmentIcon),
-                      const SizedBox(
-                        width: 25.0,
-                      ),
-                      Text(
-                        '39'.tr,
-                        style: const TextStyle(color: AppColors.grey3),
-                      ),
-                    ],
+                  height: 40.0,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 8.0),
+                    child: Row(
+                      children: [
+                        Image.asset(Assets.imagesAttachmentIcon),
+                        const SizedBox(
+                          width: 25.0,
+                        ),
+                        Text(
+                          '39'.tr,
+                          style: const TextStyle(color: AppColors.grey3),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -265,7 +230,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
               const SizedBox(
                 height: 20.0,
               ),
-            /*--------- Submit button --------*/
+            /*------------ Submit button ----------*/
             Padding(
               padding: const EdgeInsetsDirectional.symmetric(
                   horizontal: 18.0, vertical: 10.0),

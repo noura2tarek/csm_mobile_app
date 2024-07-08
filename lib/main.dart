@@ -4,20 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'core/lists/lists.dart';
 import 'core/services/services.dart';
+import 'core/utils/app_routes.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await initialServices();
-  MyServices services = Get.find();
-  String initialRoute = services.initialRoute;
 
 
-  runApp( CSM(initialRoute: initialRoute,));
+
+
+  runApp( CSM());
 }
 
 class CSM extends StatelessWidget {
-  const CSM({super.key, required this.initialRoute});
-  final String initialRoute;
+  const CSM({super.key, });
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
@@ -29,7 +29,7 @@ class CSM extends StatelessWidget {
       translations: MyTranslations(),
       // default in the beginning
       theme: englishTheme,
-      initialRoute: initialRoute,
+      initialRoute: AppRoutes.loginRoute,  //  or need to put initialRoute when use "/"
       getPages: getPages,
     );
   }

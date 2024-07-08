@@ -37,6 +37,8 @@ class AppColors {
 
   //title color
   static const Color black2 = Color(0xff343d48);
+
+  static const Color black3 = Color(0xff1c232e);
   //grey border
   static const Color grey =  Color(0xffdadada);
   static const Color grey2 =  Color(0xff8a909c);
@@ -46,7 +48,7 @@ class AppColors {
 
 
 //////////////////////////
-  static Color? scaffoldBackgroundColor = const Color(0xffffffff);
+
   static Color secondColor = const Color(0xff00F4A7);
   static Color grey22 = Colors.grey.shade600;
   static const Color darkGrey = Color.fromRGBO(88, 88, 88, 1);

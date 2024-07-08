@@ -18,7 +18,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -77,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: Row(
               children: [
-                 Text(
+                Text(
                   '14'.tr,
                   style: AppStyles.poppinsStyle18,
                 ),
@@ -85,6 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 TextButton(
                     onPressed: () {
                       // nav to my open tickets page
+                      Get.toNamed(AppRoutes.myOpenTicketsRoute);
                     },
                     child: Text(
                       '15'.tr,
@@ -93,12 +93,12 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 25.0),
+          const SizedBox(height: 10.0),
           /* ----------- list view horizontal of my open tickets ---------- */
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: SizedBox(
-              height: 149.0,  //149
+              height: 149.0, //149
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 shrinkWrap: true,
@@ -117,7 +117,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
                 separatorBuilder: (context, index) {
                   return const SizedBox(
-                    width: 10.0,
+                    width: 5.0,
                   );
                 },
                 // change the count according to the list of tickets
@@ -139,14 +139,14 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                 Text(
+                Text(
                   '19'.tr,
                   style: AppStyles.poppinsStyle18,
                 ),
-
                 TextButton(
                     onPressed: () {
                       // nav to my Approvals page for manager of customer
+                      Get.toNamed(AppRoutes.myApprovalsRoute);
                     },
                     child: Text(
                       '15'.tr,
@@ -155,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 25.0),
+          const SizedBox(height: 10.0),
           /* ----------- List horizontal of my Approvals ---------- */
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
