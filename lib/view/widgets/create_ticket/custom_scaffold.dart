@@ -11,7 +11,9 @@ class CustomScaffold extends StatelessWidget {
       required this.title,
       required this.date,
       required this.beforeDate,
-      required this.widthStatusContainer});
+      required this.widthStatusContainer,
+      required this.onTab,
+      required this.itemCount});
 
   final String pageTitle;
   final String ticketStatus;
@@ -20,6 +22,8 @@ class CustomScaffold extends StatelessWidget {
   final String date;
   final String beforeDate;
   final double widthStatusContainer;
+  final void Function() onTab;
+  final int itemCount;
 
   @override
   Widget build(BuildContext context) {
@@ -28,12 +32,14 @@ class CustomScaffold extends StatelessWidget {
         title: pageTitle,
       ),
       body: TicketsCustomList(
+        itemCount: itemCount,
         ticketStatus: ticketStatus,
         ticketId: ticketId,
         title: title,
         date: date,
         beforeDate: beforeDate,
         widthStatusContainer: widthStatusContainer,
+        onTab: onTab,
       ),
     );
   }

@@ -31,10 +31,16 @@ abstract class AppStyles {
       fontWeight: FontWeight.normal,
       fontSize: 15.0,
       fontFamily: 'Poppins');
-  static const TextStyle poppinsRegularStyle16 = TextStyle(
-      color: Color(0xff000000),
+  static  TextStyle poppinsRegularStyle16({Color color = AppColors.black}) =>  TextStyle(
+      color: color,
       fontWeight: FontWeight.w400,
       fontSize: 16,
+      fontFamily: 'Poppins');
+
+  static const TextStyle poppinsRegularStyle17 = TextStyle(
+      color: AppColors.black,
+      fontWeight: FontWeight.w400,
+      fontSize: 17,
       fontFamily: 'Poppins');
   static  TextStyle poppinsRegularStyle18({Color color = AppColors.black, FontWeight fontWeight = FontWeight.w600}) => TextStyle(
       color: color,
@@ -55,17 +61,17 @@ abstract class AppStyles {
       fontSize: 13,
       fontFamily: 'Poppins');
   static const TextStyle poppinsMediumStyle14 = TextStyle(
-      color: Color(0xff0D0D0D),
+      color:  AppColors.black,
       fontWeight: FontWeight.w500,
       fontSize: 14,
       fontFamily: 'Poppins');
   static const TextStyle poppinsMediumStyle16 = TextStyle(
-      color: Color(0xffffffff),
+      color:  AppColors.white,
       fontWeight: FontWeight.w500,
       fontSize: 16,
       fontFamily: 'Poppins');
   static const TextStyle poppinsMediumStyle18 = TextStyle(
-      color: Color(0xffffffff),
+      color:  AppColors.white,
       fontWeight: FontWeight.w500,
       fontSize: 18,
       fontFamily: 'Poppins');

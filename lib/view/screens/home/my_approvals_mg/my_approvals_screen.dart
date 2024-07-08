@@ -16,6 +16,10 @@ class MyApprovalsScreen extends StatelessWidget {
       date: AppStringsEn.randomDate,
       beforeDate: '22'.tr,
       widthStatusContainer: 127.0,
+      itemCount: 5,
+      onTab: () {
+        // nav to approval details
+      },
     );
   }
 }

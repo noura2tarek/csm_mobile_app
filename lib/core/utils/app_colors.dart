@@ -34,7 +34,8 @@ class AppColors {
 
   //black
   static const Color black =  Color(0xff000000);
-
+  //black 45
+  static const Color black45 = Colors.black45;
   //title color
   static const Color black2 = Color(0xff343d48);
 

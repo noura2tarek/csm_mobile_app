@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/utils/app_routes.dart';
 import '../../../../core/utils/app_strings_en.dart';
 import '../../../widgets/create_ticket/custom_scaffold.dart';
 
@@ -16,6 +17,11 @@ class MyOpenTicketsScreen extends StatelessWidget {
       date: AppStringsEn.randomDate,
       beforeDate: '18'.tr,
       widthStatusContainer: 84.0,
+      itemCount: 5,
+      onTab: () {
+        // nav to request ot incident  details
+        Get.toNamed(AppRoutes.requestDetailsRoute);
+      },
     );
   }
 }

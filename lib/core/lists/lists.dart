@@ -11,6 +11,7 @@ import 'package:csm_app/view/screens/outages/outages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import '../../view/screens/home/create_ticket/choose_ticket_type.dart';
+import '../../view/screens/home/create_ticket/request_details_screen.dart';
 import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 
 // get pages routes list
@@ -43,6 +44,10 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.myApprovalsRoute,
     page: () => MyApprovalsScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.requestDetailsRoute,
+    page: () => RequestDetailsScreen(),
   ),
 ];
 

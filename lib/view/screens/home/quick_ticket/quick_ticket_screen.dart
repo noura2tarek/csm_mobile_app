@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/functions/functions.dart';
 import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_images.dart';
 import '../../../widgets/custom_appBar.dart';
 import '../../../widgets/myDivider.dart';
+import '../../../widgets/quick_ticket/add_attachment_button.dart';
 import '../../../widgets/quick_ticket/custom_drop_down_button.dart';
-import '../../../widgets/quick_ticket/custom_row.dart';
+import '../../../widgets/quick_ticket/custom_rich_text.dart';
+import '../../../widgets/quick_ticket/file_row.dart';
 
 // make it with getx controller
 class QuickTicketScreen extends StatefulWidget {
@@ -47,20 +48,8 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             Padding(
               padding: const EdgeInsetsDirectional.only(
                   start: 18.0, top: 20.0, bottom: 10.0),
-              child: RichText(
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: "*",
-                      style: TextStyle(color: AppColors.redColor),
-                    ),
-                    TextSpan(
-                      text: '33'.tr,
-                      style: const TextStyle(
-                          color: AppColors.black, fontSize: 17.0),
-                    ),
-                  ],
-                ),
+              child: CustomRichText(
+                text: '33'.tr,
               ),
             ),
             /*-------- Drop down button - Choose Ticket type  -------*/
@@ -85,21 +74,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             /*-------- Rich text - Description  -------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
-              child: RichText(
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: "*",
-                      style: TextStyle(color: AppColors.redColor),
-                    ),
-                    TextSpan(
-                      text: '34'.tr,
-                      style: const TextStyle(
-                          color: AppColors.black, fontSize: 17.0),
-                    ),
-                  ],
-                ),
-              ),
+              child: CustomRichText(text: '34'.tr),
             ),
             const SizedBox(
               height: 10.0,
@@ -134,20 +109,8 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             Padding(
               padding:
                   const EdgeInsetsDirectional.only(start: 18.0, bottom: 10.0),
-              child: RichText(
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: "*",
-                      style: TextStyle(color: AppColors.redColor),
-                    ),
-                    TextSpan(
-                      text: '35'.tr,
-                      style: const TextStyle(
-                          color: AppColors.black, fontSize: 17.0),
-                    ),
-                  ],
-                ),
+              child: CustomRichText(
+                text: '35'.tr,
               ),
             ),
             /*--------- Urgency Drop down button --------*/
@@ -169,13 +132,12 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
               height: 20.0,
             ),
             const MyDivider(),
-            /*--------- Add Attachment button --------*/
+            /*----------- Add Attachment button ----------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(
                   start: 18.0, top: 5.0, bottom: 5.0),
-              child: InkWell(
-                splashColor: AppColors.grey.withOpacity(0.2),
-                onTap: () async {
+              child: AddAttachmentButton(
+                onTab: () async {
                   // pick file from phone
                   pickFile().then((file) {
                     if (file != null) {
@@ -193,24 +155,6 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
                     }
                   });
                 },
-                child: SizedBox(
-                  height: 40.0,
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 8.0),
-                    child: Row(
-                      children: [
-                        Image.asset(Assets.imagesAttachmentIcon),
-                        const SizedBox(
-                          width: 25.0,
-                        ),
-                        Text(
-                          '39'.tr,
-                          style: const TextStyle(color: AppColors.grey3),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
               ),
             ),
             const MyDivider(),

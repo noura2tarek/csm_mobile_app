@@ -1,12 +1,12 @@
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/core/utils/app_strings_en.dart';
-import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
+import '../../widgets/home/custom_row.dart';
 
 // make it with controller
 //home screen for customer
@@ -74,23 +74,10 @@ class _HomeScreenState extends State<HomeScreen> {
           /* ------------ My open Tickets & view all Texts ----------- */
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-            child: Row(
-              children: [
-                Text(
-                  '14'.tr,
-                  style: AppStyles.poppinsStyle18,
-                ),
-                const Spacer(),
-                TextButton(
-                    onPressed: () {
-                      // nav to my open tickets page
-                      Get.toNamed(AppRoutes.myOpenTicketsRoute);
-                    },
-                    child: Text(
-                      '15'.tr,
-                      style: AppStyles.poppinsRegularStyle14(),
-                    )),
-              ],
+            child: CustomRow(
+              title: '14'.tr,
+              onPressed: () => // nav to my open tickets page
+                  Get.toNamed(AppRoutes.myOpenTicketsRoute),
             ),
           ),
           const SizedBox(height: 10.0),
@@ -98,7 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: SizedBox(
-              height: 149.0, //149
+              height: 149.0,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 shrinkWrap: true,
@@ -112,6 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     widthStatusContainer: 84.0,
                     onTab: () {
                       // nav to request details
+                      Get.toNamed(AppRoutes.requestDetailsRoute);
                     },
                   );
                 },
@@ -136,24 +124,11 @@ class _HomeScreenState extends State<HomeScreen> {
           /* ------------ My Approvals & view all Texts ----------- */
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  '19'.tr,
-                  style: AppStyles.poppinsStyle18,
-                ),
-                TextButton(
-                    onPressed: () {
-                      // nav to my Approvals page for manager of customer
-                      Get.toNamed(AppRoutes.myApprovalsRoute);
-                    },
-                    child: Text(
-                      '15'.tr,
-                      style: AppStyles.poppinsRegularStyle14(),
-                    )),
-              ],
-            ),
+            child: CustomRow(
+                title: '19'.tr,
+                onPressed:
+                    () => // nav to my Approvals page for manager of customer
+                        Get.toNamed(AppRoutes.myApprovalsRoute)),
           ),
           const SizedBox(height: 10.0),
           /* ----------- List horizontal of my Approvals ---------- */

@@ -1,4 +1,3 @@
-
 import 'package:csm_app/view/widgets/create_ticket/ticket_container.dart';
 import 'package:flutter/material.dart';
 
@@ -11,6 +10,7 @@ class TicketsCustomList extends StatelessWidget {
     required this.date,
     required this.beforeDate,
     required this.widthStatusContainer,
+    required this.onTab, required this.itemCount,
   });
 
   final String ticketStatus;
@@ -19,6 +19,8 @@ class TicketsCustomList extends StatelessWidget {
   final String date;
   final String beforeDate;
   final double widthStatusContainer;
+  final void Function() onTab;
+  final int itemCount;
 
   @override
   Widget build(BuildContext context) {
@@ -35,13 +37,11 @@ class TicketsCustomList extends StatelessWidget {
             date: date,
             beforeDate: beforeDate,
             widthStatusContainer: widthStatusContainer,
-            onTab: () {
-              // nav to request details
-            },
+            onTab: onTab,
           );
         },
         // change the count according to the list of tickets
-        itemCount: 5,
+        itemCount: itemCount,
       ),
     );
   }
