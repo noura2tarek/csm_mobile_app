@@ -4,28 +4,21 @@ import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/utils/app_routes.dart';
+import '../../../controllers/auth/login_controller.dart';
 import '../../../core/utils/app_strings_en.dart';
 import '../../widgets/auth/custom_form_field.dart';
 import '../../widgets/custom_button.dart';
 
 // tdo: make it with getx controller and complete logic
 // methods: login, change password visibility
-class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+class LoginScreen extends StatelessWidget {
+  LoginScreen({super.key});
 
-  @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> {
-  bool check = true;
   final formKey = GlobalKey<FormState>();
-  bool obsecurePassword = true;
-  IconData icon = Icons.visibility_outlined;
 
   @override
   Widget build(BuildContext context) {
+    LoginControllerImp controller = Get.put(LoginControllerImp());
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -37,7 +30,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 /* ------------ logo photo ----------- */
                 Padding(
                   padding: const EdgeInsetsDirectional.only(
-                      start: 30.0, top: 30.0, bottom: 40.0, ),
+                    start: 30.0,
+                    top: 30.0,
+                    bottom: 40.0,
+                  ),
                   child: Image.asset(
                     Assets.imagesAitbLogo,
                     height: 100.0,
@@ -45,28 +41,29 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 /* ------------- Strings ------------- */
-                 Padding(
+                Padding(
                   padding: const EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
                     '1'.tr,
                     style: AppStyles.poppinsRegularStyle24(),
                   ),
                 ),
-                 Padding(
-                  padding: const  EdgeInsetsDirectional.only(start: 30.0),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
                     '2'.tr,
-                    style: AppStyles.poppinsRegularStyle24(fontWeight: FontWeight.bold),
+                    style: AppStyles.poppinsRegularStyle24(
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
                 const SizedBox(
                   height: 10.0,
                 ),
-                 Padding(
-                  padding: const  EdgeInsetsDirectional.only(start: 30.0),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
                     '3'.tr,
-                    style:AppStyles.poppinsRegularStyle15(),
+                    style: AppStyles.poppinsRegularStyle15(),
                   ),
                 ),
                 const SizedBox(
@@ -78,6 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     horizontal: 30.0,
                   ),
                   child: CustomFormField(
+                    controller: controller.userNameController,
                     hintText: '4'.tr,
                     keyboardType: TextInputType.text,
                     validatorMethod: (value) {
@@ -94,49 +92,46 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 /* ------------  Password Text Field ---------- */
                 Padding(
-                  padding: const EdgeInsetsDirectional.symmetric(horizontal: 30.0),
-                  child: CustomFormField(
-                    hintText: '5'.tr,
-                    keyboardType: TextInputType.visiblePassword,
-                    obsecure: obsecurePassword,
-                    suffixIcon: IconButton(
-                      icon: Icon(obsecurePassword
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined),
-                      onPressed: () {
-                        // change password visibility
-                        setState(() {
-                          obsecurePassword = !obsecurePassword;
-                        });
+                  padding:
+                      const EdgeInsetsDirectional.symmetric(horizontal: 30.0),
+                  child: GetBuilder<LoginControllerImp>(
+                    builder: (controller) => CustomFormField(
+                      controller: controller.passwordController,
+                      hintText: '5'.tr,
+                      keyboardType: TextInputType.visiblePassword,
+                      obsecure: controller.obsecure,
+                      suffixIcon: controller.suffixIcon,
+                      suffixPressed: () {
+                        controller.changePassword1Visibility();
+                      },
+                      validatorMethod: (value) {
+                        if (value!.isEmpty) {
+                          return '42'.tr;
+                        } else {
+                          return null;
+                        }
                       },
                     ),
-                    validatorMethod: (value) {
-                      if (value!.isEmpty) {
-                        return '42'.tr;
-                      } else {
-                        return null;
-                      }
-                    },
                   ),
                 ),
                 /* ----------- Remember me Button ---------- */
                 Padding(
-                  padding: const  EdgeInsetsDirectional.symmetric(
+                  padding: const EdgeInsetsDirectional.symmetric(
                       vertical: 10.0, horizontal: 15.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Checkbox(
-                        value: check,
-                        onChanged: (value) {
-                          setState(() {
-                            if (value != null) check = value;
-                          });
-                        },
+                      GetBuilder<LoginControllerImp>(
+                        builder: (LoginControllerImp controller) => Checkbox(
+                          value: controller.check,
+                          onChanged: (value) =>
+                              controller.rememberMeMethod(value),
+                        ),
                       ),
-                       Text(
-                         '6'.tr,
-                        style: AppStyles.poppinsRegularStyle13(color: AppColors.black),
+                      Text(
+                        '6'.tr,
+                        style: AppStyles.poppinsRegularStyle13(
+                            color: AppColors.black),
                       ),
                     ],
                   ),
@@ -144,20 +139,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 /* ----------- Login Button ---------- */
                 Padding(
-                  padding: const EdgeInsetsDirectional.symmetric(horizontal: 30.0),
+                  padding:
+                      const EdgeInsetsDirectional.symmetric(horizontal: 30.0),
                   child: CustomButton(
                     onPressed: () {
-                      setState(() {
-                        if (formKey.currentState!.validate()) {
-                          log(AppStringsEn.validData);
-                          // login function
-
-                          // after login success , save key to shared pref
-
-                          // nav to home
-                          Get.offNamed(AppRoutes.homeLayoutRoute);
-                        }
-                      });
+                      if (formKey.currentState!.validate()) {
+                        log(AppStringsEn.validData);
+                        // login method
+                        controller.login();
+                      }
                     },
                     buttonText: '7'.tr,
                   ),
@@ -167,12 +157,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 /* ----------- Forgot password Button ---------- */
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 18.0),
+                  padding:
+                      const EdgeInsetsDirectional.symmetric(horizontal: 18.0),
                   child: Align(
                     alignment: Alignment.bottomRight,
                     child: TextButton(
                       onPressed: () {
-                        // forget password method call
+                        // nav to  forget password
+                       controller.goToForgetPassword();
+
                       },
                       child: Text(
                         '8'.tr,

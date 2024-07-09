@@ -37,8 +37,13 @@ dependencies:
   cupertino_icons: ^1.0.6
   #Getx package
   get: ^4.6.6
+  #Shared preference
   shared_preferences: ^2.2.3
+  #File picker
   file_picker: ^8.0.5
+  #OTP
+  flutter_otp_text_field: ^1.1.3+2
+  #decode token
   jwt_decoder: ^2.0.1
 
 dev_dependencies:

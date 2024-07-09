@@ -1,6 +1,12 @@
 import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/view/screens/announcements/announcements.dart';
+import 'package:csm_app/view/screens/auth/forgot_password/forget_password_screen.dart';
+import 'package:csm_app/view/screens/auth/forgot_password/reset_password_screen.dart';
+import 'package:csm_app/view/screens/auth/forgot_password/success_reset_password.dart';
+import 'package:csm_app/view/screens/auth/forgot_password/verify_code_screen.dart';
 import 'package:csm_app/view/screens/auth/login_screen.dart';
+import 'package:csm_app/view/screens/home/create_ticket/select_category_screen.dart';
+import 'package:csm_app/view/screens/home/create_ticket/select_sub_category_screen.dart';
 import 'package:csm_app/view/screens/home/my_approvals_mg/approval_details_screen.dart';
 import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets.dart';
 import 'package:csm_app/view/screens/home/home_screen.dart';
@@ -17,9 +23,26 @@ import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 
 // get pages routes list
 List<GetPage<dynamic>>? getPages = [
+  // auth
   GetPage(
     name: AppRoutes.loginRoute,
     page: () => LoginScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.forgotPasswordRoute,
+    page: () => ForgetPasswordScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.verifyCodeRoute,
+    page: () => VerifyCodeScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.resetPasswordRoute,
+    page: () => ResetPasswordScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.successResetPasswordRoute,
+    page: () => SuccessResetPasswordScreen(),
   ),
   GetPage(
     name: AppRoutes.homeLayoutRoute,
@@ -53,6 +76,14 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.approvalDetailsRoute,
     page: () => ApprovalDetailsScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.selectCategoryRoute,
+    page: () => SelectCategoryScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.selectSubCategoryRoute,
+    page: () => SelectSubCategoryScreen(),
   ),
 ];
 
