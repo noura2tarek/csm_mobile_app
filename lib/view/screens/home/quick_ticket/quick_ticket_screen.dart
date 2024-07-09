@@ -70,7 +70,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             const SizedBox(
               height: 20.0,
             ),
-            const MyDivider(),
+            const MyDivider(horizontalPadding: 0.0,),
             /*-------- Rich text - Description  -------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
@@ -101,7 +101,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             const SizedBox(
               height: 20.0,
             ),
-            const MyDivider(),
+            const MyDivider(horizontalPadding: 0.0,),
             const SizedBox(
               height: 20.0,
             ),
@@ -131,7 +131,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             const SizedBox(
               height: 20.0,
             ),
-            const MyDivider(),
+            const MyDivider(horizontalPadding: 0.0,),
             /*----------- Add Attachment button ----------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(
@@ -157,7 +157,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
                 },
               ),
             ),
-            const MyDivider(),
+            const MyDivider(horizontalPadding: 0.0,),
             /*--------- List of attachment files --------*/
             ...List.generate(
               pickedFiles.length,

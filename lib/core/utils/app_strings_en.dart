@@ -4,6 +4,8 @@ class AppStringsEn {
   static const String cssServicesPortal = "CSS Services Portal";
   static const String loginToRequest = "Login to request services or get help";
   static const String userName = "UserName";
+  static const String usersPName = "User name";
+  static const String name = "Name: ";
   static const String password = "Password";
   static const String rememberMe = "Remember me";
   static const String login = 'Login';
@@ -45,6 +47,34 @@ class AppStringsEn {
   static const String addAttachment =   "Add Attachment";
   static const String submit =  "Submit";
   static const String cancel =  "Cancel";
+  static const String statusReason =  "Status Reason";
+  static const String ticketType =  "Ticket Type";
+  static const String priority =  "Priority";
+  static const String expectedResolution =  "Expected Resolution";
+  static const String vendorInformation =   "Vendor Information";
+  static const String critical =   "Critical";
+  static const String assignedGroup =   "Assigned Group";
+  static const String assignee =   "Assignee";
+  static const String assigneePhone =   "Assignee Phone";
+  static const String assigneeEmail =   "Assignee Email";
+  static const String serviceDesk =   "Service Desk";
+  // ar as en
+  static const String gamalUser =   "Gamal Hosny";
+  static const String userPhone =   "010111111197";
+  static const String userEmail =   "username@gmail.com";
+  /////
+  static const String customerInfo =   "Customer Info";
+  static const String phone =   "Phone: ";
+  static const String email =   "Email: ";
+  static const String laptopVersion =   "2019 15” laptop ";
+  static const String processor =    "2.6GHz 6-Core Proccessor";
+  static const String storage =  "256GB Storage";
+  static const String touch =  "Touch Bar and Touch ID";
+  static const String category =  "Category";
+  static const String categoryName =  "Category name";  // en
+  static const String approve =  "Approve";
+  static const String reject =  "Reject";
+
 
 
 }

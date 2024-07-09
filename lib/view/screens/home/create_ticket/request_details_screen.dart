@@ -14,7 +14,7 @@ class RequestDetailsScreen extends StatelessWidget {
     return Scaffold(
       /*----------- App Bar ----------*/
       appBar: CustomAppBar(
-        title: '21'.tr,  // make it dynamic (ticket title)
+        title: '21'.tr, // make it dynamic (ticket title)
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -24,47 +24,45 @@ class RequestDetailsScreen extends StatelessWidget {
               padding: const EdgeInsetsDirectional.all(23.0),
               child: TicketColumn(
                 ticketId: AppStringsEn.randomId,
+                // arabic same as english
                 ticketStatus: '16'.tr,
                 title: '21'.tr,
                 date: AppStringsEn.randomDate,
+                // arabic same as english
                 beforeDate: '18'.tr,
                 widthStatusContainer: 84.0,
               ),
             ),
-            const Padding(
-              padding: EdgeInsetsDirectional.symmetric(horizontal: 17.0),
-              child: MyDivider(),
-            ),
+            const MyDivider(),
             /*----------- First Row details ----------*/
-            const Padding(
-              padding: EdgeInsetsDirectional.all(23.0),
+            Padding(
+              padding: const EdgeInsetsDirectional.all(23.0),
               child: DetailsCustomRow(
-                text1: "Status Reason",
-                text2: "Ticket Type",
-                text3: "Priority",
-                text4: "Expected Resolution",
-                text5: "Vendor Information",
-                text6: "Request",
-                text7: "Critical",
-                text8: "14-Feb-2021, 21:35",
+                text1: '44'.tr,
+                text2: '45'.tr,
+                text3: '46'.tr,
+                text4: '47'.tr,
+                text5: '48'.tr,
+                text6: '30'.tr,
+                text7: '49'.tr,
+                text8: AppStringsEn.randomDate,
               ),
             ),
-            const Padding(
-              padding: EdgeInsetsDirectional.symmetric(horizontal: 17.0),
-              child: MyDivider(),
-            ),
+            const MyDivider(),
             /*----------- Second Row (Assignee) details ----------*/
-            const Padding(
-              padding: EdgeInsetsDirectional.all(23.0),
+            Padding(
+              padding: const EdgeInsetsDirectional.all(23.0),
               child: DetailsCustomRow(
-                text1: "Assigned Group",
-                text2: "Assignee",
-                text3: "Assignee Phone",
-                text4: "Assignee Email",
-                text5: "Service Desk",
-                text6: "Gamal Hosny",
-                text7:  "010111111197",
-                text8: "username@gmail.com",
+                text1: '50'.tr,
+                text2: '51'.tr,
+                text3: '52'.tr,
+                text4: '53'.tr,
+                text5: '54'.tr,
+                text6: AppStringsEn.gamalUser,
+                // arabic same as english
+                text7: AppStringsEn.userPhone,
+                // arabic same as english
+                text8: AppStringsEn.userEmail, // arabic same as english
               ),
             ),
           ],

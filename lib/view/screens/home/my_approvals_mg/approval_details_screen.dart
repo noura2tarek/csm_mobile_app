@@ -8,7 +8,9 @@ import '../../../widgets/custom_appBar.dart';
 import '../../../widgets/myDivider.dart';
 import '../../../widgets/ticket_details/approve_button.dart';
 import '../../../widgets/ticket_details/column_details.dart';
+import '../../../widgets/ticket_details/custom_text.dart';
 import '../../../widgets/ticket_details/details_custom_row.dart';
+import '../../../widgets/ticket_details/info_custom_text.dart';
 
 class ApprovalDetailsScreen extends StatelessWidget {
   const ApprovalDetailsScreen({super.key});
@@ -27,30 +29,22 @@ class ApprovalDetailsScreen extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(
                 start: 23.0, top: 23.0, end: 23.0, bottom: 15.0),
             child: TicketColumn(
+              // arabic same as english
               ticketId: AppStringsEn.randomId,
               ticketStatus: '20'.tr,
               title: '21'.tr,
+              // arabic same as english
               date: AppStringsEn.randomDate,
               beforeDate: '22'.tr,
               widthStatusContainer: 127.0,
             ),
           ),
-          const Padding(
-            padding: EdgeInsetsDirectional.symmetric(horizontal: 17.0),
-            child: MyDivider(),
-          ),
+          const MyDivider(),
           /*----------- Customer Info text ----------*/
+          CustomText(text: '55'.tr),
+          /*----------- Customer Info Row ----------*/
           Padding(
             padding: const EdgeInsetsDirectional.only(
-                start: 23.0, top: 10.0, bottom: 15.0),
-            child: Text(
-              "Customer Info",
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.grey3),
-            ),
-          ),
-          /*----------- Customer Info Row ----------*/
-          const Padding(
-            padding: EdgeInsetsDirectional.only(
               start: 23.0,
               end: 23.0,
             ),
@@ -59,124 +53,84 @@ class ApprovalDetailsScreen extends StatelessWidget {
               children: [
                 // first column -- titles
                 ColumnDetails(
-                  text1: "Name: ",
-                  text2: "Phone: ",
-                  text3: "Email: ",
+                  text1: '56'.tr,
+                  text2: '57'.tr,
+                  text3: '58'.tr,
                 ),
                 // first column -- details
-                ColumnDetails(
-                  text1: "User name",
-                  text2: "+0211154555",
-                  text3: "noura&mail.com",
+                // arabic same as english
+                const ColumnDetails(
+                  text1: AppStringsEn.usersPName,
+                  text2: AppStringsEn.userPhone,
+                  text3: AppStringsEn.userEmail,
                 ),
               ],
             ),
           ),
-          const Padding(
-            padding: EdgeInsetsDirectional.only(
-                start: 17.0, end: 17.0, bottom: 10.0),
-            child: MyDivider(),
-          ),
+          const MyDivider(),
           /*----------- Description text ----------*/
-          Padding(
-            padding:
-                const EdgeInsetsDirectional.only(start: 23.0, bottom: 15.0),
-            child: Text(
-              "Description",
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.grey3),
-            ),
-          ),
+          CustomText(text: '34'.tr),
           /*----------- Description details ----------*/
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 23.0),
-            child: Text(
-              "2019 15” laptop ",
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.black),
-            ),
-          ),
+          // arabic same as english
           // laptop name
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 23.0),
-            child: Text(
-              "2.6GHz 6-Core Proccessor",
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.black),
-            ),
+          const InfoCustomText(
+            text: AppStringsEn.laptopVersion,
           ),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 23.0),
-            child: Text(
-              "256GB Storage",
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.black),
-            ),
+          const InfoCustomText(
+            text: AppStringsEn.processor,
           ),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 23.0),
-            child: Text(
-              "Touch Bar and Touch ID",
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.black),
-            ),
+          const InfoCustomText(
+            text: AppStringsEn.storage,
           ),
           const Padding(
-            padding: EdgeInsetsDirectional.only(
-                start: 17.0, end: 17.0, bottom: 10.0, top: 15.0),
-            child: MyDivider(),
-          ),
-          /*----------- Priority text ----------*/
-          Padding(
-            padding:
-                const EdgeInsetsDirectional.only(start: 23.0, bottom: 15.0),
-            child: Text(
-              "Priority",
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.grey3),
+            padding: EdgeInsetsDirectional.only(bottom: 15.0),
+            child: InfoCustomText(
+              text: AppStringsEn.touch,
             ),
           ),
+
+          const MyDivider(),
+          /*----------- Priority text ----------*/
+          CustomText(text: '46'.tr),
           /*----------- Priority details ----------*/
           Padding(
-            padding: const EdgeInsetsDirectional.only(start: 23.0),
-            child: Text(
-              "HIGH",
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.black),
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsetsDirectional.only(
-                start: 17.0, end: 17.0, bottom: 10.0, top: 15.0),
-            child: MyDivider(),
-          ),
-          /*----------- Category text ----------*/
-          Padding(
             padding:
                 const EdgeInsetsDirectional.only(start: 23.0, bottom: 15.0),
             child: Text(
-              "Category",
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.grey3),
+              '38'.tr,
+              style: AppStyles.poppinsRegularStyle15(color: AppColors.black),
             ),
+          ),
+          const MyDivider(),
+          /*----------- Category text ----------*/
+          CustomText(
+            text: '59'.tr,
           ),
           /*----------- Category details ----------*/
           Padding(
-            padding: const EdgeInsetsDirectional.only(start: 23.0),
+            padding:
+                const EdgeInsetsDirectional.only(start: 23.0, bottom: 15.0),
             child: Text(
-              "Category name",
+              '60'.tr,
               style: AppStyles.poppinsRegularStyle15(color: AppColors.black),
             ),
           ),
-          const Padding(
-            padding: EdgeInsetsDirectional.only(
-                start: 17.0, end: 17.0, bottom: 10.0, top: 15.0),
-            child: MyDivider(),
-          ),
+          const MyDivider(),
           /*----------- Assignee details row ----------*/
-          const Padding(
-            padding: EdgeInsetsDirectional.only(start: 17.0, end: 17.0),
+          // arabic same as english
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+                start: 17.0, end: 17.0, top: 10.0),
             child: DetailsCustomRow(
-              text1: "Assigned Group",
-              text2: "Assignee",
-              text3: "Assignee Phone",
-              text4: "Assignee Email",
-              text5: "Service Desk",
-              text6: "Gamal Hosny",
-              text7: "010111111197",
-              text8: "username@gmail.com",
+              text1: '50'.tr,
+              text2: '51'.tr,
+              text3: '52'.tr,
+              text4: '53'.tr,
+              text5: '54'.tr,
+              // arabic  same as english
+              text6: AppStringsEn.gamalUser,
+              text7: AppStringsEn.userPhone,
+              text8: AppStringsEn.userEmail,
             ),
           ),
           /*--------------- Approve & Reject buttons -------------*/
@@ -186,14 +140,14 @@ class ApprovalDetailsScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 ApproveButton(
-                  buttonText: "Approve",
+                  buttonText: '61'.tr,
                   bgColor: AppColors.approveColor,
                   onPressed: () {
                     // approve method
                   },
                 ),
                 ApproveButton(
-                  buttonText: "Reject",
+                  buttonText: '61'.tr,
                   bgColor: AppColors.redColor,
                   onPressed: () {
                     // reject method

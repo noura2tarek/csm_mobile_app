@@ -4,6 +4,7 @@ class AppStringsAr {
   static const String loginToRequest =
       "قم بتسجيل الدخول لطلب الخدمات أو الحصول على المساعدة";
   static const String userName = "اسم المستخدم";
+  static const String name = "الاسم: ";
   static const String password = "كلمة المرور";
   static const String rememberMe = "تذكرني";
   static const String login = 'تسجيل الدخول';
@@ -44,5 +45,33 @@ class AppStringsAr {
   static const String addAttachment = "اضافة مرفق";
   static const String submit = "إرسال";
   static const String cancel =  "إالغاء";
+  static const String statusReason =  "سبب الحالة";
+  static const String ticketType =  "نوع التذكرة";
+  static const String priority =  "الاولوية";
+  static const String expectedResolution =  "تاريخ الحل المتوقع";
+  static const String vendorInformation =   "معلومات البائع";
+  static const String critical =   "شديد الاهمية";
+  static const String assignedGroup =   "المجموعة المخصصة";
+  static const String assignee =   "المعين للعمل";
+  static const String assigneePhone =   "هاتف المعين للعمل";
+  static const String assigneeEmail =   "ايميل المعين للعمل";
+  static const String serviceDesk =   "مكتب الخدمات";
+  // Ar as en
+  static const String userPhone =   "010111111197";
+  static const String userEmail =   "username@gmail.com";
+
+  static const String customerInfo =   "معلومات العميل";
+  static const String phone =   "رقم الهاتف: ";
+  static const String email =   "الايميل: ";
+  // Ar as en
+  static const String laptopVersion =   "2019 15” laptop ";
+  static const String processor =    "2.6GHz 6-Core Proccessor";
+  static const String storage =  "256GB Storage";
+  static const String touch =  "Touch Bar and Touch ID";
+
+  static const String category =  "الفئة";
+  static const String categoryName =  "اسم الفئة";
+  static const String approve =  "موافقة";
+  static const String reject =  "رفض";
 
 }
