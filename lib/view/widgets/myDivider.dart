@@ -1,3 +1,4 @@
+import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class MyDivider extends StatelessWidget {
@@ -13,7 +14,7 @@ class MyDivider extends StatelessWidget {
       padding: EdgeInsetsDirectional.symmetric(horizontal: horizontalPadding),
       child: Divider(
         thickness: thickness,
-        color: const Color(0xffDDDDDD),
+        color: AppColors.grey,
       ),
     );
   }

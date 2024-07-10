@@ -40,11 +40,12 @@ class AppColors {
   static const Color black2 = Color(0xff343d48);
 
   static const Color black3 = Color(0xff1c232e);
-  //grey border
+  //driver and grey border color 
   static const Color grey =  Color(0xffdadada);
   static const Color grey2 =  Color(0xff8a909c);
   // request id color
   static const Color grey3 =  Color(0xff586a85);
+ 
 
 
 

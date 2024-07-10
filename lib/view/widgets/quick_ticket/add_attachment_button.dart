@@ -19,7 +19,7 @@ class AddAttachmentButton extends StatelessWidget {
           padding: const EdgeInsetsDirectional.only(start: 8.0),
           child: Row(
             children: [
-              Image.asset(Assets.imagesAttachmentIcon),
+              Image.asset(Assets.imagesAttachment),
               const SizedBox(
                 width: 25.0,
               ),

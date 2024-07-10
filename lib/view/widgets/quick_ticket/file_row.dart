@@ -17,7 +17,7 @@ class FileRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Image.asset(Assets.imagesPdfIcon),
+        Image.asset(Assets.imagesPdf),
         const SizedBox(
           width: 10.0,
         ),

@@ -1,7 +1,9 @@
 import 'package:csm_app/core/utils/app_colors.dart';
+import 'package:csm_app/view/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_images.dart';
+import '../../../../core/utils/app_routes.dart';
 import '../../../../core/utils/app_styles.dart';
 import '../../../widgets/create_ticket/choose_ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
@@ -35,6 +37,7 @@ class _ChooseTicketTypeScreenState extends State<ChooseTicketTypeScreen> {
             const SizedBox(
               height: 15.0,
             ),
+            /*-------- Choose ticket row -------*/
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -55,8 +58,6 @@ class _ChooseTicketTypeScreenState extends State<ChooseTicketTypeScreen> {
                         } else {
                           request = !request!;
                         }
-                        // after that
-                        // nav to create request screen
                       });
                     },
                   ),
@@ -81,13 +82,24 @@ class _ChooseTicketTypeScreenState extends State<ChooseTicketTypeScreen> {
                         } else {
                           request = !request!;
                         }
-                        // after that
-                        // nav to create incident screen
                       });
                     },
                   ),
                 ),
               ],
+            ),
+            const Spacer(),
+            CustomButton(
+              buttonText: "Continue",
+              onPressed: () {
+                if(request != null) {
+                  // send request variable to method
+                  // nav to create request screen
+                  Get.toNamed(AppRoutes.selectCategoryRoute);
+                }
+              },
+              borderRadius: 29.0,
+              height: 46.0,
             ),
           ],
         ),

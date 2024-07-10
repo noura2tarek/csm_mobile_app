@@ -1,9 +1,10 @@
-import 'package:csm_app/view/widgets/custom_button.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/functions/functions.dart';
 import '../../../../core/utils/app_colors.dart';
+import '../../../widgets/create_ticket/cancel_button.dart';
+import '../../../widgets/create_ticket/submit_button.dart';
 import '../../../widgets/custom_appBar.dart';
 import '../../../widgets/myDivider.dart';
 import '../../../widgets/quick_ticket/add_attachment_button.dart';
@@ -53,24 +54,23 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
               ),
             ),
             /*-------- Drop down button - Choose Ticket type  -------*/
-            Padding(
-              padding: const EdgeInsetsDirectional.only(start: 18.0),
-              child: CustomDropDownButton(
-                value: ticketTypeValue,
-                options: ticketOptions,
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() {
-                      ticketTypeValue = value;
-                    });
-                  }
-                },
-              ),
+            CustomDropDownButton(
+              value: ticketTypeValue,
+              options: ticketOptions,
+              onChanged: (value) {
+                if (value != null) {
+                  setState(() {
+                    ticketTypeValue = value;
+                  });
+                }
+              },
             ),
             const SizedBox(
               height: 20.0,
             ),
-            const MyDivider(horizontalPadding: 0.0,),
+            const MyDivider(
+              horizontalPadding: 0.0,
+            ),
             /*-------- Rich text - Description  -------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
@@ -101,7 +101,9 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
             const SizedBox(
               height: 20.0,
             ),
-            const MyDivider(horizontalPadding: 0.0,),
+            const MyDivider(
+              horizontalPadding: 0.0,
+            ),
             const SizedBox(
               height: 20.0,
             ),
@@ -114,24 +116,23 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
               ),
             ),
             /*--------- Urgency Drop down button --------*/
-            Padding(
-              padding: const EdgeInsetsDirectional.only(start: 18.0),
-              child: CustomDropDownButton(
-                value: urgencyValue,
-                options: urgencyOptions,
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() {
-                      urgencyValue = value;
-                    });
-                  }
-                },
-              ),
+            CustomDropDownButton(
+              value: urgencyValue,
+              options: urgencyOptions,
+              onChanged: (value) {
+                if (value != null) {
+                  setState(() {
+                    urgencyValue = value;
+                  });
+                }
+              },
             ),
             const SizedBox(
               height: 20.0,
             ),
-            const MyDivider(horizontalPadding: 0.0,),
+            const MyDivider(
+              horizontalPadding: 0.0,
+            ),
             /*----------- Add Attachment button ----------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(
@@ -157,7 +158,9 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
                 },
               ),
             ),
-            const MyDivider(horizontalPadding: 0.0,),
+            const MyDivider(
+              horizontalPadding: 0.0,
+            ),
             /*--------- List of attachment files --------*/
             ...List.generate(
               pickedFiles.length,
@@ -175,35 +178,18 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
                 height: 20.0,
               ),
             /*------------ Submit button ----------*/
-            Padding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: 18.0, vertical: 10.0),
-              child: CustomButton(
-                  buttonText: '40'.tr,
-                  borderRadius: 29.0,
-                  height: 46.0,
-                  onPressed: () {
-                    // submit function
-                  }),
+            SubmitButton(
+              onPressed: () {
+                // submit
+                // then back to home
+              },
             ),
             /*--------- Cancel button --------*/
-            Padding(
-              padding: const EdgeInsetsDirectional.only(
-                  start: 18.0, end: 18.0, bottom: 10.0),
-              child: CustomButton(
-                  // width: 100.0,
-                  bgColor: AppColors.redColor.withOpacity(0.9),
-                  buttonText: '43'.tr,
-                  borderRadius: 29.0,
-                  height: 46.0,
-                  onPressed: () {
-                    // nav to home
-                    Get.back();
-                  }),
-            ),
+            CancelButton(),
           ],
         ),
       ),
     );
   }
 }
+

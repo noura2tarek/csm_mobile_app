@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_routes.dart';
 import '../../../../core/utils/app_strings_en.dart';
-import '../../../widgets/create_ticket/custom_scaffold.dart';
+import '../../../widgets/create_ticket/custom_tickets_scaffold.dart';
 
 class MyOpenTicketsScreen extends StatelessWidget {
   const MyOpenTicketsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CustomScaffold(
+    return CustomTicketsScaffold(
       pageTitle: '14'.tr,
       ticketStatus: '16'.tr,
       ticketId: AppStringsEn.randomId,

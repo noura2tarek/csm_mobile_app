@@ -9,8 +9,6 @@ import '../../../core/utils/app_strings_en.dart';
 import '../../widgets/auth/custom_form_field.dart';
 import '../../widgets/custom_button.dart';
 
-// tdo: make it with getx controller and complete logic
-// methods: login, change password visibility
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
 
