@@ -84,6 +84,8 @@ class AppStringsAr {
   static const String questions = "الاسئلة";
   static const String pleaseAnswer = "يرجي الاجابة علي الاسئلة التالية";
   static const String addNote = "اضف ملاحظة";
+  static const String notAuthorized =  "غير مصرح به \n يرجي تسجيل الدخول من الموقع الخاص بالابليكشن";
+
 
 
 

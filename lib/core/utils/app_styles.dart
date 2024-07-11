@@ -93,10 +93,15 @@ abstract class AppStyles {
           fontWeight: FontWeight.w500,
           fontSize: 16,
           fontFamily: 'Poppins');
-  static const TextStyle poppinsMediumStyle18 = TextStyle(
-      color: AppColors.white,
+  static  TextStyle poppinsMediumStyle18 ({Color color = AppColors.white}) => TextStyle(
+      color: color,
       fontWeight: FontWeight.w500,
       fontSize: 18,
+      fontFamily: 'Poppins');
+  static  TextStyle poppinsMediumStyle19 ({Color color = AppColors.black}) => TextStyle(
+      color: color,
+      fontWeight: FontWeight.w500,
+      fontSize: 19,
       fontFamily: 'Poppins');
 
   /* ----------------- poppins Semi Bold style ------------------ */

@@ -11,10 +11,10 @@ ThemeData englishTheme = ThemeData(
   useMaterial3: true,
   fontFamily: "Poppins",
   scaffoldBackgroundColor: AppColors.white,
-  appBarTheme: const AppBarTheme(
+  appBarTheme:  AppBarTheme(
     backgroundColor: AppColors.primaryColor,
     centerTitle: true,
-    titleTextStyle: AppStyles.poppinsMediumStyle18,
+    titleTextStyle: AppStyles.poppinsMediumStyle18(),
     iconTheme:  IconThemeData(color: AppColors.white),
     elevation: 4.0,
   ),
@@ -78,11 +78,11 @@ ThemeData arabicTheme = ThemeData(
   useMaterial3: true,
   fontFamily: "Cairo",
   scaffoldBackgroundColor: AppColors.white,
-  appBarTheme: const AppBarTheme(
+  appBarTheme:  AppBarTheme(
     backgroundColor: AppColors.primaryColor,
     centerTitle: true,
-    titleTextStyle: AppStyles.poppinsMediumStyle18,
-    iconTheme:  IconThemeData(color: AppColors.white),
+    titleTextStyle: AppStyles.poppinsMediumStyle18(),
+    iconTheme:  const IconThemeData(color: AppColors.white),
     elevation: 4.0,
   ),
   inputDecorationTheme: InputDecorationTheme(

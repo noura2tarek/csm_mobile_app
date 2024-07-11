@@ -99,6 +99,7 @@ static const String createIncident = "Create Incident";
 static const String questions = "Questions";
 static const String pleaseAnswer = "Please answer the related questions";
 static const String addNote = "Add note";
+static const String notAuthorized =  "Not Authorized\nplease login from Web App";
 
 
 

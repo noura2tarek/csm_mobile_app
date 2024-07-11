@@ -74,6 +74,7 @@ class MyTranslations extends Translations {
           '67': AppStringsEn.questions,
           '68': AppStringsEn.pleaseAnswer,
           '69': AppStringsEn.addNote,
+          '70': AppStringsEn.notAuthorized,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -144,6 +145,8 @@ class MyTranslations extends Translations {
           '67': AppStringsAr.questions,
           '68': AppStringsAr.pleaseAnswer,
           '69': AppStringsAr.addNote,
+          '70': AppStringsAr.notAuthorized,
+
         },
       };
 }
