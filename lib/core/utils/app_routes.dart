@@ -1,10 +1,10 @@
 class AppRoutes{
   //auth
   static const String loginRoute = "/";   // '/'
-  // static const String forgotPasswordRoute = "/forgotpassword";
-  // static const String verifyCodeRoute = "/verifycode";
-  // static const String resetPasswordRoute = "/resetpassword";
-  // static const String successResetPasswordRoute = "/successreset";
+  static const String forgotPasswordRoute = "/forgotpassword";
+   static const String verifyCodeRoute = "/verifycode";
+  static const String resetPasswordRoute = "/resetpassword";
+   static const String successResetPasswordRoute = "/successreset";
   // static const String checkEmailRoute = "/checkemail";
 
   //home
@@ -25,6 +25,13 @@ class AppRoutes{
   static const String quickTicketRoute = "/quickTicket";
   static const String myOpenTicketsRoute = "/myOpenTickets";
   static const String requestDetailsRoute = "/requestDetails";
+  static const String selectCategoryRoute = "/selectCategory";
+  static const String selectSubCategoryRoute = "/selectSubCategory";
+  static const String selectIncidentIssueRoute = "/selectIncidentIssue";
+  static const String createIncidentDetailsRoute = "/createIncidentDetails";
+  static const String selectCategoryItemRoute = "/selectCategoryItem";
+  static const String createRequestRoute = "/createRequest";
+  static const String addNoteRoute = "/addNote";
 
 
   // approvals

@@ -67,7 +67,13 @@ class MyTranslations extends Translations {
           '60': AppStringsEn.categoryName,
           '61': AppStringsEn.approve,
           '62': AppStringsEn.reject,
-
+          '63': AppStringsEn.operationalCategories,
+          '64': AppStringsEn.selectCategory,
+          '65': AppStringsEn.createIncident,
+          '66': AppStringsEn.selectCategoryItem,
+          '67': AppStringsEn.questions,
+          '68': AppStringsEn.pleaseAnswer,
+          '69': AppStringsEn.addNote,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -131,7 +137,13 @@ class MyTranslations extends Translations {
           '60': AppStringsAr.categoryName,
           '61': AppStringsAr.approve,
           '62': AppStringsAr.reject,
-
+          '63': AppStringsAr.operationalCategories,
+          '64': AppStringsAr.selectCategory,
+          '65': AppStringsAr.createIncident,
+          '66': AppStringsAr.selectCategoryItem,
+          '67': AppStringsAr.questions,
+          '68': AppStringsAr.pleaseAnswer,
+          '69': AppStringsAr.addNote,
         },
       };
 }

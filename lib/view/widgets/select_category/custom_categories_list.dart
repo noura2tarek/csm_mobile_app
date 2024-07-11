@@ -1,0 +1,42 @@
+import 'package:csm_app/view/widgets/myDivider.dart';
+import 'package:flutter/material.dart';
+import 'custom_list_tile.dart';
+
+class CustomCategoriesList extends StatelessWidget {
+  const CustomCategoriesList({
+    super.key,
+    required this.itemCount,
+    required this.itemTitle,
+    required this.onTab,
+  });
+
+  final int itemCount;
+
+  final List<String> itemTitle;
+  final void Function()? onTab;
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      itemCount: itemCount, // length of categories
+      scrollDirection: Axis.vertical,
+      itemBuilder: (context, index) {
+        return CustomListTile(
+          itemTitle: itemTitle[index],
+          onTab: onTab,
+        );
+      },
+      separatorBuilder: (context, index) {
+        return const MyDivider(
+          horizontalPadding: 0.0,
+        );
+      },
+    );
+  }
+}
+
+/*
+setState(() {
+              selectedCategory = widget.itemTitle[index];
+            });
+            Get.toNamed(AppRoutes.selectSubCategoryRoute);
+*/

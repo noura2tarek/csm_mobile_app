@@ -28,10 +28,12 @@ class AppStringsEn {
   static const String viewAll =   "View All";
   static const String pending =  "Pending";
   static const String pendingApproval =  "Pending Approval";
+  // these data from database -- english - delete later
   static const String randomId =  "INC0000000";
-  static const String randomRequest =  "Cannot open Microsoft Office";
+  static const String randomRequest =  "Cannot open Microsoft Office";  // ar an en because this information from database
   static const String opened = "Opened: ";
   static const String randomDate = "13-Feb-2021";
+  //
   static const String myApprovals = "My Approvals";
   static const String laptopRequest =  "Laptop request";
   static const String submitted =  'Submitted: ';
@@ -58,7 +60,7 @@ class AppStringsEn {
   static const String assigneePhone =   "Assignee Phone";
   static const String assigneeEmail =   "Assignee Email";
   static const String serviceDesk =   "Service Desk";
-  // ar as en
+  // ar as en - this information from database -- delete later
   static const String gamalUser =   "Gamal Hosny";
   static const String userPhone =   "010111111197";
   static const String userEmail =   "username@gmail.com";
@@ -66,14 +68,38 @@ class AppStringsEn {
   static const String customerInfo =   "Customer Info";
   static const String phone =   "Phone: ";
   static const String email =   "Email: ";
+  // ar as en - this information from database -- delete later
   static const String laptopVersion =   "2019 15” laptop ";
   static const String processor =    "2.6GHz 6-Core Proccessor";
   static const String storage =  "256GB Storage";
   static const String touch =  "Touch Bar and Touch ID";
+  ///
   static const String category =  "Category";
-  static const String categoryName =  "Category name";  // en
+  // en as ar because this information from database
+  static const String categoryName =  "Category name";
   static const String approve =  "Approve";
   static const String reject =  "Reject";
+  static const String operationalCategories =  "Operational Categories";
+  // these data from database not from here -- delete later
+  static const String financeService =   "Finance Service";
+  static const String networkAndSecurity =   "Network and Security";
+  static const String networkDown =   "Network down";
+  static const String networkPerformanceIssue =   "Network performance issue";
+  // select category
+  static const String selectCategory =   "Select Category";
+  static const String selectCategoryItem =   "Select Category Item";
+  // these data from database not from here -- delete later
+  static const String itServices =   "IT Services"; //
+  static const String hrService =   "Hr Service"; //
+  static const String businessApplications =   "Business Applications";
+  static const String software =   "Software";
+
+  //
+static const String createIncident = "Create Incident";
+static const String questions = "Questions";
+static const String pleaseAnswer = "Please answer the related questions";
+static const String addNote = "Add note";
+
 
 
 

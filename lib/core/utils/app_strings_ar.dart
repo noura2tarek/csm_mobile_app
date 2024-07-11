@@ -26,13 +26,18 @@ class AppStringsAr {
   static const String viewAll = "عرض الكل";
   static const String pending = "قيد الانتظار";
   static const String pendingApproval = "في انتظار الموافقة";
+  // Ar as en - this data from database-- not from my strings -- english
+  // delete later
   static const String randomId = "INC0000000";
   static const String randomRequest = "لايمكن فتح مايكروسوفت اوفيس"; //
   static const String opened = "فتحت في:  "; //
   static const String randomDate = "13-Feb-2021";
+  //
   static const String myApprovals = "موافقاتي";
-  static const String laptopRequest = "طلب لابتوب"; //
-  static const String submitted = 'ارسلت في : '; //
+  // these items from database
+  static const String laptopRequest = "طلب لابتوب";
+  static const String submitted = 'ارسلت في : ';
+  //
   static const String home = "الرئيسية"; //
   static const String announcements = "التصريحات";
   static const String outages = "الانقطاعات";
@@ -56,22 +61,31 @@ class AppStringsAr {
   static const String assigneePhone =   "هاتف المعين للعمل";
   static const String assigneeEmail =   "ايميل المعين للعمل";
   static const String serviceDesk =   "مكتب الخدمات";
-  // Ar as en
+  // Ar as en - this data from database-- not from my strings -- english
+  // delete later
   static const String userPhone =   "010111111197";
   static const String userEmail =   "username@gmail.com";
-
+  //
   static const String customerInfo =   "معلومات العميل";
   static const String phone =   "رقم الهاتف: ";
   static const String email =   "الايميل: ";
-  // Ar as en
-  static const String laptopVersion =   "2019 15” laptop ";
-  static const String processor =    "2.6GHz 6-Core Proccessor";
-  static const String storage =  "256GB Storage";
-  static const String touch =  "Touch Bar and Touch ID";
-
   static const String category =  "الفئة";
   static const String categoryName =  "اسم الفئة";
   static const String approve =  "موافقة";
   static const String reject =  "رفض";
+  static const String operationalCategories =  "الفئات التشغيلية";
+  // this data from database -- not from my strings -- will be english
+  // delete later --/
+  static const String networkDown =   "الشبكة معطلة";
+  // select category
+  static const String selectCategory =   "اختر الفئة";
+  static const String selectCategoryItem =   "اختر عنصر الفئة";
+  static const String createIncident =   "إنشاء حدث";
+  static const String questions = "الاسئلة";
+  static const String pleaseAnswer = "يرجي الاجابة علي الاسئلة التالية";
+  static const String addNote = "اضف ملاحظة";
+
+
+
 
 }

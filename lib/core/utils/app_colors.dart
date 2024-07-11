@@ -45,7 +45,8 @@ class AppColors {
   static const Color grey2 =  Color(0xff8a909c);
   // request id color
   static const Color grey3 =  Color(0xff586a85);
- 
+  //light grey
+  static const Color lightGrey =  Color(0xffc4c4c4);
 
 
 
@@ -54,7 +55,6 @@ class AppColors {
   static Color secondColor = const Color(0xff00F4A7);
   static Color grey22 = Colors.grey.shade600;
   static const Color darkGrey = Color.fromRGBO(88, 88, 88, 1);
-  static Color? lightBlack1 = Colors.black54;
   static Color lightBlack = Colors.black38;
 
 /*------------- Dark theme  ----------*/

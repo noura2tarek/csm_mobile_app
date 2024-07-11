@@ -5,11 +5,12 @@ import 'package:csm_app/view/screens/auth/forgot_password/reset_password_screen.
 import 'package:csm_app/view/screens/auth/forgot_password/success_reset_password.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/verify_code_screen.dart';
 import 'package:csm_app/view/screens/auth/login_screen.dart';
-import 'package:csm_app/view/screens/home/create_ticket/create_incident/create_incident_details_screen.dart';
-import 'package:csm_app/view/screens/home/create_ticket/create_request/create_request_details_screen.dart';
+import 'package:csm_app/view/screens/home/create_ticket/create_incident/create_incident_screen.dart';
+import 'package:csm_app/view/screens/home/create_ticket/create_request/create_request_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_request/select_category_item_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/select_category/select_category_screen.dart';
 import 'package:csm_app/view/screens/home/my_approvals_mg/approval_details_screen.dart';
+import 'package:csm_app/view/screens/home/my_open_tickets/add_note_screen.dart';
 import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets.dart';
 import 'package:csm_app/view/screens/home/home_screen.dart';
 import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart';
@@ -21,7 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import '../../view/screens/home/create_ticket/choose_ticket_type.dart';
 import '../../view/screens/home/create_ticket/create_incident/select_incident_issue_screen.dart';
-import '../../view/screens/home/create_ticket/request_details_screen.dart';
+import '../../view/screens/home/my_open_tickets/request_details_screen.dart';
 import '../../view/screens/home/create_ticket/select_category/select_sub_category_screen.dart';
 import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 
@@ -95,15 +96,19 @@ List<GetPage<dynamic>>? getPages = [
   ),
    GetPage(
     name: AppRoutes.createIncidentDetailsRoute,
-    page: () => CreateIncidentDetails(),
+    page: () => CreateIncidentScreen(),
   ),
   GetPage(
     name: AppRoutes.selectCategoryItemRoute,
     page: () => SelectCategoryItemScreen(),
   ),
    GetPage(
-    name: AppRoutes.createRequestDetailsRoute,
-    page: () => CreateRequestDetailsScreen(),
+    name: AppRoutes.createRequestRoute,
+    page: () => CreateRequestScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.addNoteRoute,
+    page: () => AddNoteScreen(),
   ),
 ];
 

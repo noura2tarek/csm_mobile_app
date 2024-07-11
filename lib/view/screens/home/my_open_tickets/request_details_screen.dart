@@ -65,6 +65,7 @@ class RequestDetailsScreen extends StatelessWidget {
                 text8: AppStringsEn.userEmail, // arabic same as english
               ),
             ),
+            // add note
           ],
         ),
       ),
