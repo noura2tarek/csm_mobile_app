@@ -27,7 +27,8 @@ class CSM extends StatelessWidget {
       translations: MyTranslations(),
       // default in the beginning
       theme: englishTheme,
-      initialRoute: AppRoutes.loginRoute,  //  or need to put initialRoute when use "/"
+      //home: AddNoteScreen(),
+      initialRoute: AppRoutes.homeLayoutRoute,  //  or need to put initialRoute when use "/"
       getPages: getPages,
     );
   }

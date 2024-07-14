@@ -31,7 +31,20 @@ class NotAuthorizedScreen extends StatelessWidget {
                   child: Text(
                     '70'.tr,
                     textAlign: TextAlign.center,
-                    style: AppStyles.poppinsMediumStyle19(),
+                    style: AppStyles.poppinsSemiBoldStyle20(),
+                  ),
+                ),
+                const SizedBox(
+                  height: 10.0,
+                ),
+                Padding(
+                  padding:
+                      const EdgeInsetsDirectional.symmetric(horizontal: 8.0),
+                  child: Text(
+                    '71'.tr,
+                    textAlign: TextAlign.center,
+                    style:
+                        AppStyles.poppinsMediumStyle18(color: AppColors.black),
                   ),
                 ),
               ],

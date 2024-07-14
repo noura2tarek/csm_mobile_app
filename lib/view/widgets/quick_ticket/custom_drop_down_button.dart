@@ -16,7 +16,7 @@ class CustomDropDownButton extends StatelessWidget {
       child: DropdownButtonFormField<String>(
         borderRadius: BorderRadius.circular(4.0),
         iconEnabledColor: AppColors.grey2,
-        padding: const EdgeInsetsDirectional.only(start: 18.0),
+        padding: const EdgeInsetsDirectional.only(start: 18.0, end: 18.0),
         decoration: const InputDecoration(
           border: OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(4.0)),

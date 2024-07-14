@@ -98,8 +98,10 @@ class AppStringsEn {
 static const String createIncident = "Create Incident";
 static const String questions = "Questions";
 static const String pleaseAnswer = "Please answer the related questions";
-static const String addNote = "Add note";
-static const String notAuthorized =  "Not Authorized\nplease login from Web App";
+static const String addNote = "Add Note";
+static const String notAuthorized =  "Not Authorized";
+static const String pleaseContact =  "Please contact your admin";
+static const String selectDate = 'Select date..';
 
 
 
