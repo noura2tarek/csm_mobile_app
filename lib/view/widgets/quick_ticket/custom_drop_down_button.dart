@@ -3,22 +3,30 @@ import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_styles.dart';
 
 class CustomDropDownButton extends StatelessWidget {
-  const CustomDropDownButton(
-      {super.key, required this.value, required this.options, this.onChanged,  this.width = 158.0,  this.horizontalPadding = 18.0});
+  const CustomDropDownButton({
+    super.key,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+    this.width = 158.0,
+    this.horizontalPadding = 18.0,
+  });
+
   final String value;
   final double width;
   final double horizontalPadding;
   final List<String> options;
   final void Function(String?)? onChanged;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: width, 
+      width: width,
       height: 59.0,
       child: DropdownButtonFormField<String>(
         borderRadius: BorderRadius.circular(4.0),
         iconEnabledColor: AppColors.grey2,
-        padding:  EdgeInsetsDirectional.symmetric(horizontal: horizontalPadding),
+        padding: EdgeInsetsDirectional.symmetric(horizontal: horizontalPadding),
         decoration: const InputDecoration(
           border: OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(4.0)),
@@ -28,7 +36,7 @@ class CustomDropDownButton extends StatelessWidget {
             borderRadius: BorderRadius.all(Radius.circular(4.0)),
             borderSide: BorderSide(color: AppColors.grey),
           ),
-          focusedBorder:  OutlineInputBorder(
+          focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(4.0)),
             borderSide: BorderSide(color: AppColors.grey),
           ),

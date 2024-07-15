@@ -23,98 +23,123 @@ class AppStringsEn {
   static const String quickTicketn = "Quick Ticket";
   static const String knowledgeBase = "Knowledge\nBase";
   static const String hello = "Hello,  Noura";
-  static const String searchForServices =  "Search for services and knowledge base";
-  static const String myOpenTickets =   "My Open Tickets";
-  static const String viewAll =   "View All";
-  static const String pending =  "Pending";
-  static const String pendingApproval =  "Pending Approval";
+  static const String searchForServices =
+      "Search for services and knowledge base";
+  static const String myOpenTickets = "My Open Tickets";
+  static const String viewAll = "View All";
+  static const String pending = "Pending";
+  static const String pendingApproval = "Pending Approval";
+
   // these data from database -- english - delete later
-  static const String randomId =  "INC0000000";
-  static const String randomRequest =  "Cannot open Microsoft Office";  // ar an en because this information from database
+  static const String randomId = "INC0000000";
+  static const String randomRequest =
+      "Cannot open Microsoft Office"; // ar an en because this information from database
   static const String opened = "Opened: ";
   static const String randomDate = "13-Feb-2021";
+
   //
   static const String myApprovals = "My Approvals";
-  static const String laptopRequest =  "Laptop request";
-  static const String submitted =  'Submitted: ';
-  static const String home =  "Home";
-  static const String announcements =  "Announcements";
-  static const String announcement =  "Announcement:  ";
-  static const String outages =  "Outages";
-  static const String notification =  "Notifications";
-  static const String more =  "More";
-  static const String description =  "Description";
-  static const String urgency =   "Urgency";
-  static const String low =   "LOW";
-  static const String high =   "HIGH";
-  static const String addAttachment =   "Add Attachment";
-  static const String submit =  "Submit";
-  static const String cancel =  "Cancel";
-  static const String statusReason =  "Status Reason";
-  static const String ticketType =  "Ticket Type";
-  static const String priority =  "Priority";
-  static const String expectedResolution =  "Expected Resolution";
-  static const String vendorInformation =   "Vendor Information";
-  static const String critical =   "Critical";
-  static const String assignedGroup =   "Assigned Group";
-  static const String assignee =   "Assignee";
-  static const String assigneePhone =   "Assignee Phone";
-  static const String assigneeEmail =   "Assignee Email";
-  static const String serviceDesk =   "Service Desk";
+  static const String laptopRequest = "Laptop request";
+  static const String submitted = 'Submitted: ';
+  static const String home = "Home";
+  static const String announcements = "Announcements";
+  static const String announcement = "Announcement:  ";
+  static const String outages = "Outages";
+  static const String notification = "Notifications";
+  static const String more = "More";
+  static const String description = "Description";
+  static const String urgency = "Urgency";
+  static const String low = "LOW";
+  static const String high = "HIGH";
+  static const String addAttachment = "Add Attachment";
+  static const String submit = "Submit";
+  static const String cancel = "Cancel";
+  static const String statusReason = "Status Reason";
+  static const String ticketType = "Ticket Type";
+  static const String priority = "Priority";
+  static const String expectedResolution = "Expected Resolution";
+  static const String vendorInformation = "Vendor Information";
+  static const String critical = "Critical";
+  static const String assignedGroup = "Assigned Group";
+  static const String assignee = "Assignee";
+  static const String assigneePhone = "Assignee Phone";
+  static const String assigneeEmail = "Assignee Email";
+  static const String serviceDesk = "Service Desk";
+
   // ar as en - this information from database -- delete later
-  static const String gamalUser =   "Gamal Hosny";
-  static const String userPhone =   "010111111197";
-  static const String userEmail =   "username@gmail.com";
+  static const String gamalUser = "Gamal Hosny";
+  static const String userPhone = "010111111197";
+  static const String userEmail = "username@gmail.com";
+
   /////
-  static const String customerInfo =   "Customer Info";
-  static const String phone =   "Phone: ";
-  static const String email =   "Email: ";
+  static const String customerInfo = "Customer Info";
+  static const String phone = "Phone: ";
+  static const String email = "Email: ";
+
   // ar as en - this information from database -- delete later
-  static const String laptopVersion =   "2019 15” laptop ";
-  static const String processor =    "2.6GHz 6-Core Proccessor";
-  static const String storage =  "256GB Storage";
-  static const String touch =  "Touch Bar and Touch ID";
+  static const String laptopVersion = "2019 15” laptop ";
+  static const String processor = "2.6GHz 6-Core Proccessor";
+  static const String storage = "256GB Storage";
+  static const String touch = "Touch Bar and Touch ID";
+
   ///
-  static const String category =  "Category";
+  static const String category = "Category";
+
   // en as ar because this information from database
-  static const String categoryName =  "Category name";
-  static const String approve =  "Approve";
-  static const String reject =  "Reject";
-  static const String operationalCategories =  "Operational Categories";
+  static const String categoryName = "Category name";
+  static const String approve = "Approve";
+  static const String reject = "Reject";
+  static const String operationalCategories = "Operational Categories";
+
   // these data from database not from here -- delete later
-  static const String financeService =   "Finance Service";
-  static const String networkAndSecurity =   "Network and Security";
-  static const String networkDown =   "Network down";
-  static const String networkPerformanceIssue =   "Network performance issue";
+  static const String financeService = "Finance Service";
+  static const String networkAndSecurity = "Network and Security";
+  static const String networkDown = "Network down";
+  static const String networkPerformanceIssue = "Network performance issue";
+
   // select category
-  static const String selectCategory =   "Select Category";
-  static const String selectCategoryItem =   "Select Category Item";
+  static const String selectCategory = "Select Category";
+  static const String selectCategoryItem = "Select Category Item";
+
   // these data from database not from here -- delete later
-  static const String itServices =   "IT Services"; //
-  static const String hrService =   "Hr Service"; //
-  static const String businessApplications =   "Business Applications";
-  static const String software =   "Software";
+  static const String itServices = "IT Services"; //
+  static const String hrService = "Hr Service"; //
+  static const String businessApplications = "Business Applications";
+  static const String software = "Software";
 
   //
-static const String createIncident = "Create Incident";
-static const String questions = "Questions";
-static const String pleaseAnswer = "Please answer the related questions";
-static const String addNote = "Add Note";
-static const String notAuthorized =  "Not Authorized";
-static const String pleaseContact =  "Please contact your admin";
-static const String selectDate = 'Select date..';
-// more & settings pages strings
-static const String contactUs =  'Contact Us';
-static const String termsAndConditions =  'Terms and Conditions';
-static const String privacyPolicy =  'Privacy Policy';
-static const String settings =  'Settings';
-static const String logOut =  'Log out';
-static const String language =  'Language';
-static const String about =  'About';
-static const String appName =  'App Name';
-static const String version =  'Version';
-//
-  static const String continueV =  'Continue';
+  static const String createIncident = "Create Incident";
+  static const String questions = "Questions";
+  static const String pleaseAnswer = "Please answer the related questions";
+  static const String addNote = "Add Note";
+  static const String notAuthorized = "Not Authorized";
+  static const String pleaseContact = "Please contact your admin";
+  static const String selectDate = 'Select date..';
 
+// more & settings pages strings
+  static const String contactUs = 'Contact Us';
+  static const String termsAndConditions = 'Terms and Conditions';
+  static const String privacyPolicy = 'Privacy Policy';
+  static const String settings = 'Settings';
+  static const String logOut = 'Log out';
+  static const String language = 'Language';
+  static const String about = 'About';
+  static const String appName = 'App Name';
+  static const String version = 'Version';
+
+//
+  static const String continueV = 'Continue';
+// chat strings
+  static const String chat = 'Chat';
+  static const String welcome = 'Welcome';
+  static const String toStartChat = "To get started, please fill the below fields";
+  static const String mobileNumber = 'Mobile Number';
+  static const String enterYourPhone = 'Enter your mobile number';
+  static const String pleaseEnterMobile = 'Please enter correct mobile number';
+  static const String serviceType = 'Service Type';
+  static const String chooseService = 'Choose service from list';
+  static const String question = 'Question';
+  static const String chooseQuestion = 'Choose question from list';
+  static const String startChat = 'Start Chat';
 
 }

@@ -1,3 +1,4 @@
+import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/lists/lists.dart';
@@ -35,6 +36,7 @@ class _HomeLayoutState extends State<HomeLayout> {
             onTap: () {
               // nav to chat page
               // live chat between client and assignee
+              Get.toNamed(AppRoutes.chatFormRoute);
             },
           ),
         ),

@@ -11,9 +11,11 @@ class CustomFormField extends StatelessWidget {
     required this.controller,
     this.labelText,
     this.suffixPressed,
+    this.height = 55.0,
   });
 
   final String hintText;
+  final double height;
   final String? labelText;
   final TextInputType? keyboardType;
   final bool obsecure;
@@ -25,7 +27,7 @@ class CustomFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 55.0,
+      height: height,
       child: TextFormField(
         controller: controller,
         keyboardType: keyboardType,

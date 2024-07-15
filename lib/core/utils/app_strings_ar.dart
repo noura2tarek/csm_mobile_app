@@ -99,7 +99,18 @@ class AppStringsAr {
   static const String appName =  'اسم التطبيق';
   static const String version =  'الاصدار';
   static const String continueV =  'استمرار';
-
+  // chat strings
+  static const String chat = 'المحادثة';
+  static const String welcome = 'مرحبا';
+  static const String toStartChat = "للبدأ، يرجي ملئ البيانات التالية";
+  static const String mobileNumber = 'رقم الهاتف';
+  static const String enterYourPhone = 'ادخل رقم هاتفك المحمول';
+  static const String pleaseEnterMobile = 'إرجاء إدخال رقم هاتف صحيح';
+  static const String serviceType = 'نوع الخدمة';
+  static const String chooseService = 'اختر خدمة من القائمة';
+  static const String question = 'سؤال';
+  static const String chooseQuestion = 'اختر سؤال من القائمة';
+  static const String startChat = 'بدء المحادثة';
 
 
 

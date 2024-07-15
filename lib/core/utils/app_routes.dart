@@ -35,9 +35,12 @@ class AppRoutes{
   static const String addNoteRoute = "/addNote";
 
 
-  // approvals
+  // Approvals
   static const String myApprovalsRoute = "/myApprovals";
   static const String approvalDetailsRoute = "/approvalDetails";
+
+  //Chat
+  static const String chatFormRoute = "/chatForm";
 
 }
 

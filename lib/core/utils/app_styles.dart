@@ -130,6 +130,13 @@ abstract class AppStyles {
           fontSize: 19,
           fontFamily: 'Poppins');
 
+  static const TextStyle poppinsMediumStyle25 =
+      TextStyle(
+          color: AppColors.black,
+          fontWeight: FontWeight.w500,
+          fontSize: 25,
+          fontFamily: 'Poppins');
+
   /* ----------------- poppins Semi Bold style ------------------ */
 
   static const TextStyle poppinsSemiBoldStyle14 = TextStyle(
