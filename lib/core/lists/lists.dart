@@ -15,7 +15,7 @@ import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets.dart';
 import 'package:csm_app/view/screens/home/home_screen.dart';
 import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart';
 import 'package:csm_app/view/screens/layout/home_layout.dart';
-import 'package:csm_app/view/screens/more/morePage.dart';
+import 'package:csm_app/view/screens/more/more_page.dart';
 import 'package:csm_app/view/screens/notifications/notifications.dart';
 import 'package:csm_app/view/screens/outages/outages.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +25,7 @@ import '../../view/screens/home/create_ticket/create_incident/select_incident_is
 import '../../view/screens/home/my_open_tickets/request_details_screen.dart';
 import '../../view/screens/home/create_ticket/select_category/select_sub_category_screen.dart';
 import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
+import '../../view/screens/more/settings_screen.dart';
 
 // get pages routes list
 List<GetPage<dynamic>>? getPages = [
@@ -109,6 +110,10 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.addNoteRoute,
     page: () => AddNoteScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.settingsRoute,
+    page: () => SettingsScreen(),
   ),
 ];
 

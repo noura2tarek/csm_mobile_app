@@ -32,7 +32,7 @@ class _ChooseTicketTypeScreenState extends State<ChooseTicketTypeScreen> {
           children: [
             Text(
               '29'.tr,
-              style: AppStyles.poppinsRegularStyle18(),
+              style: AppStyles.poppinsRegularStyle18,
             ),
             const SizedBox(
               height: 15.0,
@@ -90,7 +90,7 @@ class _ChooseTicketTypeScreenState extends State<ChooseTicketTypeScreen> {
             ),
             const Spacer(),
             CustomButton(
-              buttonText: "Continue",
+              buttonText: '83'.tr,
               onPressed: () {
                 if(request != null) {
                   // send request variable to method

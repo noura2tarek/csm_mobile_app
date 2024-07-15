@@ -77,6 +77,17 @@ class MyTranslations extends Translations {
           '70': AppStringsEn.notAuthorized,
           '71': AppStringsEn.pleaseContact,
           '72': AppStringsEn.selectDate,
+          '73': AppStringsEn.announcement,
+          '74': AppStringsEn.contactUs,
+          '75': AppStringsEn.termsAndConditions,
+          '76': AppStringsEn.privacyPolicy,
+          '77': AppStringsEn.settings,
+          '78': AppStringsEn.logOut,
+          '79': AppStringsEn.language,
+          '80': AppStringsEn.about,
+          '81': AppStringsEn.appName,
+          '82': AppStringsEn.version,
+          '83': AppStringsEn.continueV,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -150,6 +161,19 @@ class MyTranslations extends Translations {
           '70': AppStringsAr.notAuthorized,
           '71': AppStringsAr.pleaseContact,
           '72': AppStringsAr.selectDate,
+          '73': AppStringsAr.announcement,
+          '74': AppStringsAr.contactUs,
+          '75': AppStringsAr.termsAndConditions,
+          '76': AppStringsAr.privacyPolicy,
+          '77': AppStringsAr.settings,
+          '78': AppStringsAr.logOut,
+          '79': AppStringsAr.language,
+          '80': AppStringsAr.about,
+          '81': AppStringsAr.appName,
+          '82': AppStringsAr.version,
+          '83': AppStringsAr.continueV,
+
+
 
 
 

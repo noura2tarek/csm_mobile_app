@@ -60,12 +60,14 @@ ThemeData englishTheme = ThemeData(
       color: AppColors.black2, //AppColors.grey.withOpacity(0.8)
     ),
   ),
-  bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+  bottomNavigationBarTheme:  BottomNavigationBarThemeData(
     elevation: 1.0,
-    backgroundColor: AppColors.lightWhite2,
+    backgroundColor: AppColors.lightWhite2.withOpacity(0.6),
     type: BottomNavigationBarType.fixed,
-    selectedItemColor: AppColors.orange,
-    unselectedItemColor: AppColors.grey2,
+    selectedItemColor: AppColors.primaryColor,
+    selectedIconTheme: const IconThemeData(color: AppColors.primaryColor),
+    unselectedItemColor: AppColors.grey2.withOpacity(0.8),
+    unselectedIconTheme: IconThemeData(color:AppColors.grey2.withOpacity(0.8)),
   ),
 );
 
@@ -131,8 +133,8 @@ ThemeData arabicTheme = ThemeData(
     elevation: 1.0,
     backgroundColor: AppColors.lightWhite2.withOpacity(0.6),
     type: BottomNavigationBarType.fixed,
-    selectedItemColor: AppColors.orange,
-    selectedIconTheme: const IconThemeData(color: AppColors.orange),
+    selectedItemColor: AppColors.primaryColor,
+    selectedIconTheme: const IconThemeData(color: AppColors.primaryColor),
     unselectedItemColor: AppColors.grey2.withOpacity(0.8),
     unselectedIconTheme: IconThemeData(color:AppColors.grey2.withOpacity(0.8)),
   ),

@@ -4,19 +4,21 @@ import '../../../core/utils/app_styles.dart';
 
 class CustomDropDownButton extends StatelessWidget {
   const CustomDropDownButton(
-      {super.key, required this.value, required this.options, this.onChanged});
+      {super.key, required this.value, required this.options, this.onChanged,  this.width = 158.0,  this.horizontalPadding = 18.0});
   final String value;
+  final double width;
+  final double horizontalPadding;
   final List<String> options;
   final void Function(String?)? onChanged;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 139.0,
+      width: width, 
       height: 59.0,
       child: DropdownButtonFormField<String>(
         borderRadius: BorderRadius.circular(4.0),
         iconEnabledColor: AppColors.grey2,
-        padding: const EdgeInsetsDirectional.only(start: 18.0, end: 18.0),
+        padding:  EdgeInsetsDirectional.symmetric(horizontal: horizontalPadding),
         decoration: const InputDecoration(
           border: OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(4.0)),

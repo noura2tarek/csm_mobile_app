@@ -33,7 +33,7 @@ class ChooseTicketContainer extends StatelessWidget {
             Text(
               text,
               style:
-                  AppStyles.poppinsRegularStyle18(fontWeight: FontWeight.w400),
+                  AppStyles.poppinsRegularStyle18,
             )
           ],
         ),

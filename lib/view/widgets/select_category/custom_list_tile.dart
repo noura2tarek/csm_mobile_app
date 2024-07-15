@@ -5,12 +5,13 @@ class CustomListTile extends StatelessWidget {
   const CustomListTile({
     super.key,
     required this.onTab,
-    required this.itemTitle,
+    required this.itemTitle, this.leadingIcon = Icons.miscellaneous_services, this.textStyle = AppStyles.poppinsRegularStyle18 ,
   });
 
   final void Function()? onTab;
   final String itemTitle;
-
+  final IconData leadingIcon;
+  final TextStyle? textStyle;
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -18,11 +19,11 @@ class CustomListTile extends StatelessWidget {
       onTap: onTab,
       title: Text(
         itemTitle,
-        style: AppStyles.poppinsRegularStyle18(fontWeight: FontWeight.w400),
+        style: textStyle,
       ),
       // category name
-      leading: const Icon(Icons.miscellaneous_services),
-      trailing: const Icon(Icons.arrow_forward_ios),
+      leading:  Icon(leadingIcon, textDirection: TextDirection.ltr,),
+      trailing: const Icon(Icons.arrow_forward_ios, size: 20.0,),
     );
   }
 }

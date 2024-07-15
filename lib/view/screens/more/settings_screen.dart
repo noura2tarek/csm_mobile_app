@@ -1,0 +1,77 @@
+import 'package:csm_app/core/localization/locale_controller.dart';
+import 'package:csm_app/core/utils/app_colors.dart';
+import 'package:csm_app/view/widgets/create_request/custom_select_column.dart';
+import 'package:csm_app/view/widgets/custom_appBar.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../../core/utils/app_styles.dart';
+
+class SettingsScreen extends StatelessWidget {
+  SettingsScreen({super.key});
+
+  // static languages
+  final List<String> languageOptions = [
+    "English",
+    "Arabic",
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    LocaleController controller = Get.find();
+
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: '77'.tr,
+      ),
+      body: Padding(
+        padding: const EdgeInsetsDirectional.only(bottom: 18.0, start: 18.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CustomSelectColumn(
+              dropDownFunction: (value) {
+                controller.changeLang(value);
+              },
+              startPadding: 0.0,
+              textStyle: AppStyles.poppinsMediumStyle17(),
+              questionText: '79'.tr,
+              answerOptions: languageOptions,
+              aValue: controller.languageValue,
+            ),
+            const SizedBox(
+              height: 20.0,
+            ),
+            Text(
+              '80'.tr,
+              style: AppStyles.poppinsMediumStyle17(),
+            ),
+            const SizedBox(
+              height: 10.0,
+            ),
+            Text('81'.tr, style: AppStyles.poppinsMediumStyle14),
+            const SizedBox(
+              height: 5.0,
+            ),
+            Text(
+              "CSM App (Customer Service Management)",
+              style: AppStyles.poppinsRegularStyle14(
+                  color: AppColors.primaryColor),
+            ),
+            const SizedBox(
+              height: 10.0,
+            ),
+            Text('82'.tr, style: AppStyles.poppinsMediumStyle14),
+            const SizedBox(
+              height: 5.0,
+            ),
+            Text(
+              "1.0.0",
+              style: AppStyles.poppinsRegularStyle14(
+                  color: AppColors.primaryColor),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

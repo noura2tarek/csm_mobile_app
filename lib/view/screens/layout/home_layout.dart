@@ -106,7 +106,7 @@ class _HomeLayoutState extends State<HomeLayout> {
                 Icons.home_outlined,
                 size: 27.0,
                 color: currentIndex == 0
-                    ? AppColors.orange
+                    ? AppColors.primaryColor
                     : AppColors.grey2.withOpacity(0.8),
               ),
               label: '23'.tr),
@@ -114,26 +114,26 @@ class _HomeLayoutState extends State<HomeLayout> {
               icon: Image.asset(
                 Assets.imagesAnnouncementIcon,
                 filterQuality: FilterQuality.high,
-                color: currentIndex == 1 ? AppColors.orange : AppColors.grey2,
+                color: currentIndex == 1 ? AppColors.primaryColor : AppColors.grey2,
               ),
               label: '24'.tr),
           BottomNavigationBarItem(
               icon: Image.asset(
                 Assets.imagesOutageIcon,
-                color: currentIndex == 2 ? AppColors.orange : AppColors.grey2,
+                color: currentIndex == 2 ? AppColors.primaryColor : AppColors.grey2,
               ),
               label: '25'.tr),
           BottomNavigationBarItem(
               icon: Image.asset(
                 Assets.imagesNotifyIcon,
-                color: currentIndex == 3 ? AppColors.orange : AppColors.grey2,
+                color: currentIndex == 3 ? AppColors.primaryColor : AppColors.grey2,
               ),
               label: '26'.tr),
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.menu,
                 color: currentIndex == 4
-                    ? AppColors.orange
+                    ? AppColors.primaryColor
                     : AppColors.grey2.withOpacity(0.8),
               ),
               label: '27'.tr),

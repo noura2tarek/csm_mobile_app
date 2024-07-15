@@ -40,6 +40,7 @@ class AppStringsAr {
   //
   static const String home = "الرئيسية"; //
   static const String announcements = "التصريحات";
+  static const String announcement =  "تصريح:  ";
   static const String outages = "الانقطاعات";
   static const String notification = "الاشعارات";
   static const String more = "المزيد";
@@ -87,6 +88,18 @@ class AppStringsAr {
   static const String notAuthorized =  "غير مصرح به";
   static const String pleaseContact =  "يرجي التواصل مع المسؤول الخاص بك";
   static const String selectDate = 'اختر التاريخ..';
+  // more & settings pages strings
+  static const String contactUs =  'تواصل معنا';
+  static const String termsAndConditions =  'الاحكام والشروط';
+  static const String privacyPolicy =  'سياسة الخصوصية';
+  static const String settings =  'الاعدادات';
+  static const String logOut =  'تسجيل الخروج';
+  static const String language =  'اللغة';
+  static const String about =  'بيانات التطبييق';
+  static const String appName =  'اسم التطبيق';
+  static const String version =  'الاصدار';
+  static const String continueV =  'استمرار';
+
 
 
 

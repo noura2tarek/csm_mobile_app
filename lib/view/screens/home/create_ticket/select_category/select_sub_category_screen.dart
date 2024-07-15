@@ -23,8 +23,8 @@ class SelectSubCategoryScreen extends StatelessWidget {
       // make it dynamic according to categories
       onTab: () {
         // nav to select incident issue or select category item
-        //Get.toNamed(AppRoutes.selectIncidentIssueRoute);
-        Get.toNamed(AppRoutes.selectCategoryItemRoute);
+        Get.toNamed(AppRoutes.selectIncidentIssueRoute);
+        //Get.toNamed(AppRoutes.selectCategoryItemRoute);
       },
     );
   }

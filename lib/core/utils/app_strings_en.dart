@@ -39,6 +39,7 @@ class AppStringsEn {
   static const String submitted =  'Submitted: ';
   static const String home =  "Home";
   static const String announcements =  "Announcements";
+  static const String announcement =  "Announcement:  ";
   static const String outages =  "Outages";
   static const String notification =  "Notifications";
   static const String more =  "More";
@@ -102,8 +103,18 @@ static const String addNote = "Add Note";
 static const String notAuthorized =  "Not Authorized";
 static const String pleaseContact =  "Please contact your admin";
 static const String selectDate = 'Select date..';
-
-
+// more & settings pages strings
+static const String contactUs =  'Contact Us';
+static const String termsAndConditions =  'Terms and Conditions';
+static const String privacyPolicy =  'Privacy Policy';
+static const String settings =  'Settings';
+static const String logOut =  'Log out';
+static const String language =  'Language';
+static const String about =  'About';
+static const String appName =  'App Name';
+static const String version =  'Version';
+//
+  static const String continueV =  'Continue';
 
 
 }
