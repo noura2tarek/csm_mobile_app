@@ -30,18 +30,10 @@ class CustomFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: height,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(
-          width: 1,
-          color: AppColors.grey,
-        ),
-      ),
       child: TextFormField(
         autovalidateMode: AutovalidateMode.disabled,
-        textInputAction: TextInputAction.none,
         controller: controller,
         keyboardType: keyboardType,
         obscureText: obsecure,
@@ -49,9 +41,6 @@ class CustomFormField extends StatelessWidget {
         style: AppStyles.poppinsRegularStyle16Bk,
         decoration: InputDecoration(
           contentPadding: const EdgeInsetsDirectional.all(10.0),
-          border: InputBorder.none,
-          enabledBorder: InputBorder.none,
-          focusedBorder: InputBorder.none,
           hintStyle: AppStyles.poppinsRegularStyle14(color: AppColors.grey2),
           hintText: hintText,
           suffixIcon: IconButton(

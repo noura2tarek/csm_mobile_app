@@ -24,11 +24,11 @@ ThemeData englishTheme = ThemeData(
     ),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(0.0),
-      borderSide: BorderSide(color: AppColors.primaryColor.withOpacity(0.5)),
+      borderSide: BorderSide(color: AppColors.grey),
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(0.0),
-      borderSide: BorderSide(color: AppColors.primaryColor.withOpacity(0.5)),
+      borderSide: BorderSide(color: AppColors.grey),
     ),
   ),
   textTheme: TextTheme(
@@ -93,11 +93,11 @@ ThemeData arabicTheme = ThemeData(
     ),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(0.0),
-      borderSide: BorderSide(color: AppColors.primaryColor.withOpacity(0.5)),
+      borderSide: BorderSide(color: AppColors.grey),
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(0.0),
-      borderSide: BorderSide(color: AppColors.primaryColor.withOpacity(0.5)),
+      borderSide: BorderSide(color: AppColors.grey),
     ),
   ),
   // textTheme: TextTheme(
