@@ -1,3 +1,4 @@
+import 'package:csm_app/core/middleWare/auth_middleWare.dart';
 import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/view/screens/announcements/announcements.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/forget_password_screen.dart';
@@ -5,6 +6,7 @@ import 'package:csm_app/view/screens/auth/forgot_password/reset_password_screen.
 import 'package:csm_app/view/screens/auth/forgot_password/success_reset_password.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/verify_code_screen.dart';
 import 'package:csm_app/view/screens/auth/login_screen.dart';
+import 'package:csm_app/view/screens/auth/not_authorized_screen.dart';
 import 'package:csm_app/view/screens/chat/chat_form_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_incident/create_incident_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_request/create_request_screen.dart';
@@ -46,6 +48,7 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.loginRoute,
     page: () => LoginScreen(),
+    middlewares: [AuthMiddleWare()]
   ),
   GetPage(
     name: AppRoutes.forgotPasswordRoute,
@@ -62,6 +65,10 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.successResetPasswordRoute,
     page: () => SuccessResetPasswordScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.notAuthorizedRoute,
+    page: () => NotAuthorizedScreen(),
   ),
   GetPage(
     name: AppRoutes.homeLayoutRoute,

@@ -1,7 +1,10 @@
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/core/utils/app_strings_en.dart';
+import 'package:csm_app/core/values/values.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../widgets/home/custom_column.dart';
@@ -122,45 +125,52 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 25.0),
           /* ------------ My Approvals & view all Texts ----------- */
-          Padding(
-            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-            child: CustomRow(
-                title: '19'.tr,
-                // nav to my Approvals page for manager of customer
-                onPressed:
-                    () =>
-                        Get.toNamed(AppRoutes.myApprovalsRoute)),
+          Visibility(
+            visible: isManager,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+              child: CustomRow(
+                  title: '19'.tr,
+                  // nav to my Approvals page for manager of customer
+                  onPressed: () => Get.toNamed(AppRoutes.myApprovalsRoute)),
+            ),
           ),
-          const SizedBox(height: 10.0),
+          Visibility(
+            visible: isManager,
+            child: const SizedBox(height: 10.0),
+          ),
           /* ----------- List horizontal of my Approvals ---------- */
-          Padding(
-            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-            child: SizedBox(
-              height: 149.0,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                itemBuilder: (context, index) {
-                  return TicketContainer(
-                    ticketId: AppStringsEn.randomId,
-                    ticketStatus: '20'.tr,
-                    title: '21'.tr,
-                    date: AppStringsEn.randomDate,
-                    beforeDate: '22'.tr,
-                    widthStatusContainer: 127.0,
-                    onTab: () {
-                      // nav to request details
-                      Get.toNamed(AppRoutes.approvalDetailsRoute);
-                    },
-                  );
-                },
-                separatorBuilder: (context, index) {
-                  return const SizedBox(
-                    width: 10.0,
-                  );
-                },
-                // change the count according to the list of tickets
-                itemCount: 5,
+          Visibility(
+            visible: isManager,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+              child: SizedBox(
+                height: 149.0,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  shrinkWrap: true,
+                  itemBuilder: (context, index) {
+                    return TicketContainer(
+                      ticketId: AppStringsEn.randomId,
+                      ticketStatus: '20'.tr,
+                      title: '21'.tr,
+                      date: AppStringsEn.randomDate,
+                      beforeDate: '22'.tr,
+                      widthStatusContainer: 127.0,
+                      onTab: () {
+                        // nav to request details
+                        Get.toNamed(AppRoutes.approvalDetailsRoute);
+                      },
+                    );
+                  },
+                  separatorBuilder: (context, index) {
+                    return const SizedBox(
+                      width: 10.0,
+                    );
+                  },
+                  // change the count according to the list of tickets
+                  itemCount: 5,
+                ),
               ),
             ),
           ),

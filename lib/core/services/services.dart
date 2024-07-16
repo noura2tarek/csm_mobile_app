@@ -1,4 +1,5 @@
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
+import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
 
 class MyServices extends GetxService {
@@ -9,9 +10,10 @@ class MyServices extends GetxService {
   Future<MyServices> init() async {
     // Start services
     await CacheHelper.init();
+    await DioHelper.init();
     currentIndex = CacheHelper.getData(key: 'currentIndex') as int?;
     // get the value of login token here
-    // we can initialize dio helper here
+
     // End services
 
     return this;

@@ -67,14 +67,14 @@ class LoginScreen extends StatelessWidget {
                 const SizedBox(
                   height: 40.0,
                 ),
-                /* ------------ User Name Text Field ---------- */
+                /* ------------ Email Text Field ---------- */
                 Padding(
                   padding: const EdgeInsetsDirectional.symmetric(
                     horizontal: 30.0,
                   ),
                   child: CustomFormField(
-                    controller: controller.userNameController,
-                    hintText: '4'.tr,
+                    controller: controller.emailController,
+                    hintText: 'Enter your email',
                     keyboardType: TextInputType.text,
                     validatorMethod: (value) {
                       if (value!.isEmpty) {
@@ -143,8 +143,11 @@ class LoginScreen extends StatelessWidget {
                     onPressed: () {
                       if (formKey.currentState!.validate()) {
                         log(AppStringsEn.validData);
-                        // login method
-                        controller.login();
+                        // login method /////////////
+                        controller.login(
+                          email: controller.emailController.text,
+                          password: controller.passwordController.text,
+                        );
                       }
                     },
                     buttonText: '7'.tr,
@@ -162,8 +165,7 @@ class LoginScreen extends StatelessWidget {
                     child: TextButton(
                       onPressed: () {
                         // nav to  forget password
-                       controller.goToForgetPassword();
-
+                        controller.goToForgetPassword();
                       },
                       child: Text(
                         '8'.tr,
