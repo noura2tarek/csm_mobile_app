@@ -54,6 +54,7 @@ class ChatFormScreen extends StatelessWidget {
                   /* ------------ Mobile number Text Field ---------- */
                   CustomFormField(
                     height: 50.0,
+                    borderRadius: 4.0,
                     controller: phoneController,
                     hintText: '88'.tr,
                     keyboardType: TextInputType.text,

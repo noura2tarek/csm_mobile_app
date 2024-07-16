@@ -28,6 +28,18 @@ import '../../view/screens/home/create_ticket/select_category/select_sub_categor
 import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 import '../../view/screens/more/settings_screen.dart';
 
+
+// list of screens of bottom nav bar
+// public list
+List<Widget> screens = [
+  HomeScreen(),
+  AnnouncementsScreen(),
+  OutagesScreen(),
+  NotificationsScreen(),
+  MoreScreen(),
+];
+
+
 // get pages routes list
 List<GetPage<dynamic>>? getPages = [
   // auth
@@ -119,15 +131,6 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.chatFormRoute,
     page: () => ChatFormScreen(),
-  ),
+ ),
 ];
 
-// list of screens of bottom nav bar
-// public list
-List<Widget> screens = [
-  HomeScreen(),
-  AnnouncementsScreen(),
-  OutagesScreen(),
-  NotificationsScreen(),
-  MoreScreen(),
-];

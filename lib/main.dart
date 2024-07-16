@@ -6,7 +6,7 @@ import 'core/localization/locale_controller.dart';
 import 'core/services/services.dart';
 import 'core/utils/app_routes.dart';
 
-void main() async{
+void main() async {
  WidgetsFlutterBinding.ensureInitialized();
  await initialServices();
  //  String yourToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImNmZTA1NzZhLWY5N2EtNDE4Yy1hMjA5LTk5YzE0YjYxZDY3YiIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjA1MzQwNzAsImV4cCI6MTcyODMxMDA3MH0.4uJ0Z_jlLA2pLCVpHUSTlRUmzja0sPCxsEloImgSJYo";

@@ -10,14 +10,14 @@ import '../../widgets/home/custom_row.dart';
 
 // make it with controller
 //home screen for customer
-class HomeScreen extends StatefulWidget {
+//go to quick ticket route
+// go to choose ticket type route
+// go to knowledge base
+// go to my open tickets route
+// go to my approvals route
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(

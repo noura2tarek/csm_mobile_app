@@ -1,4 +1,3 @@
-import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_routes.dart';
@@ -35,24 +34,20 @@ class MoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsetsDirectional.all(5.0),
-      child: GetBuilder<LocaleController>(
-        builder: (controller) {
-          return ListView.separated(
-            itemCount: strings.length, // length of categories
-            scrollDirection: Axis.vertical,
-            itemBuilder: (context, index) {
-              return CustomListTile(
-                textStyle:  AppStyles.poppinsRegularStyle16(),
-                leadingIcon: icons[index],
-                itemTitle: strings[index],
-                onTab: functions[index],
-              );
-            },
-            separatorBuilder: (context, index) {
-              return const MyDivider(
-                horizontalPadding: 0.0,
-              );
-            },
+      child: ListView.separated(
+        itemCount: strings.length, // length of categories
+        scrollDirection: Axis.vertical,
+        itemBuilder: (context, index) {
+          return CustomListTile(
+            textStyle:  AppStyles.poppinsRegularStyle16(),
+            leadingIcon: icons[index],
+            itemTitle: strings[index],
+            onTab: functions[index],
+          );
+        },
+        separatorBuilder: (context, index) {
+          return const MyDivider(
+            horizontalPadding: 0.0,
           );
         },
       ),

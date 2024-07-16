@@ -1,3 +1,4 @@
+import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../services/services.dart';
@@ -8,7 +9,7 @@ class LocaleController extends GetxController {
 
   //initial locale
   Locale? initialLanguage;
-  String languageValue ='English'; // value in drop down button
+  String languageValue = 'English'; // value in drop down button
 
   // initial theme
   ThemeData appTheme = englishTheme;
@@ -16,17 +17,18 @@ class LocaleController extends GetxController {
   //change lang method
   void changeLang(String? lang) {
     languageValue = lang ?? 'English';
-    Locale locale = Locale(lang == 'English'? 'en' :'ar');
+    Locale locale = Locale(lang == 'English' ? 'en' : 'ar');
     update();
-    services.sharedPreferences.setString("lang", lang == 'English'? 'en' : 'ar' );  // save lang code
-    appTheme = lang == 'English'? englishTheme : arabicTheme;
+    CacheHelper.savaData(
+        key: "lang", value: lang == 'English' ? 'en' : 'ar'); // save lang code
+    appTheme = lang == 'English' ? englishTheme : arabicTheme;
     Get.changeTheme(appTheme);
     Get.updateLocale(locale);
   }
 
   @override
   void onInit() async {
-    String? sharedPrefLang = services.sharedPreferences.getString("lang");
+    String? sharedPrefLang = CacheHelper.getData(key: "lang") as String?;
     if (sharedPrefLang == "ar") {
       initialLanguage = const Locale("ar");
       appTheme = arabicTheme;

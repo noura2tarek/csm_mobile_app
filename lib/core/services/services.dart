@@ -1,14 +1,16 @@
+import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class MyServices extends GetxService {
-  late SharedPreferences sharedPreferences;
 
+  int? currentIndex = 0;
   // put here any function need to be done in the beginning
 
   Future<MyServices> init() async {
     // Start services
-    sharedPreferences = await SharedPreferences.getInstance();
+    await CacheHelper.init();
+    currentIndex = CacheHelper.getData(key: 'currentIndex') as int?;
+    // get the value of login token here
     // we can initialize dio helper here
     // End services
 
