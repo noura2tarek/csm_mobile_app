@@ -17,6 +17,7 @@ class AuthMiddleWare extends GetMiddleware {
   RouteSettings? redirect(String? route) {
     String? token = CacheHelper.getData(key: "token") as String?;
     if (token != null) {
+      print("token is $token");
       Map<String, dynamic> decodedToken = JwtDecoder.decode(token);
       if(decodedToken["userType"] == "customer") {
         print(" user is  customer");
@@ -30,10 +31,10 @@ class AuthMiddleWare extends GetMiddleware {
         return const RouteSettings (name: AppRoutes.homeLayoutRoute);
       } else {
         print("not customer");
-
         return const RouteSettings(name: AppRoutes.notAuthorizedRoute);
       }
     } else {
+      print("token is null");
       return null;
     }
   }

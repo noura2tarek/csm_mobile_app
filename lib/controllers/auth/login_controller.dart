@@ -7,15 +7,16 @@ import '../../core/values/values.dart';
 
 abstract class LoginController extends GetxController {
   login({
-    required String email, //user name
+    required String email,
     required String password,
   });
 
-  goToForgetPassword();
-
   changePassword1Visibility();
-
   rememberMeMethod(bool? value);
+  goToForgetPassword();
+  logOut();
+
+  ///
 }
 
 class LoginControllerImp extends LoginController {
@@ -39,7 +40,7 @@ class LoginControllerImp extends LoginController {
     required String email, //user name
     required String password,
     //  String lang = 'en',
-  }) {
+  }) async {
     //method to post login data to api by using dio
     //192.168.1.6
     //emit(ShopLoginLoadingState());
@@ -65,15 +66,16 @@ class LoginControllerImp extends LoginController {
     // });
 
     // after login success , save key to shared pref
-   String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImI3MTk3ZDhmLWVhNDQtNGQwYy05ZDRhLWM5Y2U2OWZhYTg2YSIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjExNjcwOTMsImV4cCI6MTcyODk0MzA5M30.lgSN7zmYJkTqztC5aJT-R6k_sbvXoY_1WDj5myemlNI";
-    CacheHelper.savaData(key: "token", value: token);
+    String token =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImU5Yjc5MmEwLTQ5NDYtNDZjZi1iMDBiLWJmOTgxMzIxYjZjMSIsImVtYWlsIjoibWF6b0B2b2RhZm9uZS5jb20iLCJ1c2VyVHlwZSI6ImN1c3RvbWVyIiwiZmlyc3ROYW1lIjoiTWF6byIsIkxhc3ROYW1lIjoiSWJyYWhpbSIsInN1cHBvcnRVc2VyIjowLCJpbWFnZSI6bnVsbCwiaWF0IjoxNzIxMjIxNDg5LCJleHAiOjE3Mjg5OTc0ODl9.1pPnObVAYWUnQXmiTaxn622zANcFB5_OIiixIRsjTt0";
+    await CacheHelper.savaData(key: "token", value: token);
     Map<String, dynamic> decodedToken = JwtDecoder.decode(token);
-    if(decodedToken["userType"] == "customer") {
-      print(" customer");
-      if(decodedToken["isManager"] ==  1){
+    if (decodedToken["userType"] == "customer") {
+      print("customer");
+      if (decodedToken["isManager"] == 1) {
         isManager = true;
         print("isManager is $isManager");
-      } else{
+      } else {
         isManager = false;
         print("isManager is $isManager");
       }
@@ -106,9 +108,22 @@ class LoginControllerImp extends LoginController {
   }
 
   @override
+  logOut() {
+    print("Start log out");
+    CacheHelper.removeData(key: "token").then((value) {
+      Get.offAllNamed(AppRoutes.loginRoute);
+    }).catchError((error) {
+      print(error.toString());
+    });
+  }
+
+  @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
   }
 }
+
+//  agent token :  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImI3MTk3ZDhmLWVhNDQtNGQwYy05ZDRhLWM5Y2U2OWZhYTg2YSIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjExNjcwOTMsImV4cCI6MTcyODk0MzA5M30.lgSN7zmYJkTqztC5aJT-R6k_sbvXoY_1WDj5myemlNI";
+// customer token:  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImU5Yjc5MmEwLTQ5NDYtNDZjZi1iMDBiLWJmOTgxMzIxYjZjMSIsImVtYWlsIjoibWF6b0B2b2RhZm9uZS5jb20iLCJ1c2VyVHlwZSI6ImN1c3RvbWVyIiwiZmlyc3ROYW1lIjoiTWF6byIsIkxhc3ROYW1lIjoiSWJyYWhpbSIsInN1cHBvcnRVc2VyIjowLCJpbWFnZSI6bnVsbCwiaWF0IjoxNzIxMjIxNDg5LCJleHAiOjE3Mjg5OTc0ODl9.1pPnObVAYWUnQXmiTaxn622zANcFB5_OIiixIRsjTt0"

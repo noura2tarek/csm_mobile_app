@@ -1,3 +1,4 @@
+import 'package:csm_app/controllers/auth/login_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,6 +14,7 @@ class HomeLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     HomeLayoutControllerImp controller =
         Get.put(HomeLayoutControllerImp(), permanent: false);
+    Get.put(LoginControllerImp());
     return Scaffold(
       appBar: AppBar(
         // user name
