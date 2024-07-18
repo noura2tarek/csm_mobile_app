@@ -1,6 +1,6 @@
 class AppStringsAr {
   static const String welcomeTo = "مرحبا بك في ";
-  static const String cssServicesPortal = "بوابة خدمات العملاء";
+  static const String csmPortal = "بوابة خدمات العملاء";
   static const String loginToRequest =
       "قم بتسجيل الدخول لطلب الخدمات أو الحصول على المساعدة";
   static const String userName = "اسم المستخدم";
@@ -21,7 +21,7 @@ class AppStringsAr {
   static const String quickTicketn = "تذكرة سريعة";
   static const String knowledgeBase = "قاعدة\nالمعرفة";
   static const String hello = "مرحبا، نورا";
-  static const String searchForServices = "البحث عن الخدمات وقاعدة المعرفة";
+  static const String search = "بحث...";
   static const String myOpenTickets = "تذاكري المفتوحة";
   static const String viewAll = "عرض الكل";
   static const String pending = "قيد الانتظار";

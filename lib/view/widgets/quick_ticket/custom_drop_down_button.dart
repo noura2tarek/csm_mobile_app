@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 class CustomDropDownButton extends StatelessWidget {
   const CustomDropDownButton({
@@ -49,8 +48,7 @@ class CustomDropDownButton extends StatelessWidget {
                 value: item,
                 child: Text(
                   item,
-                  style:
-                      AppStyles.poppinsRegularStyle14(color: AppColors.black3),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.black3),
                 ),
               ),
             )

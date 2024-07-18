@@ -87,14 +87,6 @@ flutter:
         - asset: assets/fonts/Poppins/Poppins-BlackItalic.ttf
           weight: 700
 
-    - family: DM_Sans
-      fonts:
-        - asset: assets/fonts/DM_Sans/DMSans-Black.ttf
-        - asset: assets/fonts/DM_Sans/DMSans-Bold.ttf
-        - asset: assets/fonts/DM_Sans/DMSans-Light.ttf
-        - asset: assets/fonts/DM_Sans/DMSans-Medium.ttf
-        - asset: assets/fonts/DM_Sans/DMSans-Regular.ttf
-        - asset: assets/fonts/DM_Sans/DMSans-SemiBold.ttf
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
 flutter_assets:

@@ -6,7 +6,6 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../../core/utils/app_routes.dart';
 import '../../../../core/utils/app_strings_en.dart';
-import '../../../../core/utils/app_styles.dart';
 import '../../../widgets/myDivider.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
 import '../../../widgets/ticket_details/details_custom_row.dart';
@@ -70,7 +69,6 @@ class RequestDetailsScreen extends StatelessWidget {
                 text8: AppStringsEn.userEmail, // arabic same as english
               ),
             ),
-
             SizedBox(
               height: 8.0,
               child: Container(
@@ -97,9 +95,11 @@ class RequestDetailsScreen extends StatelessWidget {
                         width: 15.0,
                       ),
                       Text(
-                        "Add Note",
-                        style: AppStyles.poppinsRegularStyle16(
-                            color: AppColors.grey3),
+                        "Add Note", //16 - grey3
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium!
+                            .copyWith(fontSize: 16.0, color: AppColors.grey3),
                       ),
                       const Spacer(),
                       Image.asset(Assets.imagesAttachment),
@@ -141,15 +141,17 @@ class RequestDetailsScreen extends StatelessWidget {
                             children: [
                               Text(
                                 "joe",
-                                style: AppStyles.poppinsRegularStyle16(),
+                                style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0),
                               ),
                               const SizedBox(
                                 height: 5.0,
                               ),
                               // user name
                               Text("14 Feb 2021, 21:44",
-                                  style: AppStyles.poppinsRegularStyle12(
-                                      color: AppColors.grey2)),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall!
+                                      .copyWith(color: AppColors.grey2)),
                             ],
                           ),
                           const Spacer(),
@@ -173,8 +175,7 @@ class RequestDetailsScreen extends StatelessWidget {
                       ),
                       Text(
                         "Please find attached the error ",
-                        style: AppStyles.poppinsRegularStyle12(
-                            color: AppColors.black),
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(
                         height: 15.0,

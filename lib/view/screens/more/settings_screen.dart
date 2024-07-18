@@ -4,7 +4,6 @@ import 'package:csm_app/view/widgets/create_request/custom_select_column.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/utils/app_styles.dart';
 
 class SettingsScreen extends StatelessWidget {
   SettingsScreen({super.key});
@@ -33,7 +32,6 @@ class SettingsScreen extends StatelessWidget {
                 controller.changeLang(value);
               },
               startPadding: 0.0,
-              textStyle: AppStyles.poppinsMediumStyle17(),
               questionText: '79'.tr,
               answerOptions: languageOptions,
               aValue: controller.languageValue,
@@ -43,31 +41,29 @@ class SettingsScreen extends StatelessWidget {
             ),
             Text(
               '80'.tr,
-              style: AppStyles.poppinsMediumStyle17(),
+              style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(
               height: 10.0,
             ),
-            Text('81'.tr, style: AppStyles.poppinsMediumStyle14),
+            Text('81'.tr, style:  Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 14.0)),
             const SizedBox(
               height: 5.0,
             ),
             Text(
               "CSM App (Customer Service Management)",
-              style: AppStyles.poppinsRegularStyle14(
-                  color: AppColors.primaryColor),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.primaryColor),
             ),
             const SizedBox(
               height: 10.0,
             ),
-            Text('82'.tr, style: AppStyles.poppinsMediumStyle14),
+            Text('82'.tr, style:  Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 14.0)),
             const SizedBox(
               height: 5.0,
             ),
             Text(
               "1.0.0",
-              style: AppStyles.poppinsRegularStyle14(
-                  color: AppColors.primaryColor),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.primaryColor),
             ),
           ],
         ),

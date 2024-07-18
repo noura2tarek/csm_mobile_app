@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
+
 
 class ColumnDetails extends StatelessWidget {
   const ColumnDetails(
@@ -21,21 +20,21 @@ class ColumnDetails extends StatelessWidget {
           padding: const EdgeInsetsDirectional.only(bottom: 15.0),
           child: Text(
             text1,
-            style: AppStyles.poppinsRegularStyle14(color: AppColors.black),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0),
           ),
         ),
         Padding(
           padding: const EdgeInsetsDirectional.only(bottom: 15.0),
           child: Text(
             text2,
-            style: AppStyles.poppinsRegularStyle14(color: AppColors.black),
+            style:Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0),
           ),
         ),
         Padding(
           padding: const EdgeInsetsDirectional.only(bottom: 15.0),
           child: Text(
             text3,
-            style: AppStyles.poppinsRegularStyle14(color: AppColors.black),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0),
           ),
         ),
       ],

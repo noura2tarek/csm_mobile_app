@@ -1,17 +1,17 @@
+import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
-import '../../../core/utils/app_styles.dart';
 
 class CustomListTile extends StatelessWidget {
-  const CustomListTile({
+   CustomListTile({
     super.key,
     required this.onTab,
-    required this.itemTitle, this.leadingIcon = Icons.miscellaneous_services, this.textStyle = AppStyles.poppinsRegularStyle18 ,
+    required this.itemTitle, this.leadingIcon = Icons.miscellaneous_services ,
   });
 
   final void Function()? onTab;
-  final String itemTitle;
+   String itemTitle;
   final IconData leadingIcon;
-  final TextStyle? textStyle;
+
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -19,10 +19,10 @@ class CustomListTile extends StatelessWidget {
       onTap: onTab,
       title: Text(
         itemTitle,
-        style: textStyle,
+        style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0),
       ),
       // category name
-      leading:  Icon(leadingIcon, textDirection: TextDirection.ltr,),
+      leading:  Icon(leadingIcon, color: AppColors.orange,),
       trailing: const Icon(Icons.arrow_forward_ios, size: 20.0,),
     );
   }

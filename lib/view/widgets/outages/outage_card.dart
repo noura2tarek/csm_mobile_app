@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 class OutageCard extends StatelessWidget {
   const OutageCard({
@@ -17,11 +16,14 @@ class OutageCard extends StatelessWidget {
             children: <TextSpan>[
               TextSpan(
                   text: "ATTENTION:  ",
-                  style: AppStyles.poppinsBoldStyle16()),
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold, fontSize: 16.0),
+              ),
               TextSpan(
                 text: 'We are facing issues with our E-Mail',
-                style: AppStyles.poppinsMediumStyle16(
-                    color: AppColors.primaryColor),
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16.0,
+                ),
               ),
             ],
           ),
@@ -37,8 +39,7 @@ class OutageCard extends StatelessWidget {
           ),
           child: Text(
             "No system is reporting an issue",
-            style: AppStyles.poppinsRegularStyle15(
-                color: AppColors.black),
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.black),
           ),
         ),
         const SizedBox(
@@ -52,8 +53,7 @@ class OutageCard extends StatelessWidget {
           ),
           child: Text(
             "We are facing issues with our E-Mail Services",
-            style: AppStyles.poppinsRegularStyle15(
-                color: AppColors.black),
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.black),
           ),
         ),
       ],

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 DateFormat dateFormat = DateFormat().add_yMd();
 
@@ -30,7 +29,7 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
           padding: const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
           child: Text(
             widget.questionText,
-            style: AppStyles.poppinsRegularStyle16(),
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0),
           ),
         ),
         const SizedBox(

@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/functions/functions.dart';
-import '../../../../core/utils/app_styles.dart';
 
 DateFormat dateFormat = DateFormat().add_yMd();
 
@@ -69,7 +68,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
       ),
       bottomNavigationBar: Text(
         dateFormat.format(DateTime.now()),
-        style: AppStyles.poppinsRegularStyle16(color: AppColors.grey2),
+        style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0, color: AppColors.grey2),
         textAlign: TextAlign.center,
       ),
       body: SingleChildScrollView(
@@ -85,8 +84,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                 controller: noteController,
                 decoration: InputDecoration(
                   hintText: "Type your comments here",
-                  hintStyle: AppStyles.poppinsRegularStyle16(
-                      color: AppColors.lightGrey),
+                  hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.lightGrey, fontSize: 16.0),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,

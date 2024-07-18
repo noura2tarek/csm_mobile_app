@@ -1,4 +1,3 @@
-import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import '../../core/utils/app_colors.dart';
 
@@ -42,7 +41,7 @@ class CustomButton extends StatelessWidget {
         onPressed: onPressed,
         child: Text(
           buttonText,
-          style: AppStyles.poppinsRegularStyle15(color: AppColors.white),
+          style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.white),
         ),
       ),
     );

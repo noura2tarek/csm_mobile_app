@@ -5,7 +5,6 @@ import '../../../core/functions/functions.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_routes.dart';
 import '../../../core/utils/app_strings_en.dart';
-import '../../../core/utils/app_styles.dart';
 import '../create_ticket/cancel_button.dart';
 import '../create_ticket/submit_button.dart';
 import '../myDivider.dart';
@@ -112,7 +111,7 @@ class _CustomOptionsColumnState extends State<CustomOptionsColumn> {
               padding: const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
               child: Text(
                 '63'.tr,
-                style: AppStyles.poppinsRegularStyle16(),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.0),
               ),
             ),
           ),
@@ -142,7 +141,7 @@ class _CustomOptionsColumnState extends State<CustomOptionsColumn> {
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       style:
-                          AppStyles.poppinsRegularStyle12(color: AppColors.black),
+                      Theme.of(context).textTheme.bodySmall,
                     ),
                     const Padding(
                       padding: EdgeInsetsDirectional.symmetric(horizontal: 3.0),
@@ -157,8 +156,7 @@ class _CustomOptionsColumnState extends State<CustomOptionsColumn> {
                         AppStringsEn.networkAndSecurity,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
-                        style: AppStyles.poppinsRegularStyle12(
-                            color: AppColors.black),
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
                     const Padding(
@@ -174,8 +172,7 @@ class _CustomOptionsColumnState extends State<CustomOptionsColumn> {
                         AppStringsEn.networkDown,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
-                        style: AppStyles.poppinsRegularStyle12(
-                            color: AppColors.black),
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
                     const Spacer(),

@@ -7,7 +7,7 @@ class MyTranslations extends Translations {
   Map<String, Map<String, String>> get keys => {
         'en': {
           '1': AppStringsEn.welcomeTo,
-          '2': AppStringsEn.cssServicesPortal,
+          '2': AppStringsEn.csmPortal,
           '3': AppStringsEn.loginToRequest,
           '4': AppStringsEn.userName,
           '5': AppStringsEn.password,
@@ -15,7 +15,7 @@ class MyTranslations extends Translations {
           '7': AppStringsEn.login,
           '8': AppStringsEn.forgotPassword,
           '9': AppStringsEn.hello,
-          '10': AppStringsEn.searchForServices,
+          '10': AppStringsEn.search,
           '11': AppStringsEn.createTicket,
           '12': AppStringsEn.quickTicket,
           '13': AppStringsEn.knowledgeBase,
@@ -102,7 +102,7 @@ class MyTranslations extends Translations {
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
-          '2': AppStringsAr.cssServicesPortal,
+          '2': AppStringsAr.csmPortal,
           '3': AppStringsAr.loginToRequest,
           '4': AppStringsAr.userName,
           '5': AppStringsAr.password,
@@ -110,7 +110,7 @@ class MyTranslations extends Translations {
           '7': AppStringsAr.login,
           '8': AppStringsAr.forgotPassword,
           '9': AppStringsAr.hello,
-          '10': AppStringsAr.searchForServices,
+          '10': AppStringsAr.search,
           '11': AppStringsAr.createTicket,
           '12': AppStringsAr.quickTicket,
           '13': AppStringsAr.knowledgeBase,

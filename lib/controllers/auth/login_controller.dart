@@ -15,8 +15,6 @@ abstract class LoginController extends GetxController {
   rememberMeMethod(bool? value);
   goToForgetPassword();
   logOut();
-
-  ///
 }
 
 class LoginControllerImp extends LoginController {
@@ -76,7 +74,7 @@ class LoginControllerImp extends LoginController {
         isManager = true;
         print("isManager is $isManager");
       } else {
-        isManager = false;
+        isManager = true; // change it to false
         print("isManager is $isManager");
       }
       Get.offNamed(AppRoutes.homeLayoutRoute);

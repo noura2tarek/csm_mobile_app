@@ -1,7 +1,6 @@
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/core/utils/app_routes.dart';
-import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -16,7 +15,6 @@ class SelectCategoryItemScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: '66'.tr,
       ),
-
       body: Padding(
         padding: const EdgeInsetsDirectional.all(7.0),
         /*----------- Categories items list from database ----------*/
@@ -69,7 +67,9 @@ class SelectCategoryItemScreen extends StatelessWidget {
                       // item name
                       Text(
                         "Laptop",
-                        style: AppStyles.poppinsMediumStyle16(
+                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16.0,
                             color: AppColors.black),
                       ),
                       Padding(
@@ -79,22 +79,22 @@ class SelectCategoryItemScreen extends StatelessWidget {
                           "high-quality",
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppStyles.poppinsRegularStyle12(
-                            color: AppColors.grey2,
-                          ),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall!
+                              .copyWith(color: AppColors.grey2),
                         ),
                       ),
-                      const Text(
+                       Text(
                         "690 USD",
-                        style: AppStyles.poppinsSemiBoldStyle14,
+                        style: Theme.of(context).textTheme.displaySmall,
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
                             "(3)",
-                            style: AppStyles.poppinsRegularStyle12(
-                                color: AppColors.black),
+                            style: Theme.of(context).textTheme.bodySmall,
                           ),
                           // item rating
                           RatingBar.builder(

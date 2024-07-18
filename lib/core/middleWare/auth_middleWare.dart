@@ -25,7 +25,7 @@ class AuthMiddleWare extends GetMiddleware {
            isManager = true;
            print("isManager is $isManager");
          } else{
-           isManager = false;
+           isManager = true;  // change it to false
            print("isManager is $isManager");
          }
         return const RouteSettings (name: AppRoutes.homeLayoutRoute);

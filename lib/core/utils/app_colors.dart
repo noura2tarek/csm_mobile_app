@@ -52,8 +52,6 @@ class AppColors {
 
 
 //////////////////////////
-
-  static Color secondColor = const Color(0xff00F4A7);
   static Color grey22 = Colors.grey.shade600;
   static const Color darkGrey = Color.fromRGBO(88, 88, 88, 1);
   static Color lightBlack = Colors.black38;

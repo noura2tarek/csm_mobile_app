@@ -1,4 +1,3 @@
-import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:csm_app/view/widgets/create_ticket/cancel_button.dart';
 import 'package:csm_app/view/widgets/create_ticket/submit_button.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
@@ -42,7 +41,7 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
               padding: const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
               child: Text(
                 '68'.tr,
-                style: AppStyles.poppinsRegularStyle17,
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
             /*----------- Item Questions -- from database ----------*/

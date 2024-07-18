@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 class TicketColumn extends StatelessWidget {
   const TicketColumn(
@@ -30,7 +29,7 @@ class TicketColumn extends StatelessWidget {
             ///// request id
             Text(
               ticketId,
-              style: AppStyles.poppinsRegularStyle14(color: AppColors.grey3),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.grey3),
             ),
             Container(
               height: 24.0,
@@ -44,8 +43,7 @@ class TicketColumn extends StatelessWidget {
               ),
               child: Text(
                 ticketStatus,
-                style: AppStyles.poppinsRegularStyle14(
-                    fontSize: 12.0, color: AppColors.redColor),
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(color: AppColors.redColor),
               ), // ticket status
             ),
           ],
@@ -55,7 +53,7 @@ class TicketColumn extends StatelessWidget {
         ),
         Text(
           title,
-          style: AppStyles.poppinsMediumStyle14,
+          style:  Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
         ),
         const SizedBox(
           height: 20.0,
@@ -64,12 +62,12 @@ class TicketColumn extends StatelessWidget {
           children: [
             Text(
               beforeDate,
-              style: AppStyles.poppinsRegularStyle12(color: AppColors.black),
+              style: Theme.of(context).textTheme.bodySmall,
             ),
             Text(
               date,
               textDirection: TextDirection.ltr,
-              style: AppStyles.poppinsRegularStyle12(color: AppColors.black),
+              style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
         ),

@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import '../../../core/lists/lists.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
-import '../../../core/utils/app_styles.dart';
 
 class HomeLayout extends StatelessWidget {
   const HomeLayout({super.key});
@@ -78,8 +77,10 @@ class HomeLayout extends StatelessWidget {
                     ),
                     Text(
                       '10'.tr,
-                      style: AppStyles.dmSansRegularStyle14(
-                          color: AppColors.white.withOpacity(0.7)),
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                          color: AppColors.white.withOpacity(0.7),
+                          fontSize: 14.0,
+                      ),
                     ),
                   ],
                 ),

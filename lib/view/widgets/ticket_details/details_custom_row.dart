@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
+import 'details_custom_text.dart';
 
 class DetailsCustomRow extends StatelessWidget {
   const DetailsCustomRow(
@@ -33,38 +32,10 @@ class DetailsCustomRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 10.0),
-                child: Text(
-                  text1,
-                  style:
-                      AppStyles.poppinsRegularStyle14(color: AppColors.black),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 10.0),
-                child: Text(
-                  text2,
-                  style:
-                      AppStyles.poppinsRegularStyle14(color: AppColors.black),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 10.0),
-                child: Text(
-                  text3,
-                  style:
-                      AppStyles.poppinsRegularStyle14(color: AppColors.black),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 10.0),
-                child: Text(
-                  text4,
-                  style:
-                      AppStyles.poppinsRegularStyle14(color: AppColors.black),
-                ),
-              ),
+              DetailsCustomText(text: text1),
+              DetailsCustomText(text: text2),
+              DetailsCustomText(text: text3),
+              DetailsCustomText(text: text4),
             ],
           ),
         ),
@@ -76,38 +47,10 @@ class DetailsCustomRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 10.0),
-                child: Text(
-                  text5,
-                  style:
-                      AppStyles.poppinsRegularStyle14(color: AppColors.black),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 10.0),
-                child: Text(
-                  text6,
-                  style:
-                      AppStyles.poppinsRegularStyle14(color: AppColors.black),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 10.0),
-                child: Text(
-                  text7,
-                  style:
-                      AppStyles.poppinsRegularStyle14(color: AppColors.black),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 10.0),
-                child: Text(
-                  text8,
-                  style:
-                      AppStyles.poppinsRegularStyle14(color: AppColors.black),
-                ),
-              ),
+              DetailsCustomText(text: text5,),
+              DetailsCustomText(text: text6,),
+              DetailsCustomText(text: text7,),
+              DetailsCustomText(text: text8,),
             ],
           ),
         ),

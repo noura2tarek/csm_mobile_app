@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 class ChooseTicketContainer extends StatelessWidget {
   const ChooseTicketContainer(
@@ -33,7 +32,7 @@ class ChooseTicketContainer extends StatelessWidget {
             Text(
               text,
               style:
-                  AppStyles.poppinsRegularStyle18,
+              Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0),
             )
           ],
         ),

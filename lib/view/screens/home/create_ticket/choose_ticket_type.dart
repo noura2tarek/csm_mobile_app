@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../../core/utils/app_routes.dart';
-import '../../../../core/utils/app_styles.dart';
 import '../../../widgets/create_ticket/choose_ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
 
@@ -32,7 +31,7 @@ class _ChooseTicketTypeScreenState extends State<ChooseTicketTypeScreen> {
           children: [
             Text(
               '29'.tr,
-              style: AppStyles.poppinsRegularStyle18,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0),
             ),
             const SizedBox(
               height: 15.0,

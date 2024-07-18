@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../core/utils/app_styles.dart';
 
 class CustomColumn extends StatelessWidget {
   const CustomColumn(
@@ -30,7 +29,7 @@ class CustomColumn extends StatelessWidget {
           ),
           Text(
             text,
-            style: AppStyles.poppinsMediumStyle13(),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w600, fontSize: 14.0),
             textAlign: TextAlign.center,
           ),
         ],

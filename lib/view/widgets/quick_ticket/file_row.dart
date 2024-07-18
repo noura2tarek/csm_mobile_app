@@ -1,4 +1,3 @@
-import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
@@ -26,11 +25,11 @@ class FileRow extends StatelessWidget {
           children: [
             Text(
               fileName,
-              style: AppStyles.poppinsRegularStyle12(color: AppColors.black),
+              style: Theme.of(context).textTheme.bodySmall,
             ),
             Text(
               fileSize,
-              style:  AppStyles.poppinsRegularStyle12(color: AppColors.black45),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(color: AppColors.black45),
             ),
           ],
         ),

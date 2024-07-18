@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 class CustomRichText extends StatelessWidget {
   const CustomRichText({super.key, required this.text});
@@ -18,7 +17,7 @@ class CustomRichText extends StatelessWidget {
           ),
           TextSpan(
             text: text,
-            style: AppStyles.poppinsRegularStyle16(),
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0),
           ),
         ],
       ),

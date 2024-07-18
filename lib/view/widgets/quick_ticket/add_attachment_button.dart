@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
-import '../../../core/utils/app_styles.dart';
 
 class AddAttachmentButton extends StatelessWidget {
   const AddAttachmentButton({super.key, required this.onTab});
@@ -25,7 +24,7 @@ class AddAttachmentButton extends StatelessWidget {
               ),
               Text(
                 '39'.tr,  // add attachment
-                style: AppStyles.poppinsRegularStyle16(color: AppColors.grey3),
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0, color: AppColors.grey3),
               ),
             ],
           ),

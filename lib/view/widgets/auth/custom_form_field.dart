@@ -1,4 +1,3 @@
-import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
 
@@ -37,11 +36,11 @@ class CustomFormField extends StatelessWidget {
         controller: controller,
         keyboardType: keyboardType,
         obscureText: obsecure,
-        validator: validatorMethod,
-        style: AppStyles.poppinsRegularStyle16Bk,
+        validator: validatorMethod,  //16 back
+        style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.black, fontSize: 16.0),
         decoration: InputDecoration(
-          contentPadding: const EdgeInsetsDirectional.all(10.0),
-          hintStyle: AppStyles.poppinsRegularStyle14(color: AppColors.grey2),
+          contentPadding: const EdgeInsetsDirectional.all(10.0), //14 - grey2 -400
+          hintStyle: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.grey2),
           hintText: hintText,
           suffixIcon: IconButton(
             icon: Icon(suffixIcon),

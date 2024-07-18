@@ -1,4 +1,3 @@
-import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -98,7 +97,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 const EdgeInsetsDirectional.only(start: 23.0, bottom: 15.0),
             child: Text(
               '38'.tr,
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.black),
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.black),
             ),
           ),
           const MyDivider(),
@@ -112,7 +111,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 const EdgeInsetsDirectional.only(start: 23.0, bottom: 15.0),
             child: Text(
               '60'.tr,
-              style: AppStyles.poppinsRegularStyle15(color: AppColors.black),
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.black),
             ),
           ),
           const MyDivider(),

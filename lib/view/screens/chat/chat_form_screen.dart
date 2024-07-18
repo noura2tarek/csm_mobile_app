@@ -2,7 +2,6 @@ import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:csm_app/view/widgets/quick_ticket/custom_drop_down_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/utils/app_styles.dart';
 import '../../widgets/auth/custom_form_field.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/quick_ticket/custom_rich_text.dart';
@@ -32,14 +31,14 @@ class ChatFormScreen extends StatelessWidget {
                   /* ------------- Strings ------------- */
                   Text(
                     '85'.tr,
-                    style: AppStyles.poppinsMediumStyle25,
+                    style: Theme.of(context).textTheme.headlineLarge,
                   ),
                   const SizedBox(
                     height: 10.0,
                   ),
                   Text(
                     '86'.tr,
-                    style: AppStyles.poppinsMediumStyle14,
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
                   ),
                   const SizedBox(
                     height: 25.0,

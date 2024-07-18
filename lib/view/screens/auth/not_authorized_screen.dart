@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 // when agent / admin users tyy to login in to app, this page will appear
 class NotAuthorizedScreen extends StatelessWidget {
@@ -31,7 +30,7 @@ class NotAuthorizedScreen extends StatelessWidget {
                   child: Text(
                     '70'.tr,
                     textAlign: TextAlign.center,
-                    style: AppStyles.poppinsSemiBoldStyle20(),
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
                 const SizedBox(
@@ -42,9 +41,11 @@ class NotAuthorizedScreen extends StatelessWidget {
                       const EdgeInsetsDirectional.symmetric(horizontal: 8.0),
                   child: Text(
                     '71'.tr,
-                    textAlign: TextAlign.center,
-                    style:
-                        AppStyles.poppinsMediumStyle18(color: AppColors.black),
+                    textAlign: TextAlign.center,  // 18- w500 -bk
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 18.0,
+                    ),
                   ),
                 ),
               ],

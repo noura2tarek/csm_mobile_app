@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 class CustomText extends StatelessWidget {
   const CustomText({super.key, required this.text});
@@ -14,7 +13,7 @@ class CustomText extends StatelessWidget {
           start: 23.0, bottom: 15.0, top: 10.0),
       child: Text(
         text,
-        style: AppStyles.poppinsRegularStyle15(color: AppColors.grey3),
+        style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.grey3),
       ),
     );
   }

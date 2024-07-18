@@ -1,7 +1,7 @@
 class AppStringsEn {
   static const String appTitle = 'CSM App';
   static const String welcomeTo = "Welcome to";
-  static const String cssServicesPortal = "CSS Services Portal";
+  static const String csmPortal = "CSM Portal";
   static const String loginToRequest = "Login to request services or get help";
   static const String userName = "UserName";
   static const String usersPName = "User name";
@@ -23,8 +23,8 @@ class AppStringsEn {
   static const String quickTicketn = "Quick Ticket";
   static const String knowledgeBase = "Knowledge\nBase";
   static const String hello = "Hello,  Noura";
-  static const String searchForServices =
-      "Search for services and knowledge base";
+  static const String search =
+      "Search...";
   static const String myOpenTickets = "My Open Tickets";
   static const String viewAll = "View All";
   static const String pending = "Pending";

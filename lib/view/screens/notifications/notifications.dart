@@ -1,11 +1,11 @@
 import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
 
+  // add strings in strings
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -28,16 +28,16 @@ class NotificationsScreen extends StatelessWidget {
                         children: [
                           TextSpan(
                             text: "Your ticket with ${AppStringsEn.randomId} is",
-                            style: AppStyles.poppinsRegularStyle17,
+                            style: Theme.of(context).textTheme.bodyLarge,
                           ),
                           TextSpan(
                             text: " resolved", // ticket status
-                            style: AppStyles.poppinsMediumStyle17(),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                         ],
                       ),
                     ),
-                    Text("Notification Time", style: AppStyles.poppinsRegularStyle10,),
+                    Text("Notification Time", style: Theme.of(context).textTheme.titleSmall,),
                   ],
                 ),
               ),

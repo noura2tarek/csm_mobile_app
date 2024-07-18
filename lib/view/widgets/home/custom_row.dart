@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/utils/app_styles.dart';
+import '../../../core/utils/app_colors.dart';
 
 class CustomRow extends StatelessWidget {
   const CustomRow({super.key, required this.title, required this.onPressed});
@@ -14,14 +14,14 @@ class CustomRow extends StatelessWidget {
       children: [
         Text(
           title,
-          style: AppStyles.poppinsStyle18,
+          style: Theme.of(context).textTheme.titleMedium,
         ),
         const Spacer(),
         TextButton(
           onPressed: onPressed,
           child: Text(
             '15'.tr,
-            style: AppStyles.poppinsRegularStyle14(),
+            style:Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.primaryColor),
           ),
         ),
       ],

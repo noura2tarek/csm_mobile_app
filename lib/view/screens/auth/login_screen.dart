@@ -1,7 +1,5 @@
 import 'dart:developer';
-import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/core/utils/app_images.dart';
-import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/auth/login_controller.dart';
@@ -43,15 +41,14 @@ class LoginScreen extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
                     '1'.tr,
-                    style: AppStyles.poppinsRegularStyle24(),
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
                 ),
                 Padding(
                   padding: const EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
                     '2'.tr,
-                    style: AppStyles.poppinsRegularStyle24(
-                        fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold),
                   ),
                 ),
                 const SizedBox(
@@ -61,7 +58,7 @@ class LoginScreen extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
                     '3'.tr,
-                    style: AppStyles.poppinsRegularStyle15(),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
                 const SizedBox(
@@ -128,8 +125,7 @@ class LoginScreen extends StatelessWidget {
                       ),
                       Text(
                         '6'.tr,
-                        style: AppStyles.poppinsRegularStyle13(
-                            color: AppColors.black),
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 13.0),
                       ),
                     ],
                   ),
@@ -169,7 +165,7 @@ class LoginScreen extends StatelessWidget {
                       },
                       child: Text(
                         '8'.tr,
-                        style: AppStyles.poppinsMediumStyle13(),
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 13.0),
                       ),
                     ),
                   ),

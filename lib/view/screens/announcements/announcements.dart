@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_styles.dart';
 
 class AnnouncementsScreen extends StatelessWidget {
   const AnnouncementsScreen({super.key});
@@ -24,10 +23,11 @@ class AnnouncementsScreen extends StatelessWidget {
                   children: <TextSpan>[
                     TextSpan(
                         text: '73'.tr,
-                        style: AppStyles.poppinsBoldStyle16()),
-                    const TextSpan(
+                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold, fontSize: 16.0),
+                    ),
+                     TextSpan(
                       text: '\nSummary, Description',
-                      style: AppStyles.poppinsRegularStyle16Pc),
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0)),
                   ],
                 ),
               ),
