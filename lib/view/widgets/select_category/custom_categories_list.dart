@@ -6,13 +6,13 @@ class CustomCategoriesList extends StatelessWidget {
   const CustomCategoriesList({
     super.key,
     required this.itemCount,
-    required this.itemTitle,
+    required this.itemsStrings,
     required this.onTab,
   });
 
   final int itemCount;
 
-  final List<String> itemTitle;
+  final List<String> itemsStrings;
   final void Function()? onTab;
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class CustomCategoriesList extends StatelessWidget {
       scrollDirection: Axis.vertical,
       itemBuilder: (context, index) {
         return CustomListTile(
-          itemTitle: itemTitle[index],
+          itemTitle: itemsStrings[index],
           onTab: onTab,
         );
       },
@@ -36,7 +36,7 @@ class CustomCategoriesList extends StatelessWidget {
 
 /*
 setState(() {
-              selectedCategory = widget.itemTitle[index];
+              selectedCategory = widget.itemsStrings[index];
             });
             Get.toNamed(AppRoutes.selectSubCategoryRoute);
 */

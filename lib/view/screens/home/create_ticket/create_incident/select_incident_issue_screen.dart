@@ -16,7 +16,7 @@ class SelectIncidentIssue extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomCategoriesScaffold(
       pageTitle: '65'.tr,
-      itemTitle: issues,
+      itemsStrings: issues,
       itemCount: issues.length,
       onTab: () {
         // nav to create incident details page

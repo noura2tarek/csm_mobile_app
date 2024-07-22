@@ -1,20 +1,18 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
+import 'package:csm_app/controllers/category_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../core/utils/app_routes.dart';
+import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_strings_en.dart';
-import '../../../../widgets/select_category/custom_categories_scaffold.dart';
+import '../../../../widgets/custom_appBar.dart';
+import '../../../../widgets/myDivider.dart';
+import '../../../../widgets/select_category/custom_list_tile.dart';
 
-// make it with Getx Controller
-class SelectCategoryScreen extends StatefulWidget {
-  const SelectCategoryScreen({super.key});
+class SelectCategoryScreen extends StatelessWidget {
+   SelectCategoryScreen({super.key});
 
-  @override
-  State<SelectCategoryScreen> createState() => _SelectCategoryScreenState();
-}
-
-class _SelectCategoryScreenState extends State<SelectCategoryScreen> {
   // these list will get from database
-  final List<String> _categories = [
+  final List<String?> _categoriesNames = [
     AppStringsEn.itServices,
     AppStringsEn.hrService,
     AppStringsEn.financeService,
@@ -24,22 +22,48 @@ class _SelectCategoryScreenState extends State<SelectCategoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return CustomCategoriesScaffold(
-      pageTitle: "64".tr,
-      itemTitle: _categories,
-      itemCount: _categories.length, // make it dynamic according to categories
-      onTab: () {
-        // nav to sub Category screen
-        Get.toNamed(AppRoutes.selectSubCategoryRoute);
-      },
+    //CategoryControllerImp controller = Get.put(CategoryControllerImp(), permanent: true);
+    // List<Data>? categoriesList = controller.categoriesList ?? [];
+    //
+    //   categoriesList.forEach((element) {
+    //     _categoriesNames.add(element.categoryName);
+    //   });
+
+
+    return GetBuilder<CategoryControllerImp>(
+      init: CategoryControllerImp(),
+      builder: (controller) => ConditionalBuilder(
+        condition: _categoriesNames.isNotEmpty,
+        builder: (context) =>  Scaffold(
+          appBar: CustomAppBar(
+            title: "64".tr,
+          ),
+          body: Padding(
+            padding: const EdgeInsetsDirectional.only(top: 8.0),
+            child: ListView.separated(
+              itemCount: _categoriesNames.length, // length of categories
+              scrollDirection: Axis.vertical,
+              itemBuilder: (context, index) {
+                return CustomListTile(
+                  itemTitle: _categoriesNames[index]?? "category Name",
+                  onTab: (){
+                    //get sub category of selected category
+                    controller.getSubCategoriesOfDCategory(categoryId: "categoriesList[index].id?? """,);
+                  },
+                );
+              },
+              separatorBuilder: (context, index) {
+                return const MyDivider(
+                  horizontalPadding: 0.0,
+                );
+              },
+            ),
+          ),
+        ),
+        fallback: (context) =>  const Center(child: CircularProgressIndicator(color: AppColors.primaryColor,)),
+      ),
     );
   }
-
-  // void saveCategory(String category) {
-  //   setState(() {
-  //     selectedCategory = category;
-  //   });
-  // }
 }
 
 enum Category {
