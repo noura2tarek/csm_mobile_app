@@ -89,7 +89,7 @@ class AppStringsEn {
   static const String categoryName = "Category name";
   static const String approve = "Approve";
   static const String reject = "Reject";
-  static const String operationalCategories = "Operational Categories";
+  static const String digitalCategories = "Digital Categories";
 
   // these data from database not from here -- delete later
   static const String financeService = "Finance Service";

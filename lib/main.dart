@@ -6,19 +6,22 @@ import 'core/localization/locale_controller.dart';
 import 'core/services/services.dart';
 
 void main() async {
- WidgetsFlutterBinding.ensureInitialized();
- await initialServices();
+  WidgetsFlutterBinding.ensureInitialized();
+  await initialServices();
   //String yourToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImNmZTA1NzZhLWY5N2EtNDE4Yy1hMjA5LTk5YzE0YjYxZDY3YiIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjA1MzQwNzAsImV4cCI6MTcyODMxMDA3MH0.4uJ0Z_jlLA2pLCVpHUSTlRUmzja0sPCxsEloImgSJYo";
   //Map<String, dynamic> decodedToken = JwtDecoder.decode(yourToken);
- // print(decodedToken);
+  // print(decodedToken);
   runApp(CSM());
 }
 
 class CSM extends StatelessWidget {
-  const CSM({super.key, });
+  const CSM({
+    super.key,
+  });
+
   @override
   Widget build(BuildContext context) {
-    LocaleController controller = Get.put(LocaleController());
+    LocaleController controller = Get.put(LocaleController(), permanent: true);
     return GetMaterialApp(
       title: 'CSM App',
       debugShowCheckedModeBanner: false,
@@ -28,7 +31,7 @@ class CSM extends StatelessWidget {
       translations: MyTranslations(),
       // default in the beginning
       theme: controller.appTheme,
-     //initialRoute: AppRoutes.loginRoute,  //  or need to put initialRoute when use "/"
+      //initialRoute: AppRoutes.loginRoute,  //  or need to put initialRoute when use "/"
       getPages: getPages,
     );
   }

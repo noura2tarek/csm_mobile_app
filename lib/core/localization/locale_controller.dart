@@ -18,14 +18,15 @@ class LocaleController extends GetxController {
   void changeLang(String? lang) {
     languageValue = lang ?? 'English';
     Locale locale = Locale(lang == 'English' ? 'en' : 'ar');
-    update();
     CacheHelper.savaData(
         key: "lang", value: lang == 'English' ? 'en' : 'ar'); // save lang code
     appTheme = lang == 'English' ? englishTheme : arabicTheme;
     Get.changeTheme(appTheme);
     Get.updateLocale(locale);
+    update();
   }
 
+  // initialize controller
   @override
   void onInit() async {
     String? sharedPrefLang = CacheHelper.getData(key: "lang") as String?;

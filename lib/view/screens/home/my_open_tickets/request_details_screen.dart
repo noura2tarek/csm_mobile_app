@@ -95,7 +95,7 @@ class RequestDetailsScreen extends StatelessWidget {
                         width: 15.0,
                       ),
                       Text(
-                        "Add Note", //16 - grey3
+                        "Add Note",
                         style: Theme.of(context)
                             .textTheme
                             .bodyMedium!

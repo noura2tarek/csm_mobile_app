@@ -1,4 +1,3 @@
-import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/auth/login_controller.dart';
@@ -11,15 +10,7 @@ class MoreScreen extends StatelessWidget {
     super.key,
   });
 
-   List<String> strings = [
-    '74'.tr,
-    '75'.tr,
-    '76'.tr,
-    '77'.tr,
-    '78'.tr,
-  ];
-
-   List<IconData> icons = [
+  final List<IconData> icons = [
     Icons.email_outlined,
     Icons.rule,
     Icons.policy_outlined,
@@ -30,6 +21,13 @@ class MoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     LoginControllerImp controller = Get.find();
+    List<String> strings = [
+      '74'.tr,
+      '75'.tr,
+      '76'.tr,
+      '77'.tr,
+      '78'.tr,
+    ];
     List<void Function()?> functions = [
       () {},
       () {},
@@ -42,25 +40,21 @@ class MoreScreen extends StatelessWidget {
       }
     ];
     return Padding(
-      padding: const EdgeInsetsDirectional.all(5.0),
-      child: GetBuilder<LocaleController>(
-        builder: (controller) {
-          return  ListView.separated(
-            itemCount: strings.length, // length of categories
-            scrollDirection: Axis.vertical,
-            itemBuilder: (context, index) {
-              return CustomListTile(
-                // textStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0),
-                leadingIcon: icons[index],
-                itemTitle: strings[index],
-                onTab: functions[index],
-              );
-            },
-            separatorBuilder: (context, index) {
-              return const MyDivider(
-                horizontalPadding: 0.0,
-              );
-            },
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 5.0, vertical: 15.0),
+      child: ListView.separated(
+        itemCount: strings.length, // length of options list
+        scrollDirection: Axis.vertical,
+        itemBuilder: (context, index) {
+          return CustomListTile(
+            // textStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0),
+            leadingIcon: icons[index],
+            itemTitle: strings[index],
+            onTab: functions[index],
+          );
+        },
+        separatorBuilder: (context, index) {
+          return const MyDivider(
+            horizontalPadding: 0.0,
           );
         },
       ),

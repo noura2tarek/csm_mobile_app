@@ -12,7 +12,6 @@ class MyServices extends GetxService {
     await CacheHelper.init();
     await DioHelper.init();
     currentIndex = CacheHelper.getData(key: 'currentIndex') as int?;
-    // get the value of login token here
 
     // End services
 

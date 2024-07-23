@@ -46,24 +46,38 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(
               height: 10.0,
             ),
-            Text('81'.tr, style:  Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 14.0)),
+            Text('81'.tr,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall!
+                    .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0)),
             const SizedBox(
               height: 5.0,
             ),
             Text(
               "CSM App (Customer Service Management)",
-              style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.primaryColor),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall!
+                  .copyWith(fontSize: 14.0, color: AppColors.primaryColor),
             ),
             const SizedBox(
               height: 10.0,
             ),
-            Text('82'.tr, style:  Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 14.0)),
+            Text('82'.tr,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall!
+                    .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0)),
             const SizedBox(
               height: 5.0,
             ),
             Text(
               "1.0.0",
-              style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.primaryColor),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall!
+                  .copyWith(fontSize: 14.0, color: AppColors.primaryColor),
             ),
           ],
         ),

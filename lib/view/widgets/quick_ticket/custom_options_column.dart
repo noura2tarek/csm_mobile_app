@@ -103,7 +103,7 @@ class _CustomOptionsColumnState extends State<CustomOptionsColumn> {
           const MyDivider(
             horizontalPadding: 0.0,
           ),
-          /*-------- Operational categories text -------*/
+          /*-------- Digital categories text -------*/
 
           Visibility(
             visible: widget.operationalVisibility,
@@ -111,12 +111,15 @@ class _CustomOptionsColumnState extends State<CustomOptionsColumn> {
               padding: const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
               child: Text(
                 '63'.tr,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16.0),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(fontSize: 16.0),
               ),
             ),
           ),
 
-          /*-------- Items of Operational categories -------*/
+          /*-------- Items of Digital categories -------*/
           Visibility(
             visible: widget.operationalVisibility,
             child: GestureDetector(
@@ -140,8 +143,7 @@ class _CustomOptionsColumnState extends State<CustomOptionsColumn> {
                       AppStringsEn.financeService,
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
-                      style:
-                      Theme.of(context).textTheme.bodySmall,
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const Padding(
                       padding: EdgeInsetsDirectional.symmetric(horizontal: 3.0),

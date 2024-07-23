@@ -74,7 +74,7 @@ class AppStringsAr {
   static const String categoryName =  "اسم الفئة";
   static const String approve =  "موافقة";
   static const String reject =  "رفض";
-  static const String operationalCategories =  "الفئات التشغيلية";
+  static const String digitalCategories =  "الفئات الرقمية";
   // this data from database -- not from my strings -- will be english
   // delete later --/
   static const String networkDown =   "الشبكة معطلة";

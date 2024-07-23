@@ -1,5 +1,5 @@
+import 'package:csm_app/controllers/home_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
-import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:flutter/cupertino.dart';
@@ -11,18 +11,12 @@ import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
 
-// make it with controller
-//home screen for customer
-//go to quick ticket route
-// go to choose ticket type route
-// go to knowledge base
-// go to my open tickets route
-// go to my approvals route
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    HomeControllerImp controller = Get.put(HomeControllerImp());
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -33,8 +27,7 @@ class HomeScreen extends StatelessWidget {
               children: [
                 CustomColumn(
                   onTab: () {
-                    // nav to choose ticket type page
-                    Get.toNamed(AppRoutes.chooseTicketTypeRoute);
+                    controller.goToChooseTicketType();
                   },
                   circleBackGroundColor: AppColors.lightRedColor,
                   imageLink: Assets.imagesRequestIcon,
@@ -45,8 +38,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 CustomColumn(
                   onTab: () {
-                    // nav to quick ticket page
-                    Get.toNamed(AppRoutes.quickTicketRoute);
+                    controller.goToQuickTicket();
                   },
                   circleBackGroundColor: AppColors.lightPurple,
                   imageLink: Assets.imagesIncidentIcon,
@@ -57,7 +49,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 CustomColumn(
                   onTab: () {
-                    // nav to knowledge base
+                    controller.goToKnowledgeBase();
                   },
                   circleBackGroundColor: AppColors.lightPurple,
                   imageLink: Assets.imagesBook,
@@ -79,8 +71,9 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: CustomRow(
               title: '14'.tr,
-              onPressed: () => // nav to my open tickets page
-                  Get.toNamed(AppRoutes.myOpenTicketsRoute),
+              onPressed: () {
+                controller.goToMyOpenTickets();
+              },
             ),
           ),
           const SizedBox(height: 10.0),
@@ -101,8 +94,7 @@ class HomeScreen extends StatelessWidget {
                     beforeDate: '18'.tr,
                     widthStatusContainer: 84.0,
                     onTab: () {
-                      // nav to request details
-                      Get.toNamed(AppRoutes.requestDetailsRoute);
+                      controller.goToRequestDetails();
                     },
                   );
                 },
@@ -130,9 +122,9 @@ class HomeScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
               child: CustomRow(
-                  title: '19'.tr,
-                  // nav to my Approvals page for manager of customer
-                  onPressed: () => Get.toNamed(AppRoutes.myApprovalsRoute)),
+                title: '19'.tr,
+                onPressed: () => controller.goToMyApprovals(),
+              ),
             ),
           ),
           Visibility(
@@ -158,8 +150,7 @@ class HomeScreen extends StatelessWidget {
                       beforeDate: '22'.tr,
                       widthStatusContainer: 127.0,
                       onTab: () {
-                        // nav to request details
-                        Get.toNamed(AppRoutes.approvalDetailsRoute);
+                        controller.goToApprovalDetails();
                       },
                     );
                   },
