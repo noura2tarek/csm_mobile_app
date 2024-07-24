@@ -1,11 +1,17 @@
+import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
+import 'package:csm_app/data/models/cutomer_info_model.dart';
 import 'package:get/get.dart';
 import '../core/services/services.dart';
 import '../core/utils/app_routes.dart';
+import '../data/data_source/remote/api_constants.dart';
+import '../data/data_source/remote/dio_helper.dart';
 
 abstract class HomeLayoutController extends GetxController {
   // abstract methods here
   // go to search page ()
+  // get customer info in page initialization
+  getCustomerInfo();
   goToChatPage();
   changeBottomIndex(int index);
 }
@@ -13,6 +19,7 @@ abstract class HomeLayoutController extends GetxController {
 class HomeLayoutControllerImp extends HomeLayoutController {
   MyServices services = Get.find();
   int currentIndex = 0;
+  CustomerInfoModel? customerInfoModel;
 
   @override
   void onInit() {
@@ -40,6 +47,25 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     currentIndex = index;
     CacheHelper.savaData(key: 'currentIndex', value: index);
     update();
+  }
 
+  @override
+  getCustomerInfo() {
+    DioHelper.getData(
+      url: ApiConstants.getCustomerInfoPath,
+      // get token from public variable
+      token: token,
+    ).then((value) {
+      customerInfoModel = CustomerInfoModel.fromJson(value.data);
+      print(customerInfoModel);
+      // get from model:
+      // get image
+      // get first name
+      // bool manager
+      // company id
+      update();
+    }).catchError((error) {
+      print(error.toString());
+    });
   }
 }

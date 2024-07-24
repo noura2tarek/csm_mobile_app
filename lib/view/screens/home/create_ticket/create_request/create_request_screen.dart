@@ -3,7 +3,7 @@ import 'package:csm_app/view/widgets/create_ticket/submit_button.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../widgets/create_request/custom_date_selector.dart';
+import '../../../../widgets/create_request/custom_question_column.dart';
 
 // item questions screen
 // make with  Getx
@@ -22,11 +22,13 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
   List<String> laptopOptions = ["Dell", "hp"];
   List<String> ramOptions = ["8 GB", "4 GB"];
   late TextEditingController dateController;
+  late TextEditingController answerController;
 
   @override
   void initState() {
     super.initState();
     dateController = TextEditingController();
+    answerController = TextEditingController();
   }
 
   @override
@@ -52,9 +54,9 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
               itemCount: 4,
               // item questions list length
               itemBuilder: (context, index) {
-                return CustomDatePicker(
-                  controller: dateController,
-                  questionText: 'What is the delivery date?',
+                return CustomQuestionColumn(
+                  questionText: 'What is the laptop model?',
+                  answerController: answerController,
                 );
               },
             ),

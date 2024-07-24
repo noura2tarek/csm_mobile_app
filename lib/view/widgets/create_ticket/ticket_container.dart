@@ -1,16 +1,18 @@
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 
 class TicketContainer extends StatelessWidget {
-  const TicketContainer({super.key,
-    required this.ticketId,
-    required this.ticketStatus,
-    required this.title,
-    required this.date,
-    required this.beforeDate,
-    required this.widthStatusContainer,
-    required this.onTab});
+  const TicketContainer(
+      {super.key,
+      required this.ticketId,
+      required this.ticketStatus,
+      required this.title,
+      required this.date,
+      required this.beforeDate,
+      required this.widthStatusContainer,
+      required this.onTab});
 
   final String ticketId;
   final String ticketStatus;
@@ -33,10 +35,8 @@ class TicketContainer extends StatelessWidget {
             horizontal: 18.0,
             vertical: 20.0,
           ),
-          width: MediaQuery
-              .of(context)
-              .size
-              .width / 1.25,
+          // equal to MediaQuery.of(context).size.width
+          width: Get.width / 1.25,
           duration: const Duration(milliseconds: 350),
           decoration: BoxDecoration(
             color: AppColors.white,

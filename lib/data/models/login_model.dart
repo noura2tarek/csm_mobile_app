@@ -1,6 +1,6 @@
 class LoginModel {
-  late dynamic status;  //string
-  dynamic message;   //string
+  late String status;
+  late String message;
   UserData? data;
 
   LoginModel.fromJson(Map<String, dynamic> json) {
@@ -11,7 +11,7 @@ class LoginModel {
 }
 
 class UserData {
-  dynamic token;  //string
+  late String token;
 
   UserData.fromJson(Map<String, dynamic> json) {
     token = json['token'];

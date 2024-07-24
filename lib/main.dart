@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'core/lists/lists.dart';
 import 'core/localization/locale_controller.dart';
 import 'core/services/services.dart';
+import 'core/utils/app_routes.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,7 +32,7 @@ class CSM extends StatelessWidget {
       translations: MyTranslations(),
       // default in the beginning
       theme: controller.appTheme,
-      //initialRoute: AppRoutes.loginRoute,  //  or need to put initialRoute when use "/"
+      initialRoute: AppRoutes.loginRoute,  //  or need to put initialRoute when use "/"
       getPages: getPages,
     );
   }

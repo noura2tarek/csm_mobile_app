@@ -1,7 +1,7 @@
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/utils/app_colors.dart';
-import 'package:csm_app/view/widgets/create_request/custom_select_column.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
+import 'package:csm_app/view/widgets/settings/custom_options_column.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -27,7 +27,7 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CustomSelectColumn(
+            CustomOptionColumn(
               dropDownFunction: (value) {
                 controller.changeLang(value);
               },

@@ -1,3 +1,4 @@
 String? selectedCategory;
-// global var
+// global variables
 bool isManager = true;
+String token = "";

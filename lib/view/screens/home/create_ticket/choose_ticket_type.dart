@@ -12,7 +12,8 @@ class ChooseTicketTypeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ChooseTicketTypeControllerImp controller = Get.put(ChooseTicketTypeControllerImp(), permanent: true);
+    ChooseTicketTypeControllerImp controller =
+        Get.put(ChooseTicketTypeControllerImp(), permanent: true);
     return Scaffold(
       appBar: CustomAppBar(
         title: '28'.tr,
@@ -24,7 +25,10 @@ class ChooseTicketTypeScreen extends StatelessWidget {
           children: [
             Text(
               '29'.tr,
-                style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyLarge!
+                  .copyWith(fontSize: 18.0),
             ),
             const SizedBox(
               height: 15.0,
@@ -35,13 +39,16 @@ class ChooseTicketTypeScreen extends StatelessWidget {
               children: [
                 /*-------- request ticket container -------*/
                 GetBuilder<ChooseTicketTypeControllerImp>(
-                  builder: (controller) =>  Flexible(
+                  builder: (controller) => Flexible(
                     child: ChooseTicketContainer(
                       text: '30'.tr,
                       imageLink: Assets.imagesRequestIcon,
+                      textColor: controller.request
+                          ? AppColors.white
+                          : AppColors.black,
                       containerColor: controller.request
-                              ? AppColors.primaryColor.withOpacity(0.5)
-                              : AppColors.white,
+                          ? AppColors.primaryColor.withOpacity(0.5)
+                          : AppColors.white,
                       onTab: () {
                         controller.onContainerTab();
                       },
@@ -53,13 +60,16 @@ class ChooseTicketTypeScreen extends StatelessWidget {
                 ),
                 /*-------- incident ticket container -------*/
                 GetBuilder<ChooseTicketTypeControllerImp>(
-                  builder:(controller) =>  Flexible(
+                  builder: (controller) => Flexible(
                     child: ChooseTicketContainer(
                       text: '31'.tr,
+                      textColor: controller.request
+                          ? AppColors.black
+                          : AppColors.white,
                       imageLink: Assets.imagesIncidentIcon,
                       containerColor: controller.request
-                              ?  AppColors.white
-                              : AppColors.primaryColor.withOpacity(0.5),
+                          ? AppColors.white
+                          : AppColors.primaryColor.withOpacity(0.5),
                       onTab: () {
                         controller.onContainerTab();
                       },
@@ -72,7 +82,7 @@ class ChooseTicketTypeScreen extends StatelessWidget {
             CustomButton(
               buttonText: '83'.tr,
               onPressed: () {
-               controller.goToSelectCategory();
+                controller.goToSelectCategory();
               },
               borderRadius: 29.0,
               height: 46.0,

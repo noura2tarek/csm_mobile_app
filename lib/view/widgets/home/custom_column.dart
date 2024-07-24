@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
+import '../../../core/utils/app_colors.dart';
 
 class CustomColumn extends StatelessWidget {
   const CustomColumn(
-      {super.key, this.onTab, required this.imageLink, required this.text, required this.circleBackGroundColor});
+      {super.key, this.onTab, required this.imageLink, required this.text});
 
   final void Function()? onTab;
   final String imageLink;
   final String text;
-  final Color circleBackGroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -16,12 +16,13 @@ class CustomColumn extends StatelessWidget {
       child: Column(
         children: [
           CircleAvatar(
-            backgroundColor: circleBackGroundColor,
+            backgroundColor: AppColors.orange.withOpacity(0.7),
             radius: 41.0,
             child: Image.asset(
+              color: AppColors.white,
               imageLink,
-              width: 33.0,
-              height: 28.0,
+              width: 34.0,
+              height: 33.0,
             ),
           ),
           const SizedBox(

@@ -29,7 +29,6 @@ class HomeScreen extends StatelessWidget {
                   onTab: () {
                     controller.goToChooseTicketType();
                   },
-                  circleBackGroundColor: AppColors.lightRedColor,
                   imageLink: Assets.imagesRequestIcon,
                   text: '11'.tr,
                 ),
@@ -40,7 +39,6 @@ class HomeScreen extends StatelessWidget {
                   onTab: () {
                     controller.goToQuickTicket();
                   },
-                  circleBackGroundColor: AppColors.lightPurple,
                   imageLink: Assets.imagesIncidentIcon,
                   text: '12'.tr,
                 ),
@@ -51,7 +49,6 @@ class HomeScreen extends StatelessWidget {
                   onTab: () {
                     controller.goToKnowledgeBase();
                   },
-                  circleBackGroundColor: AppColors.lightPurple,
                   imageLink: Assets.imagesBook,
                   text: '13'.tr,
                 ),

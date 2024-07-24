@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_routes.dart';
 
 class CustomItemCard extends StatelessWidget {
   const CustomItemCard(
@@ -11,7 +10,9 @@ class CustomItemCard extends StatelessWidget {
       required this.itemName,
       required this.itemDescription,
       required this.itemPrice,
-      this.itemRating = 0.0, required this.onTab});
+      this.itemRating = 0.0,
+      required this.onTab});
+
   final String itemPhoto;
   final String itemName;
   final String itemDescription;
@@ -26,7 +27,8 @@ class CustomItemCard extends StatelessWidget {
       child: Card(
         elevation: 0.0,
         child: Container(
-          width: MediaQuery.of(context).size.width * 0.44,
+          // equal to MediaQuery.size.width
+          width: Get.width * 0.44,
           height: 400.0,
           padding: const EdgeInsetsDirectional.symmetric(
             horizontal: 10.0,
@@ -56,7 +58,6 @@ class CustomItemCard extends StatelessWidget {
                 width: 62.0,
                 fit: BoxFit.cover,
               ),
-
               // item name
               Text(
                 itemName,

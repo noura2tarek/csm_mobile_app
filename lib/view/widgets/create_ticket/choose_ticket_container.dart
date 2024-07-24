@@ -7,12 +7,13 @@ class ChooseTicketContainer extends StatelessWidget {
       required this.onTab,
       required this.imageLink,
       required this.text,
-      required this.containerColor});
+      required this.containerColor, this.textColor = AppColors.black});
 
   final void Function()? onTab;
   final String imageLink;
   final String text;
   final Color containerColor;
+  final Color textColor;
 
   @override
   Widget build(BuildContext context) {
@@ -28,11 +29,11 @@ class ChooseTicketContainer extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Image.asset(imageLink),
+            Image.asset(imageLink, color: AppColors.orange.withOpacity(0.7),),
             Text(
               text,
               style:
-              Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0),
+              Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0, color: textColor, fontWeight: FontWeight.w500),
             )
           ],
         ),

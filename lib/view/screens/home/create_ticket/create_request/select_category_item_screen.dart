@@ -1,5 +1,5 @@
-import 'package:csm_app/controllers/create_request_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
+import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,20 +18,25 @@ class SelectCategoryItemScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: '66'.tr,
       ),
-      body: Padding(
-        padding: const EdgeInsetsDirectional.all(7.0),
-        /*----------- Categories items list from database ----------*/
-        child: GetBuilder<CreateRequestControllerImp>(
-          builder: (controller) =>  GridView.count(
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(7.0),
+          /*----------- Categories items list from database ----------*/
+          child: GridView.count(
             scrollDirection: Axis.vertical,
+            physics: NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
             crossAxisCount: 2,
             mainAxisSpacing: 1.0,
             crossAxisSpacing: 1.0,
             children: List.generate(
-              6,  // items.length
+              8, // items.length
               // customItemCard(itemModel: items[index] ),
               (index) => CustomItemCard(
-                onTab: controller.getItemQuestions(itemId: ""),
+                //controller.getItemQuestions(itemId: "")
+                onTab: (){
+                  Get.toNamed(AppRoutes.createRequestRoute);
+                },
                 itemName: "Laptop",
                 itemPhoto: Assets.imagesItemPhoto,
                 itemDescription: "high-quality",
