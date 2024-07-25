@@ -22,7 +22,7 @@ class AppStringsEn {
   static const String quickTicket = "Quick\nTicket";
   static const String quickTicketn = "Quick Ticket";
   static const String knowledgeBase = "Knowledge\nBase";
-  static const String hello = "Hello,  Noura";
+  static const String hello = "Hello, ";
   static const String search =
       "Search...";
   static const String myOpenTickets = "My Open Tickets";

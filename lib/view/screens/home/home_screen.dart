@@ -1,4 +1,6 @@
+import 'package:csm_app/controllers/auth/login_controller.dart';
 import 'package:csm_app/controllers/home_controller.dart';
+import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/core/values/values.dart';
@@ -6,6 +8,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
@@ -16,7 +20,8 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    HomeControllerImp controller = Get.put(HomeControllerImp());
+    HomeControllerImp hController = Get.put(HomeControllerImp());
+    Get.put(LoginControllerImp());
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -27,7 +32,7 @@ class HomeScreen extends StatelessWidget {
               children: [
                 CustomColumn(
                   onTab: () {
-                    controller.goToChooseTicketType();
+                    hController.goToChooseTicketType();
                   },
                   imageLink: Assets.imagesRequestIcon,
                   text: '11'.tr,
@@ -37,7 +42,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 CustomColumn(
                   onTab: () {
-                    controller.goToQuickTicket();
+                    hController.goToQuickTicket();
                   },
                   imageLink: Assets.imagesIncidentIcon,
                   text: '12'.tr,
@@ -47,7 +52,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 CustomColumn(
                   onTab: () {
-                    controller.goToKnowledgeBase();
+                    hController.goToKnowledgeBase();
                   },
                   imageLink: Assets.imagesBook,
                   text: '13'.tr,
@@ -69,7 +74,7 @@ class HomeScreen extends StatelessWidget {
             child: CustomRow(
               title: '14'.tr,
               onPressed: () {
-                controller.goToMyOpenTickets();
+                hController.goToMyOpenTickets();
               },
             ),
           ),
@@ -91,7 +96,7 @@ class HomeScreen extends StatelessWidget {
                     beforeDate: '18'.tr,
                     widthStatusContainer: 84.0,
                     onTab: () {
-                      controller.goToRequestDetails();
+                      hController.goToRequestDetails();
                     },
                   );
                 },
@@ -114,50 +119,56 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 25.0),
           /* ------------ My Approvals & view all Texts ----------- */
-          Visibility(
-            visible: isManager,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-              child: CustomRow(
-                title: '19'.tr,
-                onPressed: () => controller.goToMyApprovals(),
+          GetBuilder<HomeLayoutControllerImp>(
+            builder:(controller) =>  Visibility(
+              visible: isManager,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+                child: CustomRow(
+                  title: '19'.tr,
+                  onPressed: () => hController.goToMyApprovals(),
+                ),
               ),
             ),
           ),
-          Visibility(
-            visible: isManager,
-            child: const SizedBox(height: 10.0),
+          GetBuilder<HomeLayoutControllerImp>(
+            builder:(controller) =>  Visibility(
+              visible: isManager,
+              child: const SizedBox(height: 10.0),
+            ),
           ),
           /* ----------- List horizontal of my Approvals ---------- */
-          Visibility(
-            visible: isManager,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-              child: SizedBox(
-                height: 149.0,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    return TicketContainer(
-                      ticketId: AppStringsEn.randomId,
-                      ticketStatus: '20'.tr,
-                      title: '21'.tr,
-                      date: AppStringsEn.randomDate,
-                      beforeDate: '22'.tr,
-                      widthStatusContainer: 127.0,
-                      onTab: () {
-                        controller.goToApprovalDetails();
-                      },
-                    );
-                  },
-                  separatorBuilder: (context, index) {
-                    return const SizedBox(
-                      width: 10.0,
-                    );
-                  },
-                  // change the count according to the list of tickets
-                  itemCount: 5,
+          GetBuilder<HomeLayoutControllerImp>(
+            builder: (controller) => Visibility(
+              visible: isManager,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+                child: SizedBox(
+                  height: 149.0,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return TicketContainer(
+                        ticketId: AppStringsEn.randomId,
+                        ticketStatus: '20'.tr,
+                        title: '21'.tr,
+                        date: AppStringsEn.randomDate,
+                        beforeDate: '22'.tr,
+                        widthStatusContainer: 127.0,
+                        onTab: () {
+                          hController.goToApprovalDetails();
+                        },
+                      );
+                    },
+                    separatorBuilder: (context, index) {
+                      return const SizedBox(
+                        width: 10.0,
+                      );
+                    },
+                    // change the count according to the list of tickets
+                    itemCount: 5,
+                  ),
                 ),
               ),
             ),

@@ -18,16 +18,21 @@ abstract class HomeLayoutController extends GetxController {
 
 class HomeLayoutControllerImp extends HomeLayoutController {
   MyServices services = Get.find();
-  int currentIndex = 0;
+  //LoginControllerImp loginController = Get.find();
   CustomerInfoModel? customerInfoModel;
+  String? token = pToken;
+  int currentIndexx = currentIndex;
 
   @override
   void onInit() {
     super.onInit();
+    getCustomerInfo();
     int? index = services.currentIndex;
     if (index == null) {
+      currentIndexx = currentIndex;
       currentIndex = 0;
     } else {
+      currentIndexx = index;
       currentIndex = index;
     }
   }
@@ -44,6 +49,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
 
   @override
   changeBottomIndex(int index) {
+    currentIndexx = index;
     currentIndex = index;
     CacheHelper.savaData(key: 'currentIndex', value: index);
     update();
@@ -57,7 +63,14 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       token: token,
     ).then((value) {
       customerInfoModel = CustomerInfoModel.fromJson(value.data);
-      print(customerInfoModel);
+      print("the user name is ${customerInfoModel?.data?.fullName}");
+      if(customerInfoModel?.data?.manager == 0){
+        print(" user is not manager");
+        isManager = false;
+      } else {
+        print(" user is  manager");
+        isManager = true;
+      }
       // get from model:
       // get image
       // get first name

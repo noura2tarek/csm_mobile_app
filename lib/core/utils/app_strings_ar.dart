@@ -20,7 +20,7 @@ class AppStringsAr {
   static const String quickTicket = "تذكرة\n سريعة";
   static const String quickTicketn = "تذكرة سريعة";
   static const String knowledgeBase = "قاعدة\nالمعرفة";
-  static const String hello = "مرحبا، نورا";
+  static const String hello = "مرحبا، ";
   static const String search = "بحث...";
   static const String myOpenTickets = "تذاكري المفتوحة";
   static const String viewAll = "عرض الكل";

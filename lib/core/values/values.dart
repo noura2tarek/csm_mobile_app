@@ -1,4 +1,5 @@
 String? selectedCategory;
 // global variables
 bool isManager = true;
-String token = "";
+String pToken = "";
+int currentIndex = 0;

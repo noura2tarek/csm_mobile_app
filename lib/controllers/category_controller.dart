@@ -1,53 +1,47 @@
-import 'package:csm_app/controllers/auth/login_controller.dart';
-import 'package:csm_app/controllers/choose_ticket_type_controller.dart';
+import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/data_source/remote/dio_helper.dart';
-import 'package:csm_app/data/models/sub_category_model.dart';
-import 'package:csm_app/view/screens/home/create_ticket/create_incident/select_incident_issue_screen.dart';
 import 'package:get/get.dart';
-import '../core/utils/app_routes.dart';
 import '../data/models/category_model.dart';
-import '../view/screens/home/create_ticket/select_category/select_sub_category_screen.dart';
 
 abstract class CategoryController extends GetxController {
   // abstract methods here
   getDCategoriesOfCompany({required String companyId, required String token});
-  getSubCategoriesOfDCategory({required String categoryId,});
-  getDataOfSubCat({required String subCatId,});
-
 }
 
 class CategoryControllerImp extends CategoryController {
   DigitalCategoryModel? categoryModel;
-  DigitalSubCategoryModel? subCategoryModel;
-  List<Data>? categoriesList ;
-  // to get the value of user token
-  LoginControllerImp loginControllerImp = Get.find();
-  // to get the value of ticket type
-  ChooseTicketTypeControllerImp chooseTicketController = Get.find();
-  // List subCategoriesList
-  List<SubCatData>? subCategoriesList ;
- // List<ItemModel>? items;
+  List<CategoryData>? categoriesList;
+
+  // to get the user company id
+  HomeLayoutControllerImp homeLayoutController = Get.find();
+
+  // List<ItemModel>? items;
   //List<IssueModel>? issues;
 
   @override
   void onInit() {
     super.onInit();
     categoriesList = [];
-    subCategoriesList =[];
-    getDCategoriesOfCompany(companyId: "loginControllerImp.userCompanyName", token: loginControllerImp.loginToken?? "");
+    // homeLayoutController.customerInfoModel!.data?.companyId
+    getDCategoriesOfCompany(
+        companyId: "153b916c-5ace-4026-ad27-9fafb0831552",
+        token:
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlhZDZhMmMwLTI2ZGYtNDMxZC04NjRiLWYzNzk1NzM3MDcxYyIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjE5MzY5ODIsImV4cCI6MTcyOTcxMjk4Mn0.gVJRUuqzbtu47hlTIRqx-zn2RFa6d4xyeszdFHcZ8hM");
   }
 
   @override
   getDCategoriesOfCompany({required String companyId, required String token}) {
     DioHelper.getData(
-      url: "${ApiConstants.baseUrl}/digital-catalog/{$companyId}/company-id",
+      url: ApiConstants.getDigitalCategories(id: companyId),
       token: token,
     ).then((value) {
       categoryModel = DigitalCategoryModel.fromJson(value.data);
       print(categoryModel);
-      print(categoryModel!.data!.length);  // list of categories
+      print(
+          "length of list of Categories ${categoryModel!.data!.length}"); // length of list of categories
       categoriesList = categoryModel!.data;
+      print(categoriesList![0].subCategories);
       update();
     }).catchError((error) {
       print(error.toString());
@@ -55,58 +49,21 @@ class CategoryControllerImp extends CategoryController {
   }
 
 
-  @override
-  getSubCategoriesOfDCategory({required String categoryId}) {
-    //  DioHelper.getData(
-    //    url: "http://localhost:5000/api/v1/digitalSubcategory/{$categoryId}/digital-category",
-    //   data: {
-    //     "digitalCategoryId": categoryId,
-    //   },
-    //   token: loginControllerImp.loginToken,
-    // ).then((value) {
-    //   subCategoryModel = DigitalSubCategoryModel.fromJson(value.data);
-    //   print(subCategoryModel);
-    //   print(subCategoryModel!.data!.length);  // list of categories
-    //   subCategoriesList = subCategoryModel!.data;
-    //   update();
-    //   //nav to sub categories screen
-    //   Get.to( () => SelectSubCategoryScreen() );
-    //
-    // }).catchError((error) {
-    //   print(error.toString());
-    // });
-    Get.to( () => SelectSubCategoryScreen() );
-  }
+  // getSubCategories(){
+  //   //get sub category of selected category
+  //   if(categoriesList[index].subCategories.isNotEmpty){
+  //     _subcategoriesNames = [];
+  //     subCategoriesList = categoriesList[index].subCategories;
+  //     subCategoriesList.forEach((element) {
+  //       _subcategoriesNames.add(element.subCategoryName);
+  //     });
+  //   }
+  //
+  //  // Get.to(AppRoutes.selectSubCategoryRoute, parameters: subCategoriesList,);
+  // }
 
-
-   // get items or issues method according to ticket type and sub category id
-  @override
-  getDataOfSubCat({required String subCatId}) {
-    DioHelper.getData(
-      url: ApiConstants.getItemsOfSubCategories(id: subCatId),
-      query: {
-        "moduleType": chooseTicketController.request? "request" : "incident",
-      },
-      token: loginControllerImp.loginToken,
-    ).then((value) {
-     // categoryModel = DigitalCategoryModel.fromJson(value.data);
-     // print(categoryModel);
-     // print(categoryModel!.data!.length);  // list of categories
-      //subCategoriesList = categoryModel!.data;
-      update();
-      // nav to items screen or issues screen
-      Get.to( () => SelectIncidentIssue() );
-
-    }).catchError((error) {
-      print(error.toString());
-    });
-      Get.toNamed(AppRoutes.selectCategoryItemRoute);
-
-  }
   @override
   void dispose() {
     super.dispose();
   }
-
-
 }

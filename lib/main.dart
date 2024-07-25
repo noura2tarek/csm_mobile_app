@@ -30,7 +30,7 @@ class CSM extends StatelessWidget {
       locale: controller.initialLanguage,
       //translations
       translations: MyTranslations(),
-      // default in the beginning
+      // theme default in the beginning
       theme: controller.appTheme,
       initialRoute: AppRoutes.loginRoute,  //  or need to put initialRoute when use "/"
       getPages: getPages,

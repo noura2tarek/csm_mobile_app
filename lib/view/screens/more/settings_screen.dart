@@ -32,7 +32,7 @@ class SettingsScreen extends StatelessWidget {
                 controller.changeLang(value);
               },
               startPadding: 0.0,
-              questionText: '79'.tr,
+              optionText: '79'.tr,
               answerOptions: languageOptions,
               aValue: controller.languageValue,
             ),

@@ -4,13 +4,13 @@ import '../quick_ticket/custom_drop_down_button.dart';
 class CustomOptionColumn extends StatelessWidget {
   CustomOptionColumn({
     super.key,
-    required this.questionText,
+    required this.optionText,
     this.startPadding = 18.0,
     required this.aValue,
     required this.dropDownFunction, required this.answerOptions,
   });
 
-  final String questionText;
+  final String optionText;
   final List<String> answerOptions;
   final double startPadding;
   final void Function(String?)? dropDownFunction;
@@ -24,7 +24,7 @@ class CustomOptionColumn extends StatelessWidget {
         Padding(
           padding: EdgeInsetsDirectional.only(start: startPadding, top: 20.0),
           child: Text(
-            questionText,
+            optionText,
             style: Theme
                 .of(context)
                 .textTheme

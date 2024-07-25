@@ -1,23 +1,24 @@
 class CustomerInfoModel {
-  String? status;
-  String? message;
+  late String status;
+  late String message;
   UserData? data;
 
-  CustomerInfoModel({this.status, this.message, this.data});
+  CustomerInfoModel({status, message, data});
 
   CustomerInfoModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? UserData.fromJson(json['data']) : null;
+    data = (json['data'] != null) ? UserData.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> mapData = <String, dynamic>{};
     mapData['status'] = status;
     mapData['message'] = message;
-    if (data != null) {
-      mapData['data'] = data!.toJson();
+    if(data != null){
+      mapData['data'] = data?.toJson();
     }
+
     return mapData;
   }
 }
@@ -38,29 +39,32 @@ class UserData {
   int? currentBalance;
   String? facebook;
   String? linkedIn;
-  int? manager;
+  int? manager; // bool is manager or not
   String? managerLoginId;
   String? companyName;
+  late String companyId;
 
-  UserData(
-      {this.firstName,
-      this.lastName,
-      this.middleName,
-      this.fullName,
-      this.image,
-      required this.loginId,
-      this.email,
-      this.mobileNumber,
-      this.hrId,
-      this.jobTitle,
-      this.supportUser,
-      this.alternativeApprover,
-      this.currentBalance,
-      this.facebook,
-      this.linkedIn,
-      this.manager,
-      this.managerLoginId,
-      this.companyName});
+  UserData({
+    firstName,
+    lastName,
+    middleName,
+    fullName,
+    image,
+    required loginId,
+    email,
+    mobileNumber,
+    hrId,
+    jobTitle,
+    supportUser,
+    alternativeApprover,
+    currentBalance,
+    facebook,
+    linkedIn,
+    manager,
+    managerLoginId,
+    companyName,
+    companyId,
+  });
 
   UserData.fromJson(Map<String, dynamic> json) {
     firstName = json['firstName'];
@@ -81,28 +85,30 @@ class UserData {
     manager = json['manager'];
     managerLoginId = json['managerLoginId'];
     companyName = json['companyName'];
+    companyId = json['companyId'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['firstName'] = this.firstName;
-    data['lastName'] = this.lastName;
-    data['middleName'] = this.middleName;
-    data['fullName'] = this.fullName;
-    data['image'] = this.image;
-    data['loginId'] = this.loginId;
-    data['email'] = this.email;
-    data['mobileNumber'] = this.mobileNumber;
-    data['hrId'] = this.hrId;
-    data['jobTitle'] = this.jobTitle;
-    data['supportUser'] = this.supportUser;
-    data['alternativeApprover'] = this.alternativeApprover;
-    data['currentBalance'] = this.currentBalance;
-    data['facebook'] = this.facebook;
-    data['linkedIn'] = this.linkedIn;
-    data['manager'] = this.manager;
-    data['managerLoginId'] = this.managerLoginId;
-    data['companyName'] = this.companyName;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['firstName'] = firstName;
+    data['lastName'] = lastName;
+    data['middleName'] = middleName;
+    data['fullName'] = fullName;
+    data['image'] = image;
+    data['loginId'] = loginId;
+    data['email'] = email;
+    data['mobileNumber'] = mobileNumber;
+    data['hrId'] = hrId;
+    data['jobTitle'] = jobTitle;
+    data['supportUser'] = supportUser;
+    data['alternativeApprover'] = alternativeApprover;
+    data['currentBalance'] = currentBalance;
+    data['facebook'] = facebook;
+    data['linkedIn'] = linkedIn;
+    data['manager'] = manager;
+    data['managerLoginId'] = managerLoginId;
+    data['companyName'] = companyName;
+    data['companyId'] = companyId;
     return data;
   }
 }

@@ -31,7 +31,7 @@ class ChooseTicketTypeScreen extends StatelessWidget {
                   .copyWith(fontSize: 18.0),
             ),
             const SizedBox(
-              height: 15.0,
+              height: 25.0,
             ),
             /*-------- Choose ticket row -------*/
             Row(

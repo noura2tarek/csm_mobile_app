@@ -18,16 +18,10 @@ class AuthMiddleWare extends GetMiddleware {
     String? token = CacheHelper.getData(key: "token") as String?;
     if (token != null) {
       print("token is $token");
+      pToken = token;
       Map<String, dynamic> decodedToken = JwtDecoder.decode(token);
       if(decodedToken["userType"] == "customer") {
         print(" user is  customer");
-        if(decodedToken["isManager"] ==  1){
-           isManager = true;
-           print("isManager is $isManager");
-         } else{
-           isManager = true;  // change it to false
-           print("isManager is $isManager");
-         }
         return const RouteSettings (name: AppRoutes.homeLayoutRoute);
       } else {
         print("not customer");

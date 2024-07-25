@@ -1,30 +1,40 @@
 import 'package:csm_app/controllers/auth/login_controller.dart';
-import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../controllers/home_layout_controller.dart';
 import '../../../core/lists/lists.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
+import '../../../core/values/values.dart';
 
 class HomeLayout extends StatelessWidget {
   const HomeLayout({super.key});
 
   @override
   Widget build(BuildContext context) {
-    HomeLayoutControllerImp controller =
-        Get.put(HomeLayoutControllerImp(), permanent: false);
+    HomeLayoutControllerImp hController =
+        Get.put(HomeLayoutControllerImp(), permanent: true);
+
     Get.put(LoginControllerImp());
     return Scaffold(
       appBar: AppBar(
         // user name
-        title: Text(
-          '9'.tr,
+        title: GetBuilder<HomeLayoutControllerImp>(
+          builder: (controller) => Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                '9'.tr,
+              ),
+              Text(controller.customerInfoModel?.data?.firstName ?? "Noura"),
+            ],
+          ),
         ),
         leading: Padding(
           padding: const EdgeInsetsDirectional.only(start: 18.0),
           child: IconButton(
             onPressed: () {
-              controller.goToChatPage();
+              hController.goToChatPage();
             },
             icon: Image.asset(
               Assets.imagesChat,
@@ -34,16 +44,19 @@ class HomeLayout extends StatelessWidget {
           ),
         ),
         actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 18.0),
-            child: GestureDetector(
-              onTap: () {
-                // navigate to profile screen
-              },
-              child: Image.asset(
-                Assets.imagesProfileIcon,
-                width: 32.0,
-                height: 32.0,
+          GetBuilder<HomeLayoutControllerImp>(
+            builder: (controller) => Padding(
+              padding: const EdgeInsetsDirectional.only(end: 18.0),
+              child: GestureDetector(
+                onTap: () {
+                  // navigate to profile screen
+                },
+                child: Image.asset(
+                  controller.customerInfoModel?.data?.image ??
+                      Assets.imagesProfileIcon,
+                  width: 32.0,
+                  height: 32.0,
+                ),
               ),
             ),
           ),
@@ -78,9 +91,9 @@ class HomeLayout extends StatelessWidget {
                     Text(
                       '10'.tr,
                       style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          color: AppColors.white.withOpacity(0.7),
-                          fontSize: 14.0,
-                      ),
+                            color: AppColors.white.withOpacity(0.7),
+                            fontSize: 14.0,
+                          ),
                     ),
                   ],
                 ),
@@ -90,12 +103,12 @@ class HomeLayout extends StatelessWidget {
         ),
       ),
       body: GetBuilder<HomeLayoutControllerImp>(
-        builder: (controller) => screens[controller.currentIndex],
+        builder: (controller) => screens[currentIndex],
       ),
       bottomNavigationBar: GetBuilder<HomeLayoutControllerImp>(
         builder: (controller) {
           return BottomNavigationBar(
-            currentIndex: controller.currentIndex,
+            currentIndex: currentIndex,
             onTap: (index) {
               controller.changeBottomIndex(index);
             },
@@ -104,7 +117,7 @@ class HomeLayout extends StatelessWidget {
                   icon: Icon(
                     Icons.home_outlined,
                     size: 27.0,
-                    color: controller.currentIndex == 0
+                    color: currentIndex == 0
                         ? AppColors.primaryColor
                         : AppColors.grey2.withOpacity(0.8),
                   ),
@@ -113,7 +126,7 @@ class HomeLayout extends StatelessWidget {
                   icon: Image.asset(
                     Assets.imagesAnnouncementIcon,
                     filterQuality: FilterQuality.high,
-                    color: controller.currentIndex == 1
+                    color: currentIndex == 1
                         ? AppColors.primaryColor
                         : AppColors.grey2,
                   ),
@@ -121,7 +134,7 @@ class HomeLayout extends StatelessWidget {
               BottomNavigationBarItem(
                   icon: Image.asset(
                     Assets.imagesOutageIcon,
-                    color: controller.currentIndex == 2
+                    color: currentIndex == 2
                         ? AppColors.primaryColor
                         : AppColors.grey2,
                   ),
@@ -129,7 +142,7 @@ class HomeLayout extends StatelessWidget {
               BottomNavigationBarItem(
                   icon: Image.asset(
                     Assets.imagesNotifyIcon,
-                    color: controller.currentIndex == 3
+                    color: currentIndex == 3
                         ? AppColors.primaryColor
                         : AppColors.grey2,
                   ),
@@ -137,7 +150,7 @@ class HomeLayout extends StatelessWidget {
               BottomNavigationBarItem(
                   icon: Icon(
                     Icons.menu,
-                    color: controller.currentIndex == 4
+                    color: currentIndex == 4
                         ? AppColors.primaryColor
                         : AppColors.grey2.withOpacity(0.8),
                   ),

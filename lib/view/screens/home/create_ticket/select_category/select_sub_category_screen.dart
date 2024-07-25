@@ -1,5 +1,6 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/controllers/category_controller.dart';
+import 'package:csm_app/controllers/sub_category_controller.dart';
+import 'package:csm_app/data/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
@@ -9,26 +10,30 @@ import '../../../../widgets/myDivider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';
 
 class SelectSubCategoryScreen extends StatelessWidget {
-  SelectSubCategoryScreen({super.key});
+  SelectSubCategoryScreen({super.key,});
 
+   List<SubCategories> subCategoriesList = [];
   // these list from database stay english
-  final List<String?> _subcategoriesNames = [
-    AppStringsEn.networkAndSecurity,
-    AppStringsEn.businessApplications,
-    AppStringsEn.software,
-  ];
+   List<String?> _subcategoriesNames = [
+     AppStringsEn.networkAndSecurity,
+     AppStringsEn.businessApplications,
+     AppStringsEn.software,
+   ];
+
 
   @override
   Widget build(BuildContext context) {
-    //CategoryControllerImp controller = Get.find();
-    // List<Data>? subCategoriesList = controller.subCategoriesList ?? [];
-    // if(subCategoriesList.isNotEmpty) {
-    //   subCategoriesList.forEach((element) {
-    //     _subcategoriesNames.add(element.categoryName);
-    //   });
-    // }
+    SubCategoryControllerImp controller = Get.put(SubCategoryControllerImp());
 
-    return GetBuilder<CategoryControllerImp>(
+    subCategoriesList = controller.subCategoriesList;
+    if(subCategoriesList.isNotEmpty) {
+      _subcategoriesNames =[];
+      subCategoriesList.forEach((element) {
+        _subcategoriesNames.add(element.subCategoryName);
+      });
+    }
+
+    return GetBuilder<SubCategoryControllerImp>(
       builder: (controller) => ConditionalBuilder(
         condition: _subcategoriesNames.isNotEmpty,
         builder: (context) =>  Scaffold(
@@ -45,7 +50,7 @@ class SelectSubCategoryScreen extends StatelessWidget {
                   itemTitle:  _subcategoriesNames[index] ?? "sun category Name",
                   onTab: (){
                     // get sub category items or issues
-                   controller.getDataOfSubCat(subCatId: "subCategoriesList[index].id?? ""empty id" "");
+                  // controller.getDataOfSubCat(subCatId: "subCategoriesList[index].id?? ""empty id" "");
                   },
                 );
               },
