@@ -7,8 +7,28 @@ class DioHelper {
     dio = Dio(
       BaseOptions(
         receiveDataWhenStatusError: true,
-
         // persistentConnection: false,
+      ),
+    );
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          // Do something before request is sent
+          print('Request ${options.method}: ${options.path}');
+          print('Request body : ${options.data}');
+          print('Request headers : ${options.headers}');
+          return handler.next(options); // continue with the request
+        },
+        onResponse: (response, handler) {
+          // Do something with the response data
+          print('Response ${response.statusCode}: ${response.data}');
+          return handler.next(response); // continue with the response
+        },
+        onError: (DioException e, handler) {
+          // Handle request errors
+          print('Error: ${e.message}');
+          return handler.next(e); // continue with the error
+        },
       ),
     );
   }
@@ -25,7 +45,7 @@ class DioHelper {
     dio.options.headers = {
       'Content-Type': 'application/json',
       'lang': lang,
-      'Authorization': token ?? '',
+      'Authorization': "Bearer $token",
     };
     return await dio.get(url, queryParameters: query, data: data);
   }
