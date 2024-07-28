@@ -34,6 +34,8 @@ class DigitalCategoryModel {
 class CategoryData {
   String? id;
   String? categoryName;
+  // add category icon
+
   late List<SubCategories> subCategories;
 
   CategoryData({this.id, this.categoryName,required this.subCategories});

@@ -1,4 +1,5 @@
 import 'package:csm_app/data/models/item_question_model.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
 import '../data/data_source/remote/dio_helper.dart';
@@ -11,7 +12,6 @@ abstract class CreateRequestController extends GetxController {
       required String digitalSubCategoryId,
       required String digitalItemId});
 
-  getItemQuestions({required String itemId});
 }
 
 class CreateRequestControllerImp extends CreateRequestController {
@@ -19,35 +19,14 @@ class CreateRequestControllerImp extends CreateRequestController {
   LoginControllerImp loginControllerImp = Get.find();
   late ItemQuestionModel itemQuestionModel;
   late List<QuestionData> questionsList;
+  late TextEditingController dateController ;
+  late TextEditingController answerController;
 
   @override
   void onInit() {
+    dateController = TextEditingController();
+    answerController = TextEditingController();
     super.onInit();
-  }
-
-  // List<items>? itemQuestionsList;
-  // or issueQuestionsList from the same method and API
-  @override
-  getItemQuestions({required String itemId}) {
-    // DioHelper.getData(
-    //   url:  ApiConstants.getItemQuestions,
-    //   query: {
-    //     "itemId": itemId,
-    //   },
-    //   token: loginControllerImp.loginToken,
-    // ).then((value) {
-    //   itemQuestionModel = ItemQuestionModel.fromJson(value.data);
-    //    print(itemQuestionModel);
-    //   // print(categoryModel!.data!.length);  // list of categories
-    //   questionsList = itemQuestionModel.data!;
-    //   update();
-    //   // nav to questions -- create request details screen
-    //   Get.toNamed(AppRoutes.createRequestRoute);
-    // }).catchError((error) {
-    //   print(error.toString());
-    // });
-    //nav to questions -- create request details screen
-       Get.toNamed(AppRoutes.createRequestRoute);
   }
 
   @override
@@ -61,9 +40,9 @@ class CreateRequestControllerImp extends CreateRequestController {
         "digitalCategoryId": digitalCategoryId,
         "digitalSubCategoryId": digitalSubCategoryId,
         "digitalItemId": digitalItemId,
-        "questionsAndAnswers": questionsList.forEach((element) {
+        "questionsAndAnswers": questionsList.map((element) {
           element.toJson();
-        }) as List,
+        }).toList(),
       },
       token: loginControllerImp.loginToken,
     ).then((value) {

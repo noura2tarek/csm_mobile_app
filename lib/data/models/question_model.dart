@@ -1,19 +1,9 @@
 //-- Question Model --//
+import 'package:flutter/cupertino.dart';
+
 class QuestionModel {
-  late String questionId;
-  String? answer;
+  String questionText;
+  TextEditingController answerController = TextEditingController();
 
-
-  QuestionModel.fromJson(Map<String, dynamic> json) {
-    questionId = json['questionId'];
-    answer = json['answer'];
-
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['questionId'] = questionId;
-    data['answer'] = answer;
-    return data;
-  }
+  QuestionModel({required this.questionText,required this.answerController});
 }

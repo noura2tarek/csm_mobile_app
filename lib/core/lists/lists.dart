@@ -9,6 +9,7 @@ import 'package:csm_app/view/screens/auth/login_screen.dart';
 import 'package:csm_app/view/screens/auth/not_authorized_screen.dart';
 import 'package:csm_app/view/screens/chat/chat_form_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_incident/create_incident_screen.dart';
+import 'package:csm_app/view/screens/home/create_ticket/create_incident/issue_questions_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_request/create_request_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_request/select_category_item_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/select_category/select_category_screen.dart';
@@ -122,6 +123,10 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.selectCategoryItemRoute,
     page: () => SelectCategoryItemScreen(),
+  ),
+  GetPage(
+    name: AppRoutes.issueQuestionsRoute,
+    page: () => IssueQuestionsScreen(),
   ),
    GetPage(
     name: AppRoutes.createRequestRoute,

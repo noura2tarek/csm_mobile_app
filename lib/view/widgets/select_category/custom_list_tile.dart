@@ -10,7 +10,7 @@ class CustomListTile extends StatelessWidget {
 
   final void Function()? onTab;
    String itemTitle;
-  final IconData leadingIcon;
+  final IconData? leadingIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class CustomListTile extends StatelessWidget {
         style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0),
       ),
       // category name
-      leading:  Icon(leadingIcon, color: AppColors.orange,),
+      leading:  leadingIcon != null? Icon(leadingIcon, color: AppColors.orange,): null,
       trailing: const Icon(Icons.arrow_forward_ios, size: 20.0,),
     );
   }

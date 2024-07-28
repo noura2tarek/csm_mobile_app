@@ -93,6 +93,9 @@ ThemeData englishTheme = ThemeData(
     unselectedItemColor: AppColors.grey2.withOpacity(0.8),
     unselectedIconTheme: IconThemeData(color: AppColors.grey2.withOpacity(0.8)),
   ),
+  progressIndicatorTheme: const ProgressIndicatorThemeData(
+    color: AppColors.primaryColor,
+  ),
 );
 
 /* ---------- Arabic theme-----------*/
@@ -184,5 +187,8 @@ ThemeData arabicTheme = ThemeData(
     selectedIconTheme: const IconThemeData(color: AppColors.primaryColor),
     unselectedItemColor: AppColors.grey2.withOpacity(0.8),
     unselectedIconTheme: IconThemeData(color: AppColors.grey2.withOpacity(0.8)),
+  ),
+  progressIndicatorTheme: const ProgressIndicatorThemeData(
+    color: AppColors.primaryColor,
   ),
 );

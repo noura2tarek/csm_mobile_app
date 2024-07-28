@@ -32,6 +32,7 @@ class AppRoutes{
   static const String selectIncidentIssueRoute = "/selectIncidentIssue";
   static const String createIncidentDetailsRoute = "/createIncidentDetails";
   static const String selectCategoryItemRoute = "/selectCategoryItem";
+  static const String issueQuestionsRoute = "/issueQuestions";
   static const String createRequestRoute = "/createRequest";
   static const String addNoteRoute = "/addNote";
 

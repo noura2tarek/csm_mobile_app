@@ -1,18 +1,18 @@
+import 'package:csm_app/data/models/question_model.dart';
 import 'package:csm_app/view/widgets/auth/custom_form_field.dart';
 import 'package:flutter/material.dart';
 
 class CustomQuestionColumn extends StatelessWidget {
   const CustomQuestionColumn({
     super.key,
-    required this.questionText,
+    required this.questionModel,
     this.startPadding = 18.0,
-    required this.answerController,
 
   });
 
-  final String questionText;
+
   final double startPadding;
-  final TextEditingController answerController;
+   final QuestionModel questionModel;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class CustomQuestionColumn extends StatelessWidget {
         Padding(
           padding: EdgeInsetsDirectional.only(start: startPadding, top: 20.0),
           child: Text(
-            questionText,
+            questionModel.questionText,
             style: Theme
                 .of(context)
                 .textTheme
@@ -35,7 +35,7 @@ class CustomQuestionColumn extends StatelessWidget {
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 18.0, start: 18.0),
           child: CustomFormField(
-            controller: answerController,
+            controller: questionModel.answerController,
             keyboardType: TextInputType.text,
             hintText: "Write your answer..",
             validatorMethod: (String? v) {

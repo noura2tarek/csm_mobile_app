@@ -1,24 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
+import '../../../data/models/item_model.dart';
 
 class CustomItemCard extends StatelessWidget {
   const CustomItemCard(
-      {super.key,
-      required this.itemPhoto,
-      required this.itemName,
-      required this.itemDescription,
-      required this.itemPrice,
-      this.itemRating = 0.0,
-      required this.onTab});
+      {super.key, required this.onTab, required this.itemModel});
 
-  final String itemPhoto;
-  final String itemName;
-  final String itemDescription;
-  final double itemPrice;
+  final ItemData itemModel;
   final void Function()? onTab;
-  final double itemRating;
 
   @override
   Widget build(BuildContext context) {
@@ -52,15 +42,21 @@ class CustomItemCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              Image.asset(
-                itemPhoto,
-                height: 57.0,
-                width: 62.0,
-                fit: BoxFit.cover,
-              ),
+              itemModel.itemIcon != null
+                  ? Image.network(
+                      itemModel.itemIcon ?? "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Grey_background.jpg/424px-Grey_background.jpg?20140113173544",
+                      height: 57.0,
+                      width: 62.0,
+                      fit: BoxFit.cover,
+                    )
+                  : Container(
+                      height: 57.0,
+                      width: 62.0,
+                      color: AppColors.grey2,
+                    ),
               // item name
               Text(
-                itemName,
+                itemModel.catalogItemName,
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                     fontWeight: FontWeight.w500,
                     fontSize: 16.0,
@@ -69,7 +65,7 @@ class CustomItemCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsetsDirectional.symmetric(vertical: 2.0),
                 child: Text(
-                  itemDescription,
+                  itemModel.description?? "Item Description",
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context)
@@ -81,39 +77,15 @@ class CustomItemCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    "$itemPrice",
+                    "${itemModel.price}",
                     style: Theme.of(context).textTheme.displaySmall,
                   ),
+                  const SizedBox(
+                    width: 5.0,
+                  ),
                   Text(
-                    "USD",
+                    itemModel.priceUnit?.toUpperCase() ?? "",
                     style: Theme.of(context).textTheme.displaySmall,
-                  ),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "(3)",
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  // item rating
-                  RatingBar.builder(
-                    initialRating: itemRating,
-                    minRating: 1,
-                    direction: Axis.horizontal,
-                    allowHalfRating: true,
-                    itemCount: 5,
-                    itemSize: 14.0,
-                    itemPadding: EdgeInsets.zero,
-                    itemBuilder: (context, _) => const Icon(
-                      Icons.star,
-                      color: Colors.amber,
-                      size: 9.0,
-                    ),
-                    onRatingUpdate: (rating) {
-                      print(rating);
-                    },
                   ),
                 ],
               ),

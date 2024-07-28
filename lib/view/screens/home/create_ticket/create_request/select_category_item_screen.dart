@@ -1,51 +1,55 @@
-import 'package:csm_app/core/utils/app_images.dart';
-import 'package:csm_app/core/utils/app_routes.dart';
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
+import 'package:csm_app/data/models/item_model.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../../controllers/sub_category_controller.dart';
 import '../../../../widgets/create_request/custom_item_card.dart';
 
 class SelectCategoryItemScreen extends StatelessWidget {
-  const SelectCategoryItemScreen({super.key});
+   SelectCategoryItemScreen({super.key});
 
-  // List<items> items;
+   List<ItemData> items =[];
 
   @override
   Widget build(BuildContext context) {
     //CreateRequestControllerImp controller = Get.put(CreateRequestControllerImp());
+    SubCategoryControllerImp subCatController = Get.find();
+    if(subCatController.itemsList.isNotEmpty){
+      items = subCatController.itemsList;
+    }
 
     return Scaffold(
       appBar: CustomAppBar(
         title: '66'.tr,
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsetsDirectional.all(7.0),
-          /*----------- Categories items list from database ----------*/
-          child: GridView.count(
-            scrollDirection: Axis.vertical,
-            physics: NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            crossAxisCount: 2,
-            mainAxisSpacing: 1.0,
-            crossAxisSpacing: 1.0,
-            children: List.generate(
-              8, // items.length
-              // customItemCard(itemModel: items[index] ),
-              (index) => CustomItemCard(
-                //controller.getItemQuestions(itemId: "")
-                onTab: (){
-                  Get.toNamed(AppRoutes.createRequestRoute);
-                },
-                itemName: "Laptop",
-                itemPhoto: Assets.imagesItemPhoto,
-                itemDescription: "high-quality",
-                itemPrice: 690,
-                itemRating: 3,
+      body: ConditionalBuilder(
+        condition: items.isNotEmpty,
+        builder:(context) =>  SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsetsDirectional.all(7.0),
+            /*----------- Categories items list  ----------*/
+            child: GridView.count(
+              scrollDirection: Axis.vertical,
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              crossAxisCount: 2,
+              mainAxisSpacing: 1.0,
+              crossAxisSpacing: 1.0,
+              children: List.generate(
+                items.length,
+                // customItemCard
+                (index) => CustomItemCard(
+                  onTab: (){
+                    subCatController.getItemQuestions(itemId: items[index].id);
+                  },
+                  itemModel: items[index],
+                ),
               ),
             ),
           ),
         ),
+        fallback: (context) => const Center(child: CircularProgressIndicator(),),
       ),
     );
   }

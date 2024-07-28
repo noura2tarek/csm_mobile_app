@@ -21,13 +21,16 @@ class CategoryControllerImp extends CategoryController {
 
   @override
   void onInit() {
-    super.onInit();
     categoriesList = [];
+    categoryModel = null;
+    update();
     // homeLayoutController.customerInfoModel!.data?.companyId
+    // edit company id and token
     getDCategoriesOfCompany(
         companyId: "153b916c-5ace-4026-ad27-9fafb0831552",
         token:
             "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlhZDZhMmMwLTI2ZGYtNDMxZC04NjRiLWYzNzk1NzM3MDcxYyIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjE5MzY5ODIsImV4cCI6MTcyOTcxMjk4Mn0.gVJRUuqzbtu47hlTIRqx-zn2RFa6d4xyeszdFHcZ8hM");
+    super.onInit();
   }
 
   @override
@@ -47,20 +50,6 @@ class CategoryControllerImp extends CategoryController {
       print(error.toString());
     });
   }
-
-
-  // getSubCategories(){
-  //   //get sub category of selected category
-  //   if(categoriesList[index].subCategories.isNotEmpty){
-  //     _subcategoriesNames = [];
-  //     subCategoriesList = categoriesList[index].subCategories;
-  //     subCategoriesList.forEach((element) {
-  //       _subcategoriesNames.add(element.subCategoryName);
-  //     });
-  //   }
-  //
-  //  // Get.to(AppRoutes.selectSubCategoryRoute, parameters: subCategoriesList,);
-  // }
 
   @override
   void dispose() {

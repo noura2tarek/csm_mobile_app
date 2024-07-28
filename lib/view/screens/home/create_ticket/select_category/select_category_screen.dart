@@ -3,9 +3,7 @@ import 'package:csm_app/controllers/category_controller.dart';
 import 'package:csm_app/data/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_routes.dart';
-import '../../../../../core/utils/app_strings_en.dart';
 import '../../../../widgets/custom_appBar.dart';
 import '../../../../widgets/myDivider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';
@@ -14,11 +12,7 @@ class SelectCategoryScreen extends StatelessWidget {
   SelectCategoryScreen({super.key});
 
   // these list will get from database
-  List<String?> _categoriesNames = [
-    AppStringsEn.itServices,
-    AppStringsEn.hrService,
-    AppStringsEn.financeService,
-  ];
+  List<String?> _categoriesNames = [];
 
   @override
   Widget build(BuildContext context) {
@@ -27,21 +21,20 @@ class SelectCategoryScreen extends StatelessWidget {
     List<CategoryData>? categoriesList = controller.categoriesList ?? [];
     List<SubCategories> subCategoriesList = [];
     if (categoriesList.isNotEmpty) {
-      _categoriesNames = [];
+      _categoriesNames =[];
       categoriesList.forEach((element) {
         _categoriesNames.add(element.categoryName);
       });
     }
 
     return GetBuilder<CategoryControllerImp>(
-      init: CategoryControllerImp(),
-      builder: (controller) => ConditionalBuilder(
-        condition: _categoriesNames.isNotEmpty,
-        builder: (context) => Scaffold(
-          appBar: CustomAppBar(
-            title: "64".tr,
-          ),
-          body: Padding(
+      builder: (controller) => Scaffold(
+        appBar: CustomAppBar(
+          title: "64".tr,
+        ),
+        body: ConditionalBuilder(
+          condition: categoriesList.isNotEmpty,
+          builder: (context) => Padding(
             padding: const EdgeInsetsDirectional.only(top: 8.0),
             child: ListView.separated(
               itemCount: _categoriesNames.length,
@@ -68,25 +61,19 @@ class SelectCategoryScreen extends StatelessWidget {
                 );
               },
             ),
-          ),
+          ), fallback: (BuildContext context) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+        },
         ),
-        fallback: (context) => const Center(
-            child: CircularProgressIndicator(
-          color: AppColors.primaryColor,
-        )),
       ),
     );
   }
 }
 
-enum Category {
-  ItServices,
-  HRService,
-  FinanceService,
-}
-
-final categoryIcons = {
-  Category.ItServices: Icons.lunch_dining_outlined,
-  Category.HRService: Icons.work_outline,
-  Category.FinanceService: Icons.travel_explore_outlined,
-};
+// final categoryIcons = {
+//   Category.ItServices: Icons.lunch_dining_outlined,
+//   Category.HRService: Icons.work_outline,
+//   Category.FinanceService: Icons.travel_explore_outlined,
+// };

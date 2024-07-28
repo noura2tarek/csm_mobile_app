@@ -4,7 +4,7 @@ class ItemModel {
   String? message;
   List<ItemData>? data;
 
-  ItemModel({this.status, this.length, this.message, this.data});
+  ItemModel({status, length, message, data});
 
   ItemModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
@@ -19,50 +19,102 @@ class ItemModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data =  <String, dynamic>{};
-    data['status'] = status;
-    data['length'] = length;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> mapData = new Map<String, dynamic>();
+    mapData['status'] = status;
+    mapData['length'] = length;
+    mapData['message'] = message;
+    if (data != null) {
+      mapData['data'] = data!.map((v) => v.toJson()).toList();
     }
-    return data;
+    return mapData;
   }
 }
 
 class ItemData {
-  String? id;
-  String? catalogItemName;
+  late String id;
+  late String catalogItemName;
+  late String itemType;
+  String? itemIcon;
+  int? price;
+  String? priceUnit;
+  String? urgency;
+  String? status;
+  int? expectedTime;
+  String? description;
+  late String companyId;
+  String? catalogCategory;
+  String? catalogSubCategory;
+  String? createdBy;
+  String? lastModifiedBy;
+  int? isActive;
+  int? isDeleted;
+  String? createdAt;
+  String? updatedAt;
 
-  ItemData({this.id, this.catalogItemName});
+  ItemData(
+      {required id,
+        required catalogItemName,
+        required itemType,
+        required itemIcon,
+        required price,
+        priceUnit,
+        urgency,
+        status,
+        expectedTime,
+        description,
+        required companyId,
+        catalogCategory,
+        catalogSubCategory,
+        createdBy,
+        lastModifiedBy,
+        isActive,
+        isDeleted,
+        createdAt,
+        updatedAt});
 
   ItemData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     catalogItemName = json['catalogItemName'];
+    itemType = json['itemType'];
+    itemIcon = json['itemIcon'];
+    price = json['price'];
+    priceUnit = json['priceUnit'];
+    urgency = json['urgency'];
+    status = json['status'];
+    expectedTime = json['expectedTime'];
+    description = json['description'];
+    companyId = json['companyId'];
+    catalogCategory = json['catalogCategory'];
+    catalogSubCategory = json['catalogSubCategory'];
+    createdBy = json['created_by'];
+    lastModifiedBy = json['last_modified_by'];
+    isActive = json['is_active'];
+    isDeleted = json['is_deleted'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final Map<String, dynamic> data =  <String, dynamic>{};
     data['id'] = id;
     data['catalogItemName'] = catalogItemName;
+    data['itemType'] = itemType;
+    data['itemIcon'] = itemIcon;
+    data['price'] = price;
+    data['priceUnit'] = priceUnit;
+    data['urgency'] = urgency;
+    data['status'] = status;
+    data['expectedTime'] = expectedTime;
+    data['description'] = description;
+    data['companyId'] = companyId;
+    data['catalogCategory'] = catalogCategory;
+    data['catalogSubCategory'] = catalogSubCategory;
+    data['created_by'] = createdBy;
+    data['last_modified_by'] = lastModifiedBy;
+    data['is_active'] = isActive;
+    data['is_deleted'] = isDeleted;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }
-//using getItemsOfSubCategory API
-//1- items case request
-//{
-//   "status": "success",
-//   "length": 2,
-//   "message": "Items with digital sub category name",
-//   "data": [
-//     {
-//       "id": "17835f46-8e3e-4ce8-bb9e-dd0c2e11a411",
-//       "catalogItemName": "Item One"
-//     },
-//     {
-//       "id": "2aca9e3b-ed1d-4729-bf6e-2ac6b964fde9",
-//       "catalogItemName": "Item Two"
-//     }
-//   ]
-// }
-//2- items case incident
