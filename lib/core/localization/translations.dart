@@ -99,6 +99,7 @@ class MyTranslations extends Translations {
           '92': AppStringsEn.question,
           '93': AppStringsEn.chooseQuestion,
           '94': AppStringsEn.startChat,
+          '95': AppStringsEn.backToLogin,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -194,11 +195,7 @@ class MyTranslations extends Translations {
           '92': AppStringsAr.question,
           '93': AppStringsAr.chooseQuestion,
           '94': AppStringsAr.startChat,
-
-
-
-
-
+          '95': AppStringsAr.backToLogin,
         },
       };
 }

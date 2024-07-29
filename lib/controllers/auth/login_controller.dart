@@ -63,18 +63,17 @@ class LoginControllerImp extends LoginController {
         loginToken = loginModel.data!.token;
         print("token is $pToken");
         // After login success , save key to shared pref
-        CacheHelper.savaData(key: "token", value: loginModel.data!.token)
-            .then((value) {
-          Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
-          if (decodedToken["userType"] == "customer") {
-            print("customer");
+        Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
+        if (decodedToken["userType"] == "customer") {
+          print("customer");
+          CacheHelper.savaData(key: "token", value: loginModel.data!.token)
+              .then((value) {
             Get.offNamed(AppRoutes.homeLayoutRoute);
-          } else {
-            print("not customer");
-            Get.offNamed(AppRoutes.notAuthorizedRoute);
-          }
-        });
-
+          });
+        } else {
+          print("not customer");
+          Get.offNamed(AppRoutes.notAuthorizedRoute);
+        }
         update();
       } else {
         print("login failed with status code ${value.statusCode}");
@@ -129,7 +128,7 @@ class LoginControllerImp extends LoginController {
   }
 }
 
-//  agent (ahmed )token : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiYmVhNDU1LWUzY2YtNDE1OS05MGUxLTk0N2JlMjVjM2E5YyIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjE5MzIyNTYsImV4cCI6MTcyOTcwODI1Nn0.ByPoLGfszkILRgWdXKs0amrrZ2U0rKt-2tOCEfYIOhk";
+//  agent (ahmed )token : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlhZDZhMmMwLTI2ZGYtNDMxZC04NjRiLWYzNzk1NzM3MDcxYyIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjIyNTM0MzcsImV4cCI6MTczMDAyOTQzN30.LfNDNjgwWX1mBME9EaX72R7njjuTe8jDzC3q6KP4wwc";
 // customer token:  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImM3YWJkMmYwLWVjYWEtNGVlZC04N2MxLWZmNmU3MmZkNzJmZCIsImVtYWlsIjoibWF6b0B2b2RhZm9uZS5jb20iLCJ1c2VyVHlwZSI6ImN1c3RvbWVyIiwiZmlyc3ROYW1lIjoiTWF6byIsIkxhc3ROYW1lIjoiSWJyYWhpbSIsInN1cHBvcnRVc2VyIjowLCJpbWFnZSI6bnVsbCwiaWF0IjoxNzIxNzQ5MzQ4LCJleHAiOjE3Mjk1MjUzNDh9.7bAQyXfQiF6bphsP0Aeg0rTEgG8DcIkohl05A8TG8XQ"
 // mazo company id : d1b6e97a-75aa-4b02-b481-955f9c269a43
 // ahmed company id: 153b916c-5ace-4026-ad27-9fafb0831552  //AITB

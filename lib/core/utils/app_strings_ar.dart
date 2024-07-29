@@ -112,6 +112,7 @@ class AppStringsAr {
   static const String chooseQuestion = 'اختر سؤال من القائمة';
   static const String startChat = 'بدء المحادثة';
 
+  static const String backToLogin = "العودة الي تسجيل الدخول";
 
 
 

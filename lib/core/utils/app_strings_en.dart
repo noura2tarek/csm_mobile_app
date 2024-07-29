@@ -141,5 +141,6 @@ class AppStringsEn {
   static const String question = 'Question';
   static const String chooseQuestion = 'Choose question from list';
   static const String startChat = 'Start Chat';
+  static const String backToLogin = "Back to Login";
 
 }
