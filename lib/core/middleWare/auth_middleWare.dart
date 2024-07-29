@@ -7,11 +7,11 @@ import '../utils/app_routes.dart';
 import '../values/values.dart';
 
 class AuthMiddleWare extends GetMiddleware {
-
   MyServices services = Get.find();
-  
+
   @override
   int? get priority => 1;
+
   //{id: cfe0576a-f97a-418c-a209-99c14b61d67b, email: ahmed@aitbeg.com, userType: agent, firstName: Ahmed, LastName: Ali, supportUser: 1, image: null, iat: 1720534070, exp: 1728310070}
   @override
   RouteSettings? redirect(String? route) {
@@ -20,16 +20,14 @@ class AuthMiddleWare extends GetMiddleware {
       print("token is $token");
       pToken = token;
       Map<String, dynamic> decodedToken = JwtDecoder.decode(token);
-      if(decodedToken["userType"] == "customer") {
+      if (decodedToken["userType"] == "customer") {
         print(" user is  customer");
-        return const RouteSettings (name: AppRoutes.homeLayoutRoute);
-      } else {
-        print("not customer");
-        return const RouteSettings(name: AppRoutes.notAuthorizedRoute);
+        return const RouteSettings(name: AppRoutes.homeLayoutRoute);
       }
     } else {
       print("token is null");
       return null;
     }
+    return null;
   }
 }

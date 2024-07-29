@@ -1,16 +1,17 @@
-import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomListTile extends StatelessWidget {
-   CustomListTile({
+  CustomListTile({
     super.key,
     required this.onTab,
-    required this.itemTitle, this.leadingIcon = Icons.miscellaneous_services ,
+    required this.itemTitle,
+    this.leadingIcon,
   });
 
+// Icon( Icons.miscellaneous_services)
   final void Function()? onTab;
-   String itemTitle;
-  final IconData? leadingIcon;
+  final String itemTitle;
+  final Widget? leadingIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +23,11 @@ class CustomListTile extends StatelessWidget {
         style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0),
       ),
       // category name
-      leading:  leadingIcon != null? Icon(leadingIcon, color: AppColors.orange,): null,
-      trailing: const Icon(Icons.arrow_forward_ios, size: 20.0,),
+      leading: leadingIcon,
+      trailing: const Icon(
+        Icons.arrow_forward_ios,
+        size: 20.0,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:csm_app/controllers/choose_ticket_type_controller.dart';
+import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
@@ -11,15 +12,21 @@ abstract class SubCategoryController extends GetxController {
   // abstract methods here
   getDataOfSubCat({
     required String subCatId,
+    required String sDigitalCategoryId,
   });
 
-  getItemQuestions({required String itemId});
+  getItemQuestions({
+    required String itemId,
+    required String sDigitalCategoryId,
+    required String sDigitalSubCategoryId,
+  });
 }
 
 class SubCategoryControllerImp extends SubCategoryController {
   // to get the value of ticket type
   ChooseTicketTypeControllerImp chooseTicketController = Get.find();
   List<SubCategories> subCategoriesList = [];
+  String digitalCategoryId = "";
 
   List<ItemData> itemsList = [];
 
@@ -27,30 +34,38 @@ class SubCategoryControllerImp extends SubCategoryController {
   void onInit() {
     subCategoriesList = [];
     subCategoriesList = Get.arguments['list'];
+    digitalCategoryId = Get.arguments['sDigitalCategoryId'];
     super.onInit();
     update();
   }
 
   // get items or issues method according to ticket type and sub category id
   @override
-  getDataOfSubCat({required String subCatId}) {
+  getDataOfSubCat({
+    required String subCatId,
+    required String sDigitalCategoryId,
+  }) {
     DioHelper.getData(
       url: ApiConstants.getItemsOfSubCategories(id: subCatId),
       query: {
         "moduleType": chooseTicketController.request ? "request" : "incident",
       },
-      // use token from public variables
-      token:
-          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlhZDZhMmMwLTI2ZGYtNDMxZC04NjRiLWYzNzk1NzM3MDcxYyIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjIxODIxODEsImV4cCI6MTcyOTk1ODE4MX0.x7Wq8epnOOiv44CwlsruzbIMQBm8_kV-MIGm4JaWAUY",
+      token: pToken,
     ).then((value) {
       itemsList = ItemModel.fromJson(value.data).data!;
       update();
       if (chooseTicketController.request) {
         print("number of items is ${itemsList.length}");
-        Get.toNamed(AppRoutes.selectCategoryItemRoute);
+        Get.toNamed(AppRoutes.selectCategoryItemRoute, arguments: {
+          'sDigitalCategoryId': sDigitalCategoryId,
+          'sDigitalSubCategoryId': subCatId,
+        });
       } else if (!chooseTicketController.request) {
         print("number of issues is ${itemsList.length}");
-        Get.toNamed(AppRoutes.selectIncidentIssueRoute);
+        Get.toNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
+          'sDigitalCategoryId': sDigitalCategoryId,
+          'sDigitalSubCategoryId': subCatId,
+        });
       }
     }).catchError((error) {
       print(error.toString());
@@ -63,15 +78,15 @@ class SubCategoryControllerImp extends SubCategoryController {
 
   // or issueQuestionsList from the same method and API
   @override
-  getItemQuestions({required String itemId}) {
+  getItemQuestions({
+    required String itemId,
+    required String sDigitalCategoryId,
+    required String sDigitalSubCategoryId,
+  }) {
     DioHelper.getData(
-      url: ApiConstants.getItemQuestions,
-      query: {
-        "itemId": itemId,
-      },
+      url: ApiConstants.getItemQuestions(id: itemId),
       // get token from public variables
-      token:
-          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlhZDZhMmMwLTI2ZGYtNDMxZC04NjRiLWYzNzk1NzM3MDcxYyIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjIxODIxODEsImV4cCI6MTcyOTk1ODE4MX0.x7Wq8epnOOiv44CwlsruzbIMQBm8_kV-MIGm4JaWAUY",
+      token: pToken,
     ).then((value) {
       itemQuestionModel = ItemQuestionModel.fromJson(value.data);
       itemQuestionsList = itemQuestionModel?.data!;
@@ -79,9 +94,17 @@ class SubCategoryControllerImp extends SubCategoryController {
       update();
       // nav to questions -- create request details screen
       if (chooseTicketController.request) {
-        Get.toNamed(AppRoutes.createRequestRoute);
+        Get.toNamed(AppRoutes.createRequestRoute, arguments: {
+          'sDigitalCategoryId': sDigitalCategoryId,
+          "sDigitalSubCategoryId": sDigitalSubCategoryId,
+          "sDigitalItemId": itemId,
+        });
       } else if (!chooseTicketController.request) {
-        Get.toNamed(AppRoutes.issueQuestionsRoute);
+        Get.toNamed(AppRoutes.issueQuestionsRoute, arguments: {
+          'sDigitalCategoryId': sDigitalCategoryId,
+          "sDigitalSubCategoryId": sDigitalSubCategoryId,
+          "sDigitalItemId": itemId,
+        });
       }
     }).catchError((error) {
       print(error.toString());

@@ -9,64 +9,78 @@ import '../../../../widgets/myDivider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';
 
 class SelectCategoryScreen extends StatelessWidget {
-  SelectCategoryScreen({super.key});
-
-  // these list will get from database
-  List<String?> _categoriesNames = [];
+  const SelectCategoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    CategoryControllerImp controller =
         Get.put(CategoryControllerImp(), permanent: true);
-    List<CategoryData>? categoriesList = controller.categoriesList ?? [];
-    List<SubCategories> subCategoriesList = [];
-    if (categoriesList.isNotEmpty) {
-      _categoriesNames =[];
-      categoriesList.forEach((element) {
-        _categoriesNames.add(element.categoryName);
-      });
-    }
+    // these list will get from database
+    List<String?> _categoriesNames = [];
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: "64".tr,
+      ),
+      body: GetBuilder<CategoryControllerImp>(
+        builder: (controller) {
+          List<CategoryData>? categoriesList = controller.categoriesList ?? [];
+          List<SubCategories> subCategoriesList = [];
 
-    return GetBuilder<CategoryControllerImp>(
-      builder: (controller) => Scaffold(
-        appBar: CustomAppBar(
-          title: "64".tr,
-        ),
-        body: ConditionalBuilder(
-          condition: categoriesList.isNotEmpty,
-          builder: (context) => Padding(
-            padding: const EdgeInsetsDirectional.only(top: 8.0),
-            child: ListView.separated(
-              itemCount: _categoriesNames.length,
-              // length of categories
-              scrollDirection: Axis.vertical,
-              itemBuilder: (context, index) {
-                return CustomListTile(
-                  itemTitle: _categoriesNames[index] ?? "category Name",
-                  onTab: () {
-                    //get sub category of selected category
-                    if (categoriesList[index].subCategories.isNotEmpty) {
-                      subCategoriesList = categoriesList[index].subCategories;
-                    } else {
-                      subCategoriesList =[];
-                    }
-                    Get.toNamed(AppRoutes.selectSubCategoryRoute,
-                        arguments: {'list': subCategoriesList});
+          if (categoriesList.isNotEmpty) {
+            _categoriesNames = [];
+            categoriesList.forEach((element) {
+              _categoriesNames.add(element.categoryName);
+            });
+          }
+          return ConditionalBuilder(
+            condition: categoriesList.isNotEmpty,
+            builder: (context) {
+              return Padding(
+                padding: const EdgeInsetsDirectional.only(top: 8.0),
+                child: ListView.separated(
+                  itemCount: categoriesList.length,
+                  // length of categories
+                  scrollDirection: Axis.vertical,
+                  itemBuilder: (context, index) {
+                    return CustomListTile(
+                      itemTitle: _categoriesNames[index] ?? "category Name",
+                      leadingIcon: Image.network(
+                          height: 50.0,
+                          width: 62.0,
+                          fit: BoxFit.cover,
+                          categoriesList[index]
+                              .categoryIcon ??
+                          "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Grey_background.jpg/424px-Grey_background.jpg?20140113173544"),
+                      onTab: () {
+                        //get sub category of selected category
+                        if (categoriesList[index].subCategories.isNotEmpty) {
+                          subCategoriesList =
+                              categoriesList[index].subCategories;
+                        } else {
+                          subCategoriesList = [];
+                        }
+                        Get.toNamed(AppRoutes.selectSubCategoryRoute,
+                            arguments: {
+                              'list': subCategoriesList,
+                              'sDigitalCategoryId': categoriesList[index].id
+                            });
+                      },
+                    );
                   },
-                );
-              },
-              separatorBuilder: (context, index) {
-                return const MyDivider(
-                  horizontalPadding: 0.0,
-                );
-              },
-            ),
-          ), fallback: (BuildContext context) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+                  separatorBuilder: (context, index) {
+                    return const MyDivider(
+                      horizontalPadding: 0.0,
+                    );
+                  },
+                ),
+              );
+            },
+            fallback: (BuildContext context) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            },
+          );
         },
-        ),
       ),
     );
   }

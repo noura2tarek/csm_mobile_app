@@ -1,9 +1,9 @@
 import 'package:csm_app/controllers/choose_ticket_type_controller.dart';
 import 'package:csm_app/core/utils/app_colors.dart';
-import 'package:csm_app/view/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_images.dart';
+import '../../../widgets/choose_ticket_type/continue_button.dart';
 import '../../../widgets/create_ticket/choose_ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
 
@@ -79,13 +79,11 @@ class ChooseTicketTypeScreen extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            CustomButton(
-              buttonText: '83'.tr,
+            /*---------- Continue Button  --------*/
+            ContinueButton(
               onPressed: () {
                 controller.goToSelectCategory();
               },
-              borderRadius: 29.0,
-              height: 46.0,
             ),
           ],
         ),

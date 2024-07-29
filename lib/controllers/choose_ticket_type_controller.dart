@@ -21,6 +21,7 @@ class ChooseTicketTypeControllerImp extends ChooseTicketTypeController {
     // send request variable to method
     // nav to select category screen
     Get.toNamed(AppRoutes.selectCategoryRoute);
+
   }
 
   @override

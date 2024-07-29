@@ -117,7 +117,7 @@ List<GetPage<dynamic>>? getPages = [
     page: () => SelectIncidentIssue(),
   ),
    GetPage(
-    name: AppRoutes.createIncidentDetailsRoute,
+    name: AppRoutes.createIncidentRoute,
     page: () => CreateIncidentScreen(),
   ),
   GetPage(

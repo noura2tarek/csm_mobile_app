@@ -1,4 +1,5 @@
 import 'package:csm_app/controllers/home_layout_controller.dart';
+import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
@@ -16,20 +17,17 @@ class CategoryControllerImp extends CategoryController {
   // to get the user company id
   HomeLayoutControllerImp homeLayoutController = Get.find();
 
-  // List<ItemModel>? items;
-  //List<IssueModel>? issues;
 
   @override
   void onInit() {
     categoriesList = [];
-    categoryModel = null;
-    update();
-    // homeLayoutController.customerInfoModel!.data?.companyId
-    // edit company id and token
+    if(categoryModel != null){
+      categoryModel = null;
+    }
     getDCategoriesOfCompany(
-        companyId: "153b916c-5ace-4026-ad27-9fafb0831552",
-        token:
-            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlhZDZhMmMwLTI2ZGYtNDMxZC04NjRiLWYzNzk1NzM3MDcxYyIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjE5MzY5ODIsImV4cCI6MTcyOTcxMjk4Mn0.gVJRUuqzbtu47hlTIRqx-zn2RFa6d4xyeszdFHcZ8hM");
+      companyId: homeLayoutController.customerInfoModel!.data!.companyId,
+      token: pToken,
+    );
     super.onInit();
   }
 

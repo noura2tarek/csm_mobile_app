@@ -34,15 +34,17 @@ class DigitalCategoryModel {
 class CategoryData {
   String? id;
   String? categoryName;
+  String? categoryIcon;
   // add category icon
 
   late List<SubCategories> subCategories;
 
-  CategoryData({this.id, this.categoryName,required this.subCategories});
+  CategoryData({this.id, this.categoryName,required this.subCategories, this.categoryIcon});
 
   CategoryData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     categoryName = json['categoryName'];
+    categoryIcon = json['categoryIcon'];
     if (json['subCategories'] != null) {
       subCategories = <SubCategories>[];
       json['subCategories'].forEach((v) {

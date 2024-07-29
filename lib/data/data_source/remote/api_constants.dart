@@ -19,8 +19,8 @@ class ApiConstants {
       '$baseUrl/catalogItem/all/$id/digitalSubCategory';
 
   // item questions
-  static const String getItemQuestions = '$baseUrl/catalogItem/questions';
-
+  static String getItemQuestions({required String id}) => '$baseUrl/catalogItem/$id/questions';
+  //http://16.16.184.181:5000/api/v1/catalogItem/431e91df-12aa-4aef-8e17-a5002662d0b6/questions
   // add request / create request path
   static const String addRequestPath = "$baseUrl/request/addRequest";
 
@@ -30,7 +30,10 @@ class ApiConstants {
       "$baseUrl/request/$id";
 
   // add request note
-  // need token and body ? - post
+  // need token and body  post
+  //Add Request Note Body :
+  // requestId, authorId, noteTxt
+  // + noteAttachement (file)
   static const String addRequestNotePath = "$baseUrl/request/addRequestNote";
 
   // get request notes
