@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 
 class CustomListTile extends StatelessWidget {
-  CustomListTile({
+  const CustomListTile({
     super.key,
     required this.onTab,
     required this.itemTitle,
     this.leadingIcon,
   });
 
-// Icon( Icons.miscellaneous_services)
   final void Function()? onTab;
   final String itemTitle;
   final Widget? leadingIcon;
@@ -16,7 +15,6 @@ class CustomListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      // get sub categories method from database according to category id we tab on
       onTap: onTab,
       title: Text(
         itemTitle,
