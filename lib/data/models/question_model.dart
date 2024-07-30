@@ -1,9 +1,16 @@
 //-- Question Model --//
-import 'package:flutter/cupertino.dart';
-
+// model which add request Api need
 class QuestionModel {
-  String questionText;
-  TextEditingController answerController = TextEditingController();
+  String questionId;
+  String answer;
 
-  QuestionModel({required this.questionText,required this.answerController});
+  QuestionModel({required this.questionId, required this.answer});
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['questionId'] = questionId;
+    data['answer'] = answer;
+
+    return data;
+  }
 }

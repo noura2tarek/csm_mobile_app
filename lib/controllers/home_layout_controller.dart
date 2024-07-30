@@ -21,7 +21,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   //LoginControllerImp loginController = Get.find();
   CustomerInfoModel? customerInfoModel;
   String? token = pToken;
-  int currentIndexx = currentIndex;
 
   @override
   void onInit() {
@@ -29,10 +28,8 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     getCustomerInfo();
     int? index = services.currentIndex;
     if (index == null) {
-      currentIndexx = currentIndex;
       currentIndex = 0;
     } else {
-      currentIndexx = index;
       currentIndex = index;
     }
   }
@@ -49,7 +46,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
 
   @override
   changeBottomIndex(int index) {
-    currentIndexx = index;
     currentIndex = index;
     CacheHelper.savaData(key: 'currentIndex', value: index);
     update();

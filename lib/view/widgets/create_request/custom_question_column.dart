@@ -5,14 +5,16 @@ import 'package:flutter/material.dart';
 class CustomQuestionColumn extends StatelessWidget {
   const CustomQuestionColumn({
     super.key,
-    required this.questionModel,
+    this.questionModel,
     this.startPadding = 18.0,
-
+    required this.questionText,
+    required this.answerController,
   });
 
-
   final double startPadding;
-   final QuestionModel questionModel;
+  final QuestionModel? questionModel;
+  final String questionText;
+  final TextEditingController answerController;
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +24,8 @@ class CustomQuestionColumn extends StatelessWidget {
         Padding(
           padding: EdgeInsetsDirectional.only(start: startPadding, top: 20.0),
           child: Text(
-            questionModel.questionText,
-            style: Theme
-                .of(context)
-                .textTheme
-                .headlineSmall,
+            questionText,
+            style: Theme.of(context).textTheme.headlineSmall,
           ),
         ),
         const SizedBox(
@@ -35,7 +34,7 @@ class CustomQuestionColumn extends StatelessWidget {
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 18.0, start: 18.0),
           child: CustomFormField(
-            controller: questionModel.answerController,
+            controller: answerController,
             keyboardType: TextInputType.text,
             hintText: "Write your answer..",
             validatorMethod: (String? v) {
@@ -44,7 +43,6 @@ class CustomQuestionColumn extends StatelessWidget {
               }
               return null;
             },
-
           ),
         ),
       ],

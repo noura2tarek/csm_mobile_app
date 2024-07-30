@@ -47,7 +47,7 @@ class MoreScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           return CustomListTile(
             // textStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0),
-            leadingIcon: icons[index],
+            leadingIcon: Icon(icons[index]),
             itemTitle: strings[index],
             onTab: functions[index],
           );

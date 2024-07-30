@@ -7,17 +7,19 @@ import '../../../../../controllers/sub_category_controller.dart';
 import '../../../../widgets/create_request/custom_item_card.dart';
 
 class SelectCategoryItemScreen extends StatelessWidget {
-   SelectCategoryItemScreen({super.key});
+  SelectCategoryItemScreen({super.key});
 
-   List<ItemData> items =[];
+  List<ItemData> items = [];
 
   @override
   Widget build(BuildContext context) {
     //CreateRequestControllerImp controller = Get.put(CreateRequestControllerImp());
     SubCategoryControllerImp subCatController = Get.find();
-    if(subCatController.itemsList.isNotEmpty){
+    if (subCatController.itemsList.isNotEmpty) {
       items = subCatController.itemsList;
     }
+    String sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
+    String sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -25,7 +27,7 @@ class SelectCategoryItemScreen extends StatelessWidget {
       ),
       body: ConditionalBuilder(
         condition: items.isNotEmpty,
-        builder:(context) =>  SingleChildScrollView(
+        builder: (context) => SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsetsDirectional.all(7.0),
             /*----------- Categories items list  ----------*/
@@ -40,8 +42,12 @@ class SelectCategoryItemScreen extends StatelessWidget {
                 items.length,
                 // customItemCard
                 (index) => CustomItemCard(
-                  onTab: (){
-                    subCatController.getItemQuestions(itemId: items[index].id);
+                  onTab: () {
+                    subCatController.getItemQuestions(
+                      itemId: items[index].id,
+                      sDigitalCategoryId: sDigitalCategoryId,
+                      sDigitalSubCategoryId: sDigitalSubCategoryId,
+                    );
                   },
                   itemModel: items[index],
                 ),
@@ -49,7 +55,9 @@ class SelectCategoryItemScreen extends StatelessWidget {
             ),
           ),
         ),
-        fallback: (context) => const Center(child: CircularProgressIndicator(),),
+        fallback: (context) => const Center(
+          child: CircularProgressIndicator(),
+        ),
       ),
     );
   }

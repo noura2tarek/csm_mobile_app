@@ -21,9 +21,10 @@ class SelectIncidentIssue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SubCategoryControllerImp subCatController = Get.find();
+    String sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
+    String sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     if (subCatController.itemsList.isNotEmpty) {
       issuesList = subCatController.itemsList;
-
     }
     return Scaffold(
       appBar: CustomAppBar(
@@ -31,7 +32,7 @@ class SelectIncidentIssue extends StatelessWidget {
       ),
       body: ConditionalBuilder(
         condition: subCatController.itemsList.isNotEmpty,
-        builder: (context) =>  Padding(
+        builder: (context) => Padding(
           padding: const EdgeInsetsDirectional.only(top: 8.0),
           child: ListView.separated(
             itemCount: issuesList.length,
@@ -41,7 +42,11 @@ class SelectIncidentIssue extends StatelessWidget {
                 leadingIcon: null,
                 itemTitle: issuesList[index].catalogItemName,
                 onTab: () {
-                  subCatController.getItemQuestions(itemId: issuesList[index].id);
+                  subCatController.getItemQuestions(
+                    itemId: issuesList[index].id,
+                    sDigitalCategoryId: sDigitalCategoryId,
+                    sDigitalSubCategoryId: sDigitalSubCategoryId,
+                  );
                 },
               );
             },
@@ -52,7 +57,9 @@ class SelectIncidentIssue extends StatelessWidget {
             },
           ),
         ),
-        fallback: (context) => const Center(child: CircularProgressIndicator(),),
+        fallback: (context) => const Center(
+          child: CircularProgressIndicator(),
+        ),
       ),
     );
   }
