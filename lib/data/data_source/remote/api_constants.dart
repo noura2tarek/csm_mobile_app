@@ -20,9 +20,8 @@ class ApiConstants {
 
   // item questions
   static String getItemQuestions({required String id}) => '$baseUrl/catalogItem/$id/questions';
-  //http://16.16.184.181:5000/api/v1/catalogItem/431e91df-12aa-4aef-8e17-a5002662d0b6/questions
   // add request / create request path
-  static const String addRequestPath = "$baseUrl/request/addRequest";
+  static const String addRequestPath = "$baseUrl/customer/addRequest";
 
   // get ticket details
   // need guiId in path & authorization
