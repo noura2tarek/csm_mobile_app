@@ -28,7 +28,6 @@ class CreateRequestScreen extends StatelessWidget {
     CreateRequestControllerImp reqController =
     Get.put(CreateRequestControllerImp());
     List<TextEditingController> controllersList = [];
-    List<TextEditingController> controllersList = [];
     if (sucCatController.itemQuestionsList!.isNotEmpty) {
       itemQuestionsList = sucCatController.itemQuestionsList!;
       itemQuestionsList.forEach((element) {
@@ -80,7 +79,7 @@ class CreateRequestScreen extends StatelessWidget {
                       // submit then show alert dialog submitted successfully
                       //add request
                       reqController.addRequest(
-                          questions: [itemQuestionsList],
+                          questions: [],
                       );
                     },
                   ),
