@@ -71,18 +71,18 @@ class CreateRequestScreen extends StatelessWidget {
               ),
               /*----------- Submit Button ----------*/
               GetBuilder<CreateRequestControllerImp>(
-                builder: (controller) =>  SubmitButton(
+                builder: (controller) => SubmitButton(
                   onPressed: () {
-                   if (formKey.currentState!.validate()) {
-                     //---  fill question data model list --//
-                      for (var i = 0; i < itemQuestionsList.length; i++) {
+                    if (formKey.currentState!.validate()) {
+                      //---  fill question data model list --//
+                      for (var i = 0; i < itemQuestionsList.length ; i++) {
                         controller.questionsDataModel.add(QuestionModel(
                             questionId: questionsIds[i],
                             answer: controllersList[i].text));
                       }
                       log("questions data model list Length is ${controller.questionsDataModel.length}");
                       // submit then show alert dialog submitted successfully
-                      //add request
+                      // add request
                       controller.addRequest(
                         questions: controller.questionsDataModel,
                       );

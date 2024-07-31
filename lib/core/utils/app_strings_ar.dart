@@ -1,6 +1,6 @@
 class AppStringsAr {
   static const String welcomeTo = "مرحبا بك في ";
-  static const String csmPortal = "بوابة خدمات العملاء";
+  static const String csm = "إدارة خدمات العملاء";
   static const String loginToRequest =
       "قم بتسجيل الدخول لطلب الخدمات أو الحصول على المساعدة";
   static const String userName = "اسم المستخدم";

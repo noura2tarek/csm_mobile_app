@@ -8,6 +8,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
 import '../core/utils/app_colors.dart';
+import '../core/utils/app_styles.dart';
 import '../data/data_source/remote/dio_helper.dart';
 import '../data/models/question_model.dart';
 import '../data/models/request_model.dart';
@@ -39,7 +40,9 @@ class CreateRequestControllerImp extends CreateRequestController {
     init();
     super.onInit();
   }
+
   RequestModel? requestModel;
+
   @override
   Future addRequest({
     required List<QuestionModel> questions,
@@ -54,16 +57,31 @@ class CreateRequestControllerImp extends CreateRequestController {
       },
       token: pToken,
     ).then((value) {
-       requestModel = RequestModel.fromJson(value.data);
-       print("request number is ${requestModel!.data!.requestNumber}");
+      requestModel = RequestModel.fromJson(value.data);
+      log("request number is ${requestModel!.data!.requestNumber}");
       // if success
-      // show  toast submitted successfully then
-      // nav back to home
-      showToast(message: requestModel!.message ?? "New request Created Successfully", state: ToastStates.SUCCESS);
+      // show  Snack Bar submitted successfully
+      Get.snackbar(
+        "Success",
+        "${requestModel!.message}!",
+        colorText: AppColors.black2,
+        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
+        snackPosition: SnackPosition.BOTTOM,
+        titleText:  Text(
+          "Success",
+          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
+        ),
+        messageText: Text(
+          "${requestModel!.message}!",
+          style: AppStyles.MediumStyle18.copyWith(
+              fontSize: 15.0, color: AppColors.black2),
+        ),
+      );
       log("request submitted successfully");
       questionsDataModel = [];
       log("questions data model list Length is ${questionsDataModel.length}");
       update();
+      // then nav back to home
       Get.toNamed(AppRoutes.homeLayoutRoute);
     }).catchError((error) {
       log("Error exception is ${error.toString()}");
@@ -129,7 +147,6 @@ Color chooseToastColor(ToastStates state) {
   }
   return color;
 }
-
 
 // cat id : 460df6ed-403f-475a-8135-e30764592b57
 //  sub cat id : d3fbd6ef-ba6f-4fe4-a50e-b29d77e328e7

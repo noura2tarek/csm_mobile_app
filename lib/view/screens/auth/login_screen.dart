@@ -29,7 +29,7 @@ class LoginScreen extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.only(
                     start: 30.0,
                     top: 30.0,
-                    bottom: 40.0,
+                    bottom: 30.0,
                   ),
                   child: Image.asset(
                     Assets.imagesAitbLogo,
@@ -39,7 +39,7 @@ class LoginScreen extends StatelessWidget {
                 ),
                 /* ------------- Strings ------------- */
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 30.0),
+                  padding: const EdgeInsetsDirectional.only(start: 30.0, bottom: 10.0),
                   child: Text(
                     '1'.tr,
                     style: Theme.of(context).textTheme.headlineMedium,
@@ -53,7 +53,7 @@ class LoginScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(
-                  height: 10.0,
+                  height: 8.0,
                 ),
                 Padding(
                   padding: const EdgeInsetsDirectional.only(start: 30.0),

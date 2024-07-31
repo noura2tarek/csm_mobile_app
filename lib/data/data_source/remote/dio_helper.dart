@@ -1,7 +1,10 @@
 import 'dart:developer';
-
+import 'package:csm_app/core/utils/app_colors.dart';
+import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:dio/dio.dart';
-
+import 'package:flutter/material.dart';
+import 'package:get/get.dart' as getOb;
+import 'package:get/get_navigation/src/snackbar/snackbar.dart';
 import '../../../controllers/create_request_controller.dart';
 
 class DioHelper {
@@ -34,15 +37,34 @@ class DioHelper {
             switch (e.response!.statusCode) {
               case 404:
                 log('error: 400 - Not found');
-                showToast(message: "${e.response?.data['message']}, please log out and login again" ,state: ToastStates.WARNING );
+                showToast(
+                    message:
+                        "${e.response?.data['message']}, please log out and login again",
+                    state: ToastStates.WARNING);
                 break;
               case 401:
                 log('error: 401 - Unauthorized.');
-                showToast(message: e.response?.data['message'] ,state: ToastStates.WARNING );
+                showToast(
+                    message: e.response?.data['message'],
+                    state: ToastStates.WARNING);
                 break;
               case 409:
                 log('error: 409 - Conflict with other request.');
-                showToast(message: e.response?.data['message'] ,state: ToastStates.WARNING );
+                getOb.Get.snackbar(
+                  "Error",
+                  e.response?.data['message'],
+                  colorText: AppColors.black2,
+                  backgroundColor: chooseToastColor(ToastStates.WARNING),
+                  snackPosition: SnackPosition.BOTTOM,
+                  titleText:  Text(
+                    "Error",
+                    style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
+                  ),
+                  messageText: Text(
+                    e.response?.data['message'],
+                    style: AppStyles.MediumStyle18.copyWith(fontSize: 15.0, color: AppColors.black2),
+                  ),
+                );
                 break;
               case 500:
                 log('error: 500 - Internal Server Error.');
@@ -59,8 +81,9 @@ class DioHelper {
             }
           } else if (e.type == DioExceptionType.unknown) {
             log('error: Please check your internet connection.');
-            showToast(message: 'Please check your internet connection' ,state: ToastStates.WARNING );
-
+            showToast(
+                message: 'Please check your internet connection',
+                state: ToastStates.WARNING);
           }
           log('Error occurred with Data: ${e.response?.data}');
           return handler.next(e); // continue with the error
