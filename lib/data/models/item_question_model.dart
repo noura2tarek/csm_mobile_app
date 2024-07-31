@@ -20,7 +20,7 @@ class ItemQuestionModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data =  <String, dynamic>{};
     data['status'] = status;
     data['length'] = length;
     data['message'] = message;
@@ -32,10 +32,10 @@ class ItemQuestionModel {
 }
 
 class QuestionData {
-  String? id;
+  late String id;
   String? question;
 
-  QuestionData({this.id, this.question});
+  QuestionData({required this.id, this.question});
 
   QuestionData.fromJson(Map<String, dynamic> json) {
     id = json['id'];

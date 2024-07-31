@@ -1,3 +1,4 @@
+//user/me --> response model
 class CustomerInfoModel {
   late String status;
   late String message;

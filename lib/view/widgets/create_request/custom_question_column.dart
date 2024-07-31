@@ -9,6 +9,7 @@ class CustomQuestionColumn extends StatelessWidget {
     this.startPadding = 18.0,
     required this.questionText,
     required this.answerController,
+    this.onFieldSubmitted,
   });
 
   final double startPadding;
@@ -16,6 +17,7 @@ class CustomQuestionColumn extends StatelessWidget {
   final String questionText;
   final TextEditingController answerController;
 
+  final void Function(String)? onFieldSubmitted;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -34,6 +36,7 @@ class CustomQuestionColumn extends StatelessWidget {
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 18.0, start: 18.0),
           child: CustomFormField(
+            onFieldSubmitted: onFieldSubmitted,
             controller: answerController,
             keyboardType: TextInputType.text,
             hintText: "Write your answer..",

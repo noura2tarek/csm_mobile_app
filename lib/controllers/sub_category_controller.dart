@@ -20,6 +20,7 @@ abstract class SubCategoryController extends GetxController {
     required String sDigitalCategoryId,
     required String sDigitalSubCategoryId,
   });
+
 }
 
 class SubCategoryControllerImp extends SubCategoryController {
@@ -27,8 +28,8 @@ class SubCategoryControllerImp extends SubCategoryController {
   ChooseTicketTypeControllerImp chooseTicketController = Get.find();
   List<SubCategories> subCategoriesList = [];
   String digitalCategoryId = "";
-
   List<ItemData> itemsList = [];
+
 
   @override
   void onInit() {
@@ -115,4 +116,5 @@ class SubCategoryControllerImp extends SubCategoryController {
   void dispose() {
     super.dispose();
   }
+
 }

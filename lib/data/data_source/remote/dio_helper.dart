@@ -1,4 +1,8 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
+
+import '../../../controllers/create_request_controller.dart';
 
 class DioHelper {
   static late Dio dio;
@@ -14,19 +18,50 @@ class DioHelper {
       InterceptorsWrapper(
         onRequest: (options, handler) {
           // Do something before request is sent
-          print('Request ${options.method}: ${options.path}');
-          print('Request body : ${options.data}');
-          print('Request headers : ${options.headers}');
+          log('Request ${options.method}: ${options.path}');
+          log('Request body : ${options.data}');
+          log('Request headers : ${options.headers}');
           return handler.next(options); // continue with the request
         },
         onResponse: (response, handler) {
           // Do something with the response data
-          print('Response ${response.statusCode}: ${response.data}');
+          log('Response ${response.statusCode}: ${response.data}');
           return handler.next(response); // continue with the response
         },
-        onError: (DioException e, handler) {
+        onError: (DioException e, ErrorInterceptorHandler handler) {
           // Handle request errors
-          print('Error: ${e.message}');
+          showToast(message: e.response?.data['message'] ,state: ToastStates.WARNING );
+          if (e.type == DioExceptionType.badResponse) {
+            switch (e.response!.statusCode) {
+              case 404:
+                log('error: 400 - Not found');
+                break;
+              case 401:
+                log('error: 401 - Unauthorized.');
+                break;
+              case 409:
+                log('error: 409 - Conflict with other request.');
+                break;
+              case 500:
+                log('error: 500 - Internal Server Error.');
+                break;
+              case 501:
+                log('error: 501 - Not Implemented Server Error.');
+                break;
+              case 502:
+                log('error: 502 - Bad Gateway Server Error.');
+                break;
+              default:
+                log('error: ${e.response!.statusCode} - Something went wrong while trying to connect with the server');
+                break;
+            }
+          } else if (e.type == DioExceptionType.unknown) {
+            log('error: Please check your internet connection.');
+            showToast(message: 'Please check your internet connection' ,state: ToastStates.WARNING );
+
+          }
+          log('Error occurred with Data: ${e.response?.data}');
+          //log('Request Error: ${e.message}');
           return handler.next(e); // continue with the error
         },
       ),

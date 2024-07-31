@@ -54,8 +54,6 @@ class LoginControllerImp extends LoginController {
         "password": password,
       },
     ).then((value) {
-      //var response = json.decode(value.data);
-      //print(response);
       if (value.statusCode == 200) {
         // successful API Call
         loginModel = LoginModel.fromJson(value.data);

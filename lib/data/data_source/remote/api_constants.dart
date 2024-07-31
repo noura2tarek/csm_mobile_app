@@ -4,7 +4,7 @@ class ApiConstants {
   //127.0.0.1
   static const String baseUrl = 'http://16.16.184.181:5000/api/v1';
   static const String baseUrl2 = 'http://10.0.2.2:5000/api/v1'; // virtual device
-  static const String baseUrl3 = 'http://localhost:5000/api/v1'; // remote database in post man
+  static const String baseUrl3 = 'http://localhost:5000/api/v1'; // remote database in post man and web
 
   //auth
   static const String loginPath = '$baseUrl/auth/login';
@@ -21,7 +21,7 @@ class ApiConstants {
   // item questions
   static String getItemQuestions({required String id}) => '$baseUrl/catalogItem/$id/questions';
   // add request / create request path
-  static const String addRequestPath = "$baseUrl/customer/addRequest";
+  static const String addRequestPath = "$baseUrl/request/customer-request";
 
   // get ticket details
   // need guiId in path & authorization

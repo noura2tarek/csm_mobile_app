@@ -14,6 +14,7 @@ class CustomFormField extends StatelessWidget {
     this.suffixPressed,
     this.height = 54.0,
      this.borderRadius = 0.0,
+    this.onFieldSubmitted,
   });
 
   final String hintText;
@@ -26,17 +27,18 @@ class CustomFormField extends StatelessWidget {
   final IconData? suffixIcon;
   final void Function()? suffixPressed;
   final TextEditingController controller;
-
+  final void Function(String)? onFieldSubmitted;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: height,
       child: TextFormField(
+        onFieldSubmitted: onFieldSubmitted,
         autovalidateMode: AutovalidateMode.disabled,
         controller: controller,
         keyboardType: keyboardType,
         obscureText: obsecure,
-        validator: validatorMethod,  //16 back
+        validator: validatorMethod,
         style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.black, fontSize: 16.0),
         decoration: InputDecoration(
           contentPadding: const EdgeInsetsDirectional.all(10.0), //14 - grey2 -400

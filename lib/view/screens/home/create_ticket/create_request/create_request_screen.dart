@@ -1,5 +1,5 @@
+import 'dart:developer';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/controllers/sub_category_controller.dart';
 import 'package:csm_app/data/models/question_model.dart';
 import 'package:csm_app/view/widgets/create_ticket/cancel_button.dart';
 import 'package:csm_app/view/widgets/create_ticket/submit_button.dart';
@@ -13,87 +13,93 @@ import '../../../../widgets/create_request/custom_question_column.dart';
 class CreateRequestScreen extends StatelessWidget {
   CreateRequestScreen({super.key});
 
-  List<QuestionData> itemQuestionsList = [];
-  List<String> questions = [];
-
-  // these data from database
-  String laptopValue = "Dell";
-  String ramValue = "8 GB";
-
-  List<QuestionModel> questionsDataModel = [];
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    SubCategoryControllerImp sucCatController = Get.find();
     CreateRequestControllerImp reqController =
-    Get.put(CreateRequestControllerImp());
+        Get.put(CreateRequestControllerImp());
+    List<QuestionData> itemQuestionsList = [];
+    List<String> questions = [];
+    //answers controllers
     List<TextEditingController> controllersList = [];
-    if (sucCatController.itemQuestionsList!.isNotEmpty) {
-      itemQuestionsList = sucCatController.itemQuestionsList!;
+    //questions ids
+    List<String> questionsIds = [];
+    if (reqController.itemQuestionsList.isNotEmpty) {
+      itemQuestionsList = reqController.itemQuestionsList;
+      // questions text list
+      questions = reqController.questions;
       itemQuestionsList.forEach((element) {
-        questions.add(element.question ?? "Question text");
         controllersList.add(TextEditingController());
+        questionsIds.add(element.id);
       });
     }
-    int Length = itemQuestionsList.length;
-
+    List<QuestionModel> questionsDataModel = [];
     return Scaffold(
       appBar: CustomAppBar(title: '67'.tr),
       body: ConditionalBuilder(
         condition: itemQuestionsList.isNotEmpty,
-        builder: (context) =>
-            SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding:
+        builder: (context) => SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding:
                     const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
-                    child: Text(
-                      '68'.tr,
-                      style: Theme
-                          .of(context)
-                          .textTheme
-                          .bodyLarge,
-                    ),
-                  ),
-                  /*----------- Item Questions  ----------*/
-                  ListView.builder(
-                    shrinkWrap: true,
-                    scrollDirection: Axis.vertical,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: itemQuestionsList.length,
-                    itemBuilder: (context, index) {
-                      return CustomQuestionColumn(
-                        questionText: questions[index],
-                        answerController: controllersList[index],
-                      );
-                    },
-                  ),
-                  const SizedBox(
-                    height: 15.0,
-                  ),
-                  /*----------- Submit Button ----------*/
-                  SubmitButton(
-                    onPressed: () {
-                      // submit then show alert dialog submitted successfully
-                      //add request
-                      reqController.addRequest(
-                          questions: [],
-                      );
-                    },
-                  ),
-                  /*----------- Cancel Button ----------*/
-                  // cancel goes back to home
-                  const Padding(
-                    padding: EdgeInsetsDirectional.only(bottom: 5.0),
-                    child: CancelButton(),
-                  ),
-                ],
+                child: Text(
+                  '68'.tr,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
               ),
-            ),
-        fallback: (context) =>
-        const Center(
+              /*----------- Item Questions  ----------*/
+              Form(
+                key: formKey,
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  scrollDirection: Axis.vertical,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: itemQuestionsList.length,
+                  itemBuilder: (context, index) {
+                    return CustomQuestionColumn(
+                      questionText: questions[index],
+                      answerController: controllersList[index],
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(
+                height: 15.0,
+              ),
+              /*----------- Submit Button ----------*/
+              SubmitButton(
+                onPressed: () {
+                  if (formKey.currentState!.validate()) {
+                    for (var i = 0; i < itemQuestionsList.length; i++) {
+                      questionsDataModel.add(QuestionModel(
+                          questionId: questionsIds[i],
+                          answer: controllersList[i].text));
+                    }
+                    log("questions answers Length is ${questionsDataModel.length}");
+                    // submit then show alert dialog submitted successfully
+                    //add request
+                    reqController.addRequest(
+                      questions: questionsDataModel,
+                    ).then((value) {
+                      questionsDataModel = [];
+                    });
+                  }
+                },
+              ),
+              /*----------- Cancel Button ----------*/
+              // cancel goes back to home
+              const Padding(
+                padding: EdgeInsetsDirectional.only(bottom: 5.0),
+                child: CancelButton(),
+              ),
+            ],
+          ),
+        ),
+        fallback: (context) => const Center(
           child: CircularProgressIndicator(),
         ),
       ),

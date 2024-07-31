@@ -14,60 +14,59 @@ class SelectSubCategoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(SubCategoryControllerImp(), permanent: true);
-    return Scaffold(
-      appBar: CustomAppBar(
-        title: "64".tr,
-      ),
-      body: GetBuilder<SubCategoryControllerImp>(
-        builder: (controller) {
-          List<SubCategories> subCategoriesList = [];
-          String selectedCategoryId = '';
-          // these list from database stay english
-          List<String?> _subCategoriesNames = [];
+    SubCategoryControllerImp controller = Get.put(
+        SubCategoryControllerImp(), permanent: true);
+    List<SubCategories> subCategoriesList = [];
+    String selectedCategoryId = '';
+    // these list from database stay english
+    List<String?> _subCategoriesNames = [];
 
-          subCategoriesList = controller.subCategoriesList;
-          selectedCategoryId = controller.digitalCategoryId;
-          if (subCategoriesList.isNotEmpty) {
-            _subCategoriesNames = [];
-            subCategoriesList.forEach((element) {
-              _subCategoriesNames.add(element.subCategoryName);
-            });
-          }
-          return ConditionalBuilder(
-            condition: subCategoriesList.isNotEmpty,
-            builder: (context) => Padding(
-              padding: const EdgeInsetsDirectional.only(top: 8.0),
-              child: ListView.separated(
-                itemCount: _subCategoriesNames.length,
-                // length of categories
-                scrollDirection: Axis.vertical,
-                itemBuilder: (context, index) {
-                  return CustomListTile(
-                    itemTitle:
-                        _subCategoriesNames[index] ?? "sub category Name",
-                    onTab: () {
-                      // get sub category items or issues
-                      controller.getDataOfSubCat(
-                        subCatId: subCategoriesList[index].id ?? "",
-                        sDigitalCategoryId: selectedCategoryId,
-                      );
-                    },
-                  );
-                },
-                separatorBuilder: (context, index) {
-                  return const MyDivider(
-                    horizontalPadding: 0.0,
-                  );
-                },
+    subCategoriesList = controller.subCategoriesList;
+    selectedCategoryId = controller.digitalCategoryId;
+    if (subCategoriesList.isNotEmpty) {
+      _subCategoriesNames = [];
+      subCategoriesList.forEach((element) {
+        _subCategoriesNames.add(element.subCategoryName);
+      });
+    }
+      return Scaffold(
+        appBar: CustomAppBar(
+          title: "64".tr,
+        ),
+        body: ConditionalBuilder(
+          condition: subCategoriesList.isNotEmpty,
+          builder: (context) =>
+              Padding(
+                padding: const EdgeInsetsDirectional.only(top: 8.0),
+                child: ListView.separated(
+                  itemCount: _subCategoriesNames.length,
+                  // length of categories
+                  scrollDirection: Axis.vertical,
+                  itemBuilder: (context, index) {
+                    return CustomListTile(
+                      itemTitle:
+                      _subCategoriesNames[index] ?? "sub category Name",
+                      onTab: () {
+                        // get sub category items or issues
+                        controller.getDataOfSubCat(
+                          subCatId: subCategoriesList[index].id ?? "",
+                          sDigitalCategoryId: selectedCategoryId,
+                        );
+                      },
+                    );
+                  },
+                  separatorBuilder: (context, index) {
+                    return const MyDivider(
+                      horizontalPadding: 0.0,
+                    );
+                  },
+                ),
               ),
-            ),
-            fallback: (BuildContext context) {
-              return const Center(child: CircularProgressIndicator());
-            },
-          );
-        },
-      ),
-    );
+          fallback: (BuildContext context) {
+            return const Center(child: CircularProgressIndicator());
+          },
+        ),
+      );
+    }
   }
-}
+
