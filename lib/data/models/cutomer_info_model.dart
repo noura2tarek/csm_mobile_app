@@ -30,7 +30,7 @@ class UserData {
   String? middleName;
   String? fullName;
   String? image;
-  late String loginId;
+  String? loginId;
   String? email;
   String? mobileNumber;
   String? hrId;

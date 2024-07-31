@@ -30,17 +30,19 @@ class DioHelper {
         },
         onError: (DioException e, ErrorInterceptorHandler handler) {
           // Handle request errors
-          showToast(message: e.response?.data['message'] ,state: ToastStates.WARNING );
           if (e.type == DioExceptionType.badResponse) {
             switch (e.response!.statusCode) {
               case 404:
                 log('error: 400 - Not found');
+                showToast(message: "${e.response?.data['message']}, please log out and login again" ,state: ToastStates.WARNING );
                 break;
               case 401:
                 log('error: 401 - Unauthorized.');
+                showToast(message: e.response?.data['message'] ,state: ToastStates.WARNING );
                 break;
               case 409:
                 log('error: 409 - Conflict with other request.');
+                showToast(message: e.response?.data['message'] ,state: ToastStates.WARNING );
                 break;
               case 500:
                 log('error: 500 - Internal Server Error.');
@@ -61,7 +63,6 @@ class DioHelper {
 
           }
           log('Error occurred with Data: ${e.response?.data}');
-          //log('Request Error: ${e.message}');
           return handler.next(e); // continue with the error
         },
       ),

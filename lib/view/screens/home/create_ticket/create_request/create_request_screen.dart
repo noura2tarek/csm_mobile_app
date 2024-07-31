@@ -34,7 +34,6 @@ class CreateRequestScreen extends StatelessWidget {
         questionsIds.add(element.id);
       });
     }
-    List<QuestionModel> questionsDataModel = [];
     return Scaffold(
       appBar: CustomAppBar(title: '67'.tr),
       body: ConditionalBuilder(
@@ -71,24 +70,25 @@ class CreateRequestScreen extends StatelessWidget {
                 height: 15.0,
               ),
               /*----------- Submit Button ----------*/
-              SubmitButton(
-                onPressed: () {
-                  if (formKey.currentState!.validate()) {
-                    for (var i = 0; i < itemQuestionsList.length; i++) {
-                      questionsDataModel.add(QuestionModel(
-                          questionId: questionsIds[i],
-                          answer: controllersList[i].text));
+              GetBuilder<CreateRequestControllerImp>(
+                builder: (controller) =>  SubmitButton(
+                  onPressed: () {
+                   if (formKey.currentState!.validate()) {
+                     //---  fill question data model list --//
+                      for (var i = 0; i < itemQuestionsList.length; i++) {
+                        controller.questionsDataModel.add(QuestionModel(
+                            questionId: questionsIds[i],
+                            answer: controllersList[i].text));
+                      }
+                      log("questions data model list Length is ${controller.questionsDataModel.length}");
+                      // submit then show alert dialog submitted successfully
+                      //add request
+                      controller.addRequest(
+                        questions: controller.questionsDataModel,
+                      );
                     }
-                    log("questions answers Length is ${questionsDataModel.length}");
-                    // submit then show alert dialog submitted successfully
-                    //add request
-                    reqController.addRequest(
-                      questions: questionsDataModel,
-                    ).then((value) {
-                      questionsDataModel = [];
-                    });
-                  }
-                },
+                  },
+                ),
               ),
               /*----------- Cancel Button ----------*/
               // cancel goes back to home

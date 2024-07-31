@@ -42,7 +42,7 @@ class CategoryControllerImp extends CategoryController {
       print(
           "length of list of Categories ${categoryModel!.data!.length}"); // length of list of categories
       categoriesList = categoryModel!.data;
-      print(categoriesList![0].subCategories);
+      print(categoriesList![0].subCategories.length);
       update();
     }).catchError((error) {
       print(error.toString());

@@ -18,7 +18,7 @@ abstract class HomeLayoutController extends GetxController {
 
 class HomeLayoutControllerImp extends HomeLayoutController {
   MyServices services = Get.find();
-  //LoginControllerImp loginController = Get.find();
+ // LoginControllerImp loginController = Get.find();
   CustomerInfoModel? customerInfoModel;
   String? token = pToken;
 
@@ -59,7 +59,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       token: token,
     ).then((value) {
       customerInfoModel = CustomerInfoModel.fromJson(value.data);
-      print("the user name is ${customerInfoModel?.data?.fullName}");
+      print("the user name is ${customerInfoModel?.data?.firstName}");
       if(customerInfoModel?.data?.manager == 0){
         print(" user is not manager");
         isManager = false;

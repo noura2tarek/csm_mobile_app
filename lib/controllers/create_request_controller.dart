@@ -10,12 +10,13 @@ import '../../core/utils/app_routes.dart';
 import '../core/utils/app_colors.dart';
 import '../data/data_source/remote/dio_helper.dart';
 import '../data/models/question_model.dart';
+import '../data/models/request_model.dart';
 
 abstract class CreateRequestController extends GetxController {
   // add request method
-  addRequest({required List<QuestionModel> questions, String? questionId});
+  addRequest({required List<QuestionModel> questions});
 
-  //initialze
+  //initialize
   init();
 }
 
@@ -38,11 +39,10 @@ class CreateRequestControllerImp extends CreateRequestController {
     init();
     super.onInit();
   }
-
+  RequestModel? requestModel;
   @override
   Future addRequest({
     required List<QuestionModel> questions,
-    String? questionId,
   }) async {
     DioHelper.postData(
       url: ApiConstants.addRequestPath,
@@ -54,14 +54,15 @@ class CreateRequestControllerImp extends CreateRequestController {
       },
       token: pToken,
     ).then((value) {
-      log("${value.statusCode}");
+       requestModel = RequestModel.fromJson(value.data);
+       print("request number is ${requestModel!.data!.requestNumber}");
       // if success
       // show  toast submitted successfully then
       // nav back to home
-      showToast(message: value.data['message'], state: ToastStates.SUCCESS);
+      showToast(message: requestModel!.message ?? "New request Created Successfully", state: ToastStates.SUCCESS);
       log("request submitted successfully");
-      // categoryModel = DigitalCategoryModel.fromJson(value.data);
-      // print(categoryModel);
+      questionsDataModel = [];
+      log("questions data model list Length is ${questionsDataModel.length}");
       update();
       Get.toNamed(AppRoutes.homeLayoutRoute);
     }).catchError((error) {
@@ -71,6 +72,8 @@ class CreateRequestControllerImp extends CreateRequestController {
 
   // questions text
   List<String> questions = [];
+
+  List<QuestionModel> questionsDataModel = [];
 
   @override
   init() {
@@ -90,7 +93,7 @@ class CreateRequestControllerImp extends CreateRequestController {
   }
 }
 
-///////////toast//////////
+/*  ------- toast ------  */
 void showToast({
   required String message,
   required ToastStates state,
@@ -101,7 +104,7 @@ void showToast({
     gravity: ToastGravity.BOTTOM,
     timeInSecForIosWeb: 2,
     backgroundColor: chooseToastColor(state),
-    textColor: AppColors.black,
+    textColor: AppColors.lightWhite,
     fontSize: 16.0,
   );
 }
@@ -126,3 +129,8 @@ Color chooseToastColor(ToastStates state) {
   }
   return color;
 }
+
+
+// cat id : 460df6ed-403f-475a-8135-e30764592b57
+//  sub cat id : d3fbd6ef-ba6f-4fe4-a50e-b29d77e328e7
+// digital item id: 0d5eabb4-40eb-4cd3-963b-e2e1736a2d4b
