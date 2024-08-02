@@ -33,38 +33,40 @@ class SelectSubCategoryScreen extends StatelessWidget {
         appBar: CustomAppBar(
           title: "64".tr,
         ),
-        body: ConditionalBuilder(
-          condition: subCategoriesList.isNotEmpty,
-          builder: (context) =>
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: 8.0),
-                child: ListView.separated(
-                  itemCount: _subCategoriesNames.length,
-                  // length of categories
-                  scrollDirection: Axis.vertical,
-                  itemBuilder: (context, index) {
-                    return CustomListTile(
-                      itemTitle:
-                      _subCategoriesNames[index] ?? "sub category Name",
-                      onTab: () {
-                        // get sub category items or issues
-                        controller.getDataOfSubCat(
-                          subCatId: subCategoriesList[index].id ?? "",
-                          sDigitalCategoryId: selectedCategoryId,
-                        );
-                      },
-                    );
-                  },
-                  separatorBuilder: (context, index) {
-                    return const MyDivider(
-                      horizontalPadding: 0.0,
-                    );
-                  },
+        body: GetBuilder<SubCategoryControllerImp>(
+          builder: (controller) => ConditionalBuilder(
+            condition: controller.subCategoriesList.isNotEmpty,
+            builder: (context) =>
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(top: 8.0),
+                  child: ListView.separated(
+                    itemCount: _subCategoriesNames.length,
+                    // length of categories
+                    scrollDirection: Axis.vertical,
+                    itemBuilder: (context, index) {
+                      return CustomListTile(
+                        itemTitle:
+                        _subCategoriesNames[index] ?? "sub category Name",
+                        onTab: () {
+                          // get sub category items or issues
+                          controller.getDataOfSubCat(
+                            subCatId: controller.subCategoriesList[index].id ?? "",
+                            sDigitalCategoryId: selectedCategoryId,
+                          );
+                        },
+                      );
+                    },
+                    separatorBuilder: (context, index) {
+                      return const MyDivider(
+                        horizontalPadding: 0.0,
+                      );
+                    },
+                  ),
                 ),
-              ),
-          fallback: (BuildContext context) {
-            return const Center(child: CircularProgressIndicator());
-          },
+            fallback: (BuildContext context) {
+              return const Center(child: CircularProgressIndicator());
+            },
+          ),
         ),
       );
     }
