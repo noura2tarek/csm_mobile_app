@@ -37,16 +37,43 @@ class DioHelper {
             switch (e.response!.statusCode) {
               case 404:
                 log('error: 400 - Not found');
-                showToast(
-                    message:
-                        "${e.response?.data['message']}, please log out and login again",
-                    state: ToastStates.WARNING);
+                getOb.Get.snackbar(
+                  "Error",
+                  e.response?.data['message'],
+                  colorText: AppColors.black2,
+                  backgroundColor: chooseToastColor(ToastStates.WARNING),
+                  snackPosition: SnackPosition.BOTTOM,
+                  titleText: Text(
+                    "Error",
+                    style:
+                        AppStyles.boldStyle.copyWith(color: AppColors.black2),
+                  ),
+                  messageText: Text(
+                    e.response?.data['message'],
+                    style: AppStyles.MediumStyle18.copyWith(
+                        fontSize: 15.0, color: AppColors.black2),
+                  ),
+                );
                 break;
               case 401:
                 log('error: 401 - Unauthorized.');
-                showToast(
-                    message: e.response?.data['message'],
-                    state: ToastStates.WARNING);
+                getOb.Get.snackbar(
+                  "Error",
+                  e.response?.data['message'],
+                  colorText: AppColors.black2,
+                  backgroundColor: chooseToastColor(ToastStates.ERROR),
+                  snackPosition: SnackPosition.BOTTOM,
+                  titleText: Text(
+                    "Error",
+                    style:
+                    AppStyles.boldStyle.copyWith(color: AppColors.black2),
+                  ),
+                  messageText: Text(
+                    e.response?.data['message'],
+                    style: AppStyles.MediumStyle18.copyWith(
+                        fontSize: 15.0, color: AppColors.black2),
+                  ),
+                );
                 break;
               case 409:
                 log('error: 409 - Conflict with other request.');
@@ -56,13 +83,15 @@ class DioHelper {
                   colorText: AppColors.black2,
                   backgroundColor: chooseToastColor(ToastStates.WARNING),
                   snackPosition: SnackPosition.BOTTOM,
-                  titleText:  Text(
+                  titleText: Text(
                     "Error",
-                    style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
+                    style:
+                        AppStyles.boldStyle.copyWith(color: AppColors.black2),
                   ),
                   messageText: Text(
                     e.response?.data['message'],
-                    style: AppStyles.MediumStyle18.copyWith(fontSize: 15.0, color: AppColors.black2),
+                    style: AppStyles.MediumStyle18.copyWith(
+                        fontSize: 15.0, color: AppColors.black2),
                   ),
                 );
                 break;
