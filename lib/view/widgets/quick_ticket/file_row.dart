@@ -7,16 +7,18 @@ class FileRow extends StatelessWidget {
     super.key,
     required this.fileName,
     required this.fileSize,
+    this.fileImage = Assets.imagesPdf,
   });
 
   final String fileName;
   final String fileSize;
+  final String fileImage;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Image.asset(Assets.imagesPdf),
+        Image.asset(fileImage),
         const SizedBox(
           width: 10.0,
         ),
@@ -29,7 +31,10 @@ class FileRow extends StatelessWidget {
             ),
             Text(
               fileSize,
-              style: Theme.of(context).textTheme.bodySmall!.copyWith(color: AppColors.black45),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall!
+                  .copyWith(color: AppColors.black45),
             ),
           ],
         ),

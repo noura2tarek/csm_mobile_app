@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 
@@ -12,7 +11,9 @@ String getFileSizeString({required int bytes, int decimals = 0}) {
 
 // pick file method
 Future<PlatformFile?> pickFile() async {
-  FilePickerResult? result = await FilePicker.platform.pickFiles();
+  FilePickerResult? result = await FilePicker.platform.pickFiles(
+    allowedExtensions: ['jpg', 'png' , 'pdf', 'doc'],
+  );
 
   if (result != null) {
     PlatformFile file = result.files.first;

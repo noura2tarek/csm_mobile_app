@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/functions/functions.dart';
 import '../../../core/utils/app_colors.dart';
+import '../../../core/utils/app_images.dart';
 import '../../../core/utils/app_routes.dart';
 import '../../../core/utils/app_strings_en.dart';
 import '../create_ticket/cancel_button.dart';
@@ -231,6 +232,7 @@ class _CustomOptionsColumnState extends State<CustomOptionsColumn> {
               child: FileRow(
                 fileName: pickedFiles[index].name,
                 fileSize: filesSizes[index],
+                fileImage: pickedFiles[index].extension == 'jpg' || pickedFiles[index].extension ==  'png'?  Assets.imagesPhotoIcon : Assets.imagesPdf,
               ),
             ),
           ),

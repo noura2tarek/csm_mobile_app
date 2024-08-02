@@ -49,9 +49,12 @@ class Assets {
   /// assets/images/request_icon.png
   static const String imagesRequestIcon = "assets/images/request_icon.png";
 
-  //Assets for images grey photo
+  ///Assets for images grey photo
   static const String imagesGreyPhoto = "assets/images/grey_photo.jpg";
 
+
+  ///Assets for images grey photo
+  static const String imagesPhotoIcon= "assets/images/image_icon.png";
 
 }
 
