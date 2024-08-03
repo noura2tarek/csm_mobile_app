@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -13,6 +14,7 @@ abstract class CategoryController extends GetxController {
 class CategoryControllerImp extends CategoryController {
   DigitalCategoryModel? categoryModel;
   List<CategoryData>? categoriesList;
+  List<SubCategories> subCategoriesList = [];
 
   // to get the user company id
   HomeLayoutControllerImp homeLayoutController = Get.find();
@@ -38,14 +40,14 @@ class CategoryControllerImp extends CategoryController {
       token: token,
     ).then((value) {
       categoryModel = DigitalCategoryModel.fromJson(value.data);
-      print(categoryModel);
-      print(
-          "length of list of Categories ${categoryModel!.data!.length}"); // length of list of categories
+      log(categoryModel!.message);
+      log(
+          "length of Categories list  ${categoryModel!.data!.length}"); // length of list of categories
       categoriesList = categoryModel!.data;
       print(categoriesList![0].subCategories.length);
       update();
     }).catchError((error) {
-      print(error.toString());
+      log(error.toString());
     });
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 
 class ChooseTicketContainer extends StatelessWidget {
@@ -20,8 +21,9 @@ class ChooseTicketContainer extends StatelessWidget {
     return GestureDetector(
       onTap: onTab,
       child: Container(
-        height: 183.0,
-        width: 183.0,
+        //183
+        height: Get.height * 0.26,
+        width: Get.width * 0.5,
         decoration: BoxDecoration(
           color: containerColor,
           border: Border.all(color: AppColors.grey),
@@ -34,7 +36,7 @@ class ChooseTicketContainer extends StatelessWidget {
               text,
               style:
               Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0, color: textColor, fontWeight: FontWeight.w500),
-            )
+            ),
           ],
         ),
       ),

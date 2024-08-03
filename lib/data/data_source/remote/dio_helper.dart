@@ -36,22 +36,22 @@ class DioHelper {
           if (e.type == DioExceptionType.badResponse) {
             switch (e.response!.statusCode) {
               case 404:
-                log('error: 400 - Not found');
+                log('error: 404 - Not found');
                 getOb.Get.snackbar(
                   "Error",
                   e.response?.data['message'],
-                  colorText: AppColors.black2,
-                  backgroundColor: chooseToastColor(ToastStates.WARNING),
+                  colorText: AppColors.black,
+                  backgroundColor: chooseToastColor(ToastStates.ERROR),
                   snackPosition: SnackPosition.BOTTOM,
                   titleText: Text(
                     "Error",
                     style:
-                        AppStyles.boldStyle.copyWith(color: AppColors.black2),
+                        AppStyles.boldStyle.copyWith(color: AppColors.black),
                   ),
                   messageText: Text(
                     e.response?.data['message'],
                     style: AppStyles.MediumStyle18.copyWith(
-                        fontSize: 15.0, color: AppColors.black2),
+                        fontSize: 15.0, color: AppColors.black),
                   ),
                 );
                 break;
@@ -60,18 +60,18 @@ class DioHelper {
                 getOb.Get.snackbar(
                   "Error",
                   e.response?.data['message'],
-                  colorText: AppColors.black2,
+                  colorText: AppColors.black,
                   backgroundColor: chooseToastColor(ToastStates.ERROR),
                   snackPosition: SnackPosition.BOTTOM,
                   titleText: Text(
                     "Error",
                     style:
-                    AppStyles.boldStyle.copyWith(color: AppColors.black2),
+                    AppStyles.boldStyle.copyWith(color: AppColors.black),
                   ),
                   messageText: Text(
                     e.response?.data['message'],
                     style: AppStyles.MediumStyle18.copyWith(
-                        fontSize: 15.0, color: AppColors.black2),
+                        fontSize: 15.0, color: AppColors.black),
                   ),
                 );
                 break;

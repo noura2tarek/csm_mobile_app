@@ -23,7 +23,6 @@ class SelectCategoryScreen extends StatelessWidget {
       body: GetBuilder<CategoryControllerImp>(
         builder: (controller) {
           List<CategoryData>? categoriesList = controller.categoriesList ?? [];
-          List<SubCategories> subCategoriesList = [];
 
           if (categoriesList.isNotEmpty) {
             _categoriesNames = [];
@@ -53,14 +52,13 @@ class SelectCategoryScreen extends StatelessWidget {
                       onTab: () {
                         //get sub category of selected category
                         if (categoriesList[index].subCategories.isNotEmpty) {
-                          subCategoriesList =
+                          controller.subCategoriesList =
                               categoriesList[index].subCategories;
                         } else {
-                          subCategoriesList = [];
+                          controller.subCategoriesList = [];
                         }
                         Get.toNamed(AppRoutes.selectSubCategoryRoute,
                             arguments: {
-                              'list': subCategoriesList,
                               'sDigitalCategoryId': categoriesList[index].id
                             });
                       },

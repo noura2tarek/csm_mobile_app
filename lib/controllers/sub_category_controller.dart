@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:csm_app/controllers/choose_ticket_type_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -34,7 +35,6 @@ class SubCategoryControllerImp extends SubCategoryController {
   @override
   void onInit() {
     subCategoriesList = [];
-    subCategoriesList = Get.arguments['list'];
     digitalCategoryId = Get.arguments['sDigitalCategoryId'];
     super.onInit();
     update();
@@ -56,20 +56,20 @@ class SubCategoryControllerImp extends SubCategoryController {
       itemsList = ItemModel.fromJson(value.data).data!;
       update();
       if (chooseTicketController.request) {
-        print("number of items is ${itemsList.length}");
+        log("number of items is ${itemsList.length}");
         Get.toNamed(AppRoutes.selectCategoryItemRoute, arguments: {
           'sDigitalCategoryId': sDigitalCategoryId,
           'sDigitalSubCategoryId': subCatId,
         });
       } else if (!chooseTicketController.request) {
-        print("number of issues is ${itemsList.length}");
+        log("number of issues is ${itemsList.length}");
         Get.toNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
           'sDigitalCategoryId': sDigitalCategoryId,
           'sDigitalSubCategoryId': subCatId,
         });
       }
     }).catchError((error) {
-      print(error.toString());
+      log(error.toString());
     });
   }
 
@@ -91,7 +91,7 @@ class SubCategoryControllerImp extends SubCategoryController {
     ).then((value) {
       itemQuestionModel = ItemQuestionModel.fromJson(value.data);
       itemQuestionsList = itemQuestionModel?.data!;
-      print("the length of item questions is ${itemQuestionsList?.length}");
+      log("the length of item questions is ${itemQuestionsList?.length}");
       update();
       // nav to questions -- create request details screen
       if (chooseTicketController.request) {
@@ -108,7 +108,7 @@ class SubCategoryControllerImp extends SubCategoryController {
         });
       }
     }).catchError((error) {
-      print(error.toString());
+      log(error.toString());
     });
   }
 

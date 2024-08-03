@@ -7,57 +7,60 @@ import '../../../../../controllers/sub_category_controller.dart';
 import '../../../../widgets/create_request/custom_item_card.dart';
 
 class SelectCategoryItemScreen extends StatelessWidget {
-  SelectCategoryItemScreen({super.key});
-
-  List<ItemData> items = [];
+  const SelectCategoryItemScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     //CreateRequestControllerImp controller = Get.put(CreateRequestControllerImp());
     SubCategoryControllerImp subCatController = Get.find();
-    if (subCatController.itemsList.isNotEmpty) {
-      items = subCatController.itemsList;
-    }
-    String sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
-    String sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
 
     return Scaffold(
       appBar: CustomAppBar(
         title: '66'.tr,
       ),
-      body: ConditionalBuilder(
-        condition: items.isNotEmpty,
-        builder: (context) => SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsetsDirectional.all(7.0),
-            /*----------- Categories items list  ----------*/
-            child: GridView.count(
-              scrollDirection: Axis.vertical,
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              crossAxisCount: 2,
-              mainAxisSpacing: 1.0,
-              crossAxisSpacing: 1.0,
-              children: List.generate(
-                items.length,
-                // customItemCard
-                (index) => CustomItemCard(
-                  onTab: () {
-                    subCatController.getItemQuestions(
-                      itemId: items[index].id,
-                      sDigitalCategoryId: sDigitalCategoryId,
-                      sDigitalSubCategoryId: sDigitalSubCategoryId,
-                    );
-                  },
-                  itemModel: items[index],
+      body: GetBuilder<SubCategoryControllerImp>(
+        builder: (controller) {
+          List<ItemData> items = [];
+          if (controller.itemsList.isNotEmpty) {
+            items = controller.itemsList;
+          }
+          String sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
+          String sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
+          return ConditionalBuilder(
+            condition: items.isNotEmpty,
+            builder: (context) => SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.all(7.0),
+                /*----------- Categories items list  ----------*/
+                child: GridView.count(
+                  scrollDirection: Axis.vertical,
+                  physics: const NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 1.0,
+                  crossAxisSpacing: 1.0,
+                  children: List.generate(
+                    items.length,
+                    // customItemCard
+                    (index) => CustomItemCard(
+                      onTab: () {
+                        subCatController.getItemQuestions(
+                          itemId: items[index].id,
+                          sDigitalCategoryId: sDigitalCategoryId,
+                          sDigitalSubCategoryId: sDigitalSubCategoryId,
+                        );
+                      },
+                      itemModel: items[index],
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
-        ),
-        fallback: (context) => const Center(
-          child: CircularProgressIndicator(),
-        ),
+            fallback: (context) => const Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        },
       ),
     );
   }

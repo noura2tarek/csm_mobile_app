@@ -67,7 +67,7 @@ class CreateRequestControllerImp extends CreateRequestController {
         colorText: AppColors.black2,
         backgroundColor: chooseToastColor(ToastStates.SUCCESS),
         snackPosition: SnackPosition.BOTTOM,
-        titleText:  Text(
+        titleText: Text(
           "Success",
           style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
         ),
@@ -92,21 +92,24 @@ class CreateRequestControllerImp extends CreateRequestController {
   List<String> questions = [];
 
   List<QuestionModel> questionsDataModel = [];
+  List<TextEditingController> controllersList = [];
 
   @override
   init() {
     if (subCategoryControllerImp.itemQuestionsList!.isNotEmpty) {
       itemQuestionsList = subCategoryControllerImp.itemQuestionsList!;
-      itemQuestionsList.forEach((element) {
+      for (var element in itemQuestionsList) {
         questions.add(element.question ?? "Question text");
-      });
+      }
     }
     update();
   }
 
   @override
   dispose() {
-    //dateController.dispose();
+    for (var element in controllersList) {
+      element.dispose();
+    }
     super.dispose();
   }
 }

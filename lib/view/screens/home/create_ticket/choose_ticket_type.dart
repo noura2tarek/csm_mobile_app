@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../widgets/choose_ticket_type/continue_button.dart';
-import '../../../widgets/create_ticket/choose_ticket_container.dart';
+import '../../../widgets/choose_ticket_type/choose_ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
 
 class ChooseTicketTypeScreen extends StatelessWidget {
@@ -28,10 +28,10 @@ class ChooseTicketTypeScreen extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .bodyLarge!
-                  .copyWith(fontSize: 18.0),
+                  .copyWith(fontSize: 19.0),
             ),
             const SizedBox(
-              height: 25.0,
+              height: 40.0,
             ),
             /*-------- Choose ticket row -------*/
             Row(
