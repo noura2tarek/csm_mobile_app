@@ -8,16 +8,16 @@ import 'package:get/get_navigation/src/snackbar/snackbar.dart';
 import '../../../controllers/create_request_controller.dart';
 
 class DioHelper {
-  static late Dio dio;
+  static late Dio _dio;
 
   static init() {
-    dio = Dio(
+    _dio = Dio(
       BaseOptions(
         receiveDataWhenStatusError: true,
         // persistentConnection: false,
       ),
     );
-    dio.interceptors.add(
+    _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
           // Do something before request is sent
@@ -45,8 +45,7 @@ class DioHelper {
                   snackPosition: SnackPosition.BOTTOM,
                   titleText: Text(
                     "Error",
-                    style:
-                        AppStyles.boldStyle.copyWith(color: AppColors.black),
+                    style: AppStyles.boldStyle.copyWith(color: AppColors.black),
                   ),
                   messageText: Text(
                     e.response?.data['message'],
@@ -65,8 +64,7 @@ class DioHelper {
                   snackPosition: SnackPosition.BOTTOM,
                   titleText: Text(
                     "Error",
-                    style:
-                    AppStyles.boldStyle.copyWith(color: AppColors.black),
+                    style: AppStyles.boldStyle.copyWith(color: AppColors.black),
                   ),
                   messageText: Text(
                     e.response?.data['message'],
@@ -130,16 +128,15 @@ class DioHelper {
     String lang = 'en',
     String? token,
   }) async {
-    dio.options.headers = {
+    _dio.options.headers = {
       'Content-Type': 'application/json',
       'lang': lang,
       'Authorization': "Bearer $token",
     };
-    return await dio.get(url, queryParameters: query, data: data);
+    return await _dio.get(url, queryParameters: query, data: data);
   }
 
   //method to send data to api
-  // removed await and async
   static Future<Response> postData({
     required String url,
     Map<String, dynamic>? query,
@@ -147,13 +144,13 @@ class DioHelper {
     String lang = 'en',
     String? token,
   }) async {
-    dio.options.headers = {
+    _dio.options.headers = {
       'Content-Type': 'application/json',
       'lang': lang,
       'Authorization': "Bearer $token",
     };
 
-    return await dio.post(
+    return await _dio.post(
       url,
       queryParameters: query,
       data: data,
@@ -168,13 +165,13 @@ class DioHelper {
     String lang = 'en',
     String? token,
   }) async {
-    dio.options.headers = {
+    _dio.options.headers = {
       'Content-Type': 'application/json',
       'lang': lang,
       'Authorization': token ?? '',
     };
 
-    return await dio.put(
+    return await _dio.put(
       url,
       queryParameters: query,
       data: data,
@@ -189,13 +186,13 @@ class DioHelper {
     String lang = 'en',
     String? token,
   }) async {
-    dio.options.headers = {
+    _dio.options.headers = {
       'Content-Type': 'application/json',
       'lang': lang,
       'Authorization': token,
     };
 
-    return await dio.delete(
+    return await _dio.delete(
       url,
       queryParameters: query,
       data: data,
