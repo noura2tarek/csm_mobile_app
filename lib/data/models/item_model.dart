@@ -19,17 +19,6 @@ class ItemModel {
       });
     }
   }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> mapData = new Map<String, dynamic>();
-    mapData['status'] = status;
-    mapData['length'] = length;
-    mapData['message'] = message;
-    if (data != null) {
-      mapData['data'] = data!.map((v) => v.toJson()).toList();
-    }
-    return mapData;
-  }
 }
 
 class ItemData {
@@ -55,24 +44,24 @@ class ItemData {
 
   ItemData(
       {required id,
-        required catalogItemName,
-        required itemType,
-        required itemIcon,
-        required price,
-        priceUnit,
-        urgency,
-        status,
-        expectedTime,
-        description,
-        required companyId,
-        catalogCategory,
-        catalogSubCategory,
-        createdBy,
-        lastModifiedBy,
-        isActive,
-        isDeleted,
-        createdAt,
-        updatedAt});
+      required catalogItemName,
+      required itemType,
+      required itemIcon,
+      required price,
+      priceUnit,
+      urgency,
+      status,
+      expectedTime,
+      description,
+      required companyId,
+      catalogCategory,
+      catalogSubCategory,
+      createdBy,
+      lastModifiedBy,
+      isActive,
+      isDeleted,
+      createdAt,
+      updatedAt});
 
   ItemData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -94,29 +83,5 @@ class ItemData {
     isDeleted = json['is_deleted'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data =  <String, dynamic>{};
-    data['id'] = id;
-    data['catalogItemName'] = catalogItemName;
-    data['itemType'] = itemType;
-    data['itemIcon'] = itemIcon;
-    data['price'] = price;
-    data['priceUnit'] = priceUnit;
-    data['urgency'] = urgency;
-    data['status'] = status;
-    data['expectedTime'] = expectedTime;
-    data['description'] = description;
-    data['companyId'] = companyId;
-    data['catalogCategory'] = catalogCategory;
-    data['catalogSubCategory'] = catalogSubCategory;
-    data['created_by'] = createdBy;
-    data['last_modified_by'] = lastModifiedBy;
-    data['is_active'] = isActive;
-    data['is_deleted'] = isDeleted;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
-    return data;
   }
 }

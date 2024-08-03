@@ -11,17 +11,6 @@ class CustomerInfoModel {
     message = json['message'];
     data = (json['data'] != null) ? UserData.fromJson(json['data']) : null;
   }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> mapData = <String, dynamic>{};
-    mapData['status'] = status;
-    mapData['message'] = message;
-    if(data != null){
-      mapData['data'] = data?.toJson();
-    }
-
-    return mapData;
-  }
 }
 
 class UserData {
@@ -87,29 +76,5 @@ class UserData {
     managerLoginId = json['managerLoginId'];
     companyName = json['companyName'];
     companyId = json['companyId'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['firstName'] = firstName;
-    data['lastName'] = lastName;
-    data['middleName'] = middleName;
-    data['fullName'] = fullName;
-    data['image'] = image;
-    data['loginId'] = loginId;
-    data['email'] = email;
-    data['mobileNumber'] = mobileNumber;
-    data['hrId'] = hrId;
-    data['jobTitle'] = jobTitle;
-    data['supportUser'] = supportUser;
-    data['alternativeApprover'] = alternativeApprover;
-    data['currentBalance'] = currentBalance;
-    data['facebook'] = facebook;
-    data['linkedIn'] = linkedIn;
-    data['manager'] = manager;
-    data['managerLoginId'] = managerLoginId;
-    data['companyName'] = companyName;
-    data['companyId'] = companyId;
-    return data;
   }
 }

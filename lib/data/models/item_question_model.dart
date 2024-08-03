@@ -5,7 +5,8 @@ class ItemQuestionModel {
   late String message;
   List<QuestionData>? data;
 
-  ItemQuestionModel({required this.status, this.length, required this.message, this.data});
+  ItemQuestionModel(
+      {required this.status, this.length, required this.message, this.data});
 
   ItemQuestionModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
@@ -18,17 +19,6 @@ class ItemQuestionModel {
       });
     }
   }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data =  <String, dynamic>{};
-    data['status'] = status;
-    data['length'] = length;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
 }
 
 class QuestionData {
@@ -40,12 +30,5 @@ class QuestionData {
   QuestionData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     question = json['question'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['question'] = question;
-    return data;
   }
 }

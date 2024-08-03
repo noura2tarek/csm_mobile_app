@@ -18,28 +18,22 @@ class DigitalCategoryModel {
       });
     }
   }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = status;
-    data['length'] = length;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
 }
 
 class CategoryData {
   String? id;
   String? categoryName;
   String? categoryIcon;
+
   // add category icon
 
   late List<SubCategories> subCategories;
 
-  CategoryData({this.id, this.categoryName,required this.subCategories, this.categoryIcon});
+  CategoryData(
+      {this.id,
+      this.categoryName,
+      required this.subCategories,
+      this.categoryIcon});
 
   CategoryData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -52,16 +46,6 @@ class CategoryData {
       });
     }
   }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['categoryName'] = categoryName;
-
-      data['subCategories'] = subCategories.map((v) => v.toJson()).toList();
-
-    return data;
-  }
 }
 
 class SubCategories {
@@ -73,12 +57,5 @@ class SubCategories {
   SubCategories.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     subCategoryName = json['subCategoryName'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['subCategoryName'] = subCategoryName;
-    return data;
   }
 }
