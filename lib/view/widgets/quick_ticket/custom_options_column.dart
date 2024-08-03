@@ -226,14 +226,15 @@ class _CustomOptionsColumnState extends State<CustomOptionsColumn> {
           /*--------- List of attachment files --------*/
           ...List.generate(
             pickedFiles.length,
-            (index) => Padding(
-              padding: const EdgeInsetsDirectional.only(
-                  start: 18.0, top: 10.0, bottom: 20.0),
-              child: FileRow(
-                fileName: pickedFiles[index].name,
-                fileSize: filesSizes[index],
-                fileImage: pickedFiles[index].extension == 'jpg' || pickedFiles[index].extension ==  'png'?  Assets.imagesPhotoIcon : Assets.imagesPdf,
-              ),
+            (index) => FileRow(
+              onPressed: () {
+                setState(() {
+                  pickedFiles.remove(pickedFiles[index]);
+                });
+              },
+              fileName: pickedFiles[index].name,
+              fileSize: filesSizes[index],
+              fileImage: pickedFiles[index].extension == 'jpg' || pickedFiles[index].extension ==  'png'?  Assets.imagesPhotoIcon : Assets.imagesPdf,
             ),
           ),
           if (pickedFiles.isEmpty)

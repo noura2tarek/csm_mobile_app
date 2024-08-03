@@ -13,6 +13,7 @@ String getFileSizeString({required int bytes, int decimals = 0}) {
 Future<PlatformFile?> pickFile() async {
   FilePickerResult? result = await FilePicker.platform.pickFiles(
     allowedExtensions: ['jpg', 'png' , 'pdf', 'doc'],
+    type: FileType.custom,
   );
 
   if (result != null) {
