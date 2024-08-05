@@ -1,4 +1,3 @@
-
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -89,7 +88,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
                   start: 18.0, top: 5.0, bottom: 5.0),
               child: AddAttachmentButton(
                 onTab: () async {
-                  await pickFile().then((file) async{
+                  await pickFile().then((file) async {
                     if (file != null) {
                       print(file.toString());
                       // MB =bytes / 1000000

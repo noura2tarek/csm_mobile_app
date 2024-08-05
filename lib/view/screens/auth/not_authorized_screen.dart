@@ -55,12 +55,12 @@ class NotAuthorizedScreen extends StatelessWidget {
                 ),
                 /*------- Back to Login Button -------*/
                 CustomButton(
-                    buttonText: '95'.tr,
-                    width: 155.0,
-                    borderRadius: 4.0,
-                    onPressed: () {
-                      Get.offNamed(AppRoutes.loginRoute);
-                    },
+                  buttonText: '95'.tr,
+                  width: 155.0,
+                  borderRadius: 4.0,
+                  onPressed: () {
+                    Get.offNamed(AppRoutes.loginRoute);
+                  },
                 ),
               ],
             ),

@@ -40,7 +40,8 @@ class MoreScreen extends StatelessWidget {
       }
     ];
     return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(horizontal: 5.0, vertical: 15.0),
+      padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: 5.0, vertical: 15.0),
       child: ListView.separated(
         itemCount: strings.length, // length of options list
         scrollDirection: Axis.vertical,

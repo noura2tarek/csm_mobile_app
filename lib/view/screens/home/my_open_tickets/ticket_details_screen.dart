@@ -17,7 +17,8 @@ class TicketDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    TicketDetailsControllerImp controller =  Get.put(TicketDetailsControllerImp());
+    TicketDetailsControllerImp controller =
+        Get.put(TicketDetailsControllerImp());
     TicketData ticketModel = controller.ticketModel;
     return Scaffold(
       /*----------- App Bar ----------*/
@@ -51,7 +52,8 @@ class TicketDetailsScreen extends StatelessWidget {
                     text5: ticketModel.statusReason ?? "Status reason..",
                     text6: ticketModel.incidentType ?? "type",
                     text7: ticketModel.periority ?? "priority..",
-                    text8: ticketModel.expectedResolution ?? "Expected resolution..",
+                    text8: ticketModel.expectedResolution ??
+                        "Expected resolution..",
                   ),
                 ),
                 const MyDivider(),
@@ -66,7 +68,8 @@ class TicketDetailsScreen extends StatelessWidget {
                     text5: ticketModel.assignedGroup ?? "assignee group..",
                     text6: ticketModel.assignee ?? "Assignee name..",
                     // arabic same as english
-                    text7: AppStringsEn.userPhone,  // edit with assignee phone
+                    text7: AppStringsEn.userPhone,
+                    // edit with assignee phone
                     // arabic same as english
                     text8: AppStringsEn.userEmail, // edit with assignee email
                   ),

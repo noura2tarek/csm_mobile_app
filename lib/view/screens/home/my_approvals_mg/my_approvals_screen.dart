@@ -11,7 +11,8 @@ class MyApprovalsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomTicketsScaffold(
       pageTitle: '19'.tr,
-      model: TicketData(),  // edit after that with real model
+      model: TicketData(),
+      // edit after that with real model
       beforeDate: '22'.tr,
       widthStatusContainer: 127.0,
       itemCount: 5,

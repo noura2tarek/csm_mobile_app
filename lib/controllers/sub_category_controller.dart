@@ -20,7 +20,6 @@ abstract class SubCategoryController extends GetxController {
     required String sDigitalCategoryId,
     required String sDigitalSubCategoryId,
   });
-
 }
 
 class SubCategoryControllerImp extends SubCategoryController {
@@ -29,7 +28,6 @@ class SubCategoryControllerImp extends SubCategoryController {
   String sDigitalCategoryId = "";
   String sDigitalCategoryName = "";
   List<ItemData> itemsList = [];
-
 
   @override
   void onInit() {
@@ -64,7 +62,7 @@ class SubCategoryControllerImp extends SubCategoryController {
         log("number of issues is ${itemsList.length}");
         Get.toNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
           'sDigitalCategoryId': sDigitalCategoryId,
-          'sDigitalCategoryName' : sDigitalCategoryName,
+          'sDigitalCategoryName': sDigitalCategoryName,
           'sDigitalSubCategoryId': subCatId,
           'sDigitalSubCategoryName': subCatName,
         });
@@ -95,11 +93,11 @@ class SubCategoryControllerImp extends SubCategoryController {
       log("the length of item questions is ${itemQuestionsList?.length}");
       update();
       // nav to questions -- create request details screen
-        Get.toNamed(AppRoutes.createRequestRoute, arguments: {
-          'sDigitalCategoryId': sDigitalCategoryId,
-          "sDigitalSubCategoryId": sDigitalSubCategoryId,
-          "sDigitalItemId": itemId,
-        });
+      Get.toNamed(AppRoutes.createRequestRoute, arguments: {
+        'sDigitalCategoryId': sDigitalCategoryId,
+        "sDigitalSubCategoryId": sDigitalSubCategoryId,
+        "sDigitalItemId": itemId,
+      });
       //  else if (!chooseTicketController.request) {
       //   Get.toNamed(AppRoutes.issueQuestionsRoute, arguments: {
       //     'sDigitalCategoryId': sDigitalCategoryId,
@@ -116,5 +114,4 @@ class SubCategoryControllerImp extends SubCategoryController {
   void dispose() {
     super.dispose();
   }
-
 }

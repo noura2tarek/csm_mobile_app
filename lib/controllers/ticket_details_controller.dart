@@ -3,8 +3,9 @@ import '../data/models/open_tickets_model.dart';
 
 abstract class TicketDetailsController extends GetxController {
   getTicketDetails({required ticketId});
+
   addNoteToTicket();
-  // get notes method
+// get notes method
 }
 
 class TicketDetailsControllerImp extends TicketDetailsController {
@@ -17,6 +18,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ticketModel = Get.arguments['ticketModel'];
     super.onInit();
   }
+
 //Add Request Note Body :
 // requestId, authorId, noteTxt
 // + noteAttachement (file)
@@ -57,8 +59,5 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     // }).catchError((error) {
     //   print(error.toString());
     // });
-
   }
-
-
 }

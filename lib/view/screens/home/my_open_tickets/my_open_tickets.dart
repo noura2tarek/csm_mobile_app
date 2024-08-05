@@ -22,7 +22,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
         child: GetX<OpenTicketsControllerImp>(
           builder: (controller) {
             List<TicketData>? ticketsList;
-            ticketsList = controller.ticketsList?.value  ?? [];
+            ticketsList = controller.ticketsList?.value ?? [];
             return ListView.builder(
               scrollDirection: Axis.vertical,
               itemBuilder: (context, index) {
@@ -31,7 +31,8 @@ class MyOpenTicketsScreen extends StatelessWidget {
                   beforeDate: '18'.tr,
                   widthStatusContainer: 84.0,
                   onTab: () {
-                    controller.goToTicketDetails(ticketModel: ticketsList![index]);
+                    controller.goToTicketDetails(
+                        ticketModel: ticketsList![index]);
                     // get request details using index
                     // then nav to request details routes
                   },

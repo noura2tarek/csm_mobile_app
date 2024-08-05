@@ -13,7 +13,6 @@ import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
 
-
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -98,7 +97,8 @@ class HomeScreen extends StatelessWidget {
                         beforeDate: '18'.tr,
                         widthStatusContainer: 84.0,
                         onTab: () {
-                          hController.goToTicketDetails(ticketModel: ticketsList[index]);
+                          hController.goToTicketDetails(
+                              ticketModel: ticketsList[index]);
                         },
                       );
                     },

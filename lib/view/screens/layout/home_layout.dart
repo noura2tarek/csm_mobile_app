@@ -26,7 +26,8 @@ class HomeLayout extends StatelessWidget {
               Text(
                 '9'.tr,
               ),
-              Text(controller.customerInfoModel?.data?.firstName ?? "name loading.."),
+              Text(controller.customerInfoModel?.data?.firstName ??
+                  "name loading.."),
             ],
           ),
         ),
@@ -52,7 +53,8 @@ class HomeLayout extends StatelessWidget {
                   // navigate to profile screen
                 },
                 child: Image.network(
-                  controller.customerInfoModel?.data?.image ?? "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.nicepng.com%2Fourpic%2Fu2y3a9e6t4o0a9w7_profile-picture-default-png%2F&psig=AOvVaw3n7PAtdUUIbZcbUyCOc0M2&ust=1722982347136000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCJi-i8jv3ocDFQAAAAAdAAAAABAR",
+                  controller.customerInfoModel?.data?.image ??
+                      "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.nicepng.com%2Fourpic%2Fu2y3a9e6t4o0a9w7_profile-picture-default-png%2F&psig=AOvVaw3n7PAtdUUIbZcbUyCOc0M2&ust=1722982347136000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCJi-i8jv3ocDFQAAAAAdAAAAABAR",
                   width: 32.0,
                   height: 32.0,
                 ),

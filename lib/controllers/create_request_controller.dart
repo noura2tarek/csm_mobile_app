@@ -114,7 +114,6 @@ class CreateRequestControllerImp extends CreateRequestController {
   }
 }
 
-
 // cat id : 460df6ed-403f-475a-8135-e30764592b57
 //  sub cat id : d3fbd6ef-ba6f-4fe4-a50e-b29d77e328e7
 // digital item id: 0d5eabb4-40eb-4cd3-963b-e2e1736a2d4b
