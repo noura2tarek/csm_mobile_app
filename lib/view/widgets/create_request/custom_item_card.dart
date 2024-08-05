@@ -19,7 +19,7 @@ class CustomItemCard extends StatelessWidget {
         child: Container(
           // equal to MediaQuery.size.width
           width: Get.width * 0.44,
-          height: 400.0,
+          height: Get.height * 0.7,
           padding: const EdgeInsetsDirectional.symmetric(
             horizontal: 10.0,
             vertical: 10.0,

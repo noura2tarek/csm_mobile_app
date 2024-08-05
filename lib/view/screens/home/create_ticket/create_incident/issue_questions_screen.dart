@@ -6,45 +6,40 @@ import 'package:get/get.dart';
 import '../../../../../controllers/sub_category_controller.dart';
 import '../../../../../data/models/item_question_model.dart';
 import '../../../../widgets/choose_ticket_type/continue_button.dart';
-import '../../../../widgets/create_request/custom_question_column.dart';
+import '../../../../widgets/questions_screen/custom_question_column.dart';
+import '../../../../widgets/questions_screen/please_answer_text.dart';
 
 class IssueQuestionsScreen extends StatelessWidget {
-  IssueQuestionsScreen({super.key});
+  const IssueQuestionsScreen({super.key});
 
-  late TextEditingController dateController = TextEditingController();
-  late TextEditingController answerController = TextEditingController();
 
-  List<QuestionData> itemQuestionsList = [];
-  List<String> questions = [];
 
   @override
   Widget build(BuildContext context) {
-
     SubCategoryControllerImp sucCatController = Get.find();
+    late TextEditingController dateController = TextEditingController();
+    late TextEditingController answerController = TextEditingController();
+
+    List<QuestionData> itemQuestionsList = [];
+    List<String> questions = [];
     IssueQuestionsControllerImp issueQuestionsController =
         Get.put(IssueQuestionsControllerImp());
     if (sucCatController.itemQuestionsList!.isNotEmpty) {
       itemQuestionsList = sucCatController.itemQuestionsList!;
-      itemQuestionsList.forEach((element) {
+      for (var element in itemQuestionsList) {
         questions.add(element.question ?? "Question text");
-      });
+      }
     }
     return Scaffold(
-      appBar: CustomAppBar(title: '67'.tr),
+      appBar: CustomAppBar(title: '65'.tr),
       body: ConditionalBuilder(
         condition: itemQuestionsList.isNotEmpty,
         builder: (context) => SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding:
-                    const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
-                child: Text(
-                  '68'.tr,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ),
+              /*----------- Please answer the following Text ----------*/
+              const PleaseAnswerText(),
               /*----------- Item Questions  ----------*/
               ListView.builder(
                 shrinkWrap: true,

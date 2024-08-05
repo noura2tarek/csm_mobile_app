@@ -18,9 +18,7 @@ class SelectSubCategoryScreen extends StatelessWidget {
     SubCategoryControllerImp subController =
         Get.put(SubCategoryControllerImp(), permanent: true);
     //CategoryControllerImp categoryController = Get.find();
-    List<SubCategories> subCategoriesList = [];
-    String selectedCategoryId = '';
-    // these list from database stay english
+    List<SubCategories> subCategoriesList = []; // these list from database stay english
     List<String?> _subCategoriesNames = [];
 
     return Scaffold(
@@ -30,7 +28,6 @@ class SelectSubCategoryScreen extends StatelessWidget {
       body: GetBuilder<CategoryControllerImp>(
         builder: (controller) {
           subCategoriesList = controller.subCategoriesList;
-          selectedCategoryId = subController.digitalCategoryId;
           if (subCategoriesList.isNotEmpty) {
             _subCategoriesNames = [];
             subCategoriesList.forEach((element) {
@@ -53,7 +50,7 @@ class SelectSubCategoryScreen extends StatelessWidget {
                       // get sub category items or issues
                       subController.getDataOfSubCat(
                         subCatId: subCategoriesList[index].id ?? "",
-                        sDigitalCategoryId: selectedCategoryId,
+                        subCatName: subCategoriesList[index].subCategoryName ?? "",
                       );
                     },
                   );

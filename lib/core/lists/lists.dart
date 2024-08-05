@@ -26,7 +26,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import '../../view/screens/home/create_ticket/choose_ticket_type.dart';
 import '../../view/screens/home/create_ticket/create_incident/select_incident_issue_screen.dart';
-import '../../view/screens/home/my_open_tickets/request_details_screen.dart';
+import '../../view/screens/home/my_open_tickets/ticket_details_screen.dart';
 import '../../view/screens/home/create_ticket/select_category/select_sub_category_screen.dart';
 import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 import '../../view/screens/more/settings_screen.dart';
@@ -97,8 +97,8 @@ List<GetPage<dynamic>>? getPages = [
     page: () => MyApprovalsScreen(),
   ),
   GetPage(
-    name: AppRoutes.requestDetailsRoute,
-    page: () => RequestDetailsScreen(),
+    name: AppRoutes.ticketDetailsRoute,
+    page: () => TicketDetailsScreen(),
   ),
   GetPage(
     name: AppRoutes.approvalDetailsRoute,

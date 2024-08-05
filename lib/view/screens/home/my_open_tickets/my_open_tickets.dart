@@ -31,6 +31,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
                   beforeDate: '18'.tr,
                   widthStatusContainer: 84.0,
                   onTab: () {
+                    controller.goToTicketDetails(ticketModel: ticketsList![index]);
                     // get request details using index
                     // then nav to request details routes
                   },

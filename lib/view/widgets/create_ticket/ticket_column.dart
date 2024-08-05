@@ -57,7 +57,7 @@ class TicketColumn extends StatelessWidget {
           height: 15.0,
         ),
         Text(
-          model.description ?? 'Ticket Description',
+          model.description ?? 'Ticket Description..',
           style: Theme.of(context)
               .textTheme
               .bodySmall!
@@ -74,7 +74,7 @@ class TicketColumn extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             Text(
-              model.openedDate != null ? formatDate(model.openedDate!) : "opened date",
+              model.openedDate != null ? formatDate(model.openedDate!) : "opened date..",
               textDirection: TextDirection.ltr,
               style: Theme.of(context).textTheme.bodySmall,
             ),

@@ -26,7 +26,7 @@ class AppRoutes{
   static const String chooseTicketTypeRoute = "/chooseTicketType";
   static const String quickTicketRoute = "/quickTicket";
   static const String myOpenTicketsRoute = "/myOpenTickets";
-  static const String requestDetailsRoute = "/requestDetails";
+  static const String ticketDetailsRoute = "/ticketDetails";
   static const String selectCategoryRoute = "/selectCategory";
   static const String selectSubCategoryRoute = "/selectSubCategory";
   static const String selectIncidentIssueRoute = "/selectIncidentIssue";

@@ -98,7 +98,7 @@ class HomeScreen extends StatelessWidget {
                         beforeDate: '18'.tr,
                         widthStatusContainer: 84.0,
                         onTab: () {
-                          hController.goToRequestDetails();
+                          hController.goToTicketDetails(ticketModel: ticketsList[index]);
                         },
                       );
                     },

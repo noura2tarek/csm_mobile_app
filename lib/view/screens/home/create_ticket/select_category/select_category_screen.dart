@@ -59,7 +59,8 @@ class SelectCategoryScreen extends StatelessWidget {
                         }
                         Get.toNamed(AppRoutes.selectSubCategoryRoute,
                             arguments: {
-                              'sDigitalCategoryId': categoriesList[index].id
+                              'sDigitalCategoryId': categoriesList[index].id,
+                              'sDigitalCategoryName' : categoriesList[index].categoryName,
                             });
                       },
                     );

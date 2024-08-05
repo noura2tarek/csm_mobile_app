@@ -3,15 +3,18 @@ import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:get/get.dart';
+import '../core/utils/app_routes.dart';
 import '../data/data_source/remote/dio_helper.dart';
 
 abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
+
+  goToTicketDetails({required TicketData ticketModel});
 }
 
 class OpenTicketsControllerImp extends OpenTicketsController {
   late OpenTicketsModel openTicketsModel;
-  RxList<TicketData>? ticketsList = <TicketData>[].obs ;
+  RxList<TicketData>? ticketsList = <TicketData>[].obs;
 
   @override
   void onInit() {
@@ -34,5 +37,12 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       log(error.toString());
     });
   }
-}
 
+  @override
+  goToTicketDetails({required TicketData ticketModel}) {
+    // nav to request details
+    Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
+      'ticketModel': ticketModel,
+    });
+  }
+}

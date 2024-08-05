@@ -6,8 +6,6 @@ class ItemModel {
   String? message;
   List<ItemData>? data;
 
-  ItemModel({status, length, message, data});
-
   ItemModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     length = json['length'];

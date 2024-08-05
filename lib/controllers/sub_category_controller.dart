@@ -5,7 +5,6 @@ import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
 import '../core/utils/app_routes.dart';
-import '../data/models/category_model.dart';
 import '../data/models/item_model.dart';
 import '../data/models/item_question_model.dart';
 
@@ -13,7 +12,7 @@ abstract class SubCategoryController extends GetxController {
   // abstract methods here
   getDataOfSubCat({
     required String subCatId,
-    required String sDigitalCategoryId,
+    required String subCatName,
   });
 
   getItemQuestions({
@@ -27,15 +26,15 @@ abstract class SubCategoryController extends GetxController {
 class SubCategoryControllerImp extends SubCategoryController {
   // to get the value of ticket type
   ChooseTicketTypeControllerImp chooseTicketController = Get.find();
-  List<SubCategories> subCategoriesList = [];
-  String digitalCategoryId = "";
+  String sDigitalCategoryId = "";
+  String sDigitalCategoryName = "";
   List<ItemData> itemsList = [];
 
 
   @override
   void onInit() {
-    subCategoriesList = [];
-    digitalCategoryId = Get.arguments['sDigitalCategoryId'];
+    sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
+    sDigitalCategoryName = Get.arguments['sDigitalCategoryName'];
     super.onInit();
     update();
   }
@@ -44,7 +43,7 @@ class SubCategoryControllerImp extends SubCategoryController {
   @override
   getDataOfSubCat({
     required String subCatId,
-    required String sDigitalCategoryId,
+    required String subCatName,
   }) {
     DioHelper.getData(
       url: ApiConstants.getItemsOfSubCategories(id: subCatId),
@@ -65,7 +64,9 @@ class SubCategoryControllerImp extends SubCategoryController {
         log("number of issues is ${itemsList.length}");
         Get.toNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
           'sDigitalCategoryId': sDigitalCategoryId,
+          'sDigitalCategoryName' : sDigitalCategoryName,
           'sDigitalSubCategoryId': subCatId,
+          'sDigitalSubCategoryName': subCatName,
         });
       }
     }).catchError((error) {
@@ -94,19 +95,18 @@ class SubCategoryControllerImp extends SubCategoryController {
       log("the length of item questions is ${itemQuestionsList?.length}");
       update();
       // nav to questions -- create request details screen
-      if (chooseTicketController.request) {
         Get.toNamed(AppRoutes.createRequestRoute, arguments: {
           'sDigitalCategoryId': sDigitalCategoryId,
           "sDigitalSubCategoryId": sDigitalSubCategoryId,
           "sDigitalItemId": itemId,
         });
-      } else if (!chooseTicketController.request) {
-        Get.toNamed(AppRoutes.issueQuestionsRoute, arguments: {
-          'sDigitalCategoryId': sDigitalCategoryId,
-          "sDigitalSubCategoryId": sDigitalSubCategoryId,
-          "sDigitalItemId": itemId,
-        });
-      }
+      //  else if (!chooseTicketController.request) {
+      //   Get.toNamed(AppRoutes.issueQuestionsRoute, arguments: {
+      //     'sDigitalCategoryId': sDigitalCategoryId,
+      //     "sDigitalSubCategoryId": sDigitalSubCategoryId,
+      //     "sDigitalItemId": itemId,
+      //   });
+      // }
     }).catchError((error) {
       log(error.toString());
     });

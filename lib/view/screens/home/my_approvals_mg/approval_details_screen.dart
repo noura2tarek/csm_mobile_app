@@ -1,4 +1,3 @@
-import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
@@ -24,20 +23,20 @@ class ApprovalDetailsScreen extends StatelessWidget {
       body: ListView(
         children: [
           /*----------- Ticket need to be approved details ----------*/
-          Padding(
-            padding: const EdgeInsetsDirectional.only(
-                start: 23.0, top: 23.0, end: 23.0, bottom: 15.0),
-            child: TicketColumn(
-              // arabic same as english
-              ticketId: AppStringsEn.randomId,
-              ticketStatus: '20'.tr,
-              title: '21'.tr,
-              // arabic same as english
-              date: AppStringsEn.randomDate,
-              beforeDate: '22'.tr,
-              widthStatusContainer: 127.0,
-            ),
-          ),
+          // Padding(
+          //   padding: const EdgeInsetsDirectional.only(
+          //       start: 23.0, top: 23.0, end: 23.0, bottom: 15.0),
+          //   child: TicketColumn(
+          //     // arabic same as english
+          //     ticketId: AppStringsEn.randomId,
+          //     ticketStatus: '20'.tr,
+          //     title: '21'.tr,
+          //     // arabic same as english
+          //     date: AppStringsEn.randomDate,
+          //     beforeDate: '22'.tr,
+          //     widthStatusContainer: 127.0,
+          //   ),
+          // ),
           const MyDivider(),
           /*----------- Customer Info text ----------*/
           CustomText(text: '55'.tr),

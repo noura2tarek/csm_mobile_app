@@ -1,18 +1,22 @@
 import 'dart:math';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+
+import '../utils/app_colors.dart';
 
 //Public methods
-// Get File Size Method
+/*  ------- Get file size method -------- */
 String getFileSizeString({required int bytes, int decimals = 0}) {
   const suffixes = ["B", "KB", "MB", "GB", "TB"];
   var i = (log(bytes) / log(1024)).floor();
   return ((bytes / pow(1024, i)).toStringAsFixed(decimals)) + suffixes[i];
 }
 
-// pick file method
+/*  ------- Pick file  -------- */
 Future<PlatformFile?> pickFile() async {
   FilePickerResult? result = await FilePicker.platform.pickFiles(
-    allowedExtensions: ['jpg', 'png' , 'pdf', 'doc'],
+    allowedExtensions: ['jpg', 'png', 'pdf', 'doc'],
     type: FileType.custom,
   );
 
@@ -24,3 +28,46 @@ Future<PlatformFile?> pickFile() async {
     return null;
   }
 }
+
+/*  ------- Remove File attachment -------- */
+removeFile({required List<PlatformFile> pickedFiles, required int index}) {
+  pickedFiles.remove(pickedFiles[index]);
+}
+
+/* --------- Toast -------- */
+void showToast({
+  required String message,
+  required ToastStates state,
+}) {
+  Fluttertoast.showToast(
+    msg: message,
+    toastLength: Toast.LENGTH_SHORT,
+    gravity: ToastGravity.BOTTOM,
+    timeInSecForIosWeb: 2,
+    backgroundColor: chooseToastColor(state),
+    textColor: AppColors.lightWhite,
+    fontSize: 16.0,
+  );
+}
+
+enum ToastStates { SUCCESS, WARNING, ERROR, NOTIFY }
+
+Color chooseToastColor(ToastStates state) {
+  late Color color;
+  switch (state) {
+    case ToastStates.SUCCESS:
+      color = Colors.green;
+      break;
+    case ToastStates.WARNING:
+      color = Colors.amber;
+      break;
+    case ToastStates.ERROR:
+      color = Colors.red;
+      break;
+    case ToastStates.NOTIFY:
+      color = Colors.grey;
+      break;
+  }
+  return color;
+}
+

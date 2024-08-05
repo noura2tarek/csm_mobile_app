@@ -28,16 +28,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
         title: '69'.tr,
         actions: [
           IconButton(
-            onPressed: () {
-              //   add note function
-              // cubit.insertToDatabase(
-              //   note: Note(
-              //     title: titleController.text,
-              //     content: contentController.text,
-              //   ),
-              // );
-              // Navigator.pop(context);
-            },
+            onPressed: () {},
             icon: const Icon(
               Icons.check_circle_outline,
               color: AppColors.white,
@@ -47,28 +38,18 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
           IconButton(
             onPressed: () {
               // pick file from phone
-              pickFile().then((file) {
-                if (file != null) {
-                  print(file.name);
-                  // MB =bytes / 1000000
-                  String formattedSize = getFileSizeString(bytes: file.size);
-                  print(formattedSize);
-                  print(file.extension);
-                  print(file.path);
-                  setState(() {
-                    pickedFiles.add(file);
-                    filesSizes.add(formattedSize);
-                  });
-                }
-              });
+              pickFile();
             },
-            icon: const Icon( Icons.attach_file_outlined),
+            icon: const Icon(Icons.attach_file_outlined),
           ),
         ],
       ),
       bottomNavigationBar: Text(
         dateFormat.format(DateTime.now()),
-        style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0, color: AppColors.grey2),
+        style: Theme.of(context)
+            .textTheme
+            .bodyMedium!
+            .copyWith(fontSize: 16.0, color: AppColors.grey2),
         textAlign: TextAlign.center,
       ),
       body: SingleChildScrollView(
@@ -84,7 +65,10 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                 controller: noteController,
                 decoration: InputDecoration(
                   hintText: "Type your comments here",
-                  hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.lightGrey, fontSize: 16.0),
+                  hintStyle: Theme.of(context)
+                      .textTheme
+                      .bodyMedium!
+                      .copyWith(color: AppColors.lightGrey, fontSize: 16.0),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,

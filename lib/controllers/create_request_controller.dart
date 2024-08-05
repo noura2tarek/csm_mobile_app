@@ -4,9 +4,9 @@ import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/item_question_model.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
+import '../core/functions/functions.dart';
 import '../core/utils/app_colors.dart';
 import '../core/utils/app_styles.dart';
 import '../data/data_source/remote/dio_helper.dart';
@@ -114,42 +114,6 @@ class CreateRequestControllerImp extends CreateRequestController {
   }
 }
 
-/*  ------- toast ------  */
-void showToast({
-  required String message,
-  required ToastStates state,
-}) {
-  Fluttertoast.showToast(
-    msg: message,
-    toastLength: Toast.LENGTH_SHORT,
-    gravity: ToastGravity.BOTTOM,
-    timeInSecForIosWeb: 2,
-    backgroundColor: chooseToastColor(state),
-    textColor: AppColors.lightWhite,
-    fontSize: 16.0,
-  );
-}
-
-enum ToastStates { SUCCESS, WARNING, ERROR, NOTIFY }
-
-Color chooseToastColor(ToastStates state) {
-  late Color color;
-  switch (state) {
-    case ToastStates.SUCCESS:
-      color = Colors.green;
-      break;
-    case ToastStates.WARNING:
-      color = Colors.amber;
-      break;
-    case ToastStates.ERROR:
-      color = Colors.red;
-      break;
-    case ToastStates.NOTIFY:
-      color = Colors.grey;
-      break;
-  }
-  return color;
-}
 
 // cat id : 460df6ed-403f-475a-8135-e30764592b57
 //  sub cat id : d3fbd6ef-ba6f-4fe4-a50e-b29d77e328e7

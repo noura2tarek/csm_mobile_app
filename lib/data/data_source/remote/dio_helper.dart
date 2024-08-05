@@ -5,7 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' as getOb;
 import 'package:get/get_navigation/src/snackbar/snackbar.dart';
-import '../../../controllers/create_request_controller.dart';
+import '../../../core/functions/functions.dart';
 
 class DioHelper {
   static late Dio _dio;

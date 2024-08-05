@@ -15,7 +15,8 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LoginControllerImp controller = Get.put(LoginControllerImp(), permanent: true);
+    LoginControllerImp controller =
+        Get.put(LoginControllerImp(), permanent: true);
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -39,7 +40,8 @@ class LoginScreen extends StatelessWidget {
                 ),
                 /* ------------- Strings ------------- */
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 30.0, bottom: 10.0),
+                  padding: const EdgeInsetsDirectional.only(
+                      start: 30.0, bottom: 10.0),
                   child: Text(
                     '1'.tr,
                     style: Theme.of(context).textTheme.headlineMedium,
@@ -49,7 +51,10 @@ class LoginScreen extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.only(start: 30.0),
                   child: Text(
                     '2'.tr,
-                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold),
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(fontWeight: FontWeight.bold),
                   ),
                 ),
                 const SizedBox(
@@ -127,7 +132,10 @@ class LoginScreen extends StatelessWidget {
                       ),
                       Text(
                         '6'.tr,
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 13.0),
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall!
+                            .copyWith(fontSize: 13.0),
                       ),
                     ],
                   ),
@@ -137,18 +145,40 @@ class LoginScreen extends StatelessWidget {
                 Padding(
                   padding:
                       const EdgeInsetsDirectional.symmetric(horizontal: 30.0),
-                  child: CustomButton(
-                    onPressed: () {
-                      if (formKey.currentState!.validate()) {
-                        log(AppStringsEn.validData);
-                        // login method /////////////
-                        controller.login(
-                          email: controller.emailController.text,
-                          password: controller.passwordController.text,
+                  child: GetX<LoginControllerImp>(
+                    builder: (controller) {
+                      //controller.isFinished.value
+                      if (controller.isLoading.value) {
+                        return Container(
+                          width: double.infinity,
+                          height: 50.0,
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryColor.withOpacity(0.7),
+                          ),
+                          child: MaterialButton(
+                            height: 50.0,
+                            onPressed: () {},
+                            child: const CircularProgressIndicator(
+                              color: AppColors.white,
+                            ),
+                          ),
+                        );
+                      } else {
+                        return CustomButton(
+                          onPressed: () {
+                            if (formKey.currentState!.validate()) {
+                              log(AppStringsEn.validData);
+                              ///// login method //////
+                              controller.login(
+                                email: controller.emailController.text,
+                                password: controller.passwordController.text,
+                              );
+                            }
+                          },
+                          buttonText: '7'.tr,
                         );
                       }
                     },
-                    buttonText: '7'.tr,
                   ),
                 ),
                 const SizedBox(
@@ -167,7 +197,8 @@ class LoginScreen extends StatelessWidget {
                       },
                       child: Text(
                         '8'.tr,
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 13.0),
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            fontWeight: FontWeight.w500, fontSize: 13.0),
                       ),
                     ),
                   ),

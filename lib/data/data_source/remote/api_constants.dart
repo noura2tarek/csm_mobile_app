@@ -1,9 +1,9 @@
 class ApiConstants {
   //127.0.0.1
-  static const String baseUrl = 'http://16.16.184.181:5000/api/v1';
+  //static const String baseUrl = 'http://16.16.184.181:5000/api/v1';
 
   // static const String baseUrl2 = 'http://10.0.2.2:5000/api/v1'; // virtual device
-  //static const String baseUrl = 'http://localhost:5000/api/v1'; // remote database in post man and web
+  static const String baseUrl = 'http://localhost:5000/api/v1'; // remote database in post man and web
 
   // Auth
   static const String loginPath = '$baseUrl/auth/login';

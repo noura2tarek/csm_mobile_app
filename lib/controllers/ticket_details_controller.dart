@@ -1,23 +1,29 @@
 import 'package:get/get.dart';
-import 'auth/login_controller.dart';
+import '../data/models/open_tickets_model.dart';
 
 abstract class TicketDetailsController extends GetxController {
   getTicketDetails({required ticketId});
   addNoteToTicket();
+  // get notes method
 }
 
 class TicketDetailsControllerImp extends TicketDetailsController {
   // to get the value of user token
-  LoginControllerImp loginControllerImp = Get.find();
+  //LoginControllerImp loginControllerImp = Get.find();
+  late TicketData ticketModel;
+
   @override
   void onInit() {
+    ticketModel = Get.arguments['ticketModel'];
     super.onInit();
   }
-
+//Add Request Note Body :
+// requestId, authorId, noteTxt
+// + noteAttachement (file)
 // -- add request note method --//
   @override
   addNoteToTicket() {
-    // DioHelper.getData(
+    //DioHelper.postData(
     //   url: "",
     //   data: {
     //     "cn": ticketId,

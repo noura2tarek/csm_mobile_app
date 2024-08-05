@@ -8,7 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../controllers/create_request_controller.dart';
 import '../../../../../data/models/item_question_model.dart';
-import '../../../../widgets/create_request/custom_question_column.dart';
+import '../../../../widgets/questions_screen/custom_question_column.dart';
+import '../../../../widgets/questions_screen/please_answer_text.dart';
 
 class CreateRequestScreen extends StatelessWidget {
   CreateRequestScreen({super.key});
@@ -43,14 +44,8 @@ class CreateRequestScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                        start: 18.0, top: 20.0),
-                    child: Text(
-                      '68'.tr,
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                  ),
+                  /*----------- Please answer the following Text ----------*/
+                  const PleaseAnswerText(),
                   /*----------- Item Questions  ----------*/
                   Form(
                     key: formKey,

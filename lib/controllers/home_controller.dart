@@ -1,3 +1,4 @@
+import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:get/get.dart';
 import '../core/utils/app_routes.dart';
 
@@ -8,7 +9,7 @@ abstract class HomeController extends GetxController {
   goToKnowledgeBase();
   goToMyOpenTickets();
   goToMyApprovals();
-  goToRequestDetails();
+  goToTicketDetails({required TicketData ticketModel});
   goToApprovalDetails();
 }
 
@@ -48,9 +49,11 @@ class HomeControllerImp extends HomeController {
   }
 
   @override
-  goToRequestDetails() {
+  goToTicketDetails({required TicketData ticketModel}) {
     // nav to request details
-    Get.toNamed(AppRoutes.requestDetailsRoute);
+    Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
+      'ticketModel' : ticketModel,
+    } );
   }
 
   @override

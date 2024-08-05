@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:flutter/material.dart';
@@ -15,11 +16,8 @@ abstract class LoginController extends GetxController {
   });
 
   changePassword1Visibility();
-
   rememberMeMethod(bool? value);
-
   goToForgetPassword();
-
   logOut();
 }
 
@@ -31,6 +29,8 @@ class LoginControllerImp extends LoginController {
   bool check = false;
   String? loginToken;
   late LoginModel loginModel;
+
+  RxBool isLoading = false.obs;
 
   @override
   void onInit() {
@@ -47,6 +47,7 @@ class LoginControllerImp extends LoginController {
   }) {
     //method to post login data to api by using dio
     //127.0.0.1
+    isLoading = true.obs;
     DioHelper.postData(
       url: ApiConstants.loginPath,
       data: {
@@ -54,31 +55,26 @@ class LoginControllerImp extends LoginController {
         "password": password,
       },
     ).then((value) {
-      if (value.statusCode == 200) {
-        // successful API Call
-        loginModel = LoginModel.fromJson(value.data);
-        pToken = loginModel.data!.token;
-        loginToken = loginModel.data!.token;
-        print("token is $pToken");
-        // After login success , save key to shared pref
-        Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
-        if (decodedToken["userType"] == "customer") {
-          print("customer");
-          CacheHelper.savaData(key: "token", value: loginModel.data!.token)
-              .then((value) {
-            Get.offNamed(AppRoutes.homeLayoutRoute);
-          });
-        } else {
-          print("not customer");
-          Get.offNamed(AppRoutes.notAuthorizedRoute);
-        }
-        update();
+      // successful API Call
+      loginModel = LoginModel.fromJson(value.data);
+      pToken = loginModel.data!.token;
+      loginToken = loginModel.data!.token;
+      log("login success with token : $pToken");
+      // After login success , save key to shared pref
+      Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
+      if (decodedToken["userType"] == "customer") {
+        log("customer");
+        CacheHelper.savaData(key: "token", value: loginModel.data!.token)
+            .then((value) {
+          Get.offNamed(AppRoutes.homeLayoutRoute);
+        });
       } else {
-        print("login failed with status code ${value.statusCode}");
+        log("not customer");
+        Get.offNamed(AppRoutes.notAuthorizedRoute);
       }
-      // _Map<String, dynamic>' is not a subtype of type 'String'
+      isLoading = false.obs;
     }).catchError((error) {
-      print(error.toString());
+      log(error.toString());
     });
 
     //   String token =
@@ -106,7 +102,7 @@ class LoginControllerImp extends LoginController {
 
   @override
   logOut() {
-    print("Start log out");
+    log("Start log out");
     CacheHelper.removeData(key: "token").then((value) {
       CacheHelper.removeData(key: "currentIndex").then((value) {
         currentIndex = 0;
@@ -114,7 +110,7 @@ class LoginControllerImp extends LoginController {
         Get.offAllNamed(AppRoutes.loginRoute);
       });
     }).catchError((error) {
-      print(error.toString());
+      log(error.toString());
     });
   }
 
