@@ -1,22 +1,21 @@
+import 'package:basic_utils/basic_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' as intl;
 import '../../../core/utils/app_colors.dart';
+import '../../../data/models/open_tickets_model.dart';
+
 
 class TicketColumn extends StatelessWidget {
-  const TicketColumn(
-      {super.key,
-      required this.ticketId,
-      required this.ticketStatus,
-      required this.title,
-      required this.beforeDate,
-      required this.date,
-      required this.widthStatusContainer});
+  const TicketColumn({
+    super.key,
+    required this.model,
+    required this.widthStatusContainer,
+    required this.beforeDate,
+  });
 
-  final String ticketId;
-  final String ticketStatus;
-  final String title;
-  final String beforeDate;
-  final String date;
+  final TicketData model;
   final double widthStatusContainer;
+  final String beforeDate;
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +27,11 @@ class TicketColumn extends StatelessWidget {
           children: [
             ///// request id
             Text(
-              ticketId,
-              style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.grey3),
+              model.guiId ?? "id loading..",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall!
+                  .copyWith(fontSize: 14.0, color: AppColors.grey3),
             ),
             Container(
               height: 24.0,
@@ -42,8 +44,11 @@ class TicketColumn extends StatelessWidget {
                 borderRadius: const BorderRadius.all(Radius.circular(2.0)),
               ),
               child: Text(
-                ticketStatus,
-                style: Theme.of(context).textTheme.bodySmall!.copyWith(color: AppColors.redColor),
+                model.status != null ? capitalize(model.status!) :  "status loading..",
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall!
+                    .copyWith(color: AppColors.redColor),
               ), // ticket status
             ),
           ],
@@ -52,20 +57,24 @@ class TicketColumn extends StatelessWidget {
           height: 15.0,
         ),
         Text(
-          title,
-          style:  Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
+          model.description ?? 'Ticket Description',
+          style: Theme.of(context)
+              .textTheme
+              .bodySmall!
+              .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
         ),
         const SizedBox(
           height: 20.0,
         ),
         Row(
           children: [
+            // opened or submitted text
             Text(
               beforeDate,
               style: Theme.of(context).textTheme.bodySmall,
             ),
             Text(
-              date,
+              model.openedDate != null ? formatDate(model.openedDate!) : "opened date",
               textDirection: TextDirection.ltr,
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -74,4 +83,19 @@ class TicketColumn extends StatelessWidget {
       ],
     );
   }
+}
+
+// format date method
+String formatDate(String date){
+  DateTime dateWithTime =  DateTime.parse(date);
+  var dateFormat = intl.DateFormat.yMMMd();
+
+  var dateString = dateFormat.add_jm().format(dateWithTime);
+  return dateString;
+}
+
+// capitalize
+String capitalize(String value){
+  String cValue = StringUtils.capitalize(value);
+  return cValue;
 }

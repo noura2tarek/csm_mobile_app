@@ -2,18 +2,17 @@ import 'package:csm_app/controllers/auth/login_controller.dart';
 import 'package:csm_app/controllers/home_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
-import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/core/values/values.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/get_state_manager.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
+import '../../../controllers/open_tickets_controller.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
+
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -21,7 +20,9 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeControllerImp hController = Get.put(HomeControllerImp());
+    Get.put(OpenTicketsControllerImp(), permanent: true);
     Get.put(LoginControllerImp());
+
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -84,29 +85,31 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: SizedBox(
               height: 149.0,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                itemBuilder: (context, index) {
-                  return TicketContainer(
-                    ticketStatus: '16'.tr,
-                    ticketId: AppStringsEn.randomId,
-                    title: '17'.tr,
-                    date: AppStringsEn.randomDate,
-                    beforeDate: '18'.tr,
-                    widthStatusContainer: 84.0,
-                    onTab: () {
-                      hController.goToRequestDetails();
+              child: GetX<OpenTicketsControllerImp>(
+                builder: (controller) {
+                  List<TicketData> ticketsList;
+                  ticketsList = controller.ticketsList?.value ?? [];
+                  return ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      return TicketContainer(
+                        model: ticketsList[index],
+                        beforeDate: '18'.tr,
+                        widthStatusContainer: 84.0,
+                        onTab: () {
+                          hController.goToRequestDetails();
+                        },
+                      );
                     },
+                    separatorBuilder: (context, index) {
+                      return const SizedBox(
+                        width: 5.0,
+                      );
+                    },
+                    itemCount: ticketsList.length,
                   );
                 },
-                separatorBuilder: (context, index) {
-                  return const SizedBox(
-                    width: 5.0,
-                  );
-                },
-                // change the count according to the list of tickets
-                itemCount: 5,
               ),
             ),
           ),
@@ -120,10 +123,11 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 25.0),
           /* ------------ My Approvals & view all Texts ----------- */
           GetBuilder<HomeLayoutControllerImp>(
-            builder:(controller) =>  Visibility(
+            builder: (controller) => Visibility(
               visible: isManager,
               child: Padding(
-                padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+                padding:
+                    const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
                 child: CustomRow(
                   title: '19'.tr,
                   onPressed: () => hController.goToMyApprovals(),
@@ -132,7 +136,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           GetBuilder<HomeLayoutControllerImp>(
-            builder:(controller) =>  Visibility(
+            builder: (controller) => Visibility(
               visible: isManager,
               child: const SizedBox(height: 10.0),
             ),
@@ -142,7 +146,8 @@ class HomeScreen extends StatelessWidget {
             builder: (controller) => Visibility(
               visible: isManager,
               child: Padding(
-                padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+                padding:
+                    const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
                 child: SizedBox(
                   height: 149.0,
                   child: ListView.separated(
@@ -150,10 +155,8 @@ class HomeScreen extends StatelessWidget {
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
                       return TicketContainer(
-                        ticketId: AppStringsEn.randomId,
-                        ticketStatus: '20'.tr,
-                        title: '21'.tr,
-                        date: AppStringsEn.randomDate,
+                        model: TicketData(),
+                        // edit with ticket of approval model
                         beforeDate: '22'.tr,
                         widthStatusContainer: 127.0,
                         onTab: () {
