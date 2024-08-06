@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:csm_app/controllers/auth/login_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -32,31 +33,48 @@ class HomeLayout extends StatelessWidget {
           ),
         ),
         leading: Padding(
-          padding: const EdgeInsetsDirectional.only(start: 18.0),
+          padding: const EdgeInsetsDirectional.only(start: 18.0, top: 3.0),
           child: IconButton(
+            iconSize: 29.0,
             onPressed: () {
               hController.goToChatPage();
             },
             icon: Image.asset(
               Assets.imagesChat,
-              width: 23.0,
-              height: 23.0,
+              width: 21.0,
+              height: 21.0,
+              fit: BoxFit.cover,
             ),
           ),
         ),
         actions: [
           GetBuilder<HomeLayoutControllerImp>(
             builder: (controller) => Padding(
-              padding: const EdgeInsetsDirectional.only(end: 18.0),
-              child: GestureDetector(
+              padding: const EdgeInsetsDirectional.only(end: 18.0, top: 4.0),
+              child: InkWell(
+                borderRadius: const BorderRadius.all(Radius.circular(35.0)),
                 onTap: () {
                   // navigate to profile screen
                 },
-                child: Image.network(
-                  controller.customerInfoModel?.data?.image ??
-                      "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.nicepng.com%2Fourpic%2Fu2y3a9e6t4o0a9w7_profile-picture-default-png%2F&psig=AOvVaw3n7PAtdUUIbZcbUyCOc0M2&ust=1722982347136000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCJi-i8jv3ocDFQAAAAAdAAAAABAR",
+                child: Container(
                   width: 32.0,
                   height: 32.0,
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.all(Radius.circular(15.0)),
+                  ),
+                  child: CachedNetworkImage(
+                    width: 32.0,
+                    height: 32.0,
+                    imageUrl: controller.customerInfoModel?.data?.image ??
+                        "https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg?20200418092106",
+                    progressIndicatorBuilder:
+                        (context, url, downloadProgress) =>
+                            CircularProgressIndicator(
+                                value: downloadProgress.progress),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
+                  ),
                 ),
               ),
             ),
