@@ -9,7 +9,7 @@ import '../data/data_source/remote/dio_helper.dart';
 abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
 
-  goToTicketDetails({required TicketData ticketModel});
+  goToTicketDetails({required String guiId, required String incidentType});
 }
 
 class OpenTicketsControllerImp extends OpenTicketsController {
@@ -39,10 +39,11 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   }
 
   @override
-  goToTicketDetails({required TicketData ticketModel}) {
+  goToTicketDetails({required String? guiId, required String? incidentType}) {
     // nav to request details
     Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
-      'ticketModel': ticketModel,
+      'guiId' : guiId,
+      'incidentType' : incidentType,
     });
   }
 }

@@ -2,21 +2,26 @@ import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../data/models/open_tickets_model.dart';
 
 class TicketContainer extends StatelessWidget {
-  const TicketContainer(
-      {super.key,
-      required this.beforeDate,
-      required this.widthStatusContainer,
-      required this.onTab,
-       this.model});  // MAKE model required after edit
-
+  const TicketContainer({
+    super.key,
+    required this.beforeDate,
+    required this.widthStatusContainer,
+    required this.onTab,
+    required this.guiId,
+    required this.status,
+    required this.description,
+    required this.openedDate,
+  });
 
   final String beforeDate;
   final double widthStatusContainer;
   final void Function()? onTab;
-  final TicketData? model;
+  final String? guiId;
+  final String? status;
+  final String? description;
+  final String? openedDate;
 
   @override
   Widget build(BuildContext context) {
@@ -48,9 +53,12 @@ class TicketContainer extends StatelessWidget {
             ],
           ),
           child: TicketColumn(
-            model: model!,
             beforeDate: beforeDate,
             widthStatusContainer: widthStatusContainer,
+            guiId: guiId,
+            status: status,
+            openedDate: openedDate,
+            description: description,
           ),
         ),
       ),

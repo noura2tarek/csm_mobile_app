@@ -1,5 +1,4 @@
 import 'package:csm_app/controllers/ticket_details_controller.dart';
-import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +6,7 @@ import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../../core/utils/app_routes.dart';
-import '../../../../core/utils/app_strings_en.dart';
+import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/myDivider.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
 import '../../../widgets/ticket_details/details_custom_row.dart';
@@ -17,19 +16,17 @@ class TicketDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    TicketDetailsControllerImp controller =
-        Get.put(TicketDetailsControllerImp());
-    TicketData ticketModel = controller.ticketModel;
-    return Scaffold(
-      /*----------- App Bar ----------*/
-      appBar: CustomAppBar(
-        title: ticketModel.description ?? "Ticket description..",
-      ),
-      body: SingleChildScrollView(
-        child: GetBuilder<TicketDetailsControllerImp>(
-          builder: (controller) {
-            TicketData ticketModel = controller.ticketModel;
-            return Column(
+    Get.put(TicketDetailsControllerImp());
+    return GetX<TicketDetailsControllerImp>(
+      builder: (controller) {
+        TicketDetailsData? ticketModel = controller.ticketDetailsData?.value;
+        return Scaffold(
+          /*----------- App Bar ----------*/
+          appBar: CustomAppBar(
+            title: ticketModel?.description ?? "Ticket description..",
+          ),
+          body: SingleChildScrollView(
+            child: Column(
               children: [
                 /*----------- Ticket Details column ----------*/
                 Padding(
@@ -37,7 +34,10 @@ class TicketDetailsScreen extends StatelessWidget {
                   child: TicketColumn(
                     beforeDate: '18'.tr,
                     widthStatusContainer: 84.0,
-                    model: ticketModel,
+                    guiId: ticketModel?.guiId,
+                    description: ticketModel?.description,
+                    status: ticketModel?.status,
+                    openedDate: ticketModel?.openedDate,
                   ),
                 ),
                 const MyDivider(),
@@ -49,10 +49,10 @@ class TicketDetailsScreen extends StatelessWidget {
                     text2: '45'.tr,
                     text3: '46'.tr,
                     text4: '47'.tr,
-                    text5: ticketModel.statusReason ?? "Status reason..",
-                    text6: ticketModel.incidentType ?? "type",
-                    text7: ticketModel.periority ?? "priority..",
-                    text8: ticketModel.expectedResolution ??
+                    text5: ticketModel?.statusReason ?? "Status reason..",
+                    text6: ticketModel?.incidentType ?? "type",
+                    text7: ticketModel?.periority ?? "priority..",
+                    text8: ticketModel?.expectedResolution ??
                         "Expected resolution..",
                   ),
                 ),
@@ -65,13 +65,10 @@ class TicketDetailsScreen extends StatelessWidget {
                     text2: '51'.tr,
                     text3: '52'.tr,
                     text4: '53'.tr,
-                    text5: ticketModel.assignedGroup ?? "assignee group..",
-                    text6: ticketModel.assignee ?? "Assignee name..",
-                    // arabic same as english
-                    text7: AppStringsEn.userPhone,
-                    // edit with assignee phone
-                    // arabic same as english
-                    text8: AppStringsEn.userEmail, // edit with assignee email
+                    text5: ticketModel?.assignedGroup ?? "assignee group..",
+                    text6: ticketModel?.assignee ?? "Assignee name..",
+                    text7: ticketModel?.assigneeMobileNumber ?? 'phone..',
+                    text8: ticketModel?.assigneeEmail ?? "email..",
                   ),
                 ),
                 SizedBox(
@@ -205,10 +202,10 @@ class TicketDetailsScreen extends StatelessWidget {
                   ),
                 ),
               ],
-            );
-          },
-        ),
-      ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

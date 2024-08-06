@@ -1,24 +1,30 @@
-import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:csm_app/view/widgets/create_ticket/tickets_custom_list.dart';
 import 'package:flutter/material.dart';
 import '../custom_appBar.dart';
 
 class CustomTicketsScaffold extends StatelessWidget {
-  const CustomTicketsScaffold(
-      {super.key,
-      required this.pageTitle,
-      required this.beforeDate,
-      required this.widthStatusContainer,
-      required this.onTab,
-      required this.itemCount,
-      required this.model});
+  const CustomTicketsScaffold({
+    super.key,
+    required this.pageTitle,
+    required this.beforeDate,
+    required this.widthStatusContainer,
+    required this.onTab,
+    required this.itemCount,
+    required this.guiId,
+    required this.status,
+    required this.description,
+    required this.openedDate,
+  });
 
   final String pageTitle;
   final String beforeDate;
   final double widthStatusContainer;
   final void Function() onTab;
   final int itemCount;
-  final TicketData model;
+  final String? guiId;
+  final String? status;
+  final String? description;
+  final String? openedDate;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +33,10 @@ class CustomTicketsScaffold extends StatelessWidget {
         title: pageTitle,
       ),
       body: TicketsCustomList(
-        model: model,
+        openedDate: openedDate,
+        status: status,
+        description: description,
+        guiId: guiId,
         itemCount: itemCount,
         beforeDate: beforeDate,
         widthStatusContainer: widthStatusContainer,

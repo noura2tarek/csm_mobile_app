@@ -10,7 +10,6 @@ class MyOpenTicketsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    OpenTicketsControllerImp controller = Get.find();
     return Scaffold(
       appBar: CustomAppBar(
         title: '14'.tr,
@@ -22,17 +21,22 @@ class MyOpenTicketsScreen extends StatelessWidget {
         child: GetX<OpenTicketsControllerImp>(
           builder: (controller) {
             List<TicketData>? ticketsList;
-            ticketsList = controller.ticketsList?.value ?? [];
+            ticketsList = controller.ticketsList ?? [];
             return ListView.builder(
               scrollDirection: Axis.vertical,
               itemBuilder: (context, index) {
                 return TicketContainer(
-                  model: ticketsList?[index],
+                  status: ticketsList?[index].status,
+                  description: ticketsList?[index].description,
+                  guiId: ticketsList?[index].guiId,
+                  openedDate: ticketsList?[index].openedDate,
                   beforeDate: '18'.tr,
                   widthStatusContainer: 84.0,
                   onTab: () {
                     controller.goToTicketDetails(
-                        ticketModel: ticketsList![index]);
+                      guiId: ticketsList?[index].guiId,
+                      incidentType: ticketsList?[index].incidentType,
+                    );
                     // get request details using index
                     // then nav to request details routes
                   },

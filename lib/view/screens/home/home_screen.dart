@@ -87,18 +87,23 @@ class HomeScreen extends StatelessWidget {
               child: GetX<OpenTicketsControllerImp>(
                 builder: (controller) {
                   List<TicketData> ticketsList;
-                  ticketsList = controller.ticketsList?.value ?? [];
+                  ticketsList = controller.ticketsList ?? [];
                   return ListView.separated(
                     scrollDirection: Axis.horizontal,
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
                       return TicketContainer(
-                        model: ticketsList[index],
+                        status: ticketsList[index].status,
+                        description: ticketsList[index].description,
+                        guiId: ticketsList[index].guiId,
+                        openedDate: ticketsList[index].openedDate,
                         beforeDate: '18'.tr,
                         widthStatusContainer: 84.0,
                         onTab: () {
-                          hController.goToTicketDetails(
-                              ticketModel: ticketsList[index]);
+                          controller.goToTicketDetails(
+                            guiId: ticketsList[index].guiId,
+                            incidentType: ticketsList[index].incidentType,
+                          );
                         },
                       );
                     },
@@ -155,7 +160,10 @@ class HomeScreen extends StatelessWidget {
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
                       return TicketContainer(
-                        model: TicketData(),
+                        status: 'Status ..',
+                        description: 'Description..',
+                        openedDate: null,
+                        guiId: 'guiId..',
                         // edit with ticket of approval model
                         beforeDate: '22'.tr,
                         widthStatusContainer: 127.0,

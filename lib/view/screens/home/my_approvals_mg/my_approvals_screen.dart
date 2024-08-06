@@ -1,4 +1,3 @@
-import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_routes.dart';
@@ -11,7 +10,10 @@ class MyApprovalsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomTicketsScaffold(
       pageTitle: '19'.tr,
-      model: TicketData(),
+      status: 'Status..',
+      description: 'Description..',
+      guiId: 'guiId..',
+      openedDate: null,
       // edit after that with real model
       beforeDate: '22'.tr,
       widthStatusContainer: 127.0,

@@ -1,4 +1,3 @@
-import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:csm_app/view/widgets/create_ticket/ticket_container.dart';
 import 'package:flutter/material.dart';
 
@@ -7,7 +6,12 @@ class TicketsCustomList extends StatelessWidget {
     super.key,
     required this.beforeDate,
     required this.widthStatusContainer,
-    required this.onTab, required this.itemCount, required this.model,
+    required this.onTab,
+    required this.itemCount,
+    required this.guiId,
+    required this.status,
+    required this.description,
+    required this.openedDate,
   });
 
 
@@ -15,7 +19,11 @@ class TicketsCustomList extends StatelessWidget {
   final double widthStatusContainer;
   final void Function() onTab;
   final int itemCount;
-  final TicketData model;
+  final String? guiId;
+  final String? status;
+  final String? description;
+  final String? openedDate;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -25,7 +33,10 @@ class TicketsCustomList extends StatelessWidget {
         scrollDirection: Axis.vertical,
         itemBuilder: (context, index) {
           return TicketContainer(
-            model: model,
+            status: status,
+            description: description,
+            guiId: guiId,
+            openedDate: openedDate,
             beforeDate: beforeDate,
             widthStatusContainer: widthStatusContainer,
             onTab: onTab,

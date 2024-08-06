@@ -2,20 +2,24 @@ import 'package:basic_utils/basic_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
 import '../../../core/utils/app_colors.dart';
-import '../../../data/models/open_tickets_model.dart';
-
 
 class TicketColumn extends StatelessWidget {
   const TicketColumn({
     super.key,
-    required this.model,
     required this.widthStatusContainer,
     required this.beforeDate,
+    required this.guiId,
+    required this.status,
+    required this.description,
+    required this.openedDate,
   });
 
-  final TicketData model;
   final double widthStatusContainer;
   final String beforeDate;
+  final String? guiId;
+  final String? status;
+  final String? description;
+  final String? openedDate;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,7 @@ class TicketColumn extends StatelessWidget {
           children: [
             ///// request id
             Text(
-              model.guiId ?? "id loading..",
+              guiId ?? "id loading..",
               style: Theme.of(context)
                   .textTheme
                   .bodySmall!
@@ -44,7 +48,9 @@ class TicketColumn extends StatelessWidget {
                 borderRadius: const BorderRadius.all(Radius.circular(2.0)),
               ),
               child: Text(
-                model.status != null ? capitalize(model.status!) :  "status loading..",
+                status != null
+                    ? capitalize(status!)
+                    : "Status..",
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall!
@@ -57,7 +63,7 @@ class TicketColumn extends StatelessWidget {
           height: 15.0,
         ),
         Text(
-          model.description ?? 'Ticket Description..',
+          description ?? 'Ticket Description..',
           style: Theme.of(context)
               .textTheme
               .bodySmall!
@@ -74,7 +80,9 @@ class TicketColumn extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             Text(
-              model.openedDate != null ? formatDate(model.openedDate!) : "opened date..",
+              openedDate != null
+                  ? formatDate(openedDate!)
+                  : "opened date..",
               textDirection: TextDirection.ltr,
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -86,8 +94,8 @@ class TicketColumn extends StatelessWidget {
 }
 
 // format date method
-String formatDate(String date){
-  DateTime dateWithTime =  DateTime.parse(date);
+String formatDate(String date) {
+  DateTime dateWithTime = DateTime.parse(date);
   var dateFormat = intl.DateFormat.yMMMd();
 
   var dateString = dateFormat.add_jm().format(dateWithTime);
@@ -95,7 +103,7 @@ String formatDate(String date){
 }
 
 // capitalize
-String capitalize(String value){
+String capitalize(String value) {
   String cValue = StringUtils.capitalize(value);
   return cValue;
 }

@@ -1,27 +1,35 @@
+import 'dart:developer';
+import 'package:csm_app/data/data_source/remote/api_constants.dart';
+import 'package:csm_app/data/models/ticket_details_model.dart';
 import 'package:get/get.dart';
-import '../data/models/open_tickets_model.dart';
+import '../core/values/values.dart';
+import '../data/data_source/remote/dio_helper.dart';
 
 abstract class TicketDetailsController extends GetxController {
-  getTicketDetails({required ticketId});
+  getTicketDetails();
 
+  // add note to ticket
   addNoteToTicket();
-// get notes method
+
+// get  request notes method
+// gte incident notes method
 }
 
 class TicketDetailsControllerImp extends TicketDetailsController {
-  // to get the value of user token
-  //LoginControllerImp loginControllerImp = Get.find();
-  late TicketData ticketModel;
+  late String guiId;
+  late String incidentType;
 
   @override
   void onInit() {
-    ticketModel = Get.arguments['ticketModel'];
+    guiId = Get.arguments['guiId'];
+    incidentType = Get.arguments['incidentType'];
+    getTicketDetails();
     super.onInit();
   }
 
 //Add Request Note Body :
 // requestId, authorId, noteTxt
-// + noteAttachement (file)
+// + note Attachment (file)
 // -- add request note method --//
   @override
   addNoteToTicket() {
@@ -42,22 +50,21 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     // });
   }
 
+  late TicketDetailsModel ticketDetailsModel;
+  Rx<TicketDetailsData>? ticketDetailsData = TicketDetailsData().obs;
+
   @override
-  getTicketDetails({required ticketId}) {
-    // DioHelper.getData(
-    //   url: "",
-    //   data: {
-    //     "cn": ticketId,
-    //   },
-    //   token: loginControllerImp.loginToken?? "",
-    // ).then((value) {
-    //   categoryModel = DigitalCategoryModel.fromJson(value.data);
-    //   print(categoryModel);
-    //   print(categoryModel!.data!.length);  // list of categories
-    //   categoriesList = categoryModel!.data;
-    //   update();
-    // }).catchError((error) {
-    //   print(error.toString());
-    // });
+  getTicketDetails() {
+    DioHelper.getData(
+      url: incidentType == "request"
+          ? ApiConstants.getRequestDetailsPath(id: guiId)
+          : ApiConstants.getIncidentDetailsPath(id: guiId),
+      token: pToken,
+    ).then((value) {
+      ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
+      ticketDetailsData?.value = ticketDetailsModel.data!.first;
+    }).catchError((error) {
+      log(error.toString());
+    });
   }
 }

@@ -34,8 +34,8 @@ class ApiConstants {
 
   // Get request details
   // need guiId in path & authorization
-  static String getRequestDetailsPath({required String id}) =>
-      "$baseUrl/request/$id";
+  static String getRequestDetailsPath({required String id}) => "$baseUrl/request/$id";
+  static String getIncidentDetailsPath({required String id}) => "$baseUrl/incident/$id";
 
   // add request note
   // need token and body  post
