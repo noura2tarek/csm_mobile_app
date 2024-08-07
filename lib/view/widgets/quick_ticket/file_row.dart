@@ -9,17 +9,22 @@ class FileRow extends StatelessWidget {
     required this.fileSize,
     this.fileImage = Assets.imagesPdf,
     this.onPressed,
+    this.isTrailing = true,
+    this.startPadding = 18.0,
   });
 
   final String fileName;
   final String fileSize;
   final String fileImage;
   final void Function()? onPressed;
+  final bool isTrailing;
+  final double startPadding;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      contentPadding: const EdgeInsetsDirectional.only(start: 18.0, end: 10.0),
+      contentPadding:
+          EdgeInsetsDirectional.only(start: startPadding, end: 10.0),
       title: Text(
         fileName,
         style: Theme.of(context).textTheme.bodySmall,
@@ -37,13 +42,15 @@ class FileRow extends StatelessWidget {
         width: 35.0,
         fit: BoxFit.cover,
       ),
-      trailing: IconButton(
-        onPressed: onPressed,
-        icon: const Icon(
-          Icons.cancel_outlined,
-          color: AppColors.grey2,
-        ),
-      ),
+      trailing: isTrailing
+          ? IconButton(
+              onPressed: onPressed,
+              icon: const Icon(
+                Icons.cancel_outlined,
+                color: AppColors.grey2,
+              ),
+            )
+          : null,
     );
     // child: Row(
     //   children: [

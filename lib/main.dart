@@ -1,6 +1,4 @@
 import 'package:csm_app/core/localization/translations.dart';
-import 'package:csm_app/view/screens/home/create_ticket/choose_ticket_type.dart';
-import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'core/lists/lists.dart';
@@ -34,7 +32,7 @@ class CSM extends StatelessWidget {
       translations: MyTranslations(),
       // theme default in the beginning
       theme: controller.appTheme,
-     // home: QuickTicketScreen(),
+      //home: TicketDetailsScreen(),
       initialRoute: AppRoutes.loginRoute,  //  or need to put initialRoute when use "/"
       getPages: getPages,
     );

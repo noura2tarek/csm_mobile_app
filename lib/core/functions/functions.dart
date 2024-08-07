@@ -1,9 +1,11 @@
+import 'dart:html';
 import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-
 import '../utils/app_colors.dart';
+import 'package:intl/intl.dart' as intl;
+import 'package:basic_utils/basic_utils.dart';
 
 //Public methods
 /*  ------- Get file size method -------- */
@@ -30,7 +32,7 @@ Future<PlatformFile?> pickFile() async {
 }
 
 /*  ------- Remove File attachment -------- */
-removeFile({required List<PlatformFile> pickedFiles, required int index}) {
+removeFile({required List<File> pickedFiles, required int index}) {
   pickedFiles.remove(pickedFiles[index]);
 }
 
@@ -71,3 +73,17 @@ Color chooseToastColor(ToastStates state) {
   return color;
 }
 
+// format date method
+String formatDate(String date) {
+  DateTime dateWithTime = DateTime.parse(date);
+  var dateFormat = intl.DateFormat.yMMMd();
+
+  var dateString = dateFormat.add_jm().format(dateWithTime);
+  return dateString;
+}
+
+// capitalize
+String capitalize(String value) {
+  String cValue = StringUtils.capitalize(value);
+  return cValue;
+}

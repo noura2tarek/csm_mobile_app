@@ -49,8 +49,8 @@ class AppStringsEn {
   static const String more = "More";
   static const String description = "Description";
   static const String urgency = "Urgency";
-  static const String low = "LOW";
-  static const String high = "HIGH";
+  static const String low = "Low";
+  static const String high = "High";
   static const String addAttachment = "Add Attachment";
   static const String submit = "Submit";
   static const String cancel = "Cancel";
@@ -142,5 +142,4 @@ class AppStringsEn {
   static const String chooseQuestion = 'Choose question from list';
   static const String startChat = 'Start Chat';
   static const String backToLogin = "Back to Login";
-
 }

@@ -1,3 +1,4 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/auth/login_controller.dart';
 import 'package:csm_app/controllers/home_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
@@ -81,38 +82,44 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 10.0),
           /* ----------- list view horizontal of my open tickets ---------- */
           Padding(
-            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 0.0),
             child: SizedBox(
               height: 149.0,
               child: GetX<OpenTicketsControllerImp>(
                 builder: (controller) {
                   List<TicketData> ticketsList;
-                  ticketsList = controller.ticketsList ?? [];
-                  return ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return TicketContainer(
-                        status: ticketsList[index].status,
-                        description: ticketsList[index].description,
-                        guiId: ticketsList[index].guiId,
-                        openedDate: ticketsList[index].openedDate,
-                        beforeDate: '18'.tr,
-                        widthStatusContainer: 84.0,
-                        onTab: () {
-                          controller.goToTicketDetails(
-                            guiId: ticketsList[index].guiId,
-                            incidentType: ticketsList[index].incidentType,
-                          );
-                        },
-                      );
-                    },
-                    separatorBuilder: (context, index) {
-                      return const SizedBox(
-                        width: 5.0,
-                      );
-                    },
-                    itemCount: ticketsList.length,
+                  ticketsList = controller.ticketsList;
+                  return ConditionalBuilder(
+                    condition: ticketsList.isNotEmpty,
+                    builder: (context) =>  ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return TicketContainer(
+                          status: ticketsList[index].status,
+                          description: ticketsList[index].description,
+                          guiId: ticketsList[index].guiId,
+                          openedDate: ticketsList[index].openedDate,
+                          beforeDate: '18'.tr,
+                          widthStatusContainer: 84.0,
+                          onTab: () {
+                            controller.goToTicketDetails(
+                              guiId: ticketsList[index].guiId,
+                              id: ticketsList[index].id,
+                              incidentType: ticketsList[index].incidentType,
+
+                            );
+                          },
+                        );
+                      },
+                      separatorBuilder: (context, index) {
+                        return const SizedBox(
+                          width: 5.0,
+                        );
+                      },
+                      itemCount: ticketsList.length,
+                    ),
+                    fallback: (context) =>  Container(),
                   );
                 },
               ),

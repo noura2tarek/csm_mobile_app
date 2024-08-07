@@ -1,3 +1,4 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/open_tickets_controller.dart';
 import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:flutter/material.dart';
@@ -21,28 +22,31 @@ class MyOpenTicketsScreen extends StatelessWidget {
         child: GetX<OpenTicketsControllerImp>(
           builder: (controller) {
             List<TicketData>? ticketsList;
-            ticketsList = controller.ticketsList ?? [];
-            return ListView.builder(
-              scrollDirection: Axis.vertical,
-              itemBuilder: (context, index) {
-                return TicketContainer(
-                  status: ticketsList?[index].status,
-                  description: ticketsList?[index].description,
-                  guiId: ticketsList?[index].guiId,
-                  openedDate: ticketsList?[index].openedDate,
-                  beforeDate: '18'.tr,
-                  widthStatusContainer: 84.0,
-                  onTab: () {
-                    controller.goToTicketDetails(
-                      guiId: ticketsList?[index].guiId,
-                      incidentType: ticketsList?[index].incidentType,
-                    );
-                    // get request details using index
-                    // then nav to request details routes
-                  },
-                );
-              },
-              itemCount: ticketsList.length,
+            ticketsList = controller.ticketsList;
+            return ConditionalBuilder(
+              condition: ticketsList.isNotEmpty,
+              builder: (context) => ListView.builder(
+                scrollDirection: Axis.vertical,
+                itemBuilder: (context, index) {
+                  return TicketContainer(
+                    status: ticketsList?[index].status,
+                    description: ticketsList?[index].description,
+                    guiId: ticketsList?[index].guiId,
+                    openedDate: ticketsList?[index].openedDate,
+                    beforeDate: '18'.tr,
+                    widthStatusContainer: 84.0,
+                    onTab: () {
+                      controller.goToTicketDetails(
+                        guiId: ticketsList?[index].guiId,
+                        id: ticketsList?[index].id,
+                        incidentType: ticketsList?[index].incidentType,
+                      );
+                    },
+                  );
+                },
+                itemCount: ticketsList?.length,
+              ),
+              fallback: (context) => const Center(child: CircularProgressIndicator()),
             );
           },
         ),

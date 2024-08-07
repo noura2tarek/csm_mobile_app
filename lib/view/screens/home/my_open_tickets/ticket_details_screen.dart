@@ -1,3 +1,5 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/ticket_details_controller.dart';
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
@@ -6,6 +8,7 @@ import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../../core/utils/app_routes.dart';
+import '../../../../data/models/notes_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/myDivider.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
@@ -19,11 +22,12 @@ class TicketDetailsScreen extends StatelessWidget {
     Get.put(TicketDetailsControllerImp());
     return GetX<TicketDetailsControllerImp>(
       builder: (controller) {
-        TicketDetailsData? ticketModel = controller.ticketDetailsData?.value;
+        TicketDetailsData? ticketModel = controller.ticketDetailsData;
+        List<NoteData> ticketNotes = controller.ticketNotes;
         return Scaffold(
-          /*----------- App Bar ----------*/
+          /*----------- App Bar ------------*/
           appBar: CustomAppBar(
-            title: ticketModel?.description ?? "Ticket description..",
+            title: ticketModel.description ?? "Ticket description..",
           ),
           body: SingleChildScrollView(
             child: Column(
@@ -34,10 +38,10 @@ class TicketDetailsScreen extends StatelessWidget {
                   child: TicketColumn(
                     beforeDate: '18'.tr,
                     widthStatusContainer: 84.0,
-                    guiId: ticketModel?.guiId,
-                    description: ticketModel?.description,
-                    status: ticketModel?.status,
-                    openedDate: ticketModel?.openedDate,
+                    guiId: ticketModel.guiId,
+                    description: ticketModel.description,
+                    status: ticketModel.status,
+                    openedDate: ticketModel.openedDate,
                   ),
                 ),
                 const MyDivider(),
@@ -49,10 +53,10 @@ class TicketDetailsScreen extends StatelessWidget {
                     text2: '45'.tr,
                     text3: '46'.tr,
                     text4: '47'.tr,
-                    text5: ticketModel?.statusReason ?? "Status reason..",
-                    text6: ticketModel?.incidentType ?? "type",
-                    text7: ticketModel?.periority ?? "priority..",
-                    text8: ticketModel?.expectedResolution ??
+                    text5: ticketModel.statusReason ?? "Status reason..",
+                    text6: ticketModel.incidentType ?? "type",
+                    text7: ticketModel.periority ?? "priority..",
+                    text8: ticketModel.expectedResolution ??
                         "Expected resolution..",
                   ),
                 ),
@@ -65,10 +69,10 @@ class TicketDetailsScreen extends StatelessWidget {
                     text2: '51'.tr,
                     text3: '52'.tr,
                     text4: '53'.tr,
-                    text5: ticketModel?.assignedGroup ?? "assignee group..",
-                    text6: ticketModel?.assignee ?? "Assignee name..",
-                    text7: ticketModel?.assigneeMobileNumber ?? 'phone..',
-                    text8: ticketModel?.assigneeEmail ?? "email..",
+                    text5: ticketModel.assignedGroup ?? "assignee group..",
+                    text6: ticketModel.assignee ?? "Assignee name..",
+                    text7: ticketModel.assigneeMobileNumber ?? 'phone..',
+                    text8: ticketModel.assigneeEmail ?? "email..",
                   ),
                 ),
                 SizedBox(
@@ -89,15 +93,34 @@ class TicketDetailsScreen extends StatelessWidget {
                       padding: const EdgeInsetsDirectional.all(10.0),
                       child: Row(
                         children: [
-                          const CircleAvatar(
-                            backgroundColor: AppColors.lightGrey,
-                            radius: 20.0,
+                          // user photo
+                          Container(
+                            width: 45.75,
+                            height: 45.75,
+                            clipBehavior: Clip.antiAliasWithSaveLayer,
+                            decoration: const BoxDecoration(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(45.0)),
+                            ),
+                            child: CachedNetworkImage(
+                              width: 45.75,
+                              height: 45.75,
+                              imageUrl: controller
+                                      .customerInfoModel?.data?.image ??
+                                  "https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg?20200418092106",
+                              progressIndicatorBuilder:
+                                  (context, url, downloadProgress) =>
+                                      CircularProgressIndicator(
+                                          value: downloadProgress.progress),
+                              errorWidget: (context, url, error) =>
+                                  const Icon(Icons.error),
+                            ),
                           ),
                           const SizedBox(
                             width: 15.0,
                           ),
                           Text(
-                            "Add Note",
+                            '69'.tr,
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium!
@@ -124,7 +147,7 @@ class TicketDetailsScreen extends StatelessWidget {
                   child: ListView.separated(
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: 2,
+                    itemCount: ticketNotes.length,
                     itemBuilder: (context, index) => Padding(
                       padding:
                           const EdgeInsetsDirectional.symmetric(vertical: 15.0),
@@ -133,9 +156,27 @@ class TicketDetailsScreen extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              const CircleAvatar(
-                                backgroundColor: AppColors.lightGrey,
-                                radius: 20.0,
+                              // user photo
+                              Container(
+                                width: 45.75,
+                                height: 45.75,
+                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                decoration: const BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(45.0)),
+                                ),
+                                child: CachedNetworkImage(
+                                  width: 45.75,
+                                  height: 45.75,
+                                  imageUrl: ticketNotes[index].authorImage ??
+                                      "https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg?20200418092106",
+                                  progressIndicatorBuilder:
+                                      (context, url, downloadProgress) =>
+                                          CircularProgressIndicator(
+                                              value: downloadProgress.progress),
+                                  errorWidget: (context, url, error) =>
+                                      const Icon(Icons.error),
+                                ),
                               ),
                               const SizedBox(
                                 width: 15.0,
@@ -143,22 +184,33 @@ class TicketDetailsScreen extends StatelessWidget {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  // user name
                                   Text(
-                                    "joe",
+                                    ticketNotes[index].authorName ??
+                                        "User Name",
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium!
-                                        .copyWith(fontSize: 16.0),
+                                        .copyWith(
+                                          fontSize: 16.0,
+                                          color: AppColors.black,
+                                        ),
                                   ),
                                   const SizedBox(
                                     height: 5.0,
                                   ),
-                                  // user name
-                                  Text("14 Feb 2021, 21:44",
+                                  // note date
+                                  //formatDate(
+                                  // ticketNotes[index].createdAt!
+                                  Text(
+                                      ticketNotes[index].createdAt ?? " date..",
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodySmall!
-                                          .copyWith(color: AppColors.grey2)),
+                                          .copyWith(
+                                            color: AppColors.grey2,
+                                            fontSize: 10.0,
+                                          )),
                                 ],
                               ),
                               const Spacer(),
@@ -176,20 +228,40 @@ class TicketDetailsScreen extends StatelessWidget {
                             height: 5.0,
                           ),
                           const MyDivider(
-                              horizontalPadding: 0.0, color: AppColors.grey4),
-                          const SizedBox(
-                            height: 15.0,
+                            horizontalPadding: 0.0,
+                            color: AppColors.grey4,
                           ),
-                          Text(
-                            "Please find attached the error ",
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                          const SizedBox(
-                            height: 15.0,
-                          ),
+                          if (ticketNotes[index].noteTxt != null)
+                            ConditionalBuilder(
+                              condition: ticketNotes[index].noteTxt!.isNotEmpty,
+                              builder: (context) => const SizedBox(
+                                height: 15.0,
+                              ),
+                              fallback: (context) => const SizedBox(
+                                height: 5.0,
+                              ),
+                            ),
+                          if (ticketNotes[index].noteTxt != null)
+                            Visibility(
+                              visible: ticketNotes[index].noteTxt!.isNotEmpty,
+                              child: Text(
+                                ticketNotes[index].noteTxt ?? "Note Text",
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          if (ticketNotes[index].noteTxt != null)
+                            Visibility(
+                              visible: ticketNotes[index].noteTxt!.isNotEmpty,
+                              child: const SizedBox(
+                                height: 15.0,
+                              ),
+                            ),
+                          // note file
                           const FileRow(
-                            fileName: "noura",
+                            fileName: "File Name..",
                             fileSize: "12 MB",
+                            isTrailing: false,
+                            startPadding: 0.0,
                           ),
                         ],
                       ),

@@ -9,12 +9,15 @@ import '../data/data_source/remote/dio_helper.dart';
 abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
 
-  goToTicketDetails({required String guiId, required String incidentType});
+  goToTicketDetails({required String guiId, required String incidentType, required String? id});
 }
 
 class OpenTicketsControllerImp extends OpenTicketsController {
   late OpenTicketsModel openTicketsModel;
-  RxList<TicketData>? ticketsList = <TicketData>[].obs;
+  //RxList<TicketData>? ticketsList = <TicketData>[].obs;
+
+  final _dataStream = Rx<List<TicketData>>([]);
+  List<TicketData> get ticketsList => _dataStream.value;
 
   @override
   void onInit() {
@@ -32,17 +35,18 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       openTicketsModel = OpenTicketsModel.fromJson(value.data);
       // length of tickets list
       log("length of tickets list  ${openTicketsModel.data!.length}");
-      ticketsList?.value = openTicketsModel.data!;
+      _dataStream.value = openTicketsModel.data!;
     }).catchError((error) {
       log(error.toString());
     });
   }
 
   @override
-  goToTicketDetails({required String? guiId, required String? incidentType}) {
+  goToTicketDetails({required String? guiId, required String? incidentType, required String? id}) {
     // nav to request details
     Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
       'guiId' : guiId,
+      'id' : id,
       'incidentType' : incidentType,
     });
   }

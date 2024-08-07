@@ -1,8 +1,7 @@
-import 'package:file_picker/file_picker.dart';
+//import 'dart:html';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../core/functions/functions.dart';
-import '../../../../core/utils/app_images.dart';
 import '../../../widgets/create_ticket/cancel_button.dart';
 import '../../../widgets/create_ticket/submit_button.dart';
 import '../../../widgets/custom_appBar.dart';
@@ -11,7 +10,6 @@ import '../../../widgets/quick_ticket/add_attachment_button.dart';
 import '../../../widgets/quick_ticket/custom_drop_down_button.dart';
 import '../../../widgets/quick_ticket/custom_op_column.dart';
 import '../../../widgets/quick_ticket/custom_rich_text.dart';
-import '../../../widgets/quick_ticket/file_row.dart';
 
 // make it with getx controller
 class QuickTicketScreen extends StatefulWidget {
@@ -30,7 +28,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
   final descriptionController = TextEditingController();
   String urgencyValue = '37'.tr;
   List<String> urgencyOptions = ['37'.tr, '38'.tr];
-  final List<PlatformFile> pickedFiles = [];
+  //final List<File> pickedFiles = [];
   final List<String> filesSizes = [];
 
   @override
@@ -88,21 +86,21 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
                   start: 18.0, top: 5.0, bottom: 5.0),
               child: AddAttachmentButton(
                 onTab: () async {
-                  await pickFile().then((file) async {
-                    if (file != null) {
-                      print(file.toString());
-                      // MB =bytes / 1000000
-                      String formattedSize =
-                          getFileSizeString(bytes: file.size);
-                      print(formattedSize);
-                      //print(file.extension);
-                      print(file.path);
-                      setState(() {
-                        pickedFiles.add(file);
-                        filesSizes.add(formattedSize);
-                      });
-                    }
-                  });
+                  // await pickFile().then((file) async {
+                  //   if (file != null) {
+                  //     print(file.toString());
+                  //     // MB =bytes / 1000000
+                  //     String formattedSize =
+                  //         getFileSizeString(bytes: file.size);
+                  //     print(formattedSize);
+                  //     //print(file.extension);
+                  //     print(file.path);
+                  //     setState(() {
+                  //       pickedFiles.add(file);
+                  //       filesSizes.add(formattedSize);
+                  //     });
+                  //   }
+                  // });
                 },
               ),
             ),
@@ -110,25 +108,26 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
               horizontalPadding: 0.0,
             ),
             /*--------- List of attachment files --------*/
-            ...List.generate(
-              pickedFiles.length,
-              (index) => FileRow(
-                onPressed: () {
-                  removeFile(pickedFiles: pickedFiles, index: index);
-                  setState(() {});
-                },
-                fileName: pickedFiles[index].name,
-                fileSize: filesSizes[index],
-                fileImage: pickedFiles[index].extension == 'jpg' ||
-                        pickedFiles[index].extension == 'png'
-                    ? Assets.imagesPhotoIcon
-                    : Assets.imagesPdf,
-              ),
-            ),
-            if (pickedFiles.isEmpty)
-              const SizedBox(
-                height: 20.0,
-              ),
+            // ...List.generate(
+            //   pickedFiles.length,
+            //   (index) => FileRow(
+            //     onPressed: () {
+            //       removeFile(pickedFiles: pickedFiles, index: index);
+            //       setState(() {});
+            //     },
+            //     fileName: pickedFiles[index].name,
+            //     fileSize: filesSizes[index],
+            //     fileImage: Assets.imagesPdf,
+            //     // fileImage: pickedFiles[index].extension == 'jpg' ||
+            //     //         pickedFiles[index].extension == 'png'
+            //     //     ? Assets.imagesPhotoIcon
+            //     //     : Assets.imagesPdf,
+            //   ),
+            // ),
+            // if (pickedFiles.isEmpty)
+            //   const SizedBox(
+            //     height: 20.0,
+            //   ),
             /*------------ Submit button ----------*/
             SubmitButton(
               onPressed: () {

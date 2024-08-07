@@ -1,6 +1,5 @@
-import 'package:basic_utils/basic_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' as intl;
+import '../../../core/functions/functions.dart';
 import '../../../core/utils/app_colors.dart';
 
 class TicketColumn extends StatelessWidget {
@@ -93,17 +92,4 @@ class TicketColumn extends StatelessWidget {
   }
 }
 
-// format date method
-String formatDate(String date) {
-  DateTime dateWithTime = DateTime.parse(date);
-  var dateFormat = intl.DateFormat.yMMMd();
 
-  var dateString = dateFormat.add_jm().format(dateWithTime);
-  return dateString;
-}
-
-// capitalize
-String capitalize(String value) {
-  String cValue = StringUtils.capitalize(value);
-  return cValue;
-}

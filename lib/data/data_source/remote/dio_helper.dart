@@ -95,6 +95,8 @@ class DioHelper {
                 break;
               case 500:
                 log('error: 500 - Internal Server Error.');
+                // delete this toast later
+                showToast(message: e.response?.data['message'], state: ToastStates.NOTIFY);
                 break;
               case 501:
                 log('error: 501 - Not Implemented Server Error.');
@@ -106,11 +108,25 @@ class DioHelper {
                 log('error: ${e.response!.statusCode} - Something went wrong while trying to connect with the server');
                 break;
             }
-          } else if (e.type == DioExceptionType.unknown) {
+          } else if (e.type == DioExceptionType.connectionError) {
             log('error: Please check your internet connection.');
-            showToast(
-                message: 'Please check your internet connection',
-                state: ToastStates.WARNING);
+            getOb.Get.snackbar(
+              "Error",
+              e.response?.data['message'], // 'Please check your internet connection'
+              colorText: AppColors.black2,
+              backgroundColor: chooseToastColor(ToastStates.WARNING),
+              snackPosition: SnackPosition.BOTTOM,
+              titleText: Text(
+                "Error",
+                style:
+                AppStyles.boldStyle.copyWith(color: AppColors.black2),
+              ),
+              messageText: Text(
+                e.response?.data['message'],
+                style: AppStyles.MediumStyle18.copyWith(
+                    fontSize: 15.0, color: AppColors.black2),
+              ),
+            );
           }
           log('Error occurred with Data: ${e.response?.data}');
           return handler.next(e); // continue with the error
@@ -160,7 +176,7 @@ class DioHelper {
   static Future<Response> postData({
     required String url,
     Map<String, dynamic>? query,
-    required Map<String, dynamic>? data,
+    required dynamic data,
     String lang = 'en',
     String? token,
   }) async {
