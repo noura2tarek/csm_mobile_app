@@ -3,14 +3,14 @@ class AppStringsEn {
   static const String welcomeTo = "Welcome to";
   static const String csm = "Customer Services Management";
   static const String loginToRequest = "Login to request services or get help";
-  static const String userName = "UserName";
+  static const String enterYourEmail = 'Enter your email..';
   static const String usersPName = "User name";
   static const String name = "Name: ";
-  static const String password = "Password";
+  static const String enterYourPassword = "Enter your password..";
   static const String rememberMe = "Remember me";
   static const String login = 'Login';
   static const String forgotPassword = 'Forgot Password?';
-  static const String enterValidName = 'please enter valid name';
+  static const String enterValidEmail = 'Please enter valid email';
   static const String passwordCantBeEmpt = 'password can\'t be empty';
   static const String validData = 'valid data';
   static const String chooseType = "Choose Type";
@@ -142,4 +142,7 @@ class AppStringsEn {
   static const String chooseQuestion = 'Choose question from list';
   static const String startChat = 'Start Chat';
   static const String backToLogin = "Back to Login";
+  // note
+  static const String typeYourComments = "Type your comments here..";
+
 }

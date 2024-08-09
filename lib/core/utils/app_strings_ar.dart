@@ -3,13 +3,13 @@ class AppStringsAr {
   static const String csm = "إدارة خدمات العملاء";
   static const String loginToRequest =
       "قم بتسجيل الدخول لطلب الخدمات أو الحصول على المساعدة";
-  static const String userName = "اسم المستخدم";
+  static const String enterYourEmail = 'ادخل بريدك الالكتروني..';
   static const String name = "الاسم: ";
-  static const String password = "كلمة المرور";
+  static const String enterYourPassword = "ادخل كلمة المرور الخاصة بك..";
   static const String rememberMe = "تذكرني";
   static const String login = 'تسجيل الدخول';
   static const String forgotPassword = 'هل نسيت كلمة المرور؟';
-  static const String enterValidName = 'من فضلك ادخل الاسم';
+  static const String enterValidEmail = 'من فضلك ادخل بريد الكتروني صحيح';
   static const String passwordCantBeEmpt = 'لا يمكن ان تكون كلمة المرور فارغة!';
   static const String validData = 'بيانات صحيحة';
   static const String chooseType = "اختر النوع";
@@ -113,7 +113,8 @@ class AppStringsAr {
   static const String startChat = 'بدء المحادثة';
 
   static const String backToLogin = "العودة الي تسجيل الدخول";
-
+  // note
+  static const String typeYourComments = "اكتب تعليقاتك هنا..";
 
 
 
