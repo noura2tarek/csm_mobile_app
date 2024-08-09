@@ -17,16 +17,10 @@ import '../data/data_source/remote/dio_helper.dart';
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
-
   //pick file
   addAttachment();
-
   // remove file
   removeFileAttachment({required int index});
-
-  // form data of file
-  //Future<diop.FormData> formDataM({required String description});
-
   // add incident method
   addIncident({required String description});
 
@@ -42,7 +36,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   String sDigitalItemName = '';
   String urgencyValue = '37'.tr;
   late TextEditingController descriptionController;
-  bool attachEnabled = true;
+  late bool attachEnabled ;
 
   @override
   void onInit() {
@@ -55,6 +49,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     descriptionController = TextEditingController();
     pickedFiles = <File>[].obs;
     filesSizes = <String>[].obs;
+    attachEnabled = true;
    // filesA = [];
     super.onInit();
   }
@@ -271,6 +266,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   @override
   removeFileAttachment({required int index}) {
     removeFile(pickedFiles: pickedFiles, index: index);
+    attachEnabled = true;
     update();
   }
 

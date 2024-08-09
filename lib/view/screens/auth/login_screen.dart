@@ -140,14 +140,12 @@ class LoginScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-
                 /* ----------- Login Button ---------- */
                 Padding(
                   padding:
                       const EdgeInsetsDirectional.symmetric(horizontal: 30.0),
                   child: GetX<LoginControllerImp>(
                     builder: (controller) {
-                      //controller.isFinished.value
                       if (controller.isLoading.value) {
                         return Container(
                           width: double.infinity,

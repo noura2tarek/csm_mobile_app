@@ -71,6 +71,7 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.notAuthorizedRoute,
     page: () => NotAuthorizedScreen(),
   ),
+  // Home
   GetPage(
     name: AppRoutes.homeLayoutRoute,
     page: () => HomeLayout(),
@@ -79,7 +80,7 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.homeRoute,
     page: () => HomeScreen(),
   ),
-  // ticket
+  // Ticket
   GetPage(
     name: AppRoutes.chooseTicketTypeRoute,
     page: () => ChooseTicketTypeScreen(),
@@ -92,18 +93,27 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.myOpenTicketsRoute,
     page: () => MyOpenTicketsScreen(),
   ),
+  // Approvals route
   GetPage(
     name: AppRoutes.myApprovalsRoute,
     page: () => MyApprovalsScreen(),
   ),
+  // Ticket Details Route
   GetPage(
     name: AppRoutes.ticketDetailsRoute,
     page: () => TicketDetailsScreen(),
   ),
+  // Add Note route
+  GetPage(
+    name: AppRoutes.addNoteRoute,
+    page: () => AddNoteScreen(),
+  ),
+  // Approval Details route
   GetPage(
     name: AppRoutes.approvalDetailsRoute,
     page: () => ApprovalDetailsScreen(),
   ),
+  // Category
   GetPage(
     name: AppRoutes.selectCategoryRoute,
     page: () => SelectCategoryScreen(),
@@ -112,34 +122,37 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.selectSubCategoryRoute,
     page: () => SelectSubCategoryScreen(),
   ),
+  // Issues route
   GetPage(
     name: AppRoutes.selectIncidentIssueRoute,
     page: () => SelectIncidentIssue(),
   ),
-   GetPage(
+  // Create incident route
+  GetPage(
     name: AppRoutes.createIncidentRoute,
     page: () => CreateIncidentScreen(),
   ),
+  // Items route
   GetPage(
     name: AppRoutes.selectCategoryItemRoute,
     page: () => SelectCategoryItemScreen(),
   ),
+  // Issues Questions -- delete later
   GetPage(
     name: AppRoutes.issueQuestionsRoute,
     page: () => IssueQuestionsScreen(),
   ),
+  // Create Request route
    GetPage(
     name: AppRoutes.createRequestRoute,
     page: () => CreateRequestScreen(),
   ),
-  GetPage(
-    name: AppRoutes.addNoteRoute,
-    page: () => AddNoteScreen(),
-  ),
+  // Settings Route
   GetPage(
     name: AppRoutes.settingsRoute,
     page: () => SettingsScreen(),
   ),
+  // Chat
   GetPage(
     name: AppRoutes.chatFormRoute,
     page: () => ChatFormScreen(),

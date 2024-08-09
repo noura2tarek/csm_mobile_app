@@ -1,5 +1,6 @@
-String? selectedCategory;
+//String? selectedCategory;
 // global variables
 bool isManager = true;
-String pToken = "";
+String pToken = '';
 int currentIndex = 0;
+String pUserId = '';

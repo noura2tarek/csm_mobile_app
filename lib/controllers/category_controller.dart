@@ -39,12 +39,14 @@ class CategoryControllerImp extends CategoryController {
       url: ApiConstants.getDigitalCategories(id: companyId),
       token: token,
     ).then((value) {
+      print(value.data);
       categoryModel = DigitalCategoryModel.fromJson(value.data);
       log(categoryModel!.message);
       log(
           "length of Categories list  ${categoryModel!.data!.length}"); // length of list of categories
       categoriesList = categoryModel!.data;
-      print(categoriesList![0].subCategories.length);
+      print(categoriesList);
+      print(categoriesList![0].subCategories);
       update();
     }).catchError((error) {
       log(error.toString());

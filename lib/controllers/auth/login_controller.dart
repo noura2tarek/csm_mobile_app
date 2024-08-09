@@ -29,8 +29,7 @@ class LoginControllerImp extends LoginController {
   bool check = false;
   String? loginToken;
   late LoginModel loginModel;
-
-  RxBool isLoading = false.obs;
+  Rx<bool> isLoading = false.obs;
 
   @override
   void onInit() {
@@ -45,8 +44,6 @@ class LoginControllerImp extends LoginController {
     required String email,
     required String password,
   }) {
-    //method to post login data to api by using dio
-    //127.0.0.1
     isLoading = true.obs;
     DioHelper.postData(
       url: ApiConstants.loginPath,
@@ -58,27 +55,25 @@ class LoginControllerImp extends LoginController {
       // successful API Call
       loginModel = LoginModel.fromJson(value.data);
       pToken = loginModel.data!.token;
-      loginToken = loginModel.data!.token;
       log("login success with token : $pToken");
       // After login success , save key to shared pref
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
+      isLoading = false.obs;
+      update();
       if (decodedToken["userType"] == "customer") {
+        pUserId = decodedToken['id'];
         log("customer");
-        CacheHelper.savaData(key: "token", value: loginModel.data!.token)
-            .then((value) {
-          Get.offNamed(AppRoutes.homeLayoutRoute);
+        CacheHelper.savaData(key: 'token', value: pToken).then((value) {
+          CacheHelper.savaData(key: 'userId', value: pUserId)
+              .then((value) => Get.offNamed(AppRoutes.homeLayoutRoute));
         });
       } else {
         log("not customer");
         Get.offNamed(AppRoutes.notAuthorizedRoute);
       }
-      isLoading = false.obs;
     }).catchError((error) {
       log(error.toString());
     });
-
-    //   String token =
-    //       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImM3YWJkMmYwLWVjYWEtNGVlZC04N2MxLWZmNmU3MmZkNzJmZCIsImVtYWlsIjoibWF6b0B2b2RhZm9uZS5jb20iLCJ1c2VyVHlwZSI6ImN1c3RvbWVyIiwiZmlyc3ROYW1lIjoiTWF6byIsIkxhc3ROYW1lIjoiSWJyYWhpbSIsInN1cHBvcnRVc2VyIjowLCJpbWFnZSI6bnVsbCwiaWF0IjoxNzIxNzQ5MzQ4LCJleHAiOjE3Mjk1MjUzNDh9.7bAQyXfQiF6bphsP0Aeg0rTEgG8DcIkohl05A8TG8XQ";
   }
 
   @override
