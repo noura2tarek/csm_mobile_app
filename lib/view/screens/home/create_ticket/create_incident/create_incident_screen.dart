@@ -20,11 +20,11 @@ class CreateIncidentScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: '65'.tr,
       ),
-      body: GetBuilder<CreateIncidentControllerImp>(
+      body: GetX<CreateIncidentControllerImp>(
         builder: (controller) {
          // final TextEditingController descriptionController = controller.descriptionController;
           final List<String> urgencyOptions = ['37'.tr, '38'.tr];
-          //final List<PlatformFile> pickedFiles = controller.pickedFiles;
+          //final List<File> pickedFiles = controller.pickedFiles;
           //final List<String> filesSizes = controller.filesSizes;
           return SingleChildScrollView(
             child: Column(
@@ -32,6 +32,7 @@ class CreateIncidentScreen extends StatelessWidget {
               children: [
                 CustomOpColumn(
                   descriptionController: controller.descriptionController,
+                  starVisible: false,
                   urgencyValue: controller.urgencyValue,
                   urgencyOptions: urgencyOptions,
                   operationalVisibility: true,
@@ -45,6 +46,7 @@ class CreateIncidentScreen extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.only(
                       start: 18.0, top: 5.0, bottom: 5.0),
                   child: AddAttachmentButton(
+                    attachEnabled: controller.attachEnabled,
                     onTab: () {
                       controller.addAttachment();
                     },
@@ -54,7 +56,7 @@ class CreateIncidentScreen extends StatelessWidget {
                   horizontalPadding: 0.0,
                 ),
                 /*--------- List of attachment files --------*/
-                ...List.generate(
+               ...List.generate(
                   controller.pickedFiles.length,
                   (index) => FileRow(
                     onPressed: () {
@@ -63,12 +65,11 @@ class CreateIncidentScreen extends StatelessWidget {
                     fileName: controller.pickedFiles[index].name,
                     fileSize: controller.filesSizes[index],
                     fileImage:
-                        controller.pickedFiles[index].extension == 'jpg' ||
-                                controller.pickedFiles[index].extension == 'png'
+                        controller.pickedFiles[index].type.split('/').first == 'image'
                             ? Assets.imagesPhotoIcon
-                            : Assets.imagesPdf,
+                            : Assets.imagesFileIcon,
                   ),
-                ),
+               ),
                 if (controller.pickedFiles.isEmpty)
                   const SizedBox(
                     height: 20.0,

@@ -2,22 +2,28 @@ import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
 
 class CustomRichText extends StatelessWidget {
-  const CustomRichText({super.key, required this.text});
+  const CustomRichText(
+      {super.key, required this.text, this.starVisible = true});
 
   final String text;
+  final bool starVisible;
 
   @override
   Widget build(BuildContext context) {
     return RichText(
       text: TextSpan(
         children: [
-          TextSpan(
-            text: "*",
-            style: TextStyle(color: AppColors.redColor),
-          ),
+          if (starVisible)
+            TextSpan(
+              text: "*",
+              style: TextStyle(color: AppColors.redColor),
+            ),
           TextSpan(
             text: text,
-            style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0),
+            style: Theme.of(context)
+                .textTheme
+                .bodyMedium!
+                .copyWith(fontSize: 16.0),
           ),
         ],
       ),

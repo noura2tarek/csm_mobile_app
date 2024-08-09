@@ -41,6 +41,9 @@ class Assets {
   /// assets/images/pdf.png
   static const String imagesPdf = "assets/images/pdf.png";
 
+  ///Assets for images file photo
+  static const String imagesFileIcon= "assets/images/file.png";
+
   /// Assets for imagesProfileIcon
   /// assets/images/profile_icon.png
   static const String imagesProfileIcon = "assets/images/profile_icon.png";

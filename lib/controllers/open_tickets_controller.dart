@@ -27,7 +27,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
 
   @override
   getOpenTickets() {
-    DioHelper.getStreamData(
+    DioHelper.getData(
       url: ApiConstants.myOpenTicketsPath,
       token: pToken,
     ).then((value) {

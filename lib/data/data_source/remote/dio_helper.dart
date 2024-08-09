@@ -96,7 +96,9 @@ class DioHelper {
               case 500:
                 log('error: 500 - Internal Server Error.');
                 // delete this toast later
-                showToast(message: e.response?.data['message'], state: ToastStates.NOTIFY);
+                showToast(
+                    message: e.response?.data['message'],
+                    state: ToastStates.NOTIFY);
                 break;
               case 501:
                 log('error: 501 - Not Implemented Server Error.');
@@ -112,14 +114,14 @@ class DioHelper {
             log('error: Please check your internet connection.');
             getOb.Get.snackbar(
               "Error",
-              e.response?.data['message'], // 'Please check your internet connection'
+              e.response?.data['message'],
+              duration: const Duration(milliseconds: 70),
               colorText: AppColors.black2,
               backgroundColor: chooseToastColor(ToastStates.WARNING),
               snackPosition: SnackPosition.BOTTOM,
               titleText: Text(
                 "Error",
-                style:
-                AppStyles.boldStyle.copyWith(color: AppColors.black2),
+                style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
               ),
               messageText: Text(
                 e.response?.data['message'],
@@ -152,12 +154,11 @@ class DioHelper {
     return await _dio.get(url, queryParameters: query, data: data);
   }
 
-  //method to get data from api
-  static Future<Response> getStreamData({
+  //method to send data to api
+  static Future<Response> postData({
     required String url,
     Map<String, dynamic>? query,
-    // API body
-    Map<String, dynamic>? data,
+    required Map<String, dynamic> data,
     String lang = 'en',
     String? token,
   }) async {
@@ -166,14 +167,16 @@ class DioHelper {
       'lang': lang,
       'Authorization': "Bearer $token",
     };
-    return await _dio.get(url,
-        queryParameters: query,
-        data: data,
-        options: Options(responseType: ResponseType.json));
+
+    return await _dio.post(
+      url,
+      queryParameters: query,
+      data: data,
+    );
   }
 
   //method to send data to api
-  static Future<Response> postData({
+  static Future<Response> postFormData({
     required String url,
     Map<String, dynamic>? query,
     required dynamic data,
@@ -181,7 +184,7 @@ class DioHelper {
     String? token,
   }) async {
     _dio.options.headers = {
-      'Content-Type': 'application/json',
+      //'Content-Type': 'multipart/form-data',
       'lang': lang,
       'Authorization': "Bearer $token",
     };

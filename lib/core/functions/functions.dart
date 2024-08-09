@@ -1,4 +1,3 @@
-import 'dart:html';
 import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +31,7 @@ Future<PlatformFile?> pickFile() async {
 }
 
 /*  ------- Remove File attachment -------- */
-removeFile({required List<File> pickedFiles, required int index}) {
+removeFile({required List pickedFiles, required int index}) {
   pickedFiles.remove(pickedFiles[index]);
 }
 
@@ -43,7 +42,7 @@ void showToast({
 }) {
   Fluttertoast.showToast(
     msg: message,
-    toastLength: Toast.LENGTH_SHORT,
+    toastLength: Toast.LENGTH_LONG,
     gravity: ToastGravity.BOTTOM,
     timeInSecForIosWeb: 2,
     backgroundColor: chooseToastColor(state),

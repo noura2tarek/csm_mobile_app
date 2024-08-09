@@ -6,15 +6,15 @@ class FileRow extends StatelessWidget {
   const FileRow({
     super.key,
     required this.fileName,
-    required this.fileSize,
-    this.fileImage = Assets.imagesPdf,
+    this.fileSize,
+    this.fileImage = Assets.imagesFileIcon,
     this.onPressed,
     this.isTrailing = true,
     this.startPadding = 18.0,
   });
 
   final String fileName;
-  final String fileSize;
+  final String? fileSize;
   final String fileImage;
   final void Function()? onPressed;
   final bool isTrailing;
@@ -27,15 +27,17 @@ class FileRow extends StatelessWidget {
           EdgeInsetsDirectional.only(start: startPadding, end: 10.0),
       title: Text(
         fileName,
-        style: Theme.of(context).textTheme.bodySmall,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 14),
       ),
-      subtitle: Text(
-        fileSize,
-        style: Theme.of(context)
-            .textTheme
-            .bodySmall!
-            .copyWith(color: AppColors.black45),
-      ),
+      subtitle: fileSize != null
+          ? Text(
+              fileSize!,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall!
+                  .copyWith(color: AppColors.black45),
+            )
+          : null,
       leading: Image.asset(
         fileImage,
         height: 40.0,

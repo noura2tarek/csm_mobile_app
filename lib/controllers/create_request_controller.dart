@@ -112,6 +112,15 @@ class CreateRequestControllerImp extends CreateRequestController {
     }
     super.dispose();
   }
+
+  @override
+  void onClose() {
+    questionsDataModel = [];
+    sDigitalSubCategoryId ='';
+    sDigitalCategoryId = '';
+    sDigitalItemId ='';
+    super.onClose();
+  }
 }
 
 // cat id : 460df6ed-403f-475a-8135-e30764592b57

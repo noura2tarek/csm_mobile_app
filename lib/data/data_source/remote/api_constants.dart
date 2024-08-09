@@ -47,7 +47,7 @@ class ApiConstants {
   // get request notes
   // need requestId in path & token in authorization
   static String getRequestNotesPath({required String id}) =>
-      "$baseUrl/request/requestNote/$id";
+      "$baseUrl/request/requestNotes/$id";
 
   // add incident note
   // need token and body  post

@@ -7,16 +7,17 @@ import 'custom_drop_down_button.dart';
 import 'custom_rich_text.dart';
 
 class CustomOpColumn extends StatelessWidget {
-   CustomOpColumn({
+  CustomOpColumn({
     super.key,
     required this.descriptionController,
-     this.operationalVisibility = false,
+    this.operationalVisibility = false,
     this.onChanged,
     required this.urgencyValue,
     required this.urgencyOptions,
     this.categoryName,
     this.subCategoryName,
     this.issueName,
+    this.starVisible = true,
   });
 
   final TextEditingController descriptionController;
@@ -27,6 +28,7 @@ class CustomOpColumn extends StatelessWidget {
   String? categoryName;
   String? subCategoryName;
   String? issueName;
+  final bool starVisible;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,10 @@ class CustomOpColumn extends StatelessWidget {
         /*-------- Rich text - Description  -------*/
         Padding(
           padding: const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
-          child: CustomRichText(text: '34'.tr),
+          child: CustomRichText(
+            text: '34'.tr,
+            starVisible: starVisible,
+          ),
         ),
         const SizedBox(
           height: 10.0,

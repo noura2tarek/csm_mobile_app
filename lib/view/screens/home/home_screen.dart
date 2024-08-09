@@ -1,5 +1,4 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/controllers/auth/login_controller.dart';
 import 'package:csm_app/controllers/home_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
@@ -20,9 +19,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeControllerImp hController = Get.put(HomeControllerImp());
-    Get.put(OpenTicketsControllerImp(), permanent: true);
-    Get.put(LoginControllerImp());
-
+    Get.put(OpenTicketsControllerImp(), permanent: false);
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -82,7 +79,7 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 10.0),
           /* ----------- list view horizontal of my open tickets ---------- */
           Padding(
-            padding: const EdgeInsetsDirectional.symmetric(horizontal: 0.0),
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: SizedBox(
               height: 149.0,
               child: GetX<OpenTicketsControllerImp>(

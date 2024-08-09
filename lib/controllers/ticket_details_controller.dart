@@ -1,28 +1,44 @@
 import 'dart:developer';
+import 'dart:html';
+import 'dart:typed_data';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/notes_model.dart';
 import 'package:csm_app/data/models/ticket_details_model.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../core/functions/functions.dart';
+import '../core/utils/app_routes.dart';
 import '../core/values/values.dart';
 import '../data/data_source/remote/dio_helper.dart';
-import '../data/models/cutomer_info_model.dart';
+import 'package:dio/dio.dart' as diop;
+import '../data/models/customer_info_model.dart';
 
 abstract class TicketDetailsController extends GetxController {
+  //get ticket details
   getTicketDetails();
-
+  // go to add note
+  goToAddNote();
+  //pick file
+  pickFileAttachment();
   // add note to ticket
-  addNoteToTicket();
+  addNoteToTicket({required String noteTxt});
+  // post note
+  postNote({required diop.FormData formData});
+  // remove file attachment
+  removeFileAttachment({required int index});
   // get ticket notes
   getTicketNotes();
-
 }
 
 class TicketDetailsControllerImp extends TicketDetailsController {
   late String guiId;
   late String id;
   late String incidentType;
+  late String authorId;
+  bool attachEnabled = true;
   CustomerInfoModel? customerInfoModel;
+  late TextEditingController noteController;
   HomeLayoutControllerImp homeLayoutController = Get.find();
 
   @override
@@ -30,41 +46,125 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['id'];
     incidentType = Get.arguments['incidentType'];
+    noteController = TextEditingController();
     customerInfoModel = homeLayoutController.customerInfoModel;
+    //authorId = customerInfoModel.data;
+    //(ticketDetailsModel == null || ticketDetailsModel?.data?[0].guiId != guiId) ?
     getTicketDetails();
     getTicketNotes();
     super.onInit();
   }
 
-//Add Request Note Body :
-// requestId, authorId, noteTxt
-// + note Attachment (file)
 // -- add request note method --//
+  RxList<File> pickedFiles = <File>[].obs;
+  RxList<String> filesSizes = <String>[].obs;
+
+  //final filesA = [];
+
   @override
-  addNoteToTicket() {
-    //DioHelper.postData(
-    //   url: "",
-    //   data: {
-    //     "cn": ticketId,
-    //   },
-    //   token: loginControllerImp.loginToken?? "",
-    // ).then((value) {
-    //   categoryModel = DigitalCategoryModel.fromJson(value.data);
-    //   print(categoryModel);
-    //   print(categoryModel!.data!.length);  // list of categories
-    //   categoriesList = categoryModel!.data;
-    //   update();
-    // }).catchError((error) {
-    //   print(error.toString());
+  pickFileAttachment() {
+    // add attachment method in web
+    // Create a file input element
+    final input = FileUploadInputElement()
+      //..accept = 'image/*'
+      ..multiple = false;
+    // Listen for file selection
+    input.click();
+    input.onChange.listen((e) async {
+      final files = input.files;
+      if (files!.isEmpty) return;
+
+      final file = files[0];
+      String formattedSize = getFileSizeString(bytes: file.size);
+      print(file.name);
+      print(file.type);
+      pickedFiles.add(file);
+      filesSizes.add(formattedSize);
+      // filesA.add(file);
+    });
+    attachEnabled = false;
+    update();
+    // pickFile().then((file) async {
+    //   if (file != null) {
+    //     print(file.name);
+    //     String formattedSize = getFileSizeString(bytes: file.size);
+    //     log(formattedSize);
+    //     print(file.extension);
+    //     // print(file.path);
+    //     pickedFiles.add(file);
+    //     filesSizes.add(formattedSize);
+    //     filesA.add(File(file.bytes!, file.name));
+    //     // print(files[0]);
+    //   }
     // });
+    // attachEnabled = false;
+    // update();
   }
 
-  late TicketDetailsModel ticketDetailsModel;
+  @override
+  addNoteToTicket({required String noteTxt}) {
+    final reader = FileReader();
+    // form data object to upload file
+    diop.FormData formData = diop.FormData();
+    if (pickedFiles.isNotEmpty) {
+      reader.readAsArrayBuffer(pickedFiles[0]);
+      reader.onLoadEnd.listen((e) async {
+        formData = diop.FormData.fromMap({
+          'noteAttachement': diop.MultipartFile.fromBytes(
+            reader.result as Uint8List,
+            filename: pickedFiles[0].name,
+          ),
+          "requestId": id,
+          "noteTxt": noteTxt,
+          "authorId": "",
+        });
+        postNote(formData: formData);
+      });
+    } else {
+      formData = diop.FormData.fromMap({
+        'noteAttachement': diop.MultipartFile.fromBytes(
+          reader.result as Uint8List,
+          filename: pickedFiles[0].name,
+        ),
+        "requestId": id,
+        "noteTxt": "",
+        "authorId": "",
+      });
+      postNote(formData: formData);
+    }
+  }
 
-  // Rx<TicketDetailsData>? ticketDetailsData = TicketDetailsData().obs;
+  @override
+  postNote({required diop.FormData formData}) {
+    DioHelper.postFormData(
+      url: incidentType == "request"
+          ? ApiConstants.addRequestNotePath
+          : ApiConstants.addIncidentNotePath,
+      data: formData,
+      token: pToken,
+    ).then((value) {
+      log("Note added successfully");
+      print(value.data);
+      //categoryModel = DigitalCategoryModel.fromJson(value.data);
+      // print(categoryModel);
+      update();
+    }).catchError((error) {
+      log(error.toString());
+    });
+  }
 
+  // remove file Attachment
+  @override
+  removeFileAttachment({required int index}) {
+    removeFile(pickedFiles: pickedFiles, index: index);
+    update();
+  }
+
+  // Get ticket details
+  TicketDetailsModel? ticketDetailsModel;
   final _dataStream = Rx<TicketDetailsData>(TicketDetailsData());
-  TicketDetailsData get ticketDetailsData => _dataStream.value;
+
+  TicketDetailsData? get ticketDetailsData => _dataStream.value;
 
   @override
   getTicketDetails() {
@@ -75,14 +175,18 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
     ).then((value) {
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
-      _dataStream.value = ticketDetailsModel.data!.first;
+      _dataStream.value = ticketDetailsModel!.data!.first;
+      update();
     }).catchError((error) {
       log(error.toString());
     });
   }
 
-  late NotesModel notesModel;
-  List<NoteData> ticketNotes = [];
+// Get ticket notes
+  NotesModel? notesModel;
+  final _notesStream = Rx<List<NoteData>>([]);
+
+  List<NoteData> get ticketNotes => _notesStream.value;
 
   @override
   getTicketNotes() {
@@ -93,11 +197,35 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
     ).then((value) {
       notesModel = NotesModel.fromJson(value.data);
-      ticketNotes = notesModel.data!;
-      print("the length of ticket notes is ${ticketNotes.length}");
+      _notesStream.value = notesModel!.data!;
+      log("the length of ticket notes is ${ticketNotes.length}");
       update();
     }).catchError((error) {
       log(error.toString());
     });
   }
+
+
+  @override
+  goToAddNote() {
+    // nav to add note screen
+    Get.toNamed(AppRoutes.addNoteRoute);
+  }
+  @override
+  void dispose() {
+    noteController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void onClose() {
+    ticketDetailsModel = null;
+    notesModel = null;
+    attachEnabled = true;
+    pickedFiles = <File>[].obs;
+    filesSizes = <String>[].obs;
+    super.onClose();
+  }
+
+
 }

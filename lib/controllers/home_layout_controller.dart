@@ -1,6 +1,8 @@
+import 'dart:developer';
+
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
-import 'package:csm_app/data/models/cutomer_info_model.dart';
+import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:get/get.dart';
 import '../core/services/services.dart';
 import '../core/utils/app_routes.dart';
@@ -74,7 +76,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       // company id
       update();
     }).catchError((error) {
-      print(error.toString());
+      log(error.toString());
     });
   }
 }
