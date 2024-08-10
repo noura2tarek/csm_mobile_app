@@ -8,9 +8,9 @@ import '../data/data_source/remote/dio_helper.dart';
 
 
 abstract class ApprovalsController extends GetxController {
+  // Get Approvals
   getApprovals();
-
-  // ticket details method
+  // Go to Approval details method
   goToApprovalDetails({required String id, required String guiId});
 }
 
@@ -19,7 +19,6 @@ class ApprovalsControllerImp extends ApprovalsController {
   //RxList<TicketData>? approvalsList = <TicketData>[].obs;
 
   final _dataStream = Rx<List<TicketData>>([]);
-
   List<TicketData> get approvalsList => _dataStream.value;
 
   @override
