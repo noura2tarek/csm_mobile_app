@@ -11,11 +11,10 @@ class TicketDetailsModel {
     if (json['data'] != null) {
       data = <TicketDetailsData>[];
       json['data'].forEach((v) {
-        data!.add( TicketDetailsData.fromJson(v));
+        data!.add(TicketDetailsData.fromJson(v));
       });
     }
   }
-
 }
 
 class TicketDetailsData {
@@ -55,38 +54,38 @@ class TicketDetailsData {
 
   TicketDetailsData(
       {this.id,
-        this.reqNumber,
-        this.guiId,
-        this.periority,
-        this.summary,
-        this.status,
-        this.customer,
-        this.category,
-        this.assignedGroupId,
-        this.assignedGroup,
-        this.assigneeUserId,
-        this.assignee,
-        this.assigneeEmail,
-        this.assigneeMobileNumber,
-        this.urgency,
-        this.impact,
-        this.incidentType,
-        this.openedDate,
-        this.expectedResolution,
-        this.userMobileNumber,
-        this.userEmail,
-        this.userContactType,
-        this.companyName,
-        this.department,
-        this.organization,
-        this.subCategoryOne,
-        this.subCategoryTwo,
-        this.affectedService,
-        this.description,
-        this.statusReason,
-        this.resolutionSlaStage,
-        this.responseSlaStage,
-        this.digitalItemId});
+      this.reqNumber,
+      this.guiId,
+      this.periority,
+      this.summary,
+      this.status,
+      this.customer,
+      this.category,
+      this.assignedGroupId,
+      this.assignedGroup,
+      this.assigneeUserId,
+      this.assignee,
+      this.assigneeEmail,
+      this.assigneeMobileNumber,
+      this.urgency,
+      this.impact,
+      this.incidentType,
+      this.openedDate,
+      this.expectedResolution,
+      this.userMobileNumber,
+      this.userEmail,
+      this.userContactType,
+      this.companyName,
+      this.department,
+      this.organization,
+      this.subCategoryOne,
+      this.subCategoryTwo,
+      this.affectedService,
+      this.description,
+      this.statusReason,
+      this.resolutionSlaStage,
+      this.responseSlaStage,
+      this.digitalItemId});
 
   TicketDetailsData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -123,5 +122,4 @@ class TicketDetailsData {
     responseSlaStage = json['responseSlaStage'];
     digitalItemId = json['digitalItemId'];
   }
-
 }

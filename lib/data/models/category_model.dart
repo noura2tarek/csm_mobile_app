@@ -4,9 +4,6 @@ class DigitalCategoryModel {
   late String message;
   List<CategoryData>? data;
 
-  DigitalCategoryModel(
-      {required this.status, this.length, required this.message, this.data});
-
   DigitalCategoryModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     length = json['length'];
@@ -24,16 +21,7 @@ class CategoryData {
   String? id;
   String? categoryName;
   String? categoryIcon;
-
-  // add category icon
-
   late List<SubCategories> subCategories;
-
-  CategoryData(
-      {this.id,
-      this.categoryName,
-      required this.subCategories,
-      this.categoryIcon});
 
   CategoryData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -51,8 +39,6 @@ class CategoryData {
 class SubCategories {
   String? id;
   String? subCategoryName;
-
-  SubCategories({this.id, this.subCategoryName});
 
   SubCategories.fromJson(Map<String, dynamic> json) {
     id = json['id'];

@@ -4,8 +4,6 @@ class IncidentModel {
   String? message;
   List<Data>? data;
 
-  IncidentModel({this.status, this.length, this.message, this.data});
-
   IncidentModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     length = json['length'];
@@ -54,42 +52,6 @@ class Data {
   int? isDeleted;
   String? createdAt;
   String? updatedAt;
-
-  Data(
-      {this.id,
-        this.guiId,
-        this.responseSlaStage,
-        this.responseExecutedTime,
-        this.responseRemainingTime,
-        this.companyId,
-        this.agentId,
-        this.customerId,
-        this.assigneeUserId,
-        this.productCategoryId,
-        this.resolutionCategoryId,
-        this.operationalCategoryId,
-        this.digitalCategoryId,
-        this.digitalCatalogItemId,
-        this.supportGroupId,
-        this.summary,
-        this.description,
-        this.incidentType,
-        this.periority,
-        this.impact,
-        this.urgency,
-        this.anotherContact,
-        this.serviceId,
-        this.slaResponseId,
-        this.status,
-        this.statusReason,
-        this.openedDate,
-        this.expectedResolution,
-        this.createdBy,
-        this.lastModifiedBy,
-        this.isActive,
-        this.isDeleted,
-        this.createdAt,
-        this.updatedAt});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];

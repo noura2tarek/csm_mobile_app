@@ -3,8 +3,6 @@ class RequestModel {
   String? message;
   RequestData? data;
 
-  RequestModel({status, message, data});
-
   RequestModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
@@ -15,8 +13,6 @@ class RequestModel {
 class RequestData {
   String? requestNumber;
   int? expectedTime;
-
-  RequestData({requestNumber, expectedTime});
 
   RequestData.fromJson(Map<String, dynamic> json) {
     requestNumber = json['requestNumber'];

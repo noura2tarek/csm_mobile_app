@@ -4,8 +4,6 @@ class CustomerInfoModel {
   late String message;
   UserData? data;
 
-  CustomerInfoModel({status, message, data});
-
   CustomerInfoModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
@@ -33,28 +31,6 @@ class UserData {
   String? managerLoginId;
   String? companyName;
   late String companyId;
-
-  UserData({
-    firstName,
-    lastName,
-    middleName,
-    fullName,
-    image,
-    required loginId,
-    email,
-    mobileNumber,
-    hrId,
-    jobTitle,
-    supportUser,
-    alternativeApprover,
-    currentBalance,
-    facebook,
-    linkedIn,
-    manager,
-    managerLoginId,
-    companyName,
-    companyId,
-  });
 
   UserData.fromJson(Map<String, dynamic> json) {
     firstName = json['firstName'];

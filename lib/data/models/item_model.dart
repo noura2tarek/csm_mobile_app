@@ -40,27 +40,6 @@ class ItemData {
   String? createdAt;
   String? updatedAt;
 
-  ItemData(
-      {required id,
-      required catalogItemName,
-      required itemType,
-      required itemIcon,
-      required price,
-      priceUnit,
-      urgency,
-      status,
-      expectedTime,
-      description,
-      required companyId,
-      catalogCategory,
-      catalogSubCategory,
-      createdBy,
-      lastModifiedBy,
-      isActive,
-      isDeleted,
-      createdAt,
-      updatedAt});
-
   ItemData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     catalogItemName = json['catalogItemName'];

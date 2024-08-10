@@ -11,11 +11,10 @@ class OpenTicketsModel {
     if (json['data'] != null) {
       data = <TicketData>[];
       json['data'].forEach((v) {
-        data!.add( TicketData.fromJson(v));
+        data!.add(TicketData.fromJson(v));
       });
     }
   }
-
 }
 
 class TicketData {
@@ -51,40 +50,6 @@ class TicketData {
   String? responseSlaStage;
   String? slaStatus;
   dynamic additionalData;
-
-  TicketData(
-      {this.id,
-        this.reqNumber,
-        this.guiId,
-        this.periority,
-        this.summary,
-        this.status,
-        this.customer,
-        this.category,
-        this.assignedGroupId,
-        this.assignedGroup,
-        this.assigneeUserId,
-        this.assignee,
-        this.urgency,
-        this.impact,
-        this.incidentType,
-        this.openedDate,
-        this.expectedResolution,
-        this.userMobileNumber,
-        this.userEmail,
-        this.userContactType,
-        this.companyName,
-        this.department,
-        this.organization,
-        this.subCategoryOne,
-        this.subCategoryTwo,
-        this.affectedService,
-        this.description,
-        this.statusReason,
-        this.resolutionSlaStage,
-        this.responseSlaStage,
-        this.slaStatus,
-        this.additionalData});
 
   TicketData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
