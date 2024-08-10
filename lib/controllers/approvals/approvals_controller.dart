@@ -3,8 +3,8 @@ import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:get/get.dart';
-import '../core/utils/app_routes.dart';
-import '../data/data_source/remote/dio_helper.dart';
+import '../../core/utils/app_routes.dart';
+import '../../data/data_source/remote/dio_helper.dart';
 
 
 abstract class ApprovalsController extends GetxController {

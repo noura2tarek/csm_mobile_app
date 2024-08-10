@@ -7,14 +7,16 @@ import 'package:csm_app/data/models/notes_model.dart';
 import 'package:csm_app/data/models/ticket_details_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../core/functions/functions.dart';
-import '../core/utils/app_colors.dart';
-import '../core/utils/app_routes.dart';
-import '../core/utils/app_styles.dart';
-import '../core/values/values.dart';
-import '../data/data_source/remote/dio_helper.dart';
+import '../../core/functions/functions.dart';
+import '../../core/utils/app_colors.dart';
+import '../../core/utils/app_routes.dart';
+import '../../core/utils/app_styles.dart';
+import '../../core/values/values.dart';
+import '../../data/data_source/remote/dio_helper.dart';
 import 'package:dio/dio.dart' as diop;
-import '../data/models/customer_info_model.dart';
+
+import '../../data/models/customer_info_model.dart';
+
 
 abstract class TicketDetailsController extends GetxController {
   //get ticket details

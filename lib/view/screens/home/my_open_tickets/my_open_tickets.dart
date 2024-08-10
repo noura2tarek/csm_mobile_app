@@ -1,5 +1,5 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/controllers/open_tickets_controller.dart';
+import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

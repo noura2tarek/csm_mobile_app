@@ -1,11 +1,11 @@
 import 'dart:html';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/controllers/ticket_details_controller.dart';
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import '../../../../controllers/open_tickets/ticket_details_controller.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
 

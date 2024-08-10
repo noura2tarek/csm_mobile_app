@@ -1,4 +1,4 @@
-import 'package:csm_app/controllers/approval_details_controller.dart';
+import 'package:csm_app/controllers/approvals/approval_details_controller.dart';
 import 'package:csm_app/view/widgets/ticket_details/reject_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

@@ -1,5 +1,5 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/controllers/approvals_controller.dart';
+import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:csm_app/controllers/home_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
@@ -8,7 +8,7 @@ import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import '../../../controllers/open_tickets_controller.dart';
+import '../../../controllers/open_tickets/open_tickets_controller.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
