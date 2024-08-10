@@ -54,7 +54,7 @@ class TicketDetailsScreen extends StatelessWidget {
                     text4: '47'.tr,
                     text5: ticketModel?.statusReason ?? "Status reason..",
                     text6: ticketModel?.incidentType ?? "type",
-                    text7: ticketModel?.periority ?? "priority..",
+                    text7: ticketModel?.priority ?? "priority..",
                     text8: ticketModel?.expectedResolution ??
                         "Expected resolution..",
                   ),
@@ -258,7 +258,6 @@ class TicketDetailsScreen extends StatelessWidget {
                           if (ticketNotes[index].noteAttachement != null &&
                               ticketNotes[index].noteAttachement!.isNotEmpty)
                             FileRow(
-                              // ticketNotes[index].noteAttachement?.substring(15) ?? "File.."
                               fileName: ticketNotes[index]
                                       .noteAttachement
                                       ?.substring(15) ??

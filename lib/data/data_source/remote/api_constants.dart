@@ -37,28 +37,29 @@ class ApiConstants {
   static String getRequestDetailsPath({required String id}) => "$baseUrl/request/$id";
   static String getIncidentDetailsPath({required String id}) => "$baseUrl/incident/$id";
 
-  // add request note
-  // need token and body  post
-  //Add Request Note Body :
-  // requestId, authorId, noteTxt
-  // + noteAttachement (file)
+  // Add request note
   static const String addRequestNotePath = "$baseUrl/request/addRequestNote";
 
-  // get request notes
+  // Get request notes
   // need requestId in path & token in authorization
   static String getRequestNotesPath({required String id}) =>
       "$baseUrl/request/requestNotes/$id";
 
-  // add incident note
-  // need token and body  post
-  //Add Request Note Body :
-  // requestId, authorId, noteTxt
-  // + note Attachment (file)
+  // Add incident note
   static const String addIncidentNotePath = "$baseUrl/incident/addIncidentNote";
 
-  // get request notes
+  // Get request notes
   // need requestId in path & token in authorization
   static String getIncidentNotesPath({required String id}) =>
       "$baseUrl/incident/incidentNotes/$id";
+
+  // Approve request API -- patch
+  // need request id and token
+  static String approveRequestPath({required String id}) => "$baseUrl/request/$id/approve";
+  // Reject request API -- patch
+  // need request id in path , "rejectReason" in body and token
+  static String rejectRequestPath({required String id}) => "$baseUrl/request/$id/reject";
+  // Get my Approvals -- need token
+  static const String getRequestApprovalsPath = "$baseUrl/request/my-approvals";
 
 }

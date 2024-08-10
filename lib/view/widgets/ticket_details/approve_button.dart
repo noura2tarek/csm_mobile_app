@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 
 class ApproveButton extends StatelessWidget {
-  const ApproveButton(
-      {super.key,
-      required this.buttonText,
-      required this.bgColor,
-      required this.onPressed});
+  const ApproveButton({super.key, required this.onPressed});
 
-  final String buttonText;
-  final Color bgColor;
   final void Function()? onPressed;
 
   @override
@@ -18,7 +13,7 @@ class ApproveButton extends StatelessWidget {
       width: MediaQuery.of(context).size.width / 2.3,
       height: 41.0,
       decoration: BoxDecoration(
-        color: bgColor,
+        color: AppColors.approveColor,
         borderRadius: BorderRadius.circular(4.0),
       ),
       child: MaterialButton(
@@ -29,8 +24,11 @@ class ApproveButton extends StatelessWidget {
         height: 41.0,
         onPressed: onPressed,
         child: Text(
-          buttonText,
-          style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.white),
+          '61'.tr,
+          style: Theme.of(context)
+              .textTheme
+              .bodyMedium!
+              .copyWith(color: AppColors.white),
         ),
       ),
     );

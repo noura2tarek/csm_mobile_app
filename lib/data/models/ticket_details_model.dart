@@ -21,7 +21,7 @@ class TicketDetailsData {
   String? id;
   int? reqNumber;
   String? guiId;
-  String? periority;
+  String? priority;
   String? summary;
   String? status;
   String? customer;
@@ -56,7 +56,7 @@ class TicketDetailsData {
       {this.id,
       this.reqNumber,
       this.guiId,
-      this.periority,
+      this.priority,
       this.summary,
       this.status,
       this.customer,
@@ -91,7 +91,7 @@ class TicketDetailsData {
     id = json['id'];
     reqNumber = json['reqNumber'];
     guiId = json['guiId'];
-    periority = json['periority'];
+    priority = json['periority'];
     summary = json['summary'];
     status = json['status'];
     customer = json['customer'];

@@ -13,7 +13,6 @@ abstract class SubCategoryController extends GetxController {
     required String subCatId,
     required String subCatName,
   });
-
 }
 
 class SubCategoryControllerImp extends SubCategoryController {

@@ -1,4 +1,5 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
+import 'package:csm_app/controllers/approvals_controller.dart';
 import 'package:csm_app/controllers/home_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
@@ -20,6 +21,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     HomeControllerImp hController = Get.put(HomeControllerImp());
     Get.put(OpenTicketsControllerImp(), permanent: false);
+    Get.put(ApprovalsControllerImp(), permanent: false);
     return SingleChildScrollView(
       child: Column(
         children: [

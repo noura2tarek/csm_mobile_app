@@ -41,7 +41,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   late bool attachEnabled;
   CustomerInfoModel? customerInfoModel;
   late TextEditingController noteController;
-  HomeLayoutControllerImp homeLayoutController = Get.find();
+  late HomeLayoutControllerImp homeLayoutController;
 
   @override
   void onInit() {
@@ -50,15 +50,15 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     incidentType = Get.arguments['incidentType'];
     noteController = TextEditingController();
     attachEnabled = true;
+    homeLayoutController = Get.find();
     customerInfoModel = homeLayoutController.customerInfoModel;
-    //authorId = customerInfoModel.data;
     //(ticketDetailsModel == null || ticketDetailsModel?.data?[0].guiId != guiId) ?
     getTicketDetails();
     getTicketNotes();
     super.onInit();
   }
 
-// -- Add request note method --//
+  // -- Add request note method --//
   RxList<File> pickedFiles = <File>[].obs;
   RxList<String> filesSizes = <String>[].obs;
 
@@ -201,6 +201,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 // -- Get Ticket Notes method --//
   NotesModel? notesModel;
   final _notesStream = Rx<List<NoteData>>([]);
+
   List<NoteData> get ticketNotes => _notesStream.value;
 
   @override

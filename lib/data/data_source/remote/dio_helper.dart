@@ -220,7 +220,7 @@ class DioHelper {
   static Future<Response> patchData({
     required String url,
     Map<String, dynamic>? query,
-    required Object? data,
+    Object? data,
     String lang = 'en',
     String? token,
   }) async {

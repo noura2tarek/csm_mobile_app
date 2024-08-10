@@ -1,27 +1,57 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
+import 'package:csm_app/controllers/approvals_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../core/utils/app_routes.dart';
-import '../../../widgets/create_ticket/custom_tickets_scaffold.dart';
+import '../../../../data/models/open_tickets_model.dart';
+import '../../../widgets/create_ticket/ticket_container.dart';
+import '../../../widgets/custom_appBar.dart';
 
 class MyApprovalsScreen extends StatelessWidget {
   const MyApprovalsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CustomTicketsScaffold(
-      pageTitle: '19'.tr,
-      status: 'Status..',
-      description: 'Description..',
-      guiId: 'guiId..',
-      openedDate: null,
-      // edit after that with real model
-      beforeDate: '22'.tr,
-      widthStatusContainer: 127.0,
-      itemCount: 5,
-      onTab: () {
-        // nav to approval details
-        Get.toNamed(AppRoutes.approvalDetailsRoute);
-      },
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: '19'.tr,
+      ),
+      body: Padding(
+        padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: 10.0, vertical: 10.0),
+        /*--------- List of Approvals --------*/
+        child: GetX<ApprovalsControllerImp>(
+          builder: (controller) {
+            List<TicketData>? approvalsList;
+            approvalsList = controller.approvalsList;
+            return ConditionalBuilder(
+              condition: approvalsList.isNotEmpty,
+              builder: (context) => ListView.builder(
+                scrollDirection: Axis.vertical,
+                itemBuilder: (context, index) {
+                  return TicketContainer(
+                    status: approvalsList?[index].status,
+                    // pending approval
+                    description: approvalsList?[index].description,
+                    guiId: approvalsList?[index].guiId,
+                    openedDate: approvalsList?[index].openedDate,
+                    beforeDate: '18'.tr,
+                    widthStatusContainer: 127.0,
+                    onTab: () {
+                      // go to Approval details
+                      controller.goToApprovalDetails(
+                          guiId: approvalsList![index].guiId!,
+                          id: approvalsList[index].id!);
+                    },
+                  );
+                },
+                itemCount: approvalsList?.length,
+              ),
+              fallback: (context) =>
+                  const Center(child: CircularProgressIndicator()),
+            );
+          },
+        ),
+      ),
     );
   }
 }
