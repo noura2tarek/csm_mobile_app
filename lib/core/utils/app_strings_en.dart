@@ -111,6 +111,7 @@ class AppStringsEn {
   static const String createIncident = "Create Incident";
   static const String createRequest = "Create Request";
   static const String pleaseAnswer = "Please answer the related questions";
+  static const String pleaseConfirm = 'Please Confirm Item Request: ';
   static const String addNote = "Add Note";
   static const String notAuthorized = "Not Authorized";
   static const String pleaseContact = "Please contact your admin";

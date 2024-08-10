@@ -28,6 +28,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
   final descriptionController = TextEditingController();
   String urgencyValue = '37'.tr;
   List<String> urgencyOptions = ['37'.tr, '38'.tr];
+
   //final List<File> pickedFiles = [];
   final List<String> filesSizes = [];
 
@@ -72,6 +73,7 @@ class _QuickTicketScreenState extends State<QuickTicketScreen> {
               urgencyValue: urgencyValue,
               urgencyOptions: urgencyOptions,
               descriptionController: descriptionController,
+              starVisible: false,  // star before description
               onChanged: (value) {
                 if (value != null) {
                   setState(() {

@@ -107,7 +107,7 @@ class DioHelper {
                 log('error: 502 - Bad Gateway Server Error.');
                 break;
               default:
-                log('error: ${e.response!.statusCode} - Something went wrong while trying to connect with the server');
+                log('error: ${e.response!.statusCode} - ${e.response?.data['message']}');
                 break;
             }
           } else if (e.type == DioExceptionType.connectionError) {
@@ -167,7 +167,6 @@ class DioHelper {
       'lang': lang,
       'Authorization': "Bearer $token",
     };
-
     return await _dio.post(
       url,
       queryParameters: query,
@@ -188,7 +187,6 @@ class DioHelper {
       'lang': lang,
       'Authorization': "Bearer $token",
     };
-
     return await _dio.post(
       url,
       queryParameters: query,
@@ -207,7 +205,7 @@ class DioHelper {
     _dio.options.headers = {
       'Content-Type': 'application/json',
       'lang': lang,
-      'Authorization': token ?? '',
+      'Authorization': "Bearer $token",
     };
 
     return await _dio.put(
@@ -216,6 +214,29 @@ class DioHelper {
       data: data,
     );
   }
+
+
+  //method to update data to api
+  static Future<Response> patchData({
+    required String url,
+    Map<String, dynamic>? query,
+    required Object? data,
+    String lang = 'en',
+    String? token,
+  }) async {
+    _dio.options.headers = {
+      'Content-Type': 'application/json',
+      'lang': lang,
+      'Authorization': "Bearer $token",
+    };
+
+    return await _dio.patch(
+      url,
+      queryParameters: query,
+      data: data,
+    );
+  }
+
 
   //method to delete data from api
   static Future<Response> deleteData({
@@ -228,7 +249,7 @@ class DioHelper {
     _dio.options.headers = {
       'Content-Type': 'application/json',
       'lang': lang,
-      'Authorization': token,
+      'Authorization': "Bearer $token",
     };
 
     return await _dio.delete(

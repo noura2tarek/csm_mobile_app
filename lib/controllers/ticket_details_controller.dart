@@ -114,18 +114,20 @@ class TicketDetailsControllerImp extends TicketDetailsController {
             reader.result as Uint8List,
             filename: pickedFiles[0].name,
           ),
-          "requestId": id,
-          "noteTxt": noteTxt,
-          "authorId": pUserId,
+          'noteTxt': noteTxt,
+          'authorId': pUserId,
+          if (incidentType == 'request') 'requestId': id,
+          if (incidentType == 'incident') 'incidentId': id,
         });
         postNote(formData: formData);
       });
     } else {
       formData = diop.FormData.fromMap({
         'noteAttachement': null,
-        "requestId": id,
-        "noteTxt": "",
-        "authorId": "",
+        'noteTxt': noteTxt,
+        'authorId': pUserId,
+        if (incidentType == 'request') 'requestId': id,
+        if (incidentType == 'incident') 'incidentId': id,
       });
       postNote(formData: formData);
     }
@@ -134,7 +136,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   @override
   postNote({required diop.FormData formData}) {
     DioHelper.postFormData(
-      url: incidentType == "request"
+      url: incidentType == 'request'
           ? ApiConstants.addRequestNotePath
           : ApiConstants.addIncidentNotePath,
       data: formData,
@@ -142,7 +144,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ).then((value) {
       log("Note added successfully");
       // if success
-      // show snack bar
+      // go back to previous route
+      Get.back();
+      // then show snack bar
       Get.snackbar(
         "Success",
         value.data['message'],
@@ -159,9 +163,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
               fontSize: 15.0, color: AppColors.black2),
         ),
       );
-      // then go back to previous route
-      Get.back();
-      update();
     }).catchError((error) {
       log(error.toString());
     });
@@ -178,6 +179,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   // -- Get Ticket Details method --//
   TicketDetailsModel? ticketDetailsModel;
   final _dataStream = Rx<TicketDetailsData>(TicketDetailsData());
+
   TicketDetailsData? get ticketDetailsData => _dataStream.value;
 
   @override
@@ -221,7 +223,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   // -- Go to add note route --//
   @override
   goToAddNote() {
-    // nav to add note screen
     Get.toNamed(AppRoutes.addNoteRoute);
   }
 

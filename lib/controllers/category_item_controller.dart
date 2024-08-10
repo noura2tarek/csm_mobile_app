@@ -1,7 +1,5 @@
 import 'dart:developer';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../core/utils/app_colors.dart';
 import '../core/utils/app_routes.dart';
 import '../core/values/values.dart';
 import '../data/data_source/remote/api_constants.dart';
@@ -28,8 +26,8 @@ class CategoryItemControllerImp extends CategoryItemController {
   }
 
   ////------------ Get Item Questions -------------/////
-  ItemQuestionModel? itemQuestionModel;
-  List<QuestionData>? itemQuestionsList;
+  late ItemQuestionModel itemQuestionModel;
+  late List<QuestionData> itemQuestionsList;
 
   // or issueQuestionsList from the same method and API
   @override
@@ -41,37 +39,36 @@ class CategoryItemControllerImp extends CategoryItemController {
       // get token from public variables
       token: pToken,
     ).then((value) {
+      print(value.data);
       itemQuestionModel = ItemQuestionModel.fromJson(value.data);
-      itemQuestionsList = itemQuestionModel?.data!;
-      log("the length of item questions is ${itemQuestionsList?.length}");
+      itemQuestionsList = itemQuestionModel.data!;
+      log("the length of item questions is ${itemQuestionsList.length}");
       update();
-      if (itemQuestionsList != null && itemQuestionsList!.isNotEmpty) {
         Get.toNamed(AppRoutes.createRequestRoute, arguments: {
           'sDigitalCategoryId': sDigitalCategoryId,
           "sDigitalSubCategoryId": sDigitalSubCategoryId,
           "sDigitalItemId": itemId,
         });
-      } else {
-        Get.defaultDialog(
-          title: "Confirm Request",
-          middleText: "Please confirm the operation",
-          barrierDismissible: false,
-          confirm: MaterialButton(
-            height: 50.0,
-            onPressed: () {
-              // createRequestController.addRequest(questions: []);
-            },
-            color: AppColors.primaryColor,
-            child: const Text(
-              "Submit",
-              style: TextStyle(
-                fontSize: 15.0,
-                color: AppColors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-          ),
-        );
+        // Get.defaultDialog(
+        //   title: "Confirm Request",
+        //   middleText: "Please confirm the operation",
+        //   barrierDismissible: false,
+        //   confirm: MaterialButton(
+        //     height: 50.0,
+        //     onPressed: () {
+        //       // createRequestController.addRequest(questions: []);
+        //     },
+        //     color: AppColors.primaryColor,
+        //     child: const Text(
+        //       "Submit",
+        //       style: TextStyle(
+        //         fontSize: 15.0,
+        //         color: AppColors.white,
+        //         fontWeight: FontWeight.normal,
+        //       ),
+        //     ),
+        //   ),
+        // );
         // nav to questions -- create request details screen
 
         //  else if (!chooseTicketController.request) {
@@ -81,7 +78,7 @@ class CategoryItemControllerImp extends CategoryItemController {
         //     "sDigitalItemId": itemId,
         //   });
         // }
-      }
+
     }).catchError((error) {
       log(error.toString());
     });

@@ -83,7 +83,8 @@ class AppStringsAr {
   static const String selectCategoryItem =   "اختر عنصر الفئة";
   static const String createIncident =   "إنشاء حدث";
   static const String createRequest = "انشاء طلب";
-  static const String pleaseAnswer = "يرجي الاجابة علي الاسئلة التالية";
+  static const String pleaseAnswer = "يرجي الاجابة علي الاسئلة التالية:";
+  static const String pleaseConfirm = 'يرجي تأكيد الطلب: ';
   static const String addNote = "اضف ملاحظة";
   static const String notAuthorized =  "غير مصرح به";
   static const String pleaseContact =  "يرجي التواصل مع المسؤول الخاص بك";

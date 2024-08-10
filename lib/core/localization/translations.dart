@@ -101,6 +101,7 @@ class MyTranslations extends Translations {
           '94': AppStringsEn.startChat,
           '95': AppStringsEn.backToLogin,
           '96': AppStringsEn.typeYourComments,
+          '97': AppStringsEn.pleaseConfirm,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -198,6 +199,7 @@ class MyTranslations extends Translations {
           '94': AppStringsAr.startChat,
           '95': AppStringsAr.backToLogin,
           '96': AppStringsAr.typeYourComments,
+          '97': AppStringsAr.pleaseConfirm,
         },
       };
 }

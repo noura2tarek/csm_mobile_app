@@ -2,7 +2,6 @@ import 'dart:developer';
 import 'package:csm_app/controllers/category_item_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
-import 'package:csm_app/data/models/item_question_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
@@ -16,9 +15,6 @@ import '../data/models/request_model.dart';
 abstract class CreateRequestController extends GetxController {
   // add request method
   addRequest({required List<QuestionModel> questions});
-
-  //initialize
-  init();
 }
 
 class CreateRequestControllerImp extends CreateRequestController {
@@ -28,7 +24,7 @@ class CreateRequestControllerImp extends CreateRequestController {
   String sDigitalCategoryId = '';
   String sDigitalSubCategoryId = '';
   String sDigitalItemId = '';
-
+  late List<TextEditingController> controllersList;
 
   @override
   void onInit() {
@@ -36,7 +32,7 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
-    init();
+    controllersList = [];
     super.onInit();
   }
 
@@ -45,7 +41,7 @@ class CreateRequestControllerImp extends CreateRequestController {
 
   @override
   Future addRequest({
-    required List<QuestionModel> questions,
+    List<QuestionModel>? questions,
   }) async {
     DioHelper.postData(
       url: ApiConstants.addRequestPath,
@@ -53,7 +49,9 @@ class CreateRequestControllerImp extends CreateRequestController {
         "digitalCategoryId": sDigitalCategoryId,
         "digitalSubCategoryId": sDigitalSubCategoryId,
         "digitalItemId": sDigitalItemId,
-        "questionsAndAnswers": questions.map((e) => e.toJson()).toList(),
+        "questionsAndAnswers": (questions != null)
+            ? questions.map((e) => e.toJson()).toList()
+            : [],
       },
       token: pToken,
     ).then((value) {
@@ -78,6 +76,7 @@ class CreateRequestControllerImp extends CreateRequestController {
         ),
       );
       log("request submitted successfully");
+      log("questions data model list Length is ${questionsDataModel.length}");
       questionsDataModel = [];
       log("questions data model list Length is ${questionsDataModel.length}");
       update();
@@ -90,35 +89,40 @@ class CreateRequestControllerImp extends CreateRequestController {
 
   //-- Get item Questions List --//
   // questions text
-  List<String> questions = [];
+  // List<String> questions = [];
   List<QuestionModel> questionsDataModel = [];
-  List<TextEditingController> controllersList = [];
-  List<QuestionData> itemQuestionsList = [];
-  @override
-  init() {
-    if (categoryItemController.itemQuestionsList!.isNotEmpty) {
-      itemQuestionsList = categoryItemController.itemQuestionsList!;
-      for (var element in itemQuestionsList) {
-        questions.add(element.question ?? "Question text");
-      }
-    }
-    update();
-  }
+
+  //List<QuestionData> itemQuestionsList = [];
+  // @override
+  // init() {
+  //   // if (categoryItemController.itemQuestionsList!.isNotEmpty) {
+  //   //   itemQuestionsList = categoryItemController.itemQuestionsList!;
+  //   //   for (var element in itemQuestionsList) {
+  //   //     questions.add(element.question ?? "Question text");
+  //   //   }
+  //   // }
+  //   // update();
+  // }
 
   @override
   dispose() {
     for (var element in controllersList) {
       element.dispose();
     }
+    // itemQuestionsList = [];
     super.dispose();
   }
 
   @override
   void onClose() {
+    for (var element in controllersList) {
+      element.dispose();
+    }
+    //itemQuestionsList = [];
     questionsDataModel = [];
-    sDigitalSubCategoryId ='';
+    sDigitalSubCategoryId = '';
     sDigitalCategoryId = '';
-    sDigitalItemId ='';
+    sDigitalItemId = '';
     super.onClose();
   }
 }

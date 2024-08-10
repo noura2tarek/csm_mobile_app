@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
-class PleaseAnswerText extends StatelessWidget {
-  const PleaseAnswerText({super.key});
-
+class PleaseCustomText extends StatelessWidget {
+  const PleaseCustomText({super.key, required this.text});
+  final String text;
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding:
       const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
       child: Text(
-        '68'.tr,
+        text,
         style: Theme.of(context).textTheme.bodyLarge,
       ),
     );

@@ -43,7 +43,10 @@ class AddNoteScreen extends StatelessWidget {
                 },
                 icon: const Icon(Icons.attach_file_outlined),
               ),
-              fallback: (context) =>  const Icon(Icons.attach_file_outlined),
+              fallback: (context) =>  const Padding(
+                padding: EdgeInsetsDirectional.only(end: 7.0),
+                child: Icon(Icons.attach_file_outlined),
+              ),
             ),
           ),
         ],
@@ -77,7 +80,7 @@ class AddNoteScreen extends StatelessWidget {
                 focusedBorder: InputBorder.none,
               ),
             ),
-             Spacer(),
+             const Spacer(),
             /*--------- List of attachment files --------*/
             GetX<TicketDetailsControllerImp>(
               builder: (controller) {
