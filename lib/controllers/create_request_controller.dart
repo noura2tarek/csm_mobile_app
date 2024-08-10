@@ -1,5 +1,5 @@
 import 'dart:developer';
-import 'package:csm_app/controllers/sub_category_controller.dart';
+import 'package:csm_app/controllers/category_item_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/item_question_model.dart';
@@ -22,14 +22,13 @@ abstract class CreateRequestController extends GetxController {
 }
 
 class CreateRequestControllerImp extends CreateRequestController {
-  SubCategoryControllerImp subCategoryControllerImp = Get.find();
+  CategoryItemControllerImp categoryItemController = Get.find();
 
   // late TextEditingController dateController;
   String sDigitalCategoryId = '';
   String sDigitalSubCategoryId = '';
   String sDigitalItemId = '';
 
-  List<QuestionData> itemQuestionsList = [];
 
   @override
   void onInit() {
@@ -41,6 +40,7 @@ class CreateRequestControllerImp extends CreateRequestController {
     super.onInit();
   }
 
+  // Add request method //
   RequestModel? requestModel;
 
   @override
@@ -88,16 +88,16 @@ class CreateRequestControllerImp extends CreateRequestController {
     });
   }
 
+  //-- Get item Questions List --//
   // questions text
   List<String> questions = [];
-
   List<QuestionModel> questionsDataModel = [];
   List<TextEditingController> controllersList = [];
-
+  List<QuestionData> itemQuestionsList = [];
   @override
   init() {
-    if (subCategoryControllerImp.itemQuestionsList!.isNotEmpty) {
-      itemQuestionsList = subCategoryControllerImp.itemQuestionsList!;
+    if (categoryItemController.itemQuestionsList!.isNotEmpty) {
+      itemQuestionsList = categoryItemController.itemQuestionsList!;
       for (var element in itemQuestionsList) {
         questions.add(element.question ?? "Question text");
       }

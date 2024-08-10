@@ -1,4 +1,5 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
+import 'package:csm_app/controllers/category_item_controller.dart';
 import 'package:csm_app/data/models/item_model.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
@@ -11,8 +12,8 @@ class SelectCategoryItemScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SubCategoryControllerImp subCatController = Get.find();
-
+    CategoryItemControllerImp categoryItemController =
+        Get.put(CategoryItemControllerImp(), permanent: true);
     return Scaffold(
       appBar: CustomAppBar(
         title: '66'.tr,
@@ -23,8 +24,6 @@ class SelectCategoryItemScreen extends StatelessWidget {
           if (controller.itemsList.isNotEmpty) {
             items = controller.itemsList;
           }
-          String sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
-          String sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
           return ConditionalBuilder(
             condition: items.isNotEmpty,
             builder: (context) => SingleChildScrollView(
@@ -43,10 +42,8 @@ class SelectCategoryItemScreen extends StatelessWidget {
                     /*-------- Category item card  -------*/
                     (index) => CustomItemCard(
                       onTab: () {
-                        subCatController.getItemQuestions(
+                        categoryItemController.getItemQuestions(
                           itemId: items[index].id,
-                          sDigitalCategoryId: sDigitalCategoryId,
-                          sDigitalSubCategoryId: sDigitalSubCategoryId,
                         );
                       },
                       itemModel: items[index],

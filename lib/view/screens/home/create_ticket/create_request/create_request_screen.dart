@@ -18,7 +18,7 @@ class CreateRequestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        Get.put(CreateRequestControllerImp());
+    Get.put(CreateRequestControllerImp());
     return Scaffold(
       appBar: CustomAppBar(title: '67'.tr),
       body: GetBuilder<CreateRequestControllerImp>(
@@ -26,7 +26,8 @@ class CreateRequestScreen extends StatelessWidget {
           List<QuestionData> itemQuestionsList = [];
           List<String> questions = [];
           //answers controllers
-          List<TextEditingController> controllersList = controller.controllersList;
+          List<TextEditingController> controllersList =
+              controller.controllersList;
           //questions ids
           List<String> questionsIds = [];
           if (controller.itemQuestionsList.isNotEmpty) {
@@ -44,9 +45,9 @@ class CreateRequestScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  /*----------- Please answer the following Text ----------*/
+                  /*----------- Please answer the following questions Text ----------*/
                   const PleaseAnswerText(),
-                  /*----------- Item Questions  ----------*/
+                  /*----------- Item Questions ----------*/
                   Form(
                     key: formKey,
                     child: ListView.builder(
@@ -76,7 +77,6 @@ class CreateRequestScreen extends StatelessWidget {
                               answer: controllersList[i].text));
                         }
                         log("questions data model list Length is ${controller.questionsDataModel.length}");
-                        // submit then show alert dialog submitted successfully
                         // add request
                         controller.addRequest(
                           questions: controller.questionsDataModel,
