@@ -20,181 +20,186 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeControllerImp hController = Get.put(HomeControllerImp());
-    Get.put(OpenTicketsControllerImp(), permanent: false);
-    Get.put(ApprovalsControllerImp(), permanent: false);
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          /* ----------- choose create ticket, quick ticket or knowledge. row ---------- */
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 21.0, top: 21.0),
-            child: Row(
-              children: [
-                CustomColumn(
-                  onTab: () {
-                    hController.goToChooseTicketType();
-                  },
-                  imageLink: Assets.imagesRequestIcon,
-                  text: '11'.tr,
-                ),
-                const SizedBox(
-                  width: 15.0,
-                ),
-                CustomColumn(
-                  onTab: () {
-                    hController.goToQuickTicket();
-                  },
-                  imageLink: Assets.imagesIncidentIcon,
-                  text: '12'.tr,
-                ),
-                const SizedBox(
-                  width: 15.0,
-                ),
-                CustomColumn(
-                  onTab: () {
-                    hController.goToKnowledgeBase();
-                  },
-                  imageLink: Assets.imagesBook,
-                  text: '13'.tr,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 25.0),
-          SizedBox(
-            height: 14.0,
-            child: Container(
-              color: AppColors.lightWhite,
-            ),
-          ),
-          const SizedBox(height: 25.0),
-          /* ------------ My open Tickets & view all Texts ----------- */
-          Padding(
-            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-            child: CustomRow(
-              title: '14'.tr,
-              onPressed: () {
-                hController.goToMyOpenTickets();
-              },
-            ),
-          ),
-          const SizedBox(height: 10.0),
-          /* ----------- list view horizontal of my open tickets ---------- */
-          Padding(
-            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-            child: SizedBox(
-              height: 149.0,
-              child: GetX<OpenTicketsControllerImp>(
-                builder: (controller) {
-                  List<TicketData> ticketsList;
-                  ticketsList = controller.ticketsList;
-                  return ConditionalBuilder(
-                    condition: ticketsList.isNotEmpty,
-                    builder: (context) =>  ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      shrinkWrap: true,
-                      itemBuilder: (context, index) {
-                        return TicketContainer(
-                          status: ticketsList[index].status,
-                          description: ticketsList[index].description,
-                          guiId: ticketsList[index].guiId,
-                          openedDate: ticketsList[index].openedDate,
-                          beforeDate: '18'.tr,
-                          widthStatusContainer: 84.0,
-                          onTab: () {
-                            controller.goToTicketDetails(
-                              guiId: ticketsList[index].guiId,
-                              id: ticketsList[index].id,
-                              incidentType: ticketsList[index].incidentType,
-
-                            );
-                          },
-                        );
-                      },
-                      separatorBuilder: (context, index) {
-                        return const SizedBox(
-                          width: 5.0,
-                        );
-                      },
-                      itemCount: ticketsList.length,
-                    ),
-                    fallback: (context) =>  Container(),
-                  );
+    Get.put(OpenTicketsControllerImp(), permanent: true);
+    ApprovalsControllerImp approvalsController =
+        Get.put(ApprovalsControllerImp(), permanent: true);
+    return ListView(
+      children: [
+        /* ----------- choose create ticket, quick ticket or knowledge. row ---------- */
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 21.0, top: 21.0),
+          child: Row(
+            children: [
+              CustomColumn(
+                onTab: () {
+                  hController.goToChooseTicketType();
                 },
+                imageLink: Assets.imagesRequestIcon,
+                text: '11'.tr,
               ),
-            ),
-          ),
-          const SizedBox(height: 25.0),
-          SizedBox(
-            height: 14.0,
-            child: Container(
-              color: AppColors.lightWhite,
-            ),
-          ),
-          const SizedBox(height: 25.0),
-          /* ------------ My Approvals & view all Texts ----------- */
-          GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
-              visible: isManager,
-              child: Padding(
-                padding:
-                    const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-                child: CustomRow(
-                  title: '19'.tr,
-                  onPressed: () => hController.goToMyApprovals(),
-                ),
+              const SizedBox(
+                width: 15.0,
               ),
-            ),
+              CustomColumn(
+                onTab: () {
+                  hController.goToQuickTicket();
+                },
+                imageLink: Assets.imagesIncidentIcon,
+                text: '12'.tr,
+              ),
+              const SizedBox(
+                width: 15.0,
+              ),
+              CustomColumn(
+                onTab: () {
+                  hController.goToKnowledgeBase();
+                },
+                imageLink: Assets.imagesBook,
+                text: '13'.tr,
+              ),
+            ],
           ),
-          GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
-              visible: isManager,
-              child: const SizedBox(height: 10.0),
-            ),
+        ),
+        const SizedBox(height: 25.0),
+        SizedBox(
+          height: 14.0,
+          child: Container(
+            color: AppColors.lightWhite,
           ),
-          /* ----------- List horizontal of my Approvals ---------- */
-          GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
-              visible: isManager,
-              child: Padding(
-                padding:
-                    const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-                child: SizedBox(
-                  height: 149.0,
-                  child: ListView.separated(
+        ),
+        const SizedBox(height: 25.0),
+        /* ------------ My open Tickets & view all Texts ----------- */
+        Padding(
+          padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+          child: CustomRow(
+            title: '14'.tr,
+            onPressed: () {
+              hController.goToMyOpenTickets();
+            },
+          ),
+        ),
+        const SizedBox(height: 10.0),
+        /* ----------- list view horizontal of my open tickets ---------- */
+        Padding(
+          padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+          child: SizedBox(
+            height: 149.0,
+            child: GetX<OpenTicketsControllerImp>(
+              builder: (controller) {
+                List<TicketData> ticketsList;
+                ticketsList = controller.ticketsList;
+                return ConditionalBuilder(
+                  condition: ticketsList.isNotEmpty,
+                  builder: (context) => ListView.separated(
                     scrollDirection: Axis.horizontal,
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
                       return TicketContainer(
-                        status: 'Status ..',
-                        description: 'Description..',
-                        openedDate: null,
-                        guiId: 'guiId..',
-                        // edit with ticket of approval model
-                        beforeDate: '22'.tr,
-                        widthStatusContainer: 127.0,
+                        status: ticketsList[index].status,
+                        description: ticketsList[index].description,
+                        guiId: ticketsList[index].guiId,
+                        openedDate: ticketsList[index].openedDate,
+                        beforeDate: '18'.tr,
+                        widthStatusContainer: 84.0,
                         onTab: () {
-                          hController.goToApprovalDetails();
+                          controller.goToTicketDetails(
+                            guiId: ticketsList[index].guiId,
+                            id: ticketsList[index].id,
+                            incidentType: ticketsList[index].incidentType,
+                          );
                         },
                       );
                     },
                     separatorBuilder: (context, index) {
                       return const SizedBox(
-                        width: 10.0,
+                        width: 5.0,
                       );
                     },
-                    // change the count according to the list of tickets
-                    itemCount: 5,
+                    itemCount: ticketsList.length,
                   ),
+                  fallback: (context) => Container(),
+                );
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 25.0),
+        SizedBox(
+          height: 14.0,
+          child: Container(
+            color: AppColors.lightWhite,
+          ),
+        ),
+        const SizedBox(height: 25.0),
+        /* ------------ My Approvals & view all Texts ----------- */
+        GetBuilder<HomeLayoutControllerImp>(
+          builder: (controller) => Visibility(
+            visible: isManager,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+              child: CustomRow(
+                title: '19'.tr,
+                onPressed: () => hController.goToMyApprovals(),
+              ),
+            ),
+          ),
+        ),
+        GetBuilder<HomeLayoutControllerImp>(
+          builder: (controller) => Visibility(
+            visible: isManager,
+            child: const SizedBox(height: 10.0),
+          ),
+        ),
+        /* ----------- List horizontal of my Approvals ---------- */
+        GetBuilder<HomeLayoutControllerImp>(
+          builder: (controller) => Visibility(
+            visible: isManager,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+              child: SizedBox(
+                height: 149.0,
+                child: GetX<ApprovalsControllerImp>(
+                  builder: (controller) {
+                    List<TicketData> approvalsList = [];
+                    if (controller.approvalsList.isNotEmpty) {
+                      approvalsList = controller.approvalsList;
+                    }
+                    return ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      shrinkWrap: true,
+                      itemCount: approvalsList.length,
+                      itemBuilder: (context, index) {
+                        return TicketContainer(
+                          status: approvalsList[index].status,
+                          description: approvalsList[index].description,
+                          openedDate: approvalsList[index].openedDate,
+                          guiId: approvalsList[index].guiId,
+                          // edit with ticket of approval model
+                          beforeDate: '22'.tr,
+                          widthStatusContainer: 127.0,
+                          onTab: () {
+                            approvalsController.goToApprovalDetails(
+                                id: approvalsList[index].id ?? "",
+                                guiId: approvalsList[index].guiId ?? "");
+                          },
+                        );
+                      },
+                      separatorBuilder: (context, index) {
+                        return const SizedBox(
+                          width: 10.0,
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
             ),
           ),
-          const SizedBox(
-            height: 20.0,
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(
+          height: 20.0,
+        ),
+      ],
     );
   }
 }

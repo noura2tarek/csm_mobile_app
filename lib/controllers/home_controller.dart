@@ -8,8 +8,6 @@ abstract class HomeController extends GetxController {
   goToKnowledgeBase();
   goToMyOpenTickets();
   goToMyApprovals();
-//  goToTicketDetails({required String guiId, required String incidentType});
-  goToApprovalDetails();
 }
 
 class HomeControllerImp extends HomeController {
@@ -45,21 +43,6 @@ class HomeControllerImp extends HomeController {
   goToMyApprovals() {
     // nav to my Approvals page for manager of customer
     Get.toNamed(AppRoutes.myApprovalsRoute);
-  }
-  //
-  // @override
-  // goToTicketDetails({required String? guiId, required String? incidentType}) {
-  //   // nav to request details
-  //   Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
-  //     'guiId' : guiId,
-  //     'incidentType' : incidentType,
-  //   } );
-  // }
-
-  @override
-  goToApprovalDetails() {
-    // nav to request details
-    Get.toNamed(AppRoutes.approvalDetailsRoute);
   }
 
   @override

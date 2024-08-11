@@ -2,7 +2,6 @@ import 'dart:developer';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
-import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/functions/functions.dart';
@@ -10,23 +9,21 @@ import '../../core/utils/app_colors.dart';
 import '../../core/utils/app_styles.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/models/customer_info_model.dart';
+import '../../data/models/ticket_details_model.dart';
 
 abstract class ApprovalDetailsController extends GetxController {
   // Approval details method
   getApprovalDetails({required String id});
+
   // Approve & reject methods
   approve();
   reject({required String rejectReason});
 }
 
 class ApprovalDetailsControllerImp extends ApprovalDetailsController {
-  //late ApprovalDetailsModel openTicketsModel;
-  //RxList<TicketData>? approvalsList = <TicketData>[].obs;
-
-  final _dataStream = Rx<List<TicketData>>([]);
-  List<TicketData> get approvalsList => _dataStream.value;
   late HomeLayoutControllerImp homeLayoutController;
-  CustomerInfoModel? customerInfoModel;
+  late TextEditingController rejectReasonController;
+  late CustomerInfoModel customerInfoModel;
   String requestId = '';
   String guiId = '';
 
@@ -34,21 +31,27 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   void onInit() {
     requestId = Get.arguments['requestId'];
     guiId = Get.arguments['guiId'];
-    getApprovalDetails(id: requestId);
+    getApprovalDetails(id: guiId);
     homeLayoutController = Get.find();
-    customerInfoModel = homeLayoutController.customerInfoModel;
+    customerInfoModel = homeLayoutController.customerInfoModel!;
+    rejectReasonController = TextEditingController();
     super.onInit();
   }
- //-- Get Approval details method --//
+
+  //-- Get Approval details method --//
+  TicketDetailsModel? approvalDetailsModel;
+  final _approvalDataStream = Rx<TicketDetailsData>(TicketDetailsData());
+  TicketDetailsData? get approvalDetailsData => _approvalDataStream.value;
+
   @override
   getApprovalDetails({required String id}) {
     DioHelper.getData(
       url: ApiConstants.getRequestDetailsPath(id: guiId),
       token: pToken,
     ).then((value) {
-      // ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
-      //_dataStream.value = ticketDetailsModel!.data!.first;
-      update();
+      approvalDetailsModel = TicketDetailsModel.fromJson(value.data);
+      _approvalDataStream.value = approvalDetailsModel!.data!.first;
+      //update();
     }).catchError((error) {
       log(error.toString());
     });
@@ -87,7 +90,6 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     }).catchError((error) {
       log(error.toString());
     });
-
   }
 
   //-- Reject method --//
@@ -96,7 +98,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     DioHelper.patchData(
       url: ApiConstants.rejectRequestPath(id: requestId),
       data: {
-        'rejectReason' : rejectReason,
+        'rejectReason': rejectReason,
       },
       token: pToken,
     ).then((value) {
@@ -125,7 +127,20 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     }).catchError((error) {
       log(error.toString());
     });
-
   }
 
+  @override
+  void dispose() {
+    rejectReasonController.dispose();
+    requestId = '';
+    guiId = '';
+    super.dispose();
+  }
+
+  @override
+  void onClose() {
+    requestId = '';
+    guiId = '';
+    super.onClose();
+  }
 }

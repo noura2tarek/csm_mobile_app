@@ -244,7 +244,7 @@ class TicketDetailsScreen extends StatelessWidget {
                               visible: ticketNotes[index].noteTxt!.isNotEmpty,
                               child: Text(
                                 ticketNotes[index].noteTxt ?? "Note Text",
-                                style: Theme.of(context).textTheme.bodySmall,
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 14),
                               ),
                             ),
                           if (ticketNotes[index].noteTxt != null)

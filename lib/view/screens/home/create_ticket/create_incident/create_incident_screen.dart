@@ -22,7 +22,7 @@ class CreateIncidentScreen extends StatelessWidget {
       ),
       body: GetX<CreateIncidentControllerImp>(
         builder: (controller) {
-         // final TextEditingController descriptionController = controller.descriptionController;
+          // final TextEditingController descriptionController = controller.descriptionController;
           final List<String> urgencyOptions = ['37'.tr, '38'.tr];
           //final List<File> pickedFiles = controller.pickedFiles;
           //final List<String> filesSizes = controller.filesSizes;
@@ -56,8 +56,8 @@ class CreateIncidentScreen extends StatelessWidget {
                   horizontalPadding: 0.0,
                 ),
                 /*--------- List of attachment files --------*/
-               ...List.generate(
-                  controller.pickedFiles.length,
+                ...List.generate(
+                  controller.pickedFiles.length, //controller.pickedFiles.length
                   (index) => FileRow(
                     onPressed: () {
                       controller.removeFileAttachment(index: index);
@@ -65,11 +65,12 @@ class CreateIncidentScreen extends StatelessWidget {
                     fileName: controller.pickedFiles[index].name,
                     fileSize: controller.filesSizes[index],
                     fileImage:
-                        controller.pickedFiles[index].type.split('/').first == 'image'
+                        controller.pickedFiles[index].type.split('/').first ==
+                                'image'
                             ? Assets.imagesPhotoIcon
                             : Assets.imagesFileIcon,
                   ),
-               ),
+                ),
                 if (controller.pickedFiles.isEmpty)
                   const SizedBox(
                     height: 20.0,
@@ -78,7 +79,8 @@ class CreateIncidentScreen extends StatelessWidget {
                 SubmitButton(
                   onPressed: () {
                     controller.addIncident(
-                        description: controller.descriptionController.text,);
+                      description: controller.descriptionController.text,
+                    );
                   },
                 ),
                 /*--------- Cancel button --------*/

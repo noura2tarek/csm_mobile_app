@@ -27,7 +27,7 @@ class FileRow extends StatelessWidget {
           EdgeInsetsDirectional.only(start: startPadding, end: 10.0),
       title: Text(
         fileName,
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 14),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13),
       ),
       subtitle: fileSize != null
           ? Text(
@@ -40,7 +40,7 @@ class FileRow extends StatelessWidget {
           : null,
       leading: Image.asset(
         fileImage,
-        height: 40.0,
+        height: 35.0,
         width: 35.0,
         fit: BoxFit.cover,
       ),

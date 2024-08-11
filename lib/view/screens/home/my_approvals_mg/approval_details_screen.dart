@@ -1,8 +1,10 @@
 import 'package:csm_app/controllers/approvals/approval_details_controller.dart';
+import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/view/widgets/ticket_details/reject_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../core/utils/app_strings_en.dart';
+import '../../../../data/models/ticket_details_model.dart';
+import '../../../widgets/create_ticket/ticket_column.dart';
 import '../../../widgets/custom_appBar.dart';
 import '../../../widgets/myDivider.dart';
 import '../../../widgets/ticket_details/approve_button.dart';
@@ -17,30 +19,31 @@ class ApprovalDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(
-        // make it dynamic (ticket title)
-        title: '21'.tr,
-      ),
-      body: GetBuilder<ApprovalDetailsControllerImp>(
-        builder: (controller) {
-          return ListView(
+    Get.put(ApprovalDetailsControllerImp(), permanent: false);
+    return GetX<ApprovalDetailsControllerImp>(
+      builder: (controller) {
+        CustomerInfoModel customerInfoModel = controller.customerInfoModel;
+        TicketDetailsData? approvalDetailsData =
+            controller.approvalDetailsData;
+        return Scaffold(
+          appBar: CustomAppBar(
+            title: approvalDetailsData?.description ?? "Ticket description..",
+          ),
+          body: ListView(
             children: [
               /*----------- Ticket need to be approved details ----------*/
-              // Padding(
-              //   padding: const EdgeInsetsDirectional.only(
-              //       start: 23.0, top: 23.0, end: 23.0, bottom: 15.0),
-              //   child: TicketColumn(
-              //     // arabic same as english
-              //     ticketId: AppStringsEn.randomId,
-              //     ticketStatus: '20'.tr,
-              //     title: '21'.tr,
-              //     // arabic same as english
-              //     date: AppStringsEn.randomDate,
-              //     beforeDate: '22'.tr,
-              //     widthStatusContainer: 127.0,
-              //   ),
-              // ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                    start: 23.0, top: 23.0, end: 23.0, bottom: 15.0),
+                child: TicketColumn(
+                  guiId: approvalDetailsData?.guiId,
+                  openedDate: approvalDetailsData?.openedDate,
+                  description: approvalDetailsData?.description,
+                  status: approvalDetailsData?.status,
+                  beforeDate: '22'.tr,
+                  widthStatusContainer: 127.0,
+                ),
+              ),
               const MyDivider(),
               /*----------- Customer Info text ----------*/
               CustomText(text: '55'.tr),
@@ -61,10 +64,12 @@ class ApprovalDetailsScreen extends StatelessWidget {
                     ),
                     // first column -- details
                     // arabic same as english
-                    const ColumnDetails(
-                      text1: AppStringsEn.usersPName,
-                      text2: AppStringsEn.userPhone,
-                      text3: AppStringsEn.userEmail,
+                    ColumnDetails(
+                      text1:
+                      customerInfoModel.data!.fullName ?? "User name..",
+                      text2: customerInfoModel.data!.mobileNumber ??
+                          "User name..",
+                      text3: customerInfoModel.data!.email ?? "User name..",
                     ),
                   ],
                 ),
@@ -73,21 +78,19 @@ class ApprovalDetailsScreen extends StatelessWidget {
               /*----------- Description text ----------*/
               CustomText(text: '34'.tr),
               /*----------- Description details ----------*/
-              // arabic same as english
-              // laptop name
-              const InfoCustomText(
-                text: AppStringsEn.laptopVersion,
-              ),
-              const InfoCustomText(
-                text: AppStringsEn.processor,
-              ),
-              const InfoCustomText(
-                text: AppStringsEn.storage,
-              ),
+              // const InfoCustomText(
+              //   text: AppStringsEn.laptopVersion,
+              // ),
+              // const InfoCustomText(
+              //   text: AppStringsEn.processor,
+              // ),
+              // const InfoCustomText(
+              //   text: AppStringsEn.storage,
+              // ),
               const Padding(
                 padding: EdgeInsetsDirectional.only(bottom: 15.0),
                 child: InfoCustomText(
-                  text: AppStringsEn.touch,
+                  text: "AppStringsEn.touch",
                 ),
               ),
 
@@ -96,18 +99,17 @@ class ApprovalDetailsScreen extends StatelessWidget {
               CustomText(text: '46'.tr),
               /*----------- Priority details ----------*/
               CustomBodyText(
-                text: '38'.tr,
+                text: approvalDetailsData?.priority ?? "priority..",
               ),
               const MyDivider(),
               /*----------- Category text ----------*/
               CustomText(text: '59'.tr),
               /*----------- Category details ----------*/
               CustomBodyText(
-                text: '60'.tr,
+                text: approvalDetailsData?.category ?? "Category..",
               ),
               const MyDivider(),
               /*----------- Assignee details row ----------*/
-              // arabic same as english
               Padding(
                 padding: const EdgeInsetsDirectional.only(
                     start: 17.0, end: 17.0, top: 10.0),
@@ -116,11 +118,17 @@ class ApprovalDetailsScreen extends StatelessWidget {
                   text2: '51'.tr,
                   text3: '52'.tr,
                   text4: '53'.tr,
-                  text5: '54'.tr,
-                  text6: AppStringsEn.gamalUser,
-                  text7: AppStringsEn.userPhone,
-                  text8: AppStringsEn.userEmail,
+                  text5: approvalDetailsData?.assignedGroup ??
+                      "Assigned Group..",
+                  text6: approvalDetailsData?.assignee ?? "Assignee.",
+                  text7: approvalDetailsData?.assigneeMobileNumber ??
+                      "Assignee phone..",
+                  text8: approvalDetailsData?.assigneeEmail ??
+                      "Assignee email.",
                 ),
+              ),
+              const SizedBox(
+                height: 20.0,
               ),
               /*--------------- Approve & Reject buttons -------------*/
               Padding(
@@ -128,25 +136,65 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
+                    /*------------ Approve button ----------*/
                     ApproveButton(
                       onPressed: () {
                         // approve method
                         controller.approve();
                       },
                     ),
+                    /*------------ Reject button ----------*/
                     RejectButton(
                       onPressed: () {
-                        // reject method
-                        controller.reject(rejectReason: "");
+                        Get.defaultDialog(
+                          radius: BorderSide.strokeAlignOutside,
+                          title: 'Write reject reason',
+                          content: SizedBox(
+                            height: 70.0,
+                            child: TextFormField(
+                              controller: controller.rejectReasonController,
+                              // use controller from approval dt controller
+                              decoration: const InputDecoration(
+                                enabledBorder: UnderlineInputBorder(),
+                                border: UnderlineInputBorder(),
+                                focusedBorder: UnderlineInputBorder(),
+                              ),
+                              keyboardType: TextInputType.text,
+                            ),
+                          ),
+                          titleStyle: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(fontWeight: FontWeight.w500),
+                          contentPadding:
+                          const EdgeInsetsDirectional.all(15.0),
+                          cancel: OutlinedButton(
+                            child: const Text(
+                              'Cancel',
+                            ),
+                            onPressed: () => Get.back(),
+                          ),
+                          confirm: OutlinedButton(
+                            child: const Text(
+                              'Reject',
+                            ),
+                            onPressed: () {
+                              // reject
+                              controller.reject(
+                                  rejectReason: controller
+                                      .rejectReasonController.text);
+                            },
+                          ),
+                        );
                       },
                     ),
                   ],
                 ),
               ),
             ],
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

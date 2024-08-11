@@ -96,6 +96,19 @@ ThemeData englishTheme = ThemeData(
   progressIndicatorTheme: const ProgressIndicatorThemeData(
     color: AppColors.primaryColor,
   ),
+  outlinedButtonTheme: OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      textStyle: const TextStyle(
+        color: AppColors.primaryColor,
+        fontSize: 16.0,
+        fontWeight: FontWeight.w500,
+      ),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(15.0)),
+        side: BorderSide(color: AppColors.primaryColor, width: 2.0),
+      ),
+    ),
+  ),
 );
 
 /* ---------- Arabic theme-----------*/
@@ -103,7 +116,7 @@ ThemeData arabicTheme = ThemeData(
   primaryColor: AppColors.primaryColor,
   primaryColorLight: AppColors.primaryColor,
   colorScheme:
-  ColorScheme.fromSeed(seedColor: AppColors.primaryColor.withOpacity(0.9)),
+      ColorScheme.fromSeed(seedColor: AppColors.primaryColor.withOpacity(0.9)),
   useMaterial3: true,
   fontFamily: "Cairo",
   scaffoldBackgroundColor: AppColors.white,
@@ -190,5 +203,18 @@ ThemeData arabicTheme = ThemeData(
   ),
   progressIndicatorTheme: const ProgressIndicatorThemeData(
     color: AppColors.primaryColor,
+  ),
+  outlinedButtonTheme: OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      textStyle: const TextStyle(
+        color: AppColors.primaryColor,
+        fontSize: 16.0,
+        fontWeight: FontWeight.w500,
+      ),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(15.0)),
+        side: BorderSide(color: AppColors.primaryColor, width: 2.0),
+      ),
+    ),
   ),
 );

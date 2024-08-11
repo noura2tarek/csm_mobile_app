@@ -22,8 +22,8 @@ class CancelButton extends StatelessWidget {
         borderRadius: 29.0,
         height: 46.0,
         onPressed: () {
-          // nav to home
-          Get.toNamed(AppRoutes.homeLayoutRoute);
+          // nav back to home
+          Get.offAllNamed(AppRoutes.homeLayoutRoute);
         },
       ),
     );

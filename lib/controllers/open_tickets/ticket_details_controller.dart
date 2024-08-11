@@ -14,7 +14,6 @@ import '../../core/utils/app_styles.dart';
 import '../../core/values/values.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import 'package:dio/dio.dart' as diop;
-
 import '../../data/models/customer_info_model.dart';
 
 
@@ -146,6 +145,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ).then((value) {
       log("Note added successfully");
       // if success
+      // call get notes again -- Edit and make it stream
+      getTicketNotes();
       // go back to previous route
       Get.back();
       // then show snack bar
@@ -194,7 +195,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ).then((value) {
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
       _dataStream.value = ticketDetailsModel!.data!.first;
-      update();
+      //update();
     }).catchError((error) {
       log(error.toString());
     });

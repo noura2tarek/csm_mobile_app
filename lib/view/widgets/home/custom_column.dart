@@ -11,7 +11,7 @@ class CustomColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: onTab,
       child: Column(
         children: [

@@ -58,6 +58,8 @@ class CreateRequestControllerImp extends CreateRequestController {
       requestModel = RequestModel.fromJson(value.data);
       log("request number is ${requestModel!.data!.requestNumber}");
       // if success
+      // call open tickets again -- Make it stream
+      // openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       Get.snackbar(
         "Success",
@@ -81,7 +83,7 @@ class CreateRequestControllerImp extends CreateRequestController {
       log("questions data model list Length is ${questionsDataModel.length}");
       update();
       // then nav back to home
-      Get.toNamed(AppRoutes.homeLayoutRoute);
+      Get.offAllNamed(AppRoutes.homeLayoutRoute);
     }).catchError((error) {
       log("Error exception is ${error.toString()}");
     });

@@ -58,8 +58,8 @@ class CreateIncidentControllerImp extends CreateIncidentController {
 
   @override
   addIncident({required String description}) async {
-    final reader = FileReader();
-    // form data object to upload file
+     final reader = FileReader();
+     // form data object to upload file
     diop.FormData formData = diop.FormData();
     if (pickedFiles.isNotEmpty) {
       reader.readAsArrayBuffer(pickedFiles[0]);
@@ -104,71 +104,71 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   }
 
   addIncident2({required String description}) {
-    try {
-      // Create a file input element
-      final input = FileUploadInputElement()
-        //..accept = 'image/*' // Adjust the accept attribute based on your requirements
-        ..multiple = false;
-
-      // Listen for file selection
-      input.click();
-      input.onChange.listen((e) async {
-        final files = input.files;
-        if (files!.isEmpty) return;
-
-        final file = files[0];
-        pickedFiles.add(file);
-        String formattedSize = getFileSizeString(bytes: file.size);
-        filesSizes.add(formattedSize);
-        //filesA.add(file);
-        final reader = FileReader();
-        reader.readAsArrayBuffer(file);
-        reader.onLoadEnd.listen((e) async {
-          final diop.FormData formData = diop.FormData.fromMap({
-            'attachment': diop.MultipartFile.fromBytes(
-              reader.result as Uint8List,
-              filename: file.name,
-            ),
-            "description": description,
-            "urgency": urgencyValue,
-            "categoryName": sDigitalCategoryName,
-            "digitalSubCategoryId": sDigitalSubCategoryId,
-            "digitalCatalogItemId": sDigitalItemId,
-          });
-
-          DioHelper.postFormData(
-            url: ApiConstants.addIncidentPath,
-            // Replace with your server endpoint
-            data: formData,
-            token: pToken,
-          ).then((value) {
-            // print('Response status: ${value.data.statusCode}');
-            // print('Response data: ${value.data}');
-            Get.snackbar(
-              "Success",
-              "${value.data['message']}",
-              colorText: AppColors.black2,
-              backgroundColor: chooseToastColor(ToastStates.SUCCESS),
-              snackPosition: SnackPosition.BOTTOM,
-              titleText: Text(
-                "Success",
-                style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-              ),
-              messageText: Text(
-                "${value.data['message']}",
-                style: AppStyles.MediumStyle18.copyWith(
-                    fontSize: 15.0, color: AppColors.black2),
-              ),
-            );
-            update();
-            Get.toNamed(AppRoutes.homeLayoutRoute);
-          });
-        });
-      });
-      update();
-    } catch (e) {
-      print('Error: $e');
-    }
+    // try {
+    //   // Create a file input element
+    //   final input = FileUploadInputElement()
+    //     //..accept = 'image/*' // Adjust the accept attribute based on your requirements
+    //     ..multiple = false;
+    //
+    //   // Listen for file selection
+    //   input.click();
+    //   input.onChange.listen((e) async {
+    //     final files = input.files;
+    //     if (files!.isEmpty) return;
+    //
+    //     final file = files[0];
+    //     pickedFiles.add(file);
+    //     String formattedSize = getFileSizeString(bytes: file.size);
+    //     filesSizes.add(formattedSize);
+    //     //filesA.add(file);
+    //     final reader = FileReader();
+    //     reader.readAsArrayBuffer(file);
+    //     reader.onLoadEnd.listen((e) async {
+    //       final diop.FormData formData = diop.FormData.fromMap({
+    //         'attachment': diop.MultipartFile.fromBytes(
+    //           reader.result as Uint8List,
+    //           filename: file.name,
+    //         ),
+    //         "description": description,
+    //         "urgency": urgencyValue,
+    //         "categoryName": sDigitalCategoryName,
+    //         "digitalSubCategoryId": sDigitalSubCategoryId,
+    //         "digitalCatalogItemId": sDigitalItemId,
+    //       });
+    //
+    //       DioHelper.postFormData(
+    //         url: ApiConstants.addIncidentPath,
+    //         // Replace with your server endpoint
+    //         data: formData,
+    //         token: pToken,
+    //       ).then((value) {
+    //         // print('Response status: ${value.data.statusCode}');
+    //         // print('Response data: ${value.data}');
+    //         Get.snackbar(
+    //           "Success",
+    //           "${value.data['message']}",
+    //           colorText: AppColors.black2,
+    //           backgroundColor: chooseToastColor(ToastStates.SUCCESS),
+    //           snackPosition: SnackPosition.BOTTOM,
+    //           titleText: Text(
+    //             "Success",
+    //             style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
+    //           ),
+    //           messageText: Text(
+    //             "${value.data['message']}",
+    //             style: AppStyles.MediumStyle18.copyWith(
+    //                 fontSize: 15.0, color: AppColors.black2),
+    //           ),
+    //         );
+    //         update();
+    //         Get.toNamed(AppRoutes.homeLayoutRoute);
+    //       });
+    //     });
+    //   });
+    //   update();
+    // } catch (e) {
+    //   print('Error: $e');
+    // }
   }
 
   @override
@@ -183,6 +183,9 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       print(value.data);
       log("incident created successfully");
       // if success
+      // call get open tickets again from open tickets controller
+      // Edit after that and make it stream
+      // openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       Get.snackbar(
         "Success",
@@ -202,7 +205,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       );
       // then nav back to home
       update();
-      Get.toNamed(AppRoutes.homeLayoutRoute);
+      Get.offAllNamed(AppRoutes.homeLayoutRoute);
     }).catchError((error) {
       log(error.toString());
     });
