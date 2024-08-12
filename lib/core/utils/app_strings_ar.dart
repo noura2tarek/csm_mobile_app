@@ -106,4 +106,10 @@ class AppStringsAr {
 
   // note
   static const String typeYourComments = "اكتب تعليقاتك هنا..";
+  // created from
+  static const String createdFromText = 'تم الانشاء من: ' ;
+  // escalate
+  static const String escalateText = 'تصعيد';
+  // reopen
+  static const String reopenText = 'إعادة فتح';
 }

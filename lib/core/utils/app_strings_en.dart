@@ -110,4 +110,11 @@ class AppStringsEn {
 
   // note
   static const String typeYourComments = "Type your comments here..";
+  // created from
+  static const String createdFromText = 'Created from: ' ;
+  // escalate
+ static const String escalateText = 'Escalate';
+  // reopen
+  static const String reopenText = 'Reopen';
+
 }

@@ -1,10 +1,13 @@
 import 'dart:developer';
-import 'dart:html';
-import 'dart:typed_data';
+import 'dart:io';
+//import 'dart:html';
+//import 'dart:typed_data';
 import 'package:csm_app/controllers/home_layout_controller.dart';
+import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/notes_model.dart';
 import 'package:csm_app/data/models/ticket_details_model.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/functions/functions.dart';
@@ -15,7 +18,6 @@ import '../../core/values/values.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import 'package:dio/dio.dart' as diop;
 import '../../data/models/customer_info_model.dart';
-
 
 abstract class TicketDetailsController extends GetxController {
   //get ticket details
@@ -32,6 +34,12 @@ abstract class TicketDetailsController extends GetxController {
   removeFileAttachment({required int index});
   // get ticket notes
   getTicketNotes();
+  // escalate  ticket
+  escalateTicket();
+  // re open ticket
+  reopenTicket();
+  // cancel ticket
+  cancelTicket();
 }
 
 class TicketDetailsControllerImp extends TicketDetailsController {
@@ -43,6 +51,13 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   CustomerInfoModel? customerInfoModel;
   late TextEditingController noteController;
   late HomeLayoutControllerImp homeLayoutController;
+  late OpenTicketsControllerImp openTicketsController;
+
+  // picked file variables
+  late RxList<PlatformFile> pickedFiles;
+  late RxList<String> filesSizes;
+
+  late List<File> filesA;
 
   @override
   void onInit() {
@@ -53,85 +68,103 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     attachEnabled = true;
     homeLayoutController = Get.find();
     customerInfoModel = homeLayoutController.customerInfoModel;
+    openTicketsController = Get.find();
     //(ticketDetailsModel == null || ticketDetailsModel?.data?[0].guiId != guiId) ?
+    pickedFiles = <PlatformFile>[].obs;
+    filesSizes = <String>[].obs;
+    filesA = [];
     getTicketDetails();
     getTicketNotes();
     super.onInit();
   }
 
   // -- Add request note method --//
-  RxList<File> pickedFiles = <File>[].obs;
-  RxList<String> filesSizes = <String>[].obs;
 
   //  Pick file //
   @override
   pickFileAttachment() {
     // add attachment method in web
     // Create a file input element
-    final input = FileUploadInputElement()..multiple = false;
-    // Listen for file selection
-    input.click();
-    input.onChange.listen((e) async {
-      final files = input.files;
-      if (files!.isEmpty) return;
-
-      final file = files[0];
-      String formattedSize = getFileSizeString(bytes: file.size);
-      print(file.name);
-      print(file.type);
-      pickedFiles.add(file);
-      filesSizes.add(formattedSize);
-      // filesA.add(file);
-    });
-    attachEnabled = false;
-    update();
-    // pickFile().then((file) async {
-    //   if (file != null) {
-    //     print(file.name);
-    //     String formattedSize = getFileSizeString(bytes: file.size);
-    //     log(formattedSize);
-    //     print(file.extension);
-    //     // print(file.path);
-    //     pickedFiles.add(file);
-    //     filesSizes.add(formattedSize);
-    //     filesA.add(File(file.bytes!, file.name));
-    //     // print(files[0]);
-    //   }
+    // final input = FileUploadInputElement()..multiple = false;
+    // // Listen for file selection
+    // input.click();
+    // input.onChange.listen((e) async {
+    //   final files = input.files;
+    //   if (files!.isEmpty) return;
+    //
+    //   final file = files[0];
+    //   String formattedSize = getFileSizeString(bytes: file.size);
+    //   print(file.name);
+    //   print(file.type);
+    //   pickedFiles.add(file);
+    //   filesSizes.add(formattedSize);
+    //   // filesA.add(file);
     // });
     // attachEnabled = false;
     // update();
+    // pick file from phone
+    pickFile().then((file) async {
+      if (file != null) {
+        print(file.name);
+        String formattedSize = getFileSizeString(bytes: file.size);
+        log(formattedSize);
+        print(file.extension);
+        print(file.path);
+        pickedFiles.add(file);
+        filesSizes.add(formattedSize);
+        filesA.add(File(file.path!));
+        // print(files[0]);
+      }
+    });
+    attachEnabled = false;
+    update();
   }
 
   @override
   addNoteToTicket({required String noteTxt}) {
-    final reader = FileReader();
+    //final reader = FileReader();
     // form data object to upload file
-    diop.FormData formData = diop.FormData();
-    if (pickedFiles.isNotEmpty) {
-      reader.readAsArrayBuffer(pickedFiles[0]);
-      reader.onLoadEnd.listen((e) async {
-        formData = diop.FormData.fromMap({
-          'noteAttachement': diop.MultipartFile.fromBytes(
-            reader.result as Uint8List,
-            filename: pickedFiles[0].name,
-          ),
-          'noteTxt': noteTxt,
-          'authorId': pUserId,
-          if (incidentType == 'request') 'requestId': id,
-          if (incidentType == 'incident') 'incidentId': id,
-        });
-        postNote(formData: formData);
-      });
-    } else {
-      formData = diop.FormData.fromMap({
-        'noteAttachement': null,
-        'noteTxt': noteTxt,
-        'authorId': pUserId,
-        if (incidentType == 'request') 'requestId': id,
-        if (incidentType == 'incident') 'incidentId': id,
-      });
-      postNote(formData: formData);
-    }
+    // diop.FormData formData = diop.FormData();
+    // if (pickedFiles.isNotEmpty) {
+    //   reader.readAsArrayBuffer(pickedFiles[0]);
+    //   reader.onLoadEnd.listen((e) async {
+    //     formData = diop.FormData.fromMap({
+    //       'noteAttachement': diop.MultipartFile.fromBytes(
+    //         reader.result as Uint8List,
+    //         filename: pickedFiles[0].name,
+    //       ),
+    //       'noteTxt': noteTxt,
+    //       'authorId': pUserId,
+    //       if (incidentType == 'request') 'requestId': id,
+    //       if (incidentType == 'incident') 'incidentId': id,
+    //     });
+    //     postNote(formData: formData);
+    //   });
+    // } else {
+    //   formData = diop.FormData.fromMap({
+    //     'noteAttachement': null,
+    //     'noteTxt': noteTxt,
+    //     'authorId': pUserId,
+    //     if (incidentType == 'request') 'requestId': id,
+    //     if (incidentType == 'incident') 'incidentId': id,
+    //   });
+    //   postNote(formData: formData);
+    // }
+
+    // from phone
+    diop.FormData formData = diop.FormData.fromMap({
+      'noteAttachement': (pickedFiles.isNotEmpty)
+          ? diop.MultipartFile.fromFileSync(
+              pickedFiles[0].path!,
+              filename: pickedFiles[0].name,
+            )
+          : null,
+      "noteTxt": noteTxt,
+      "authorId": pUserId,
+      if (incidentType == 'request') 'requestId': id,
+      if (incidentType == 'incident') 'incidentId': id,
+    });
+    postNote(formData: formData);
   }
 
   @override
@@ -166,6 +199,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
               fontSize: 15.0, color: AppColors.black2),
         ),
       );
+      pickedFiles = <PlatformFile>[].obs;
+      filesSizes = <String>[].obs;
+      noteController.text = '';
+      update();
     }).catchError((error) {
       log(error.toString());
     });
@@ -230,10 +267,121 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     Get.toNamed(AppRoutes.addNoteRoute);
   }
 
+  //-- Cancel ticket method --//
+  @override
+  cancelTicket() {
+    DioHelper.patchData(
+      url: incidentType == "request"
+          ? ApiConstants.cancelRequestPath(id: id)
+          : ApiConstants.cancelIncidentPath(id: id),
+      token: pToken,
+    ).then((value) {
+      print(value.data);
+      // Show snack bar
+      // Request Canceled Successfully
+      Get.snackbar(
+        "Success",
+        "${value.data['message']}",
+        colorText: AppColors.black2,
+        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
+        snackPosition: SnackPosition.BOTTOM,
+        titleText: Text(
+          "Success",
+          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
+        ),
+        messageText: Text(
+          "${value.data['message']}",
+          style: AppStyles.MediumStyle18.copyWith(
+              fontSize: 15.0, color: AppColors.black2),
+        ),
+      );
+      // get ticket details & open tickets again
+      getTicketDetails();
+      openTicketsController.getOpenTickets();
+    }).catchError((error) {
+      log(error.toString());
+    });
+  }
+
+  //-- Escalate ticket method --//
+  @override
+  escalateTicket() {
+    DioHelper.patchData(
+      url: incidentType == "request"
+          ? ApiConstants.escalateRequestPath(id: id)
+          : ApiConstants.escalateIncidentPath(id: id),
+      token: pToken,
+    ).then((value) {
+      print(value.data);
+      // Show snack bar
+      // Request escalated Successfully
+      Get.snackbar(
+        "Success",
+        "${value.data['message']}",
+        colorText: AppColors.black2,
+        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
+        snackPosition: SnackPosition.BOTTOM,
+        titleText: Text(
+          "Success",
+          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
+        ),
+        messageText: Text(
+          "${value.data['message']}",
+          style: AppStyles.MediumStyle18.copyWith(
+              fontSize: 15.0, color: AppColors.black2),
+        ),
+      );
+      // get ticket details & open tickets again
+      getTicketDetails();
+      openTicketsController.getOpenTickets();
+    }).catchError((error) {
+      log(error.toString());
+    });
+  }
+
+  //-- Reopen ticket method --//
+  @override
+  reopenTicket() {
+    DioHelper.patchData(
+      url: incidentType == "request"
+          ? ApiConstants.reopenRequestPath(id: id)
+          : ApiConstants.reopenIncidentPath(id: id),
+      token: pToken,
+    ).then((value) {
+      print(value.data);
+      // Show snack bar
+      // Request reopened Successfully
+      Get.snackbar(
+        "Success",
+        "${value.data['message']}",
+        colorText: AppColors.black2,
+        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
+        snackPosition: SnackPosition.BOTTOM,
+        titleText: Text(
+          "Success",
+          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
+        ),
+        messageText: Text(
+          "${value.data['message']}",
+          style: AppStyles.MediumStyle18.copyWith(
+              fontSize: 15.0, color: AppColors.black2),
+        ),
+      );
+      // get ticket details & open tickets again
+      getTicketDetails();
+      openTicketsController.getOpenTickets();
+    }).catchError((error) {
+      log(error.toString());
+    });
+  }
+
   @override
   void dispose() {
     noteController.dispose();
     attachEnabled = true;
+    pickedFiles = <PlatformFile>[].obs;
+    filesSizes = <String>[].obs;
+    filesA = [];
     super.dispose();
   }
 
@@ -242,8 +390,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ticketDetailsModel = null;
     notesModel = null;
     attachEnabled = true;
-    pickedFiles = <File>[].obs;
+    pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
+    filesA = [];
     super.onClose();
   }
 }
