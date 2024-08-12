@@ -84,6 +84,9 @@ class CreateRequestControllerImp extends CreateRequestController {
       log("questions data model list Length is ${questionsDataModel.length}");
       questionsDataModel = [];
       log("questions data model list Length is ${questionsDataModel.length}");
+      sDigitalCategoryId = '';
+      sDigitalSubCategoryId = '';
+      sDigitalItemId = '';
       update();
       // then nav back to home
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
