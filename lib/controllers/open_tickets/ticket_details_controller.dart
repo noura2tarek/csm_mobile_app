@@ -178,10 +178,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ).then((value) {
       log("Note added successfully");
       // if success
-      // call get notes again -- Edit and make it stream
-      getTicketNotes();
       // go back to previous route
       Get.back();
+      // call get notes again -- Edit and make it stream
+      getTicketNotes();
       // then show snack bar
       Get.snackbar(
         "Success",
@@ -277,6 +277,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
     ).then((value) {
       print(value.data);
+      // go back to previous route
+      Get.back();
+      // Call get open tickets again
+      openTicketsController.getOpenTickets();
       // Show snack bar
       // Request Canceled Successfully
       Get.snackbar(
@@ -295,9 +299,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
               fontSize: 15.0, color: AppColors.black2),
         ),
       );
-      // get ticket details & open tickets again
-      getTicketDetails();
-      openTicketsController.getOpenTickets();
     }).catchError((error) {
       log(error.toString());
     });
