@@ -35,8 +35,8 @@ class DioHelper {
           // Handle request errors
           if (e.type == DioExceptionType.badResponse) {
             switch (e.response!.statusCode) {
-              case 404:
-                log('error: 404 - Not found');
+              case 400:
+                log('error: 400 - Bad Request.');
                 getOb.Get.snackbar(
                   "Error",
                   e.response?.data['message'],
@@ -56,6 +56,26 @@ class DioHelper {
                 break;
               case 401:
                 log('error: 401 - Unauthorized.');
+                getOb.Get.snackbar(
+                  "Error",
+                  e.response?.data['message'],
+                  colorText: AppColors.black,
+                  backgroundColor: chooseToastColor(ToastStates.ERROR),
+                  snackPosition: SnackPosition.BOTTOM,
+                  titleText: Text(
+                    "Error",
+                    style: AppStyles.boldStyle.copyWith(color: AppColors.black),
+                  ),
+                  messageText: Text(
+                    e.response?.data['message'],
+                    style: AppStyles.MediumStyle18.copyWith(
+                        fontSize: 15.0, color: AppColors.black),
+                  ),
+                );
+                break;
+              case 404:
+                log('error: 404 - Not found');
+                // delete snack bar later
                 getOb.Get.snackbar(
                   "Error",
                   e.response?.data['message'],
@@ -215,7 +235,6 @@ class DioHelper {
     );
   }
 
-
   //method to update data to api
   static Future<Response> patchData({
     required String url,
@@ -236,7 +255,6 @@ class DioHelper {
       data: data,
     );
   }
-
 
   //method to delete data from api
   static Future<Response> deleteData({

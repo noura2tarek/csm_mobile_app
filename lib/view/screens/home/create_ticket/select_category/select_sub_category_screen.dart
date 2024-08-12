@@ -18,7 +18,7 @@ class SelectSubCategoryScreen extends StatelessWidget {
     SubCategoryControllerImp subController =
         Get.put(SubCategoryControllerImp(), permanent: true);
     //CategoryControllerImp categoryController = Get.find();
-    List<SubCategories> subCategoriesList = []; // these list from database stay english
+    List<SubCategories> subCategoriesList = [];
     List<String?> _subCategoriesNames = [];
 
     return Scaffold(
@@ -30,9 +30,9 @@ class SelectSubCategoryScreen extends StatelessWidget {
           subCategoriesList = controller.subCategoriesList;
           if (subCategoriesList.isNotEmpty) {
             _subCategoriesNames = [];
-            subCategoriesList.forEach((element) {
+            for (var element in subCategoriesList) {
               _subCategoriesNames.add(element.subCategoryName);
-            });
+            }
           }
           return ConditionalBuilder(
             condition: subCategoriesList.isNotEmpty,

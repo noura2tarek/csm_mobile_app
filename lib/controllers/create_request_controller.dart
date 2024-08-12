@@ -11,6 +11,7 @@ import '../core/utils/app_styles.dart';
 import '../data/data_source/remote/dio_helper.dart';
 import '../data/models/question_model.dart';
 import '../data/models/request_model.dart';
+import 'open_tickets/open_tickets_controller.dart';
 
 abstract class CreateRequestController extends GetxController {
   // add request method
@@ -25,6 +26,7 @@ class CreateRequestControllerImp extends CreateRequestController {
   String sDigitalSubCategoryId = '';
   String sDigitalItemId = '';
   late List<TextEditingController> controllersList;
+  late OpenTicketsControllerImp openTicketsController;
 
   @override
   void onInit() {
@@ -33,6 +35,7 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
     controllersList = [];
+    openTicketsController = Get.find();
     super.onInit();
   }
 
@@ -59,7 +62,7 @@ class CreateRequestControllerImp extends CreateRequestController {
       log("request number is ${requestModel!.data!.requestNumber}");
       // if success
       // call open tickets again -- Make it stream
-      // openTicketsController.getOpenTickets();
+      openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       Get.snackbar(
         "Success",

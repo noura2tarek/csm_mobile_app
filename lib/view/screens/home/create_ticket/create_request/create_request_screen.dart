@@ -32,14 +32,13 @@ class CreateRequestScreen extends StatelessWidget {
               createRequestController.controllersList;
           //questions ids
           List<String> questionsIds = [];
-          if (controller.itemQuestionsList.isNotEmpty) {
-            itemQuestionsList = controller.itemQuestionsList;
-            for (var element in itemQuestionsList) {
-              controllersList.add(TextEditingController());
-              questions.add(element.question ?? "Question text");
-              questionsIds.add(element.id);
-            }
+          itemQuestionsList = controller.itemQuestionsList;
+          for (var element in itemQuestionsList) {
+            controllersList.add(TextEditingController());
+            questions.add(element.question ?? "Question text");
+            questionsIds.add(element.id);
           }
+
           return ConditionalBuilder(
             condition: itemQuestionsList.isNotEmpty,
             builder: (context) => SingleChildScrollView(

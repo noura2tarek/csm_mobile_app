@@ -7,8 +7,12 @@ import '../custom_button.dart';
 class CancelButton extends StatelessWidget {
   const CancelButton({
     super.key,
+    this.borderRadius = 29.0,
+    this.height = 46.0,
   });
 
+  final double borderRadius;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -19,8 +23,8 @@ class CancelButton extends StatelessWidget {
         // width: 100.0,
         bgColor: AppColors.redColor.withOpacity(0.9),
         buttonText: '43'.tr,
-        borderRadius: 29.0,
-        height: 46.0,
+        borderRadius: borderRadius,
+        height: height,
         onPressed: () {
           // nav back to home
           Get.offAllNamed(AppRoutes.homeLayoutRoute);

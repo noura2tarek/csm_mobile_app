@@ -29,11 +29,12 @@ class MyOpenTicketsScreen extends StatelessWidget {
                 scrollDirection: Axis.vertical,
                 itemBuilder: (context, index) {
                   return TicketContainer(
+                    createdFrom: ticketsList?[index].createdFrom,
                     status: ticketsList?[index].status,
                     description: ticketsList?[index].description,
                     guiId: ticketsList?[index].guiId,
                     openedDate: ticketsList?[index].openedDate,
-                    beforeDate: '18'.tr,
+                    beforeDate: '17'.tr,
                     widthStatusContainer: 84.0,
                     onTab: () {
                       controller.goToTicketDetails(
@@ -54,18 +55,3 @@ class MyOpenTicketsScreen extends StatelessWidget {
     );
   }
 }
-
-//CustomTicketsScaffold(
-//       pageTitle: '14'.tr,
-//       ticketStatus: '16'.tr,
-//       ticketId: AppStringsEn.randomId,
-//       title: '17'.tr,
-//       date: AppStringsEn.randomDate,
-//       beforeDate: '18'.tr,
-//       widthStatusContainer: 84.0,
-//       itemCount: 5,
-//       onTab: () {
-//         // nav to request ot incident  details
-//         Get.toNamed(AppRoutes.requestDetailsRoute);
-//       },
-//     );

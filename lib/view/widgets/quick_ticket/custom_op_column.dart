@@ -126,8 +126,8 @@ class CustomOpColumn extends StatelessWidget {
                   borderRadius: BorderRadius.circular(4.0)),
               child: Row(
                 children: [
-                  // These Operational categories from database
                   Expanded(
+                    flex: 1,
                     child: Text(
                       categoryName ?? "Category Name",
                       overflow: TextOverflow.ellipsis,
@@ -144,6 +144,7 @@ class CustomOpColumn extends StatelessWidget {
                     ),
                   ),
                   Expanded(
+                    flex: 1,
                     child: Text(
                       subCategoryName ?? "Sub Category name",
                       overflow: TextOverflow.ellipsis,
@@ -160,6 +161,7 @@ class CustomOpColumn extends StatelessWidget {
                     ),
                   ),
                   Expanded(
+                    flex: 2,
                     child: Text(
                       issueName ?? 'Issue Name',
                       overflow: TextOverflow.ellipsis,

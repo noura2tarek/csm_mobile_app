@@ -17,7 +17,7 @@ class CategoryControllerImp extends CategoryController {
   List<SubCategories> subCategoriesList = [];
 
   // to get the user company id
-  HomeLayoutControllerImp homeLayoutController = Get.find();
+  late HomeLayoutControllerImp homeLayoutController;
 
 
   @override
@@ -26,6 +26,7 @@ class CategoryControllerImp extends CategoryController {
     if(categoryModel != null){
       categoryModel = null;
     }
+    homeLayoutController = Get.find();
     getDCategoriesOfCompany(
       companyId: homeLayoutController.customerInfoModel!.data!.companyId,
       token: pToken,
@@ -33,6 +34,7 @@ class CategoryControllerImp extends CategoryController {
     super.onInit();
   }
 
+  //-- Get Categories of user company --//
   @override
   getDCategoriesOfCompany({required String companyId, required String token}) {
     DioHelper.getData(
@@ -55,6 +57,15 @@ class CategoryControllerImp extends CategoryController {
 
   @override
   void dispose() {
+    categoriesList = [];
+    subCategoriesList =[];
     super.dispose();
+  }
+
+  @override
+  void onClose() {
+    categoriesList = [];
+    subCategoriesList =[];
+    super.onClose();
   }
 }

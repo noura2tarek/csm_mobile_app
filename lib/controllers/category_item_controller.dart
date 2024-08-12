@@ -7,16 +7,13 @@ import '../data/data_source/remote/dio_helper.dart';
 import '../data/models/item_question_model.dart';
 
 abstract class CategoryItemController extends GetxController {
-//  continueMethod({required String issueId, required String issueName});
-
   // get item questions
-  getItemQuestions(
-      {required String itemId});
+  getItemQuestions({required String itemId});
 }
 
 class CategoryItemControllerImp extends CategoryItemController {
-  String sDigitalCategoryId = '';
-  String sDigitalSubCategoryId = '';
+  late String sDigitalCategoryId;
+  late String sDigitalSubCategoryId;
 
   @override
   void onInit() {
@@ -44,44 +41,29 @@ class CategoryItemControllerImp extends CategoryItemController {
       itemQuestionsList = itemQuestionModel.data!;
       log("the length of item questions is ${itemQuestionsList.length}");
       update();
-        Get.toNamed(AppRoutes.createRequestRoute, arguments: {
-          'sDigitalCategoryId': sDigitalCategoryId,
-          "sDigitalSubCategoryId": sDigitalSubCategoryId,
-          "sDigitalItemId": itemId,
-        });
-        // Get.defaultDialog(
-        //   title: "Confirm Request",
-        //   middleText: "Please confirm the operation",
-        //   barrierDismissible: false,
-        //   confirm: MaterialButton(
-        //     height: 50.0,
-        //     onPressed: () {
-        //       // createRequestController.addRequest(questions: []);
-        //     },
-        //     color: AppColors.primaryColor,
-        //     child: const Text(
-        //       "Submit",
-        //       style: TextStyle(
-        //         fontSize: 15.0,
-        //         color: AppColors.white,
-        //         fontWeight: FontWeight.normal,
-        //       ),
-        //     ),
-        //   ),
-        // );
-        // nav to questions -- create request details screen
-
-        //  else if (!chooseTicketController.request) {
-        //   Get.toNamed(AppRoutes.issueQuestionsRoute, arguments: {
-        //     'sDigitalCategoryId': sDigitalCategoryId,
-        //     "sDigitalSubCategoryId": sDigitalSubCategoryId,
-        //     "sDigitalItemId": itemId,
-        //   });
-        // }
-
+      Get.toNamed(AppRoutes.createRequestRoute, arguments: {
+        'sDigitalCategoryId': sDigitalCategoryId,
+        "sDigitalSubCategoryId": sDigitalSubCategoryId,
+        "sDigitalItemId": itemId,
+      });
+      // nav to questions -- create request details screen
+      //  else if (!chooseTicketController.request) {
+      //   Get.toNamed(AppRoutes.issueQuestionsRoute, arguments: {
+      //     'sDigitalCategoryId': sDigitalCategoryId,
+      //     "sDigitalSubCategoryId": sDigitalSubCategoryId,
+      //     "sDigitalItemId": itemId,
+      //   });
+      // }
     }).catchError((error) {
       log(error.toString());
     });
+  }
+
+  @override
+  void dispose() {
+    sDigitalCategoryId = '';
+    sDigitalSubCategoryId = '';
+    super.dispose();
   }
 
   @override

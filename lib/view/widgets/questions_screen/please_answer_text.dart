@@ -10,7 +10,7 @@ class PleaseCustomText extends StatelessWidget {
       const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.bodyLarge,
+        style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 16.0),
       ),
     );
   }

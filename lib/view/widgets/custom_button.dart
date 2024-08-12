@@ -41,7 +41,10 @@ class CustomButton extends StatelessWidget {
         onPressed: onPressed,
         child: Text(
           buttonText,
-          style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.white),
+          style: Theme.of(context)
+              .textTheme
+              .bodyMedium!
+              .copyWith(color: AppColors.white),
         ),
       ),
     );

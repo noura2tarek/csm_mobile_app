@@ -13,6 +13,7 @@ class TicketContainer extends StatelessWidget {
     required this.status,
     required this.description,
     required this.openedDate,
+    this.createdFrom,
   });
 
   final String beforeDate;
@@ -22,6 +23,7 @@ class TicketContainer extends StatelessWidget {
   final String? status;
   final String? description;
   final String? openedDate;
+  final String? createdFrom;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,7 @@ class TicketContainer extends StatelessWidget {
         elevation: 0.0,
         child: AnimatedContainer(
           curve: Curves.easeInOut,
-          height: 149.0,
+          height: 156.0,
           padding: const EdgeInsetsDirectional.symmetric(
             horizontal: 18.0,
             vertical: 20.0,
@@ -53,6 +55,7 @@ class TicketContainer extends StatelessWidget {
             ],
           ),
           child: TicketColumn(
+            createdFrom: createdFrom,
             beforeDate: beforeDate,
             widthStatusContainer: widthStatusContainer,
             guiId: guiId,

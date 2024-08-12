@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../core/functions/functions.dart';
 import '../../../core/utils/app_colors.dart';
 
@@ -11,6 +12,7 @@ class TicketColumn extends StatelessWidget {
     required this.status,
     required this.description,
     required this.openedDate,
+    this.createdFrom,
   });
 
   final double widthStatusContainer;
@@ -19,16 +21,18 @@ class TicketColumn extends StatelessWidget {
   final String? status;
   final String? description;
   final String? openedDate;
+  final String? createdFrom;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        //-- First row --//
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            ///// request id
+            //-- Request guiId --//
             Text(
               guiId ?? "id loading..",
               style: Theme.of(context)
@@ -47,9 +51,7 @@ class TicketColumn extends StatelessWidget {
                 borderRadius: const BorderRadius.all(Radius.circular(2.0)),
               ),
               child: Text(
-                status != null
-                    ? capitalize(status!)
-                    : "Status..",
+                status != null ? capitalize(status!) : "Status..",
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall!
@@ -61,6 +63,7 @@ class TicketColumn extends StatelessWidget {
         const SizedBox(
           height: 15.0,
         ),
+        //-- Ticket description text --//
         Text(
           description ?? 'Ticket Description..',
           style: Theme.of(context)
@@ -69,8 +72,9 @@ class TicketColumn extends StatelessWidget {
               .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
         ),
         const SizedBox(
-          height: 20.0,
+          height: 10.0,
         ),
+        //-- Second row --//
         Row(
           children: [
             // opened or submitted text
@@ -79,17 +83,32 @@ class TicketColumn extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             Text(
-              openedDate != null
-                  ? formatDate(openedDate!)
-                  : "opened date..",
+              openedDate != null ? formatDate(openedDate!) : "opened date..",
               textDirection: TextDirection.ltr,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
         ),
+        const SizedBox(
+          height: 10.0,
+        ),
+        //-- Third row - created from text --//
+        if (createdFrom != null && createdFrom!.isNotEmpty)
+          Row(
+            children: [
+              // created from text
+              Text(
+                '98'.tr,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              Text(
+                createdFrom ??  "created date..",
+                textDirection: TextDirection.ltr,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
       ],
     );
   }
 }
-
-

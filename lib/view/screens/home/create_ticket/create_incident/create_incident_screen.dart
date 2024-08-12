@@ -64,11 +64,16 @@ class CreateIncidentScreen extends StatelessWidget {
                     },
                     fileName: controller.pickedFiles[index].name,
                     fileSize: controller.filesSizes[index],
-                    fileImage:
-                        controller.pickedFiles[index].type.split('/').first ==
-                                'image'
-                            ? Assets.imagesPhotoIcon
-                            : Assets.imagesFileIcon,
+                    fileImage: (controller.pickedFiles[index].extension ==
+                                'jpg' ||
+                            controller.pickedFiles[index].extension == 'png' ||
+                            controller.pickedFiles[index].extension == 'svg')
+                        ? Assets.imagesPhotoIcon
+                        : Assets.imagesFileIcon,
+                    //   controller.pickedFiles[index].type.split('/').first ==
+                    //                                 'image'
+                    //                             ? Assets.imagesPhotoIcon
+                    //                             : Assets.imagesFileIcon,
                   ),
                 ),
                 if (controller.pickedFiles.isEmpty)

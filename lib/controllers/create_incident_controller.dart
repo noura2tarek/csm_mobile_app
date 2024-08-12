@@ -1,10 +1,12 @@
 import 'dart:developer';
-import 'dart:html';
-import 'dart:typed_data';
+import 'dart:io';
+//import 'dart:html';
+//import 'dart:typed_data';
+import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:dio/dio.dart' as diop;
-//import 'package:file_picker/file_picker.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -36,7 +38,13 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   String sDigitalItemName = '';
   String urgencyValue = '37'.tr;
   late TextEditingController descriptionController;
-  late bool attachEnabled ;
+  late OpenTicketsControllerImp openTicketsController;
+  late bool attachEnabled;
+
+  // picked file variables
+  late RxList<PlatformFile> pickedFiles;
+  late RxList<String> filesSizes;
+  late List<File> filesA;
 
   @override
   void onInit() {
@@ -47,60 +55,61 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     sDigitalItemId = Get.arguments['sDigitalItemId'];
     sDigitalItemName = Get.arguments['sDigitalItemName'];
     descriptionController = TextEditingController();
-    pickedFiles = <File>[].obs;
+    openTicketsController = Get.find();
+    pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
+    filesA = [];
     attachEnabled = true;
-   // filesA = [];
     super.onInit();
   }
 
-  // var formDataP;
-
+  // -- Add incident method -- //
   @override
   addIncident({required String description}) async {
-     final reader = FileReader();
-     // form data object to upload file
-    diop.FormData formData = diop.FormData();
-    if (pickedFiles.isNotEmpty) {
-      reader.readAsArrayBuffer(pickedFiles[0]);
-      reader.onLoadEnd.listen((e) async {
-        formData = diop.FormData.fromMap({
-          'attachment': diop.MultipartFile.fromBytes(
-            reader.result as Uint8List,
-            filename: pickedFiles[0].name,
-          ),
-          "description": description,
-          "urgency": urgencyValue,
-          "categoryName": sDigitalCategoryName,
-          "digitalSubCategoryId": sDigitalSubCategoryId,
-          "issueId": sDigitalItemId,
-        });
-        postIncident(formData: formData);
-      });
-    } else {
-      formData = diop.FormData.fromMap({
-        'attachment': null,
-        "description": description,
-        "urgency": urgencyValue,
-        "categoryName": sDigitalCategoryName,
-        "digitalSubCategoryId": sDigitalSubCategoryId,
-        "issueId": sDigitalItemId,
-      });
-      postIncident(formData: formData);
-    }
+    //  final reader = FileReader();
+    //  // form data object to upload file
+    // diop.FormData formData = diop.FormData();
+    // if (pickedFiles.isNotEmpty) {
+    //   reader.readAsArrayBuffer(pickedFiles[0]);
+    //   reader.onLoadEnd.listen((e) async {
+    //     formData = diop.FormData.fromMap({
+    //       'attachment': diop.MultipartFile.fromBytes(
+    //         reader.result as Uint8List,
+    //         filename: pickedFiles[0].name,
+    //       ),
+    //       "description": description,
+    //       "urgency": urgencyValue,
+    //       "categoryName": sDigitalCategoryName,
+    //       "digitalSubCategoryId": sDigitalSubCategoryId,
+    //       "issueId": sDigitalItemId,
+    //     });
+    //     postIncident(formData: formData);
+    //   });
+    // } else {
+    //   formData = diop.FormData.fromMap({
+    //     'attachment': null,
+    //     "description": description,
+    //     "urgency": urgencyValue,
+    //     "categoryName": sDigitalCategoryName,
+    //     "digitalSubCategoryId": sDigitalSubCategoryId,
+    //     "issueId": sDigitalItemId,
+    //   });
+    //   postIncident(formData: formData);
+    // }
 
-    // diop.FormData formData = diop.FormData.fromMap({
-    //   'attachment': (filesA.isNotEmpty)
-    //       ? diop.MultipartFile.fromFile(
-    //           filesA[0].relativePath!,
-    //         )
-    //       : null,
-    //   "description": description,
-    //   "urgency": urgencyValue,
-    //   "categoryName": sDigitalCategoryName,
-    //   "subcategoryId": sDigitalSubCategoryId,
-    //   "issueId": sDigitalItemId,
-    // });
+    diop.FormData formData = diop.FormData.fromMap({
+      'attachment': (filesA.isNotEmpty)
+          ? diop.MultipartFile.fromFile(
+              filesA[0].path,
+            )
+          : null,
+      "description": description,
+      "urgency": urgencyValue,
+      "categoryName": sDigitalCategoryName,
+      "digitalSubCategoryId": sDigitalSubCategoryId,
+      "issueId": sDigitalItemId,
+    });
+    postIncident(formData: formData);
   }
 
   addIncident2({required String description}) {
@@ -184,8 +193,8 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       log("incident created successfully");
       // if success
       // call get open tickets again from open tickets controller
-      // Edit after that and make it stream
-      // openTicketsController.getOpenTickets();
+      //Edit after that and make it stream
+      openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       Get.snackbar(
         "Success",
@@ -220,50 +229,46 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     update();
   }
 
-  RxList<File> pickedFiles = <File>[].obs;
-  RxList<String> filesSizes = <String>[].obs;
-  //List<File> filesA = [];
-
-  // Add attachment method
+  //-- Add attachment method --//
   @override
   addAttachment() {
     // add attachment method in web
     // Create a file input element
-    final input = FileUploadInputElement()
-      //..accept = 'image/*'
-      ..multiple = false;
-    // Listen for file selection
-    input.click();
-    input.onChange.listen((e) async {
-      final files = input.files;
-      if (files!.isEmpty) return;
-
-      final file = files[0];
-      String formattedSize = getFileSizeString(bytes: file.size);
-      print(file.name);
-      print(file.type);
-      pickedFiles.add(file);
-      filesSizes.add(formattedSize);
-     // filesA.add(file);
-    });
-    attachEnabled = false;
-    update();
-
-    // pickFile().then((file) async {
-    //   if (file != null) {
-    //     print(file.name);
-    //     String formattedSize = getFileSizeString(bytes: file.size);
-    //     log(formattedSize);
-    //     print(file.extension);
-    //     // print(file.path);
-    //     pickedFiles.add(file);
-    //     filesSizes.add(formattedSize);
-    //     filesA.add(File(file.bytes!, file.name));
-    //     // print(files[0]);
-    //   }
+    // final input = FileUploadInputElement()
+    //   //..accept = 'image/*'
+    //   ..multiple = false;
+    // // Listen for file selection
+    // input.click();
+    // input.onChange.listen((e) async {
+    //   final files = input.files;
+    //   if (files!.isEmpty) return;
+    //
+    //   final file = files[0];
+    //   String formattedSize = getFileSizeString(bytes: file.size);
+    //   print(file.name);
+    //   print(file.type);
+    //   pickedFiles.add(file);
+    //   filesSizes.add(formattedSize);
+    //  // filesA.add(file);
     // });
     // attachEnabled = false;
     // update();
+
+    pickFile().then((file) async {
+      if (file != null) {
+        print(file.name);
+        String formattedSize = getFileSizeString(bytes: file.size);
+        log(formattedSize);
+        print(file.extension);
+        // print(file.path);
+        pickedFiles.add(file);
+        filesSizes.add(formattedSize);
+        filesA.add(File(file.path!));
+        // print(files[0]);
+      }
+    });
+    attachEnabled = false;
+    update();
   }
 
   @override
@@ -283,9 +288,9 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   @override
   void onClose() {
     attachEnabled = true;
-    pickedFiles = <File>[].obs;
+    pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
-    //filesA = [];
+    filesA = [];
     sDigitalItemName = '';
     sDigitalItemId = '';
     sDigitalCategoryName = '';

@@ -6,10 +6,10 @@ class AppColors {
   static const Color primaryColor =  Color(0xff113a72);
 
   //status back ground color
-  static Color statusColor = const Color(0xff50001a);
+  static const Color statusColor =  Color(0xff50001a);
 
   //status text color & reject color
-  static Color redColor = const Color(0xffff2b2b);
+  static const Color redColor =  Color(0xffff2b2b);
   //light red color (create ticket background)
   static Color lightRedColor = const Color(0xfff7dfe1);
 

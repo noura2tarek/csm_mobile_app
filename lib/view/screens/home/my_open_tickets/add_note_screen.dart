@@ -1,7 +1,8 @@
-import 'dart:html';
+//import 'dart:html';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -34,16 +35,16 @@ class AddNoteScreen extends StatelessWidget {
           ),
           /*---------------  Attach Icon Button  ----------------*/
           GetBuilder<TicketDetailsControllerImp>(
-            builder: (controller) =>  ConditionalBuilder(
+            builder: (controller) => ConditionalBuilder(
               condition: controller.attachEnabled,
-              builder: (context) =>  IconButton(
+              builder: (context) => IconButton(
                 onPressed: () {
                   // pick file from phone
                   controller.pickFileAttachment();
                 },
                 icon: const Icon(Icons.attach_file_outlined),
               ),
-              fallback: (context) =>  const Padding(
+              fallback: (context) => const Padding(
                 padding: EdgeInsetsDirectional.only(end: 10.0),
                 child: Icon(Icons.attach_file_outlined),
               ),
@@ -62,7 +63,7 @@ class AddNoteScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(15.0),
         child: Column(
-         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             /*----------------  Note TextField  ------------------*/
             TextField(
@@ -80,11 +81,11 @@ class AddNoteScreen extends StatelessWidget {
                 focusedBorder: InputBorder.none,
               ),
             ),
-             const Spacer(),
+            const Spacer(),
             /*--------- List of attachment files --------*/
             GetX<TicketDetailsControllerImp>(
               builder: (controller) {
-                final List<File> pickedFiles = controller.pickedFiles;
+                final List<PlatformFile> pickedFiles = controller.pickedFiles;
                 final List<String> filesSizes = controller.filesSizes;
                 return ListView.builder(
                   physics: const NeverScrollableScrollPhysics(),
@@ -96,11 +97,11 @@ class AddNoteScreen extends StatelessWidget {
                     },
                     fileName: pickedFiles[index].name,
                     fileSize: filesSizes[index],
-                    fileImage:
-                        controller.pickedFiles[index].type.split('/').first ==
-                                'image'
-                            ? Assets.imagesPhotoIcon
-                            : Assets.imagesFileIcon,
+                    fileImage: (pickedFiles[index].extension == 'jpg' ||
+                            pickedFiles[index].extension == 'png' ||
+                            pickedFiles[index].extension == 'svg')
+                        ? Assets.imagesPhotoIcon
+                        : Assets.imagesFileIcon,
                   ),
                 );
               },

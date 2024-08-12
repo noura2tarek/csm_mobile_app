@@ -83,7 +83,7 @@ class HomeScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
           child: SizedBox(
-            height: 149.0,
+            height: 158.0,
             child: GetX<OpenTicketsControllerImp>(
               builder: (controller) {
                 List<TicketData> ticketsList;
@@ -95,11 +95,12 @@ class HomeScreen extends StatelessWidget {
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
                       return TicketContainer(
+                        createdFrom: ticketsList[index].createdFrom,
                         status: ticketsList[index].status,
                         description: ticketsList[index].description,
                         guiId: ticketsList[index].guiId,
                         openedDate: ticketsList[index].openedDate,
-                        beforeDate: '18'.tr,
+                        beforeDate: '17'.tr,
                         widthStatusContainer: 84.0,
                         onTab: () {
                           controller.goToTicketDetails(
@@ -138,7 +139,7 @@ class HomeScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
               child: CustomRow(
-                title: '19'.tr,
+                title: '18'.tr,
                 onPressed: () => hController.goToMyApprovals(),
               ),
             ),
@@ -170,6 +171,7 @@ class HomeScreen extends StatelessWidget {
                       itemCount: approvalsList.length,
                       itemBuilder: (context, index) {
                         return TicketContainer(
+                          createdFrom: approvalsList[index].createdFrom,
                           status: approvalsList[index].status,
                           description: approvalsList[index].description,
                           openedDate: approvalsList[index].openedDate,

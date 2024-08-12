@@ -22,12 +22,13 @@ class SubCategoryControllerImp extends SubCategoryController {
   //late CreateRequestControllerImp createRequestController;
   String sDigitalCategoryId = "";
   String sDigitalCategoryName = "";
-  List<ItemData> itemsList = [];
+  late List<ItemData> itemsList;
 
   @override
   void onInit() {
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalCategoryName = Get.arguments['sDigitalCategoryName'];
+    itemsList = [];
     //createRequestController = Get.put(CreateRequestControllerImp());
     super.onInit();
     update();
@@ -70,7 +71,15 @@ class SubCategoryControllerImp extends SubCategoryController {
   }
 
   @override
+  void dispose() {
+    itemsList = [];
+    sDigitalCategoryId = '';
+    sDigitalCategoryName = '';
+    super.dispose();
+  }
+  @override
   void onClose() {
+    itemsList = [];
     sDigitalCategoryId = '';
     sDigitalCategoryName = '';
     super.onClose();
