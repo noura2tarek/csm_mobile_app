@@ -13,7 +13,7 @@ class MyApprovalsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: '19'.tr,
+        title: '18'.tr,
       ),
       body: Padding(
         padding: const EdgeInsetsDirectional.symmetric(
@@ -29,8 +29,9 @@ class MyApprovalsScreen extends StatelessWidget {
                 scrollDirection: Axis.vertical,
                 itemBuilder: (context, index) {
                   return TicketContainer(
-                    status: approvalsList?[index].status,
                     // pending approval
+                    createdFrom: approvalsList?[index].createdFrom,
+                    status: approvalsList?[index].status,
                     description: approvalsList?[index].description,
                     guiId: approvalsList?[index].guiId,
                     openedDate: approvalsList?[index].openedDate,

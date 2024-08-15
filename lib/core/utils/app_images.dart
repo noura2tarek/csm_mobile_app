@@ -59,5 +59,8 @@ class Assets {
   ///Assets for images grey photo
   static const String imagesPhotoIcon= "assets/images/image_icon.png";
 
+  ///Assets for images empty list photo
+  static const String imagesEmptyList= "assets/images/empty-list.jpg";
+
 }
 

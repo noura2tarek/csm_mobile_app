@@ -22,14 +22,14 @@ class AppStringsAr {
   static const String knowledgeBase = "قاعدة\nالمعرفة";
   static const String hello = "مرحبا، ";
   static const String search = "بحث...";
-  static const String myOpenTickets = "تذاكري المفتوحة";
+  static const String myOpenTickets = "الطلبات المفتوحة";
   static const String viewAll = "عرض الكل";
   static const String pending = "قيد الانتظار";
   static const String pendingApproval = "في انتظار الموافقة";
   static const String opened = "فتحت في:  ";
 
   //
-  static const String myApprovals = "موافقاتي";
+  static const String myApprovals = "الطلبات التي بحاجة الي موافقة";
   static const String submitted = 'ارسلت في : ';
 
   //
@@ -112,4 +112,8 @@ class AppStringsAr {
   static const String escalateText = 'تصعيد';
   // reopen
   static const String reopenText = 'إعادة فتح';
+  // no open tickets
+  static const String noOpenTicketsText = 'لاتوجد طلبات مفتوحة.\nأنشا طلبا الان';
+  // no Approvals
+  static const String noApprovalsText = 'لاتوجد موافقات قيد الانتظار حتي الان';
 }

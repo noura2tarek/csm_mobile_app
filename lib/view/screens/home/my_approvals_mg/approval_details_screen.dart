@@ -1,13 +1,13 @@
 import 'package:csm_app/controllers/approvals/approval_details_controller.dart';
 import 'package:csm_app/data/models/customer_info_model.dart';
-import 'package:csm_app/view/widgets/ticket_details/reject_button.dart';
+import 'package:csm_app/view/widgets/approvals/reject_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/create_ticket/ticket_column.dart';
 import '../../../widgets/custom_appBar.dart';
 import '../../../widgets/myDivider.dart';
-import '../../../widgets/ticket_details/approve_button.dart';
+import '../../../widgets/approvals/approve_button.dart';
 import '../../../widgets/ticket_details/column_details.dart';
 import '../../../widgets/ticket_details/custom_body_text.dart';
 import '../../../widgets/ticket_details/custom_text.dart';

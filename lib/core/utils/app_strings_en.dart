@@ -116,5 +116,9 @@ class AppStringsEn {
  static const String escalateText = 'Escalate';
   // reopen
   static const String reopenText = 'Reopen';
+  // no open tickets
+  static const String noOpenTicketsText = 'No open tickets.\nLet\'s create a ticket!';
+  // no Approvals
+  static const String noApprovalsText = 'No Approvals yet!';
 
 }

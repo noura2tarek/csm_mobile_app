@@ -97,6 +97,8 @@ class MyTranslations extends Translations {
           '98': AppStringsEn.createdFromText,
           '99': AppStringsEn.escalateText,
           '100': AppStringsEn.reopenText,
+          '101': AppStringsEn.noOpenTicketsText,
+          '102': AppStringsEn.noApprovalsText,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -190,6 +192,8 @@ class MyTranslations extends Translations {
           '98': AppStringsAr.createdFromText,
           '99': AppStringsAr.escalateText,
           '100': AppStringsAr.reopenText,
+          '101': AppStringsAr.noOpenTicketsText,
+          '102': AppStringsAr.noApprovalsText,
         },
       };
 }

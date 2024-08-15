@@ -6,13 +6,14 @@ import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
 import '../../../core/utils/app_colors.dart';
+import '../../widgets/approvals/empty_approvals.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
+import '../../widgets/open_tickets/empty_open_tickets.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -20,9 +21,6 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeControllerImp hController = Get.put(HomeControllerImp());
-    Get.put(OpenTicketsControllerImp(), permanent: true);
-    ApprovalsControllerImp approvalsController =
-        Get.put(ApprovalsControllerImp(), permanent: true);
     return ListView(
       children: [
         /* ----------- choose create ticket, quick ticket or knowledge. row ---------- */
@@ -83,11 +81,13 @@ class HomeScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
           child: SizedBox(
-            height: 158.0,
+            height: 200.0,  //158
             child: GetX<OpenTicketsControllerImp>(
               builder: (controller) {
-                List<TicketData> ticketsList;
-                ticketsList = controller.ticketsList;
+                List<TicketData> ticketsList = [];
+                if (controller.ticketsList.isNotEmpty) {
+                  ticketsList = controller.ticketsList;
+                }
                 return ConditionalBuilder(
                   condition: ticketsList.isNotEmpty,
                   builder: (context) => ListView.separated(
@@ -118,7 +118,7 @@ class HomeScreen extends StatelessWidget {
                     },
                     itemCount: ticketsList.length,
                   ),
-                  fallback: (context) => Container(),
+                  fallback: (context) => EmptyOpenTickets(),
                 );
               },
             ),
@@ -137,7 +137,8 @@ class HomeScreen extends StatelessWidget {
           builder: (controller) => Visibility(
             visible: isManager,
             child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+              padding:
+                  const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
               child: CustomRow(
                 title: '18'.tr,
                 onPressed: () => hController.goToMyApprovals(),
@@ -156,41 +157,46 @@ class HomeScreen extends StatelessWidget {
           builder: (controller) => Visibility(
             visible: isManager,
             child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+              padding:
+                  const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
               child: SizedBox(
-                height: 149.0,
+                height: 180.0,
                 child: GetX<ApprovalsControllerImp>(
                   builder: (controller) {
                     List<TicketData> approvalsList = [];
                     if (controller.approvalsList.isNotEmpty) {
                       approvalsList = controller.approvalsList;
                     }
-                    return ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      shrinkWrap: true,
-                      itemCount: approvalsList.length,
-                      itemBuilder: (context, index) {
-                        return TicketContainer(
-                          createdFrom: approvalsList[index].createdFrom,
-                          status: approvalsList[index].status,
-                          description: approvalsList[index].description,
-                          openedDate: approvalsList[index].openedDate,
-                          guiId: approvalsList[index].guiId,
-                          // edit with ticket of approval model
-                          beforeDate: '22'.tr,
-                          widthStatusContainer: 127.0,
-                          onTab: () {
-                            approvalsController.goToApprovalDetails(
-                                id: approvalsList[index].id ?? "",
-                                guiId: approvalsList[index].guiId ?? "");
-                          },
-                        );
-                      },
-                      separatorBuilder: (context, index) {
-                        return const SizedBox(
-                          width: 10.0,
-                        );
-                      },
+                    return ConditionalBuilder(
+                      condition: approvalsList.isNotEmpty,
+                      builder: (context) => ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        shrinkWrap: true,
+                        itemCount: approvalsList.length,
+                        itemBuilder: (context, index) {
+                          return TicketContainer(
+                            createdFrom: approvalsList[index].createdFrom,
+                            status: approvalsList[index].status,
+                            description: approvalsList[index].description,
+                            openedDate: approvalsList[index].openedDate,
+                            guiId: approvalsList[index].guiId,
+                            // edit with ticket of approval model
+                            beforeDate: '22'.tr,
+                            widthStatusContainer: 127.0,
+                            onTab: () {
+                              controller.goToApprovalDetails(
+                                  id: approvalsList[index].id ?? "",
+                                  guiId: approvalsList[index].guiId ?? "");
+                            },
+                          );
+                        },
+                        separatorBuilder: (context, index) {
+                          return const SizedBox(
+                            width: 10.0,
+                          );
+                        },
+                      ),
+                      fallback: (context) => EmptyApprovals(),
                     );
                   },
                 ),
