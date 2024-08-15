@@ -13,7 +13,7 @@ abstract class OpenTicketsController extends GetxController {
 }
 
 class OpenTicketsControllerImp extends OpenTicketsController {
-  late OpenTicketsModel openTicketsModel;
+  late TicketsModel openTicketsModel;
   //RxList<TicketData>? ticketsList = <TicketData>[].obs;
 
   final _dataStream = Rx<List<TicketData>>([]);
@@ -32,7 +32,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       token: pToken,
     ).then((value) {
       print(value.data);
-      openTicketsModel = OpenTicketsModel.fromJson(value.data);
+      openTicketsModel = TicketsModel.fromJson(value.data);
       // length of tickets list
       log("length of tickets list  ${openTicketsModel.data!.length}");
       _dataStream.value = openTicketsModel.data!;

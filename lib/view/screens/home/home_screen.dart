@@ -81,7 +81,7 @@ class HomeScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
           child: SizedBox(
-            height: 200.0,  //158
+            height: 200.0, //158
             child: GetX<OpenTicketsControllerImp>(
               builder: (controller) {
                 List<TicketData> ticketsList = [];
@@ -118,7 +118,11 @@ class HomeScreen extends StatelessWidget {
                     },
                     itemCount: ticketsList.length,
                   ),
-                  fallback: (context) => EmptyOpenTickets(),
+                  fallback: (context) {
+                    Future.delayed(const Duration(milliseconds: 1500))
+                        .then((_) {});
+                    return const EmptyOpenTickets();
+                  },
                 );
               },
             ),
@@ -196,7 +200,11 @@ class HomeScreen extends StatelessWidget {
                           );
                         },
                       ),
-                      fallback: (context) => EmptyApprovals(),
+                      fallback: (context) {
+                        Future.delayed(const Duration(milliseconds: 1500))
+                            .then((_) {});
+                        return const EmptyApprovals();
+                      },
                     );
                   },
                 ),

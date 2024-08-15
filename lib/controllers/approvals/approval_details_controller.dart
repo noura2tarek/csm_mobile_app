@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -24,6 +25,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   late HomeLayoutControllerImp homeLayoutController;
   late TextEditingController rejectReasonController;
   late CustomerInfoModel customerInfoModel;
+  late ApprovalsControllerImp approvalsController;
   String requestId = '';
   String guiId = '';
 
@@ -34,6 +36,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     getApprovalDetails(id: guiId);
     homeLayoutController = Get.find();
     customerInfoModel = homeLayoutController.customerInfoModel!;
+    approvalsController = Get.find();
     rejectReasonController = TextEditingController();
     super.onInit();
   }
@@ -64,7 +67,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       url: ApiConstants.approveRequestPath(id: requestId),
       token: pToken,
     ).then((value) {
-      print(value.data);
+      // print(value.data);
       // Show snack bar
       // Request Approved Successfully
       Get.snackbar(
@@ -83,10 +86,10 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
               fontSize: 15.0, color: AppColors.black2),
         ),
       );
-      // openTicketsModel = ApprovalDetailsModel.fromJson(value.data);
-      // length of tickets list
-      //log("length of tickets list  ${openTicketsModel.data!.length}");
-      //_dataStream.value = openTicketsModel.data!;
+      // call get approval details again
+      getApprovalDetails(id: guiId);
+      // call get approvals again
+      approvalsController.getApprovals();
     }).catchError((error) {
       log(error.toString());
     });
@@ -102,7 +105,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       },
       token: pToken,
     ).then((value) {
-      print(value.data);
+      //print(value.data);
       // snack bar - rejected
       Get.snackbar(
         "Success",
@@ -120,10 +123,10 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
               fontSize: 15.0, color: AppColors.black2),
         ),
       );
-      // openTicketsModel = ApprovalDetailsModel.fromJson(value.data);
-      // length of tickets list
-      //log("length of tickets list  ${openTicketsModel.data!.length}");
-      //_dataStream.value = openTicketsModel.data!;
+      // call get approval details again
+      getApprovalDetails(id: guiId);
+      // call get approvals again
+      approvalsController.getApprovals();
     }).catchError((error) {
       log(error.toString());
     });

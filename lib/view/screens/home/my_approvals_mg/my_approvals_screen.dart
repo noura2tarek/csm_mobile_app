@@ -1,5 +1,6 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
+import 'package:csm_app/view/widgets/approvals/empty_approvals.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../data/models/open_tickets_model.dart';
@@ -24,32 +25,34 @@ class MyApprovalsScreen extends StatelessWidget {
             List<TicketData>? approvalsList;
             approvalsList = controller.approvalsList;
             return ConditionalBuilder(
-              condition: approvalsList.isNotEmpty,
-              builder: (context) => ListView.builder(
-                scrollDirection: Axis.vertical,
-                itemBuilder: (context, index) {
-                  return TicketContainer(
-                    // pending approval
-                    createdFrom: approvalsList?[index].createdFrom,
-                    status: approvalsList?[index].status,
-                    description: approvalsList?[index].description,
-                    guiId: approvalsList?[index].guiId,
-                    openedDate: approvalsList?[index].openedDate,
-                    beforeDate: '18'.tr,
-                    widthStatusContainer: 127.0,
-                    onTab: () {
-                      // go to Approval details
-                      controller.goToApprovalDetails(
-                          guiId: approvalsList![index].guiId!,
-                          id: approvalsList[index].id!);
-                    },
-                  );
-                },
-                itemCount: approvalsList?.length,
-              ),
-              fallback: (context) =>
-                  const Center(child: CircularProgressIndicator()),
-            );
+                condition: approvalsList.isNotEmpty,
+                builder: (context) => ListView.builder(
+                      scrollDirection: Axis.vertical,
+                      itemBuilder: (context, index) {
+                        return TicketContainer(
+                          // pending approval
+                          createdFrom: approvalsList?[index].createdFrom,
+                          status: approvalsList?[index].status,
+                          description: approvalsList?[index].description,
+                          guiId: approvalsList?[index].guiId,
+                          openedDate: approvalsList?[index].openedDate,
+                          beforeDate: '18'.tr,
+                          widthStatusContainer: 127.0,
+                          onTab: () {
+                            // go to Approval details
+                            controller.goToApprovalDetails(
+                                guiId: approvalsList![index].guiId!,
+                                id: approvalsList[index].id!);
+                          },
+                        );
+                      },
+                      itemCount: approvalsList?.length,
+                    ),
+                fallback: (context) {
+                  Future.delayed(const Duration(milliseconds: 1000))
+                      .then((_) {});
+                  return const EmptyApprovals();
+                });
           },
         ),
       ),

@@ -14,14 +14,14 @@ abstract class ApprovalsController extends GetxController {
 }
 
 class ApprovalsControllerImp extends ApprovalsController {
-
   @override
   void onInit() {
     getApprovals();
     super.onInit();
   }
+
   //--- Get Approvals method ---//
-  //late ApprovalsModel approvalsModel;
+  late TicketsModel approvalsModel;
   final _dataStream = Rx<List<TicketData>>([]);
   List<TicketData> get approvalsList => _dataStream.value;
 
@@ -31,11 +31,11 @@ class ApprovalsControllerImp extends ApprovalsController {
       url: ApiConstants.getRequestApprovalsPath,
       token: pToken,
     ).then((value) {
-      print(value.data);
-      // approvalsModel = ApprovalsModel.fromJson(value.data);
+      // print(value.data);
+      approvalsModel = TicketsModel.fromJson(value.data);
       // length of approvals list
-      //log("length of approvals list  ${approvalsModel.data!.length}");
-      //_dataStream.value = approvalsModel.data!;
+      log("length of approvals list is: ${approvalsModel.data!.length}");
+      _dataStream.value = approvalsModel.data!;
     }).catchError((error) {
       log(error.toString());
     });

@@ -1,6 +1,7 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/data/models/open_tickets_model.dart';
+import 'package:csm_app/view/widgets/open_tickets/empty_open_tickets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
@@ -47,7 +48,10 @@ class MyOpenTicketsScreen extends StatelessWidget {
                 },
                 itemCount: ticketsList?.length,
               ),
-              fallback: (context) => const Center(child: CircularProgressIndicator()),
+              fallback: (context) {
+                Future.delayed(const Duration(milliseconds: 1000)).then((_) {});
+                return const EmptyOpenTickets();
+              },
             );
           },
         ),

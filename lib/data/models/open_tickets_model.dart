@@ -1,10 +1,10 @@
-class OpenTicketsModel {
+class TicketsModel {
   String? status;
   int? length;
   String? message;
   List<TicketData>? data;
 
-  OpenTicketsModel.fromJson(Map<String, dynamic> json) {
+  TicketsModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     length = json['length'];
     message = json['message'];

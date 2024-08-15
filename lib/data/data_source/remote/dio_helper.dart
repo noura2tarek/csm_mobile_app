@@ -174,6 +174,28 @@ class DioHelper {
     return await _dio.get(url, queryParameters: query, data: data);
   }
 
+  //method to get  stream data from api
+  static Future<Response> getStreamData({
+    required String url,
+    Map<String, dynamic>? query,
+    // API body
+    Map<String, dynamic>? data,
+    String lang = 'en',
+    String? token,
+  }) async {
+    _dio.options.headers = {
+      // 'Content-Type': 'application/json',
+      'lang': lang,
+      'Authorization': "Bearer $token",
+    };
+    return await _dio.get(url,
+        queryParameters: query,
+        data: data,
+        options: Options(
+          responseType: ResponseType.stream,
+        ));
+  }
+
   //method to send data to api
   static Future<Response> postData({
     required String url,
