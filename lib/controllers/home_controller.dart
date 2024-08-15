@@ -1,3 +1,5 @@
+import 'package:csm_app/controllers/approvals/approvals_controller.dart';
+import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:get/get.dart';
 import '../core/utils/app_routes.dart';
 
@@ -8,12 +10,26 @@ abstract class HomeController extends GetxController {
   goToKnowledgeBase();
   goToMyOpenTickets();
   goToMyApprovals();
+  Future<void> onRefresh();
 }
 
 class HomeControllerImp extends HomeController {
+  late OpenTicketsControllerImp openTicketsController;
+  late ApprovalsControllerImp approvalsController;
+
   @override
   void onInit() {
+    openTicketsController = Get.put(OpenTicketsControllerImp(), permanent: true);
+     approvalsController  = Get.put(ApprovalsControllerImp(), permanent: true);
     super.onInit();
+  }
+
+  @override
+  void onReady() {
+    print("ready");
+    //openTicketsController = Get.find();
+    //approvalsController = Get.find();
+    super.onReady();
   }
 
   @override
@@ -48,5 +64,13 @@ class HomeControllerImp extends HomeController {
   @override
   void dispose() {
     super.dispose();
+  }
+
+  @override
+  Future<void> onRefresh() async {
+    await Future.delayed(const Duration(milliseconds: 1000));
+    openTicketsController.getOpenTickets();
+    approvalsController.getApprovals();
+    update();
   }
 }
