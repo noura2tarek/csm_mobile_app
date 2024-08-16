@@ -12,48 +12,57 @@ class MyOpenTicketsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    OpenTicketsControllerImp openTicketsController = Get.find();
     return Scaffold(
       appBar: CustomAppBar(
         title: '14'.tr,
       ),
-      body: Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: 10.0, vertical: 10.0),
-        /*--------- List of open tickets --------*/
-        child: GetX<OpenTicketsControllerImp>(
-          builder: (controller) {
-            List<TicketData>? ticketsList;
-            ticketsList = controller.ticketsList;
-            return ConditionalBuilder(
-              condition: ticketsList.isNotEmpty,
-              builder: (context) => ListView.builder(
-                scrollDirection: Axis.vertical,
-                itemBuilder: (context, index) {
-                  return TicketContainer(
-                    createdFrom: ticketsList?[index].createdFrom,
-                    status: ticketsList?[index].status,
-                    description: ticketsList?[index].description,
-                    guiId: ticketsList?[index].guiId,
-                    openedDate: ticketsList?[index].openedDate,
-                    beforeDate: '17'.tr,
-                    widthStatusContainer: 84.0,
-                    onTab: () {
-                      controller.goToTicketDetails(
-                        guiId: ticketsList?[index].guiId,
-                        id: ticketsList?[index].id,
-                        incidentType: ticketsList?[index].incidentType,
-                      );
-                    },
-                  );
+      body: RefreshIndicator(
+        onRefresh: openTicketsController.onRefresh,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: 10.0, vertical: 10.0),
+          /*--------- List of open tickets --------*/
+          child: GetBuilder<OpenTicketsControllerImp>(
+            builder: (controller) {
+              List<TicketData>? ticketsList;
+              ticketsList = controller.ticketsList;
+              return ConditionalBuilder(
+                condition: ticketsList.isNotEmpty,
+                builder: (context) => ListView.builder(
+                  scrollDirection: Axis.vertical,
+                  itemBuilder: (context, index) {
+                    return TicketContainer(
+                      createdFrom: ticketsList?[index].createdFrom,
+                      status: ticketsList?[index].status,
+                      description: ticketsList?[index].description,
+                      guiId: ticketsList?[index].guiId,
+                      openedDate: ticketsList?[index].openedDate,
+                      beforeDate: '17'.tr,
+                      widthStatusContainer: 84.0,
+                      onTab: () {
+                        controller.goToTicketDetails(
+                          guiId: ticketsList?[index].guiId,
+                          id: ticketsList?[index].id,
+                          incidentType: ticketsList?[index].incidentType,
+                        );
+                      },
+                    );
+                  },
+                  itemCount: ticketsList?.length,
+                ),
+                fallback: (context) {
+                  // Widget content = Container();
+                  //  Future.delayed(const Duration(milliseconds: 1600) , () {
+                  //  content = const EmptyOpenTickets();
+                  //    controller.updatec();
+                  // });
+                  return const EmptyOpenTickets();
+                  
                 },
-                itemCount: ticketsList?.length,
-              ),
-              fallback: (context) {
-                Future.delayed(const Duration(milliseconds: 1000)).then((_) {});
-                return const EmptyOpenTickets();
-              },
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );

@@ -10,6 +10,7 @@ abstract class HomeController extends GetxController {
   goToKnowledgeBase();
   goToMyOpenTickets();
   goToMyApprovals();
+  // on refresh
   Future<void> onRefresh();
 }
 
@@ -19,8 +20,9 @@ class HomeControllerImp extends HomeController {
 
   @override
   void onInit() {
-    openTicketsController = Get.put(OpenTicketsControllerImp(), permanent: true);
-     approvalsController  = Get.put(ApprovalsControllerImp(), permanent: true);
+    openTicketsController =
+        Get.put(OpenTicketsControllerImp(), permanent: true);
+    approvalsController = Get.put(ApprovalsControllerImp(), permanent: true);
     super.onInit();
   }
 

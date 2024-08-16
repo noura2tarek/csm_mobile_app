@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:csm_app/data/models/customer_info_model.dart';
@@ -20,7 +19,7 @@ abstract class HomeLayoutController extends GetxController {
 
 class HomeLayoutControllerImp extends HomeLayoutController {
   MyServices services = Get.find();
- // LoginControllerImp loginController = Get.find();
+  // LoginControllerImp loginController = Get.find();
   CustomerInfoModel? customerInfoModel;
   String? token = pToken;
 
@@ -62,7 +61,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     ).then((value) {
       customerInfoModel = CustomerInfoModel.fromJson(value.data);
       print("the user name is ${customerInfoModel?.data?.firstName}");
-      if(customerInfoModel?.data?.manager == 0){
+      if (customerInfoModel?.data?.manager == 0) {
         print(" user is not manager");
         isManager = false;
       } else {
@@ -79,4 +78,5 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       log(error.toString());
     });
   }
+  
 }

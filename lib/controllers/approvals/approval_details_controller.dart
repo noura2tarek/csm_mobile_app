@@ -14,11 +14,13 @@ import '../../data/models/ticket_details_model.dart';
 
 abstract class ApprovalDetailsController extends GetxController {
   // Approval details method
-  getApprovalDetails({required String id});
+  getApprovalDetails();
 
   // Approve & reject methods
   approve();
   reject({required String rejectReason});
+  // on refresh
+  Future<void> onRefresh();
 }
 
 class ApprovalDetailsControllerImp extends ApprovalDetailsController {
@@ -33,7 +35,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   void onInit() {
     requestId = Get.arguments['requestId'];
     guiId = Get.arguments['guiId'];
-    getApprovalDetails(id: guiId);
+    getApprovalDetails();
     homeLayoutController = Get.find();
     customerInfoModel = homeLayoutController.customerInfoModel!;
     approvalsController = Get.find();
@@ -43,18 +45,19 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
 
   //-- Get Approval details method --//
   TicketDetailsModel? approvalDetailsModel;
-  final _approvalDataStream = Rx<TicketDetailsData>(TicketDetailsData());
-  TicketDetailsData? get approvalDetailsData => _approvalDataStream.value;
-
+  //final _approvalDataStream = Rx<TicketDetailsData>(TicketDetailsData());
+ // TicketDetailsData? get approvalDetailsData => _approvalDataStream.value;
+  TicketDetailsData?  approvalDetailsData ;
   @override
-  getApprovalDetails({required String id}) {
+  getApprovalDetails() {
     DioHelper.getData(
       url: ApiConstants.getRequestDetailsPath(id: guiId),
       token: pToken,
     ).then((value) {
       approvalDetailsModel = TicketDetailsModel.fromJson(value.data);
-      _approvalDataStream.value = approvalDetailsModel!.data!.first;
-      //update();
+      approvalDetailsData = approvalDetailsModel!.data!.first;
+      //_approvalDataStream.value = approvalDetailsModel!.data!.first;
+      update();
     }).catchError((error) {
       log(error.toString());
     });
@@ -67,7 +70,8 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       url: ApiConstants.approveRequestPath(id: requestId),
       token: pToken,
     ).then((value) {
-      // print(value.data);
+      // back to previuos route
+      Get.back();
       // Show snack bar
       // Request Approved Successfully
       Get.snackbar(
@@ -87,9 +91,10 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         ),
       );
       // call get approval details again
-      getApprovalDetails(id: guiId);
+      //getApprovalDetails(id: guiId);
       // call get approvals again
       approvalsController.getApprovals();
+      update();
     }).catchError((error) {
       log(error.toString());
     });
@@ -98,6 +103,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   //-- Reject method --//
   @override
   reject({required String rejectReason}) {
+    Get.back(); // close the dialog
     DioHelper.patchData(
       url: ApiConstants.rejectRequestPath(id: requestId),
       data: {
@@ -105,7 +111,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       },
       token: pToken,
     ).then((value) {
-      //print(value.data);
+      Get.back(); // go back to previous route
       // snack bar - rejected
       Get.snackbar(
         "Success",
@@ -124,12 +130,20 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         ),
       );
       // call get approval details again
-      getApprovalDetails(id: guiId);
+      //getApprovalDetails(id: guiId);
       // call get approvals again
       approvalsController.getApprovals();
+      update();
     }).catchError((error) {
       log(error.toString());
     });
+  }
+
+  @override
+  Future<void> onRefresh() async {
+    await Future.delayed(const Duration(milliseconds: 1000));
+    getApprovalDetails();
+    update();
   }
 
   @override

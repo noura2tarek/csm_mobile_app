@@ -1,9 +1,11 @@
 class ApiConstants {
   //127.0.0.1
   //static const String baseUrl = 'http://51.21.2.127:5000/api/v1';
-
-  // static const String baseUrl2 = 'http://10.0.2.2:5000/api/v1'; // virtual device
-  static const String baseUrl = 'http://localhost:5000/api/v1'; // remote database in post man and web, virtual
+  //10.0.2.2
+  //192.168.1.8 -- my network ip
+  static const String baseUrl =
+      'http://192.168.1.8:5000/api/v1'; // real & virtual device
+  //static const String baseUrl = 'http://localhost:5000/api/v1'; // remote database in post man and web, virtual
 
   // Auth
   static const String loginPath = '$baseUrl/auth/login';
@@ -34,8 +36,11 @@ class ApiConstants {
 
   // Get request details
   // need guiId in path & authorization
-  static String getRequestDetailsPath({required String id}) => "$baseUrl/request/$id";
-  static String getIncidentDetailsPath({required String id}) => "$baseUrl/incident/$id";
+  static String getRequestDetailsPath({required String id}) =>
+      "$baseUrl/request/$id";
+
+  static String getIncidentDetailsPath({required String id}) =>
+      "$baseUrl/incident/$id";
 
   // Add request note
   static const String addRequestNotePath = "$baseUrl/request/addRequestNote";
@@ -55,31 +60,38 @@ class ApiConstants {
 
   // Approve request API -- patch
   // need request id and token
-  static String approveRequestPath({required String id}) => "$baseUrl/request/$id/approve";
+  static String approveRequestPath({required String id}) =>
+      "$baseUrl/request/$id/approve";
 
   // Reject request API -- patch
   // need request id in path , "rejectReason" in body and token
-  static String rejectRequestPath({required String id}) => "$baseUrl/request/$id/reject";
+  static String rejectRequestPath({required String id}) =>
+      "$baseUrl/request/$id/reject";
 
   // Get my Approvals -- need token
   static const String getRequestApprovalsPath = "$baseUrl/request/my-approvals";
 
   // Escalate request
-static String escalateRequestPath({required String id}) => "$baseUrl/request/$id/escalate";
+  static String escalateRequestPath({required String id}) =>
+      "$baseUrl/request/$id/escalate";
 
   // Re Open request
-  static String reopenRequestPath({required String id}) => "$baseUrl/request/$id/reopen";
+  static String reopenRequestPath({required String id}) =>
+      "$baseUrl/request/$id/reopen";
 
   // Cancel request
-  static String cancelRequestPath({required String id}) => "$baseUrl/request/$id/cancel";
+  static String cancelRequestPath({required String id}) =>
+      "$baseUrl/request/$id/cancel";
 
   // Escalate Incident
-  static String escalateIncidentPath({required String id}) => "$baseUrl/incident/$id/escalate";
+  static String escalateIncidentPath({required String id}) =>
+      "$baseUrl/incident/$id/escalate";
 
   // Re Open Incident
-  static String reopenIncidentPath({required String id}) => "$baseUrl/incident/$id/reopen";
+  static String reopenIncidentPath({required String id}) =>
+      "$baseUrl/incident/$id/reopen";
 
   // Cancel Incident
-  static String cancelIncidentPath({required String id}) => "$baseUrl/incident/$id/cancel";
-
+  static String cancelIncidentPath({required String id}) =>
+      "$baseUrl/incident/$id/cancel";
 }

@@ -8,17 +8,22 @@ import '../../data/data_source/remote/dio_helper.dart';
 
 abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
-
-  goToTicketDetails({required String guiId, required String incidentType, required String? id});
+  // On refresh
+  Future<void> onRefresh();
+  goToTicketDetails({
+    required String guiId,
+    required String incidentType,
+    required String? id,
+  });
 }
 
 class OpenTicketsControllerImp extends OpenTicketsController {
   late TicketsModel openTicketsModel;
   //RxList<TicketData>? ticketsList = <TicketData>[].obs;
 
-  final _dataStream = Rx<List<TicketData>>([]);
-  List<TicketData> get ticketsList => _dataStream.value;
-
+  //final _dataStream = Rx<List<TicketData>>([]);
+  //List<TicketData> get ticketsList => _dataStream.value;
+  List<TicketData> ticketsList = [];
   @override
   void onInit() {
     getOpenTickets();
@@ -35,19 +40,31 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       openTicketsModel = TicketsModel.fromJson(value.data);
       // length of tickets list
       log("length of tickets list  ${openTicketsModel.data!.length}");
-      _dataStream.value = openTicketsModel.data!;
+      ticketsList = openTicketsModel.data!;
+      update();
+      // _dataStream.value = openTicketsModel.data!;
     }).catchError((error) {
       log(error.toString());
     });
   }
 
   @override
-  goToTicketDetails({required String? guiId, required String? incidentType, required String? id}) {
+  goToTicketDetails(
+      {required String? guiId,
+      required String? incidentType,
+      required String? id}) {
     // nav to request details
     Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
-      'guiId' : guiId,
-      'id' : id,
-      'incidentType' : incidentType,
+      'guiId': guiId,
+      'id': id,
+      'incidentType': incidentType,
     });
+  }
+
+  @override
+  Future<void> onRefresh() async {
+    await Future.delayed(const Duration(milliseconds: 1000));
+    getOpenTickets();
+    update();
   }
 }

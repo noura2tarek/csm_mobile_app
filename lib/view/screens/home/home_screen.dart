@@ -21,68 +21,69 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeControllerImp hController = Get.put(HomeControllerImp());
-    return ListView(
-      children: [
-        /* ----------- choose create ticket, quick ticket or knowledge. row ---------- */
-        Padding(
-          padding: const EdgeInsetsDirectional.only(start: 21.0, top: 21.0),
-          child: Row(
-            children: [
-              CustomColumn(
-                onTab: () {
-                  hController.goToChooseTicketType();
-                },
-                imageLink: Assets.imagesRequestIcon,
-                text: '11'.tr,
-              ),
-              const SizedBox(
-                width: 15.0,
-              ),
-              CustomColumn(
-                onTab: () {
-                  hController.goToQuickTicket();
-                },
-                imageLink: Assets.imagesIncidentIcon,
-                text: '12'.tr,
-              ),
-              const SizedBox(
-                width: 15.0,
-              ),
-              CustomColumn(
-                onTab: () {
-                  hController.goToKnowledgeBase();
-                },
-                imageLink: Assets.imagesBook,
-                text: '13'.tr,
-              ),
-            ],
+    //HomeLayoutControllerImp homeLayoutController = Get.find();
+    return RefreshIndicator(
+      onRefresh: hController.onRefresh,
+      child: ListView(
+        children: [
+          /* ----------- choose create ticket, quick ticket or knowledge. row ---------- */
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 21.0, top: 21.0),
+            child: Row(
+              children: [
+                CustomColumn(
+                  onTab: () {
+                    hController.goToChooseTicketType();
+                  },
+                  imageLink: Assets.imagesRequestIcon,
+                  text: '11'.tr,
+                ),
+                const SizedBox(
+                  width: 15.0,
+                ),
+                CustomColumn(
+                  onTab: () {
+                    hController.goToQuickTicket();
+                  },
+                  imageLink: Assets.imagesIncidentIcon,
+                  text: '12'.tr,
+                ),
+                const SizedBox(
+                  width: 15.0,
+                ),
+                CustomColumn(
+                  onTab: () {
+                    hController.goToKnowledgeBase();
+                  },
+                  imageLink: Assets.imagesBook,
+                  text: '13'.tr,
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 25.0),
-        SizedBox(
-          height: 14.0,
-          child: Container(
-            color: AppColors.lightWhite,
+          const SizedBox(height: 25.0),
+          SizedBox(
+            height: 14.0,
+            child: Container(
+              color: AppColors.lightWhite,
+            ),
           ),
-        ),
-        const SizedBox(height: 25.0),
-        /* ------------ My open Tickets & view all Texts ----------- */
-        Padding(
-          padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-          child: CustomRow(
-            title: '14'.tr,
-            onPressed: () {
-              hController.goToMyOpenTickets();
-            },
+          const SizedBox(height: 25.0),
+          /* ------------ My open Tickets & view all Texts ----------- */
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+            child: CustomRow(
+              title: '14'.tr,
+              onPressed: () {
+                hController.goToMyOpenTickets();
+              },
+            ),
           ),
-        ),
-        const SizedBox(height: 10.0),
-        /* ----------- list view horizontal of my open tickets ---------- */
-        Padding(
-          padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-          child: SizedBox(
-            height: 200.0, //158
-            child: GetX<OpenTicketsControllerImp>(
+          const SizedBox(height: 10.0),
+          /* ----------- list view horizontal of my open tickets ---------- */
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+            child: GetBuilder<OpenTicketsControllerImp>(
               builder: (controller) {
                 List<TicketData> ticketsList = [];
                 if (controller.ticketsList.isNotEmpty) {
@@ -90,82 +91,87 @@ class HomeScreen extends StatelessWidget {
                 }
                 return ConditionalBuilder(
                   condition: ticketsList.isNotEmpty,
-                  builder: (context) => ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return TicketContainer(
-                        createdFrom: ticketsList[index].createdFrom,
-                        status: ticketsList[index].status,
-                        description: ticketsList[index].description,
-                        guiId: ticketsList[index].guiId,
-                        openedDate: ticketsList[index].openedDate,
-                        beforeDate: '17'.tr,
-                        widthStatusContainer: 84.0,
-                        onTab: () {
-                          controller.goToTicketDetails(
-                            guiId: ticketsList[index].guiId,
-                            id: ticketsList[index].id,
-                            incidentType: ticketsList[index].incidentType,
-                          );
-                        },
-                      );
-                    },
-                    separatorBuilder: (context, index) {
-                      return const SizedBox(
-                        width: 5.0,
-                      );
-                    },
-                    itemCount: ticketsList.length,
+                  builder: (context) => SizedBox(
+                    height: 140.0, //170
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return TicketContainer(
+                          createdFrom: ticketsList[index].createdFrom,
+                          status: ticketsList[index].status,
+                          description: ticketsList[index].description,
+                          guiId: ticketsList[index].guiId,
+                          openedDate: ticketsList[index].openedDate,
+                          beforeDate: '17'.tr,
+                          widthStatusContainer: 84.0,
+                          onTab: () {
+                            controller.goToTicketDetails(
+                              guiId: ticketsList[index].guiId,
+                              id: ticketsList[index].id,
+                              incidentType: ticketsList[index].incidentType,
+                            );
+                          },
+                        );
+                      },
+                      separatorBuilder: (context, index) {
+                        return const SizedBox(
+                          width: 5.0,
+                        );
+                      },
+                      itemCount: ticketsList.length,
+                    ),
                   ),
                   fallback: (context) {
-                    Future.delayed(const Duration(milliseconds: 1500))
-                        .then((_) {});
+                    // Widget content = Container();
+                    // Future.delayed(const Duration(milliseconds: 1000))
+                    //     .then((value) {
+                    //   content = const EmptyOpenTickets();
+                    //   hController.update();
+                    // });
+
                     return const EmptyOpenTickets();
                   },
                 );
               },
             ),
           ),
-        ),
-        const SizedBox(height: 25.0),
-        SizedBox(
-          height: 14.0,
-          child: Container(
-            color: AppColors.lightWhite,
+          const SizedBox(height: 25.0),
+          SizedBox(
+            height: 14.0,
+            child: Container(
+              color: AppColors.lightWhite,
+            ),
           ),
-        ),
-        const SizedBox(height: 25.0),
-        /* ------------ My Approvals & view all Texts ----------- */
-        GetBuilder<HomeLayoutControllerImp>(
-          builder: (controller) => Visibility(
-            visible: isManager,
-            child: Padding(
-              padding:
-                  const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-              child: CustomRow(
-                title: '18'.tr,
-                onPressed: () => hController.goToMyApprovals(),
+          const SizedBox(height: 25.0),
+          /* ------------ My Approvals & view all Texts ----------- */
+          GetBuilder<HomeLayoutControllerImp>(
+            builder: (controller) => Visibility(
+              visible: isManager,
+              child: Padding(
+                padding:
+                    const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+                child: CustomRow(
+                  title: '18'.tr,
+                  onPressed: () => hController.goToMyApprovals(),
+                ),
               ),
             ),
           ),
-        ),
-        GetBuilder<HomeLayoutControllerImp>(
-          builder: (controller) => Visibility(
-            visible: isManager,
-            child: const SizedBox(height: 10.0),
+          GetBuilder<HomeLayoutControllerImp>(
+            builder: (controller) => Visibility(
+              visible: isManager,
+              child: const SizedBox(height: 10.0),
+            ),
           ),
-        ),
-        /* ----------- List horizontal of my Approvals ---------- */
-        GetBuilder<HomeLayoutControllerImp>(
-          builder: (controller) => Visibility(
-            visible: isManager,
-            child: Padding(
-              padding:
-                  const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-              child: SizedBox(
-                height: 180.0,
-                child: GetX<ApprovalsControllerImp>(
+          /* ----------- List horizontal of my Approvals ---------- */
+          GetBuilder<HomeLayoutControllerImp>(
+            builder: (controller) => Visibility(
+              visible: isManager,
+              child: Padding(
+                padding:
+                    const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+                child: GetBuilder<ApprovalsControllerImp>(
                   builder: (controller) {
                     List<TicketData> approvalsList = [];
                     if (controller.approvalsList.isNotEmpty) {
@@ -173,36 +179,41 @@ class HomeScreen extends StatelessWidget {
                     }
                     return ConditionalBuilder(
                       condition: approvalsList.isNotEmpty,
-                      builder: (context) => ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        shrinkWrap: true,
-                        itemCount: approvalsList.length,
-                        itemBuilder: (context, index) {
-                          return TicketContainer(
-                            createdFrom: approvalsList[index].createdFrom,
-                            status: approvalsList[index].status,
-                            description: approvalsList[index].description,
-                            openedDate: approvalsList[index].openedDate,
-                            guiId: approvalsList[index].guiId,
-                            // edit with ticket of approval model
-                            beforeDate: '22'.tr,
-                            widthStatusContainer: 127.0,
-                            onTab: () {
-                              controller.goToApprovalDetails(
-                                  id: approvalsList[index].id ?? "",
-                                  guiId: approvalsList[index].guiId ?? "");
-                            },
-                          );
-                        },
-                        separatorBuilder: (context, index) {
-                          return const SizedBox(
-                            width: 10.0,
-                          );
-                        },
+                      builder: (context) => SizedBox(
+                        height: 140.0, //180
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: approvalsList.length,
+                          itemBuilder: (context, index) {
+                            return TicketContainer(
+                              createdFrom: approvalsList[index].createdFrom,
+                              status: approvalsList[index].status,
+                              description: approvalsList[index].description,
+                              openedDate: approvalsList[index].openedDate,
+                              guiId: approvalsList[index].guiId,
+                              beforeDate: '17'.tr,
+                              widthStatusContainer: 84.0,
+                              onTab: () {
+                                controller.goToApprovalDetails(
+                                    id: approvalsList[index].id ?? "",
+                                    guiId: approvalsList[index].guiId ?? "");
+                              },
+                            );
+                          },
+                          separatorBuilder: (context, index) {
+                            return const SizedBox(
+                              width: 10.0,
+                            );
+                          },
+                        ),
                       ),
                       fallback: (context) {
-                        Future.delayed(const Duration(milliseconds: 1500))
-                            .then((_) {});
+                        // Widget content = Container();
+                        // Future.delayed(const Duration(milliseconds: 1000), () {
+                        //   content = const EmptyApprovals();
+                        // }).then((_) => homeLayoutController.updatec());
+
                         return const EmptyApprovals();
                       },
                     );
@@ -211,11 +222,11 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
-        ),
-        const SizedBox(
-          height: 20.0,
-        ),
-      ],
+          const SizedBox(
+            height: 20.0,
+          ),
+        ],
+      ),
     );
   }
 }

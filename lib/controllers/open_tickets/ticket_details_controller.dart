@@ -40,6 +40,8 @@ abstract class TicketDetailsController extends GetxController {
   reopenTicket();
   // cancel ticket
   cancelTicket();
+  // On Refresh
+  Future<void> onRefresh();
 }
 
 class TicketDetailsControllerImp extends TicketDetailsController {
@@ -180,8 +182,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       // if success
       // go back to previous route
       Get.back();
-      // call get notes again -- Edit and make it stream
-      getTicketNotes();
       // then show snack bar
       Get.snackbar(
         "Success",
@@ -199,6 +199,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
               fontSize: 15.0, color: AppColors.black2),
         ),
       );
+      // call get notes again -
+      getTicketNotes();
       pickedFiles = <PlatformFile>[].obs;
       filesSizes = <String>[].obs;
       noteController.text = '';
@@ -218,10 +220,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 
   // -- Get Ticket Details method --//
   TicketDetailsModel? ticketDetailsModel;
-  final _dataStream = Rx<TicketDetailsData>(TicketDetailsData());
-
-  TicketDetailsData? get ticketDetailsData => _dataStream.value;
-
+  //final _dataStream = Rx<TicketDetailsData>(TicketDetailsData());
+  //TicketDetailsData? get ticketDetailsData => _dataStream.value;
+  TicketDetailsData?  ticketDetailsData;
   @override
   getTicketDetails() {
     DioHelper.getData(
@@ -231,8 +232,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
     ).then((value) {
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
-      _dataStream.value = ticketDetailsModel!.data!.first;
-      //update();
+      //_dataStream.value = ticketDetailsModel!.data!.first;
+      ticketDetailsData = ticketDetailsModel!.data!.first;
+      update();
     }).catchError((error) {
       log(error.toString());
     });
@@ -240,10 +242,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 
 // -- Get Ticket Notes method --//
   NotesModel? notesModel;
-  final _notesStream = Rx<List<NoteData>>([]);
-
-  List<NoteData> get ticketNotes => _notesStream.value;
-
+  //final _notesStream = Rx<List<NoteData>>([]);
+  //List<NoteData> get ticketNotes => _notesStream.value;
+  List<NoteData> ticketNotes = [];
   @override
   getTicketNotes() {
     DioHelper.getData(
@@ -253,7 +254,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
     ).then((value) {
       notesModel = NotesModel.fromJson(value.data);
-      _notesStream.value = notesModel!.data!;
+      ticketNotes = notesModel!.data!;
+      //_notesStream.value = notesModel!.data!;
       log("the length of ticket notes is ${ticketNotes.length}");
       update();
     }).catchError((error) {
@@ -279,8 +281,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       print(value.data);
       // go back to previous route
       Get.back();
-      // Call get open tickets again
-      openTicketsController.getOpenTickets();
       // Show snack bar
       // Request Canceled Successfully
       Get.snackbar(
@@ -299,6 +299,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
               fontSize: 15.0, color: AppColors.black2),
         ),
       );
+      // Call get open tickets again
+      openTicketsController.getOpenTickets();
     }).catchError((error) {
       log(error.toString());
     });
@@ -374,6 +376,14 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     }).catchError((error) {
       log(error.toString());
     });
+  }
+
+  @override
+  Future<void> onRefresh() async {
+    await Future.delayed(const Duration(milliseconds: 1000));
+    getTicketDetails();
+    getTicketNotes();
+    update();
   }
 
   @override

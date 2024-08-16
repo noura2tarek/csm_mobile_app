@@ -15,183 +15,194 @@ import '../../../widgets/ticket_details/details_custom_row.dart';
 import '../../../widgets/ticket_details/info_custom_text.dart';
 
 class ApprovalDetailsScreen extends StatelessWidget {
-  const ApprovalDetailsScreen({super.key});
-
+  ApprovalDetailsScreen({super.key});
+  final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     Get.put(ApprovalDetailsControllerImp(), permanent: false);
-    return GetX<ApprovalDetailsControllerImp>(
+    return GetBuilder<ApprovalDetailsControllerImp>(
       builder: (controller) {
         CustomerInfoModel customerInfoModel = controller.customerInfoModel;
-        TicketDetailsData? approvalDetailsData =
-            controller.approvalDetailsData;
+        TicketDetailsData? approvalDetailsData = controller.approvalDetailsData;
         return Scaffold(
           appBar: CustomAppBar(
             title: approvalDetailsData?.description ?? "Ticket description..",
           ),
-          body: ListView(
-            children: [
-              /*----------- Ticket need to be approved details ----------*/
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                    start: 23.0, top: 23.0, end: 23.0, bottom: 15.0),
-                child: TicketColumn(
-                  guiId: approvalDetailsData?.guiId,
-                  openedDate: approvalDetailsData?.openedDate,
-                  description: approvalDetailsData?.description,
-                  status: approvalDetailsData?.status,
-                  beforeDate: '22'.tr,
-                  widthStatusContainer: 127.0,
+          body: RefreshIndicator(
+            onRefresh: controller.onRefresh,
+            child: ListView(
+              children: [
+                /*----------- Ticket need to be approved details ----------*/
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                      start: 23.0, top: 23.0, end: 23.0, bottom: 15.0),
+                  child: TicketColumn(
+                    guiId: approvalDetailsData?.guiId,
+                    openedDate: approvalDetailsData?.openedDate,
+                    description: approvalDetailsData?.description,
+                    status: approvalDetailsData?.status,
+                    beforeDate: '17'.tr,
+                    widthStatusContainer: 84.0,
+                  ),
                 ),
-              ),
-              const MyDivider(),
-              /*----------- Customer Info text ----------*/
-              CustomText(text: '55'.tr),
-              /*----------- Customer Info Row ----------*/
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  start: 23.0,
-                  end: 23.0,
+                const MyDivider(),
+                /*----------- Customer Info text ----------*/
+                CustomText(text: '55'.tr),
+                /*----------- Customer Info Row ----------*/
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    start: 23.0,
+                    end: 23.0,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // first column -- titles
+                      ColumnDetails(
+                        text1: '56'.tr,
+                        text2: '57'.tr,
+                        text3: '58'.tr,
+                      ),
+                      // first column -- details
+                      // arabic same as english
+                      ColumnDetails(
+                        text1:
+                            customerInfoModel.data!.fullName ?? "User name..",
+                        text2: customerInfoModel.data!.mobileNumber ??
+                            "User name..",
+                        text3: customerInfoModel.data!.email ?? "User name..",
+                      ),
+                    ],
+                  ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    // first column -- titles
-                    ColumnDetails(
-                      text1: '56'.tr,
-                      text2: '57'.tr,
-                      text3: '58'.tr,
-                    ),
-                    // first column -- details
-                    // arabic same as english
-                    ColumnDetails(
-                      text1:
-                      customerInfoModel.data!.fullName ?? "User name..",
-                      text2: customerInfoModel.data!.mobileNumber ??
-                          "User name..",
-                      text3: customerInfoModel.data!.email ?? "User name..",
-                    ),
-                  ],
+                const MyDivider(),
+                /*----------- Description text ----------*/
+                CustomText(text: '34'.tr),
+                /*----------- Description details ----------*/
+                // const InfoCustomText(
+                //   text: AppStringsEn.laptopVersion,
+                // ),
+                // const InfoCustomText(
+                //   text: AppStringsEn.processor,
+                // ),
+                // const InfoCustomText(
+                //   text: AppStringsEn.storage,
+                // ),
+                const Padding(
+                  padding: EdgeInsetsDirectional.only(bottom: 15.0),
+                  child: InfoCustomText(
+                    text: "AppStringsEn.touch",
+                  ),
                 ),
-              ),
-              const MyDivider(),
-              /*----------- Description text ----------*/
-              CustomText(text: '34'.tr),
-              /*----------- Description details ----------*/
-              // const InfoCustomText(
-              //   text: AppStringsEn.laptopVersion,
-              // ),
-              // const InfoCustomText(
-              //   text: AppStringsEn.processor,
-              // ),
-              // const InfoCustomText(
-              //   text: AppStringsEn.storage,
-              // ),
-              const Padding(
-                padding: EdgeInsetsDirectional.only(bottom: 15.0),
-                child: InfoCustomText(
-                  text: "AppStringsEn.touch",
-                ),
-              ),
 
-              const MyDivider(),
-              /*----------- Priority text ----------*/
-              CustomText(text: '46'.tr),
-              /*----------- Priority details ----------*/
-              CustomBodyText(
-                text: approvalDetailsData?.priority ?? "priority..",
-              ),
-              const MyDivider(),
-              /*----------- Category text ----------*/
-              CustomText(text: '59'.tr),
-              /*----------- Category details ----------*/
-              CustomBodyText(
-                text: approvalDetailsData?.category ?? "Category..",
-              ),
-              const MyDivider(),
-              /*----------- Assignee details row ----------*/
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                    start: 17.0, end: 17.0, top: 10.0),
-                child: DetailsCustomRow(
-                  text1: '50'.tr,
-                  text2: '51'.tr,
-                  text3: '52'.tr,
-                  text4: '53'.tr,
-                  text5: approvalDetailsData?.assignedGroup ??
-                      "Assigned Group..",
-                  text6: approvalDetailsData?.assignee ?? "Assignee.",
-                  text7: approvalDetailsData?.assigneeMobileNumber ??
-                      "Assignee phone..",
-                  text8: approvalDetailsData?.assigneeEmail ??
-                      "Assignee email.",
+                const MyDivider(),
+                /*----------- Priority text ----------*/
+                CustomText(text: '46'.tr),
+                /*----------- Priority details ----------*/
+                CustomBodyText(
+                  text: approvalDetailsData?.priority ?? "priority..",
                 ),
-              ),
-              const SizedBox(
-                height: 20.0,
-              ),
-              /*--------------- Approve & Reject buttons -------------*/
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 16.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    /*------------ Approve button ----------*/
-                    ApproveButton(
-                      onPressed: () {
-                        // approve method
-                        controller.approve();
-                      },
-                    ),
-                    /*------------ Reject button ----------*/
-                    RejectButton(
-                      onPressed: () {
-                        Get.defaultDialog(
-                          radius: BorderSide.strokeAlignOutside,
-                          title: 'Write reject reason',
-                          content: SizedBox(
-                            height: 70.0,
-                            child: TextFormField(
-                              controller: controller.rejectReasonController,
-                              // use controller from approval dt controller
-                              decoration: const InputDecoration(
-                                enabledBorder: UnderlineInputBorder(),
-                                border: UnderlineInputBorder(),
-                                focusedBorder: UnderlineInputBorder(),
+                const MyDivider(),
+                /*----------- Category text ----------*/
+                CustomText(text: '59'.tr),
+                /*----------- Category details ----------*/
+                CustomBodyText(
+                  text: approvalDetailsData?.category ?? "Category..",
+                ),
+                const MyDivider(),
+                /*----------- Assignee details row ----------*/
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                      start: 17.0, end: 17.0, top: 10.0),
+                  child: DetailsCustomRow(
+                    text1: '50'.tr,
+                    text2: '51'.tr,
+                    text3: '52'.tr,
+                    text4: '53'.tr,
+                    text5: approvalDetailsData?.assignedGroup ??
+                        "Assigned Group..",
+                    text6: approvalDetailsData?.assignee ?? "Assignee.",
+                    text7: approvalDetailsData?.assigneeMobileNumber ??
+                        "Assignee phone..",
+                    text8:
+                        approvalDetailsData?.assigneeEmail ?? "Assignee email.",
+                  ),
+                ),
+                const SizedBox(
+                  height: 20.0,
+                ),
+                /*--------------- Approve & Reject buttons -------------*/
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(bottom: 16.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      /*------------ Approve button ----------*/
+                      ApproveButton(
+                        onPressed: () {
+                          // approve method
+                          controller.approve();
+                        },
+                      ),
+                      /*------------ Reject button ----------*/
+                      RejectButton(
+                        onPressed: () {
+                          Get.defaultDialog(
+                            radius: BorderSide.strokeAlignOutside,
+                            title: 'Write reject reason',
+                            content: Form(
+                              key: formKey,
+                              child: SizedBox(
+                                height: 70.0,
+                                child: TextFormField(
+                                  controller: controller.rejectReasonController,
+                                  validator: (value) {
+                                    return 'please write reject reason';
+                                  },
+                                  // use controller from approval dt controller
+                                  decoration: const InputDecoration(
+                                    enabledBorder: UnderlineInputBorder(),
+                                    border: UnderlineInputBorder(),
+                                    focusedBorder: UnderlineInputBorder(),
+                                  ),
+                                  keyboardType: TextInputType.text,
+                                ),
                               ),
-                              keyboardType: TextInputType.text,
                             ),
-                          ),
-                          titleStyle: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(fontWeight: FontWeight.w500),
-                          contentPadding:
-                          const EdgeInsetsDirectional.all(15.0),
-                          cancel: OutlinedButton(
-                            child: const Text(
-                              'Cancel',
+                            titleStyle: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(fontWeight: FontWeight.w500),
+                            contentPadding:
+                                const EdgeInsetsDirectional.all(15.0),
+                            cancel: OutlinedButton(
+                              child: const Text(
+                                'Cancel',
+                              ),
+                              onPressed: () => Get.back(),
                             ),
-                            onPressed: () => Get.back(),
-                          ),
-                          confirm: OutlinedButton(
-                            child: const Text(
-                              'Reject',
+                            confirm: OutlinedButton(
+                              child: const Text(
+                                'Reject',
+                              ),
+                              onPressed: () {
+                                if (formKey.currentState!.validate()) {
+                                  // reject
+                                  controller.reject(
+                                    rejectReason:
+                                        controller.rejectReasonController.text,
+                                  );
+                                }
+                              },
                             ),
-                            onPressed: () {
-                              // reject
-                              controller.reject(
-                                  rejectReason: controller
-                                      .rejectReasonController.text);
-                            },
-                          ),
-                        );
-                      },
-                    ),
-                  ],
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },

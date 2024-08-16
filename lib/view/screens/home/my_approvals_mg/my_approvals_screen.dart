@@ -12,48 +12,55 @@ class MyApprovalsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ApprovalsControllerImp approvalsController = Get.find();
     return Scaffold(
       appBar: CustomAppBar(
         title: '18'.tr,
       ),
-      body: Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: 10.0, vertical: 10.0),
-        /*--------- List of Approvals --------*/
-        child: GetX<ApprovalsControllerImp>(
-          builder: (controller) {
-            List<TicketData>? approvalsList;
-            approvalsList = controller.approvalsList;
-            return ConditionalBuilder(
-                condition: approvalsList.isNotEmpty,
-                builder: (context) => ListView.builder(
-                      scrollDirection: Axis.vertical,
-                      itemBuilder: (context, index) {
-                        return TicketContainer(
-                          // pending approval
-                          createdFrom: approvalsList?[index].createdFrom,
-                          status: approvalsList?[index].status,
-                          description: approvalsList?[index].description,
-                          guiId: approvalsList?[index].guiId,
-                          openedDate: approvalsList?[index].openedDate,
-                          beforeDate: '18'.tr,
-                          widthStatusContainer: 127.0,
-                          onTab: () {
-                            // go to Approval details
-                            controller.goToApprovalDetails(
-                                guiId: approvalsList![index].guiId!,
-                                id: approvalsList[index].id!);
-                          },
-                        );
-                      },
-                      itemCount: approvalsList?.length,
-                    ),
-                fallback: (context) {
-                  Future.delayed(const Duration(milliseconds: 1000))
-                      .then((_) {});
-                  return const EmptyApprovals();
-                });
-          },
+      body: RefreshIndicator(
+        onRefresh: approvalsController.onRefresh,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: 10.0, vertical: 10.0),
+          /*--------- List of Approvals --------*/
+          child: GetBuilder<ApprovalsControllerImp>(
+            builder: (controller) {
+              List<TicketData>? approvalsList;
+              approvalsList = controller.approvalsList;
+              return ConditionalBuilder(
+                  condition: approvalsList.isNotEmpty,
+                  builder: (context) => ListView.builder(
+                        scrollDirection: Axis.vertical,
+                        itemBuilder: (context, index) {
+                          return TicketContainer(
+                            // pending approval
+                            createdFrom: approvalsList?[index].createdFrom,
+                            status: approvalsList?[index].status,
+                            description: approvalsList?[index].description,
+                            guiId: approvalsList?[index].guiId,
+                            openedDate: approvalsList?[index].openedDate,
+                            beforeDate: '17'.tr,
+                            widthStatusContainer: 84.0,
+                            onTab: () {
+                              // go to Approval details
+                              controller.goToApprovalDetails(
+                                  guiId: approvalsList![index].guiId!,
+                                  id: approvalsList[index].id!);
+                            },
+                          );
+                        },
+                        itemCount: approvalsList?.length,
+                      ),
+                  fallback: (context) {
+                    // Widget content = Container();
+                    // Future.delayed(const Duration(milliseconds: 1600), () {
+                    //   content = const EmptyApprovals();
+                    //   controller.updatec();
+                    // });
+                    return const EmptyApprovals();
+                  });
+            },
+          ),
         ),
       ),
     );

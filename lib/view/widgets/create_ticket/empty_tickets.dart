@@ -7,30 +7,33 @@ class EmptyTickets extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Image.asset(
-          Assets.imagesEmptyList,
-          height: 140.0,
-          width: 220.0,
-          fit: BoxFit.cover,
-          filterQuality: FilterQuality.high,
-        ),
-        const SizedBox(
-          height: 5.0,
-        ),
-        Text(
-          text,
-          style: Theme.of(context)
-              .textTheme
-              .bodyMedium
-              ?.copyWith(
-            color: AppColors.black,
-            fontWeight: FontWeight.w500,
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image.asset(
+            Assets.imagesEmptyList,
+            height: 140.0,
+            width: 220.0,
+            fit: BoxFit.cover,
+            filterQuality: FilterQuality.high,
           ),
-        ),
-      ],
+          const SizedBox(
+            height: 5.0,
+          ),
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: Theme.of(context)
+                .textTheme
+                .bodyMedium
+                ?.copyWith(
+              color: AppColors.black,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -72,26 +72,26 @@ class TicketColumn extends StatelessWidget {
               .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
         ),
         const SizedBox(
-          height: 10.0,
+          height: 15.0,
         ),
         //-- Second row --//
-        Row(
-          children: [
-            // opened or submitted text
-            Text(
-              beforeDate,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            Text(
-              openedDate != null ? formatDate(openedDate!) : "opened date..",
-              textDirection: TextDirection.ltr,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
-        ),
-        const SizedBox(
-          height: 10.0,
-        ),
+        // Row(
+        //   children: [
+        //     // opened or submitted text
+        //     Text(
+        //       beforeDate,
+        //       style: Theme.of(context).textTheme.bodySmall,
+        //     ),
+        //     Text(
+        //       openedDate != null ? formatDate(openedDate!) : "opened date..",
+        //       textDirection: TextDirection.ltr,
+        //       style: Theme.of(context).textTheme.bodySmall,
+        //     ),
+        //   ],
+        // ),
+        // const SizedBox(
+        //   height: 10.0,
+        // ),
         //-- Third row - created from text --//
         if (createdFrom != null && createdFrom!.isNotEmpty)
           Row(

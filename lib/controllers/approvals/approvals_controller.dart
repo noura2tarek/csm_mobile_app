@@ -11,6 +11,8 @@ abstract class ApprovalsController extends GetxController {
   getApprovals();
   // Go to Approval details method
   goToApprovalDetails({required String id, required String guiId});
+  // On refresh
+  Future<void> onRefresh();
 }
 
 class ApprovalsControllerImp extends ApprovalsController {
@@ -22,9 +24,9 @@ class ApprovalsControllerImp extends ApprovalsController {
 
   //--- Get Approvals method ---//
   late TicketsModel approvalsModel;
-  final _dataStream = Rx<List<TicketData>>([]);
-  List<TicketData> get approvalsList => _dataStream.value;
-
+  //final _dataStream = Rx<List<TicketData>>([]);
+  // List<TicketData> get approvalsList => _dataStream.value;
+  List<TicketData> approvalsList = [];
   @override
   getApprovals() {
     DioHelper.getData(
@@ -35,7 +37,9 @@ class ApprovalsControllerImp extends ApprovalsController {
       approvalsModel = TicketsModel.fromJson(value.data);
       // length of approvals list
       log("length of approvals list is: ${approvalsModel.data!.length}");
-      _dataStream.value = approvalsModel.data!;
+      // _dataStream.value = approvalsModel.data!;
+      approvalsList = approvalsModel.data!;
+      update();
     }).catchError((error) {
       log(error.toString());
     });
@@ -49,5 +53,12 @@ class ApprovalsControllerImp extends ApprovalsController {
       'requestId': id,
       'guiId': guiId,
     });
+  }
+
+  @override
+  Future<void> onRefresh() async {
+    await Future.delayed(const Duration(milliseconds: 1000));
+    getApprovals();
+    update();
   }
 }
