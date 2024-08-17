@@ -107,13 +107,16 @@ class AppStringsAr {
   // note
   static const String typeYourComments = "اكتب تعليقاتك هنا..";
   // created from
-  static const String createdFromText = 'تم الانشاء من: ' ;
+  static const String createdFromText = 'تم الانشاء من: ';
   // escalate
   static const String escalateText = 'تصعيد';
   // reopen
   static const String reopenText = 'إعادة فتح';
   // no open tickets
-  static const String noOpenTicketsText = 'لاتوجد طلبات مفتوحة.\nأنشا طلبا الان';
+  static const String noOpenTicketsText =
+      'لاتوجد طلبات مفتوحة.\nأنشا طلبا الان';
   // no Approvals
   static const String noApprovalsText = 'لاتوجد موافقات قيد الانتظار حتي الان';
+  static const String writeYourAnswer = "اكتب اجابتك..";
+  static const String pleaseAnswerTheQuestion = "يرجي الاجابة علي السؤال";
 }

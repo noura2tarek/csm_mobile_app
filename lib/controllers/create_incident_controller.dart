@@ -4,6 +4,7 @@ import 'dart:io';
 //import 'dart:typed_data';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
+import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:dio/dio.dart' as diop;
@@ -37,7 +38,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   String sDigitalSubCategoryName = '';
   String sDigitalItemId = '';
   String sDigitalItemName = '';
-  String urgencyValue = '37'.tr;
+  String urgencyValue = AppStringsEn.low;
   late TextEditingController descriptionController;
   late OpenTicketsControllerImp openTicketsController;
   late bool attachEnabled;

@@ -120,5 +120,7 @@ class AppStringsEn {
   static const String noOpenTicketsText = 'No open tickets.\nLet\'s create a ticket!';
   // no Approvals
   static const String noApprovalsText = 'No Approvals yet!';
+  static const String writeYourAnswer = "Write your answer..";
+  static const String pleaseAnswerTheQuestion = "please answer the question";
 
 }

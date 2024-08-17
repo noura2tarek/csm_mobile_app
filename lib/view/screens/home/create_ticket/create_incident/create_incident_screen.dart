@@ -1,4 +1,5 @@
 import 'package:csm_app/controllers/create_incident_controller.dart';
+import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -23,7 +24,7 @@ class CreateIncidentScreen extends StatelessWidget {
       body: GetX<CreateIncidentControllerImp>(
         builder: (controller) {
           // final TextEditingController descriptionController = controller.descriptionController;
-          final List<String> urgencyOptions = ['37'.tr, '38'.tr];
+          final List<String> urgencyOptions = [AppStringsEn.low, AppStringsEn.high];
           //final List<File> pickedFiles = controller.pickedFiles;
           //final List<String> filesSizes = controller.filesSizes;
           return SingleChildScrollView(

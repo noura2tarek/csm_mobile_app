@@ -51,11 +51,6 @@ class MyApprovalsScreen extends StatelessWidget {
                         itemCount: approvalsList?.length,
                       ),
                   fallback: (context) {
-                    // Widget content = Container();
-                    // Future.delayed(const Duration(milliseconds: 1600), () {
-                    //   content = const EmptyApprovals();
-                    //   controller.updatec();
-                    // });
                     return controller.fallbackWidget;
                   });
             },

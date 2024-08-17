@@ -38,15 +38,12 @@ class DioHelper {
               case 400:
                 log('error: 400 - Bad Request.');
                 getOb.Get.snackbar(
-                  "Error",
+                  "",
                   e.response?.data['message'],
                   colorText: AppColors.black,
                   backgroundColor: chooseToastColor(ToastStates.ERROR),
                   snackPosition: SnackPosition.BOTTOM,
-                  titleText: Text(
-                    "Error",
-                    style: AppStyles.boldStyle.copyWith(color: AppColors.black),
-                  ),
+                  titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
                     style: AppStyles.MediumStyle18.copyWith(
@@ -57,15 +54,12 @@ class DioHelper {
               case 401:
                 log('error: 401 - Unauthorized.');
                 getOb.Get.snackbar(
-                  "Error",
+                  "",
                   e.response?.data['message'],
                   colorText: AppColors.black,
                   backgroundColor: chooseToastColor(ToastStates.ERROR),
                   snackPosition: SnackPosition.BOTTOM,
-                  titleText: Text(
-                    "Error",
-                    style: AppStyles.boldStyle.copyWith(color: AppColors.black),
-                  ),
+                  titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
                     style: AppStyles.MediumStyle18.copyWith(
@@ -93,16 +87,12 @@ class DioHelper {
               case 409:
                 log('error: 409 - Conflict with other request.');
                 getOb.Get.snackbar(
-                  "Error",
+                  "",
                   e.response?.data['message'],
                   colorText: AppColors.black2,
                   backgroundColor: chooseToastColor(ToastStates.WARNING),
                   snackPosition: SnackPosition.BOTTOM,
-                  titleText: Text(
-                    "Error",
-                    style:
-                        AppStyles.boldStyle.copyWith(color: AppColors.black2),
-                  ),
+                  titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
                     style: AppStyles.MediumStyle18.copyWith(

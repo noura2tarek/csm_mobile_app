@@ -121,12 +121,6 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   fallback: (context) {
-                    // Widget content = Container();
-                    // Future.delayed(const Duration(milliseconds: 1000))
-                    //     .then((value) {
-                    //   content = const EmptyOpenTickets();
-                    //   hController.update();
-                    // });
                     return controller.fallbackWidget;
                   },
                 );
@@ -193,8 +187,9 @@ class HomeScreen extends StatelessWidget {
                               widthStatusContainer: 84.0,
                               onTab: () {
                                 controller.goToApprovalDetails(
-                                    id: approvalsList[index].id ?? "",
-                                    guiId: approvalsList[index].guiId ?? "");
+                                  id: approvalsList[index].id ?? "",
+                                  guiId: approvalsList[index].guiId ?? "",
+                                );
                               },
                             );
                           },

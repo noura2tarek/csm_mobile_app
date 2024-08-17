@@ -22,10 +22,15 @@ abstract class ApprovalsController extends GetxController {
 
 class ApprovalsControllerImp extends ApprovalsController {
   late LocaleController localeController;
+  late Timer timer;
   @override
-  void onInit() {
+  void onInit() async {
     localeController = Get.find();
-    getApprovals();
+    await getApprovals();
+    print('approvals finished');
+    timer = Timer(const Duration(milliseconds: 1000), () {
+      fallbackOfEmptyApprovals();
+    });
     super.onInit();
   }
 
@@ -35,7 +40,7 @@ class ApprovalsControllerImp extends ApprovalsController {
   // List<TicketData> get approvalsList => _dataStream.value;
   List<TicketData> approvalsList = [];
   @override
-  getApprovals() {
+  Future<String?>? getApprovals() {
     DioHelper.getData(
       url: ApiConstants.getRequestApprovalsPath,
       token: pToken,
@@ -48,9 +53,12 @@ class ApprovalsControllerImp extends ApprovalsController {
       // _dataStream.value = approvalsModel.data!;
       approvalsList = approvalsModel.data!;
       update();
+      return 'get approvals success';
     }).catchError((error) {
-      log(error.toString());
+      return 'get approvals error';
+      //log(error.toString());
     });
+    return null;
   }
 
   //--- Go to approval details method ---//
@@ -71,24 +79,14 @@ class ApprovalsControllerImp extends ApprovalsController {
   }
 
   // fallback
-  Timer? _timer;
-  Widget fallbackWidget = const EmptyApprovals();
+
+  Widget fallbackWidget = const SizedBox(
+    height: 30.0,
+    width: 20.0,
+  );
   @override
   void fallbackOfEmptyApprovals() {
-    _timer = Timer(const Duration(milliseconds: 800), () {
-      fallbackWidget = const EmptyApprovals();
-      update();
-      _timer = Timer(const Duration(seconds: 1), () {
-        update();
-      });
-    });
-    // Widget content = const SizedBox(
-    //   height: 20.0,
-    //   width: 20.0,
-    // );
-    // Future.delayed(const Duration(seconds: 1), () {
-    //   content = const EmptyOpenTickets();
-    //   update();
-    // });
+    fallbackWidget = const EmptyApprovals();
+    update();
   }
 }

@@ -37,8 +37,8 @@ class MyTranslations extends Translations {
           '33': AppStringsEn.chooseTicketTypesm,
           '34': AppStringsEn.description,
           '35': AppStringsEn.urgency,
-          '37': AppStringsEn.low,
-          '38': AppStringsEn.high,
+          //'37': AppStringsEn.low,
+          //'38': AppStringsEn.high,
           '39': AppStringsEn.addAttachment,
           '40': AppStringsEn.submit,
           '41': AppStringsEn.enterValidEmail,
@@ -99,6 +99,8 @@ class MyTranslations extends Translations {
           '100': AppStringsEn.reopenText,
           '101': AppStringsEn.noOpenTicketsText,
           '102': AppStringsEn.noApprovalsText,
+          '103': AppStringsEn.writeYourAnswer,
+          '104': AppStringsEn.pleaseAnswerTheQuestion,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -194,6 +196,8 @@ class MyTranslations extends Translations {
           '100': AppStringsAr.reopenText,
           '101': AppStringsAr.noOpenTicketsText,
           '102': AppStringsAr.noApprovalsText,
+          '103': AppStringsAr.writeYourAnswer,
+          '104': AppStringsAr.pleaseAnswerTheQuestion,
         },
       };
 }

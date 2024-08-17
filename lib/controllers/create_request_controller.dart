@@ -33,6 +33,7 @@ class CreateRequestControllerImp extends CreateRequestController {
   @override
   void onInit() {
     // dateController = TextEditingController();
+    super.onInit();
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
@@ -42,11 +43,16 @@ class CreateRequestControllerImp extends CreateRequestController {
     controllersList = [];
     openTicketsController = Get.find();
     localeController = Get.find();
-    super.onInit();
   }
- // d category one id -c5b9b56e-0acf-4d7f-95a9-bd4e3535cead
- // sub cat one id is  5e697f39-bade-4027-9203-cb2b628445a2
- // item two id is 461d6d23-2975-478c-b51c-b19be8200227
+
+  // d category one id -c5b9b56e-0acf-4d7f-95a9-bd4e3535cead
+  // sub cat one id is  5e697f39-bade-4027-9203-cb2b628445a2
+  // item two id is 461d6d23-2975-478c-b51c-b19be8200227
+  // item one is 4f1c7040-59b6-463a-bb3b-bbc0d4015dbd
+
+  // Digital Category Two id is  fa371c09-fc5c-40e2-8799-719246dda86a
+  // sub cat two id is 493997b6-f0a7-47e8-8799-f53ada402f75
+  // item three id is a7aa8f92-e6e4-4984-b291-e64aa1793544
   // Add request method //
   RequestModel? requestModel;
 
@@ -97,6 +103,10 @@ class CreateRequestControllerImp extends CreateRequestController {
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
     }).catchError((error) {
       log("Error exception is ${error.toString()}");
+      sDigitalCategoryId = '';
+      sDigitalSubCategoryId = '';
+      sDigitalItemId = '';
+      update();
     });
   }
 

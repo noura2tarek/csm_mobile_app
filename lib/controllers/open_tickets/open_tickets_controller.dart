@@ -13,54 +13,48 @@ abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
   // On refresh
   Future<void> onRefresh();
+
   goToTicketDetails({
     required String guiId,
     required String incidentType,
     required String? id,
   });
+  // empty tickets widget
   fallbackOfEmptyTickets();
 }
 
 class OpenTicketsControllerImp extends OpenTicketsController {
   late TicketsModel openTicketsModel;
-  //RxList<TicketData>? ticketsList = <TicketData>[].obs;
 
+  //RxList<TicketData>? ticketsList = <TicketData>[].obs;
   //final _dataStream = Rx<List<TicketData>>([]);
   //List<TicketData> get ticketsList => _dataStream.value;
   List<TicketData> ticketsList = [];
-  Timer? _timer;
+  late Timer timer;
+
   @override
   void onInit() {
-    _timer = Timer(const Duration(milliseconds: 800),(){
-      fallbackOfEmptyTickets();
+    getOpenTickets()?.then((value) {
+      timer = Timer(const Duration(milliseconds: 1000), () {
+        fallbackOfEmptyTickets();
+      });
     });
-    getOpenTickets();
     super.onInit();
   }
 
+  Widget fallbackWidget = const SizedBox(
+    height: 30.0,
+    width: 20.0,
+  );
 
-  Widget fallbackWidget = const SizedBox(height: 20.0,width: 20.0,);
   @override
   void fallbackOfEmptyTickets() {
-   // _timer = Timer(const Duration(milliseconds: 800), () {
-      fallbackWidget = const EmptyOpenTickets();
-      update();
-      // _timer = Timer(const Duration(seconds: 1), () {
-      //   update();
-      // });
-   // });
-    // Widget content = const SizedBox(
-    //   height: 20.0,
-    //   width: 20.0,
-    // );
-    // Future.delayed(const Duration(seconds: 1), () {
-    //   content = const EmptyOpenTickets();
-    //   update();
-    // });
+    fallbackWidget = const EmptyOpenTickets();
+    update();
   }
 
   @override
-  getOpenTickets() {
+  Future? getOpenTickets() {
     DioHelper.getData(
       url: ApiConstants.myOpenTicketsPath,
       token: pToken,
@@ -75,6 +69,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
     }).catchError((error) {
       log("my error is ${error.toString()}");
     });
+    return null;
   }
 
   @override
