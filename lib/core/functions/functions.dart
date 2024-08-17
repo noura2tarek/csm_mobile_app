@@ -47,7 +47,7 @@ void showToast({
     timeInSecForIosWeb: 2,
     backgroundColor: chooseToastColor(state),
     textColor: AppColors.lightWhite,
-    fontSize: 16.0,
+    fontSize: 17.0,
   );
 }
 

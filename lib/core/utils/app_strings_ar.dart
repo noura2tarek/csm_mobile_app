@@ -29,7 +29,7 @@ class AppStringsAr {
   static const String opened = "فتحت في:  ";
 
   //
-  static const String myApprovals = "الطلبات التي بحاجة الي موافقة";
+  static const String myApprovals = "الطلبات التي بحاجة لموافقة";
   static const String submitted = 'ارسلت في : ';
 
   //
@@ -45,7 +45,7 @@ class AppStringsAr {
   static const String high = "عالي";
   static const String addAttachment = "اضافة مرفق";
   static const String submit = "إرسال";
-  static const String cancel = "إالغاء";
+  static const String cancel = "إلغاء";
   static const String statusReason = "سبب الحالة";
   static const String ticketType = "نوع التذكرة";
   static const String priority = "الاولوية";

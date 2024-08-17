@@ -19,11 +19,10 @@ class CategoryControllerImp extends CategoryController {
   // to get the user company id
   late HomeLayoutControllerImp homeLayoutController;
 
-
   @override
   void onInit() {
     categoriesList = [];
-    if(categoryModel != null){
+    if (categoryModel != null) {
       categoryModel = null;
     }
     homeLayoutController = Get.find();
@@ -44,8 +43,7 @@ class CategoryControllerImp extends CategoryController {
       print(value.data);
       categoryModel = DigitalCategoryModel.fromJson(value.data);
       log(categoryModel!.message);
-      log(
-          "length of Categories list  ${categoryModel!.data!.length}"); // length of list of categories
+      log("length of Categories list  ${categoryModel!.data!.length}"); // length of list of categories
       categoriesList = categoryModel!.data;
       print(categoriesList);
       print(categoriesList![0].subCategories);
@@ -58,14 +56,14 @@ class CategoryControllerImp extends CategoryController {
   @override
   void dispose() {
     categoriesList = [];
-    subCategoriesList =[];
+    subCategoriesList = [];
     super.dispose();
   }
 
   @override
   void onClose() {
     categoriesList = [];
-    subCategoriesList =[];
+    subCategoriesList = [];
     super.onClose();
   }
 }

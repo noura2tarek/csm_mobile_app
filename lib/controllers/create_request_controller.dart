@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:csm_app/controllers/category_item_controller.dart';
+import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:flutter/material.dart';
@@ -27,6 +28,7 @@ class CreateRequestControllerImp extends CreateRequestController {
   String sDigitalItemId = '';
   late List<TextEditingController> controllersList;
   late OpenTicketsControllerImp openTicketsController;
+  late LocaleController localeController;
 
   @override
   void onInit() {
@@ -34,11 +36,17 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
+    print("digital category id is $sDigitalCategoryId");
+    print("digital sub category id is $sDigitalSubCategoryId");
+    print("digital item id is $sDigitalItemId");
     controllersList = [];
     openTicketsController = Get.find();
+    localeController = Get.find();
     super.onInit();
   }
-
+ // d category one id -c5b9b56e-0acf-4d7f-95a9-bd4e3535cead
+ // sub cat one id is  5e697f39-bade-4027-9203-cb2b628445a2
+ // item two id is 461d6d23-2975-478c-b51c-b19be8200227
   // Add request method //
   RequestModel? requestModel;
 
@@ -56,6 +64,7 @@ class CreateRequestControllerImp extends CreateRequestController {
             ? questions.map((e) => e.toJson()).toList()
             : [],
       },
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       token: pToken,
     ).then((value) {
       requestModel = RequestModel.fromJson(value.data);
@@ -65,22 +74,18 @@ class CreateRequestControllerImp extends CreateRequestController {
       openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       Get.snackbar(
-        "Success",
+        "",
         "${requestModel!.message}!",
         colorText: AppColors.black2,
         backgroundColor: chooseToastColor(ToastStates.SUCCESS),
         snackPosition: SnackPosition.BOTTOM,
-        titleText: Text(
-          "Success",
-          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-        ),
         messageText: Text(
           "${requestModel!.message}!",
           style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 15.0, color: AppColors.black2),
+              fontSize: 17.0, color: AppColors.black2),
         ),
+        titleText: Container(),
       );
-      log("request submitted successfully");
       log("questions data model list Length is ${questionsDataModel.length}");
       questionsDataModel = [];
       log("questions data model list Length is ${questionsDataModel.length}");
@@ -117,6 +122,9 @@ class CreateRequestControllerImp extends CreateRequestController {
     for (var element in controllersList) {
       element.dispose();
     }
+    sDigitalSubCategoryId = '';
+    sDigitalCategoryId = '';
+    sDigitalItemId = '';
     // itemQuestionsList = [];
     super.dispose();
   }

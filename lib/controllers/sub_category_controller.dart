@@ -65,6 +65,9 @@ class SubCategoryControllerImp extends SubCategoryController {
           'sDigitalSubCategoryName': subCatName,
         });
       }
+      sDigitalCategoryId = '';
+      sDigitalCategoryName = '';
+      update();
     }).catchError((error) {
       log(error.toString());
     });

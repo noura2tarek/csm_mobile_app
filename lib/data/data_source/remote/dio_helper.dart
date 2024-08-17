@@ -77,15 +77,12 @@ class DioHelper {
                 log('error: 404 - Not found');
                 // delete snack bar later
                 getOb.Get.snackbar(
-                  "Error",
+                  "",
                   e.response?.data['message'],
                   colorText: AppColors.black,
                   backgroundColor: chooseToastColor(ToastStates.ERROR),
                   snackPosition: SnackPosition.BOTTOM,
-                  titleText: Text(
-                    "Error",
-                    style: AppStyles.boldStyle.copyWith(color: AppColors.black),
-                  ),
+                  titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
                     style: AppStyles.MediumStyle18.copyWith(
@@ -150,7 +147,7 @@ class DioHelper {
               ),
             );
           }
-          log('Error occurred with Data: ${e.response?.data}');
+          //log('Error occurred with Data: ${e.response?.data}');
           return handler.next(e); // continue with the error
         },
       ),
@@ -168,13 +165,13 @@ class DioHelper {
   }) async {
     _dio.options.headers = {
       'Content-Type': 'application/json',
-      'lang': lang,
+      'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
     return await _dio.get(url, queryParameters: query, data: data);
   }
 
-  //method to get  stream data from api
+  //method to get stream data from api
   static Future<Response> getStreamData({
     required String url,
     Map<String, dynamic>? query,
@@ -185,7 +182,7 @@ class DioHelper {
   }) async {
     _dio.options.headers = {
       // 'Content-Type': 'application/json',
-      'lang': lang,
+      'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
     return await _dio.get(url,
@@ -206,7 +203,7 @@ class DioHelper {
   }) async {
     _dio.options.headers = {
       'Content-Type': 'application/json',
-      'lang': lang,
+      'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
     return await _dio.post(
@@ -226,7 +223,7 @@ class DioHelper {
   }) async {
     _dio.options.headers = {
       //'Content-Type': 'multipart/form-data',
-      'lang': lang,
+      'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
     return await _dio.post(
@@ -246,7 +243,7 @@ class DioHelper {
   }) async {
     _dio.options.headers = {
       'Content-Type': 'application/json',
-      'lang': lang,
+      'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
 
@@ -267,7 +264,7 @@ class DioHelper {
   }) async {
     _dio.options.headers = {
       'Content-Type': 'application/json',
-      'lang': lang,
+      'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
 
@@ -288,7 +285,7 @@ class DioHelper {
   }) async {
     _dio.options.headers = {
       'Content-Type': 'application/json',
-      'lang': lang,
+      'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
 

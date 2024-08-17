@@ -1,6 +1,5 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
-import 'package:csm_app/view/widgets/approvals/empty_approvals.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../data/models/open_tickets_model.dart';
@@ -57,7 +56,7 @@ class MyApprovalsScreen extends StatelessWidget {
                     //   content = const EmptyApprovals();
                     //   controller.updatec();
                     // });
-                    return const EmptyApprovals();
+                    return controller.fallbackWidget;
                   });
             },
           ),

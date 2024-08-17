@@ -9,11 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../widgets/approvals/empty_approvals.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
-import '../../widgets/open_tickets/empty_open_tickets.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -129,8 +127,7 @@ class HomeScreen extends StatelessWidget {
                     //   content = const EmptyOpenTickets();
                     //   hController.update();
                     // });
-
-                    return const EmptyOpenTickets();
+                    return controller.fallbackWidget;
                   },
                 );
               },
@@ -209,12 +206,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       fallback: (context) {
-                        // Widget content = Container();
-                        // Future.delayed(const Duration(milliseconds: 1000), () {
-                        //   content = const EmptyApprovals();
-                        // }).then((_) => homeLayoutController.updatec());
-
-                        return const EmptyApprovals();
+                        return controller.fallbackWidget;
                       },
                     );
                   },

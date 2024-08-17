@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
+import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +29,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   late TextEditingController rejectReasonController;
   late CustomerInfoModel customerInfoModel;
   late ApprovalsControllerImp approvalsController;
+  late LocaleController localeController;
   String requestId = '';
   String guiId = '';
 
@@ -39,6 +41,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     homeLayoutController = Get.find();
     customerInfoModel = homeLayoutController.customerInfoModel!;
     approvalsController = Get.find();
+    localeController = Get.find();
     rejectReasonController = TextEditingController();
     super.onInit();
   }
@@ -46,8 +49,8 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   //-- Get Approval details method --//
   TicketDetailsModel? approvalDetailsModel;
   //final _approvalDataStream = Rx<TicketDetailsData>(TicketDetailsData());
- // TicketDetailsData? get approvalDetailsData => _approvalDataStream.value;
-  TicketDetailsData?  approvalDetailsData ;
+  // TicketDetailsData? get approvalDetailsData => _approvalDataStream.value;
+  TicketDetailsData? approvalDetailsData;
   @override
   getApprovalDetails() {
     DioHelper.getData(
@@ -69,26 +72,24 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     DioHelper.patchData(
       url: ApiConstants.approveRequestPath(id: requestId),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       // back to previuos route
       Get.back();
       // Show snack bar
       // Request Approved Successfully
       Get.snackbar(
-        "Success",
+        "",
         "${value.data['message']}",
         colorText: AppColors.black2,
         backgroundColor: chooseToastColor(ToastStates.SUCCESS),
         snackPosition: SnackPosition.BOTTOM,
-        titleText: Text(
-          "Success",
-          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-        ),
         messageText: Text(
           "${value.data['message']}",
           style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 15.0, color: AppColors.black2),
+              fontSize: 17.0, color: AppColors.black2),
         ),
+        titleText: Container(),
       );
       // call get approval details again
       //getApprovalDetails(id: guiId);
@@ -110,24 +111,22 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         'rejectReason': rejectReason,
       },
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       Get.back(); // go back to previous route
       // snack bar - rejected
       Get.snackbar(
-        "Success",
+        "",
         "${value.data['message']}",
         colorText: AppColors.black2,
         backgroundColor: chooseToastColor(ToastStates.SUCCESS),
         snackPosition: SnackPosition.BOTTOM,
-        titleText: Text(
-          "Success",
-          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-        ),
         messageText: Text(
           "${value.data['message']}",
           style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 15.0, color: AppColors.black2),
+              fontSize: 17.0, color: AppColors.black2),
         ),
+        titleText: Container(),
       );
       // call get approval details again
       //getApprovalDetails(id: guiId);

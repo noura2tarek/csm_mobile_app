@@ -4,6 +4,7 @@ import 'dart:io';
 //import 'dart:typed_data';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
+import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/notes_model.dart';
 import 'package:csm_app/data/models/ticket_details_model.dart';
@@ -54,6 +55,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   late TextEditingController noteController;
   late HomeLayoutControllerImp homeLayoutController;
   late OpenTicketsControllerImp openTicketsController;
+  late LocaleController localeController;
 
   // picked file variables
   late RxList<PlatformFile> pickedFiles;
@@ -71,6 +73,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     homeLayoutController = Get.find();
     customerInfoModel = homeLayoutController.customerInfoModel;
     openTicketsController = Get.find();
+    localeController = Get.find();
     //(ticketDetailsModel == null || ticketDetailsModel?.data?[0].guiId != guiId) ?
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
@@ -176,6 +179,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
           ? ApiConstants.addRequestNotePath
           : ApiConstants.addIncidentNotePath,
       data: formData,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       token: pToken,
     ).then((value) {
       log("Note added successfully");
@@ -184,20 +188,17 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       Get.back();
       // then show snack bar
       Get.snackbar(
-        "Success",
-        value.data['message'],
+        "",
+        "${value.data['message']}",
         colorText: AppColors.black2,
         backgroundColor: chooseToastColor(ToastStates.SUCCESS),
         snackPosition: SnackPosition.BOTTOM,
-        titleText: Text(
-          "Success",
-          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-        ),
         messageText: Text(
-          value.data['message'],
+          "${value.data['message']}",
           style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 15.0, color: AppColors.black2),
+              fontSize: 17.0, color: AppColors.black2),
         ),
+        titleText: Container(),
       );
       // call get notes again -
       getTicketNotes();
@@ -222,7 +223,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   TicketDetailsModel? ticketDetailsModel;
   //final _dataStream = Rx<TicketDetailsData>(TicketDetailsData());
   //TicketDetailsData? get ticketDetailsData => _dataStream.value;
-  TicketDetailsData?  ticketDetailsData;
+  TicketDetailsData? ticketDetailsData;
   @override
   getTicketDetails() {
     DioHelper.getData(
@@ -277,6 +278,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
           ? ApiConstants.cancelRequestPath(id: id)
           : ApiConstants.cancelIncidentPath(id: id),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       print(value.data);
       // go back to previous route
@@ -284,20 +286,17 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       // Show snack bar
       // Request Canceled Successfully
       Get.snackbar(
-        "Success",
+        "",
         "${value.data['message']}",
         colorText: AppColors.black2,
         backgroundColor: chooseToastColor(ToastStates.SUCCESS),
         snackPosition: SnackPosition.BOTTOM,
-        titleText: Text(
-          "Success",
-          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-        ),
         messageText: Text(
           "${value.data['message']}",
           style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 15.0, color: AppColors.black2),
+              fontSize: 17.0, color: AppColors.black2),
         ),
+        titleText: Container(),
       );
       // Call get open tickets again
       openTicketsController.getOpenTickets();
@@ -314,25 +313,23 @@ class TicketDetailsControllerImp extends TicketDetailsController {
           ? ApiConstants.escalateRequestPath(id: id)
           : ApiConstants.escalateIncidentPath(id: id),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       print(value.data);
       // Show snack bar
       // Request escalated Successfully
       Get.snackbar(
-        "Success",
+        "",
         "${value.data['message']}",
         colorText: AppColors.black2,
         backgroundColor: chooseToastColor(ToastStates.SUCCESS),
         snackPosition: SnackPosition.BOTTOM,
-        titleText: Text(
-          "Success",
-          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-        ),
         messageText: Text(
           "${value.data['message']}",
           style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 15.0, color: AppColors.black2),
+              fontSize: 17.0, color: AppColors.black2),
         ),
+        titleText: Container(),
       );
       // get ticket details & open tickets again
       getTicketDetails();
@@ -350,25 +347,23 @@ class TicketDetailsControllerImp extends TicketDetailsController {
           ? ApiConstants.reopenRequestPath(id: id)
           : ApiConstants.reopenIncidentPath(id: id),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       print(value.data);
       // Show snack bar
       // Request reopened Successfully
       Get.snackbar(
-        "Success",
+        "",
         "${value.data['message']}",
         colorText: AppColors.black2,
         backgroundColor: chooseToastColor(ToastStates.SUCCESS),
         snackPosition: SnackPosition.BOTTOM,
-        titleText: Text(
-          "Success",
-          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-        ),
         messageText: Text(
           "${value.data['message']}",
           style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 15.0, color: AppColors.black2),
+              fontSize: 17.0, color: AppColors.black2),
         ),
+        titleText: Container(),
       );
       // get ticket details & open tickets again
       getTicketDetails();

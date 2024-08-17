@@ -3,6 +3,7 @@ import 'dart:io';
 //import 'dart:html';
 //import 'dart:typed_data';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
+import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:dio/dio.dart' as diop;
@@ -40,6 +41,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   late TextEditingController descriptionController;
   late OpenTicketsControllerImp openTicketsController;
   late bool attachEnabled;
+  late LocaleController localeController;
 
   // picked file variables
   late RxList<PlatformFile> pickedFiles;
@@ -56,6 +58,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     sDigitalItemName = Get.arguments['sDigitalItemName'];
     descriptionController = TextEditingController();
     openTicketsController = Get.find();
+    localeController = Get.find();
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
     filesA = [];
@@ -188,30 +191,27 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       data: formData,
       // token from global variables
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      print(value.data);
+      //print(value.data);
       log("incident created successfully");
       // if success
-      // call get open tickets again from open tickets controller
-      //Edit after that and make it stream
-      openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       Get.snackbar(
-        "Success",
+        "",
         "${value.data['message']}",
         colorText: AppColors.black2,
         backgroundColor: chooseToastColor(ToastStates.SUCCESS),
         snackPosition: SnackPosition.BOTTOM,
-        titleText: Text(
-          "Success",
-          style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-        ),
         messageText: Text(
           "${value.data['message']}",
           style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 15.0, color: AppColors.black2),
+              fontSize: 17.0, color: AppColors.black2),
         ),
+        titleText: Container(),
       );
+      // call get open tickets again from open tickets controller
+      openTicketsController.getOpenTickets();
       // then nav back to home
       update();
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
