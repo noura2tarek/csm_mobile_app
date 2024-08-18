@@ -6,6 +6,7 @@ import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:csm_app/view/widgets/open_tickets/empty_open_tickets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import '../../core/utils/app_routes.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 
@@ -13,7 +14,7 @@ abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
   // On refresh
   Future<void> onRefresh();
-
+  Future<void> onLoading();
   goToTicketDetails({
     required String guiId,
     required String incidentType,
@@ -31,14 +32,16 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   //List<TicketData> get ticketsList => _dataStream.value;
   List<TicketData> ticketsList = [];
   late Timer timer;
-
+  RefreshController refreshController =
+      RefreshController(initialRefresh: false);
   @override
-  void onInit() {
-    getOpenTickets()?.then((value) {
+  void onInit() async {
+    await getOpenTickets();
+    if (ticketsList.isEmpty) {
       timer = Timer(const Duration(milliseconds: 1000), () {
         fallbackOfEmptyTickets();
       });
-    });
+    }
     super.onInit();
   }
 
@@ -88,7 +91,19 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   @override
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
+    // if failed,use refreshFailed()
     getOpenTickets();
     update();
+    refreshController.refreshCompleted();
+  }
+
+  @override
+  Future<void> onLoading() async {
+    // monitor network fetch
+    await Future.delayed(const Duration(milliseconds: 1000));
+    // if failed,use loadFailed(),if no data return,use LoadNodata()
+    getOpenTickets();
+    update();
+    refreshController.loadComplete();
   }
 }

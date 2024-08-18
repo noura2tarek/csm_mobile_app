@@ -14,8 +14,8 @@ import 'package:csm_app/view/screens/home/create_ticket/create_request/select_ca
 import 'package:csm_app/view/screens/home/create_ticket/select_category/select_category_screen.dart';
 import 'package:csm_app/view/screens/home/my_approvals_mg/approval_details_screen.dart';
 import 'package:csm_app/view/screens/home/my_open_tickets/add_note_screen.dart';
-import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets.dart';
 import 'package:csm_app/view/screens/home/home_screen.dart';
+import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets_screen.dart';
 import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart';
 import 'package:csm_app/view/screens/layout/home_layout.dart';
 import 'package:csm_app/view/screens/more/more_page.dart';

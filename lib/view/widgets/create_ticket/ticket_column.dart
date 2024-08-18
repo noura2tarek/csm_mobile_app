@@ -26,6 +26,7 @@ class TicketColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      //mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         //-- First row --//
@@ -92,6 +93,7 @@ class TicketColumn extends StatelessWidget {
         // const SizedBox(
         //   height: 10.0,
         // ),
+        const Spacer(),
         //-- Third row - created from text --//
         if (createdFrom != null && createdFrom!.isNotEmpty)
           Row(

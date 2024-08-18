@@ -4,7 +4,7 @@ class ApiConstants {
   //10.0.2.2
   //192.168.1.9 -- my network ip
   static const String baseUrl =
-      'http://192.168.1.9:5000/api/v1'; // real & virtual device
+      'http://192.168.1.8:5000/api/v1'; // real & virtual device
   //static const String baseUrl = 'http://localhost:5000/api/v1'; // remote database in post man and web, virtual
 
   // Auth
@@ -12,12 +12,12 @@ class ApiConstants {
   static const String getCustomerInfoPath = "$baseUrl/user/me";
 
   //static const String forgetPasswordApi = '$baseUrl/user/forget-password';
-  // categories
+  // categories using company id 
   static String getDigitalCategories({required String id}) =>
       '${ApiConstants.baseUrl}/digital-catalog/$id/company-id';
 
-  // Items or issues of sub category
-  static String getItemsOfSubCategories({required String id}) =>
+  // Items or issues of sub category (id)
+  static String getItemsOfSubCategory({required String id}) =>
       '$baseUrl/catalogItem/all/$id/digitalSubCategory';
 
   // Item questions

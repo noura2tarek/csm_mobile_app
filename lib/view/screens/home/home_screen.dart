@@ -90,7 +90,7 @@ class HomeScreen extends StatelessWidget {
                 return ConditionalBuilder(
                   condition: ticketsList.isNotEmpty,
                   builder: (context) => SizedBox(
-                    height: 140.0, //170
+                    height: 160.0, //140
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       shrinkWrap: true,
@@ -171,7 +171,7 @@ class HomeScreen extends StatelessWidget {
                     return ConditionalBuilder(
                       condition: approvalsList.isNotEmpty,
                       builder: (context) => SizedBox(
-                        height: 140.0, //180
+                        height: 160.0, //180- 140
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           shrinkWrap: true,

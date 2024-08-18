@@ -197,6 +197,8 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       //print(value.data);
       log("incident created successfully");
       // if success
+      // call get open tickets again from open tickets controller
+      openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       Get.snackbar(
         "",
@@ -211,8 +213,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
         ),
         titleText: Container(),
       );
-      // call get open tickets again from open tickets controller
-      openTicketsController.getOpenTickets();
+
       // then nav back to home
       update();
       Get.offAllNamed(AppRoutes.homeLayoutRoute);

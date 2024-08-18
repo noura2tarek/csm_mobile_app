@@ -41,7 +41,7 @@ class SubCategoryControllerImp extends SubCategoryController {
     required String subCatName,
   }) {
     DioHelper.getData(
-      url: ApiConstants.getItemsOfSubCategories(id: subCatId),
+      url: ApiConstants.getItemsOfSubCategory(id: subCatId),
       query: {
         "moduleType": chooseTicketController.request ? "request" : "incident",
       },

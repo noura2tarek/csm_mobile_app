@@ -1,14 +1,15 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/data/models/open_tickets_model.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MyOpenTicketsScreen extends StatelessWidget {
   const MyOpenTicketsScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     OpenTicketsControllerImp openTicketsController = Get.find();
@@ -16,42 +17,67 @@ class MyOpenTicketsScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: '14'.tr,
       ),
-      body: RefreshIndicator(
+      body: SmartRefresher(
+        enablePullUp: false,
+        enablePullDown: true,
+        footer: CustomFooter(
+          builder: (BuildContext context, LoadStatus? mode) {
+            Widget body;
+            if (mode == LoadStatus.idle) {
+              body = Text("pull up load");
+            } else if (mode == LoadStatus.loading) {
+              body = CupertinoActivityIndicator();
+            } else if (mode == LoadStatus.failed) {
+              body = Text("Load Failed!Click retry!");
+            } else if (mode == LoadStatus.canLoading) {
+              body = Text("release to load more");
+            } else {
+              body = Text("No more Data");
+            }
+            return SizedBox(
+              height: 55.0,
+              child: Center(child: body),
+            );
+          },
+        ),
+        controller: openTicketsController.refreshController,
         onRefresh: openTicketsController.onRefresh,
+        onLoading: openTicketsController.onLoading,
         child: Padding(
           padding: const EdgeInsetsDirectional.symmetric(
               horizontal: 10.0, vertical: 10.0),
           /*--------- List of open tickets --------*/
           child: GetBuilder<OpenTicketsControllerImp>(
             builder: (controller) {
-              List<TicketData>? ticketsList;
+              List<TicketData> ticketsList = [];
               ticketsList = controller.ticketsList;
               return ConditionalBuilder(
                 condition: ticketsList.isNotEmpty,
                 builder: (context) => ListView.builder(
+                  shrinkWrap: true,
                   scrollDirection: Axis.vertical,
                   itemBuilder: (context, index) {
                     return TicketContainer(
-                      createdFrom: ticketsList?[index].createdFrom,
-                      status: ticketsList?[index].status,
-                      description: ticketsList?[index].description,
-                      guiId: ticketsList?[index].guiId,
-                      openedDate: ticketsList?[index].openedDate,
+                      createdFrom: ticketsList[index].createdFrom,
+                      status: ticketsList[index].status,
+                      description: ticketsList[index].description,
+                      guiId: ticketsList[index].guiId,
+                      openedDate: ticketsList[index].openedDate,
                       beforeDate: '17'.tr,
                       widthStatusContainer: 84.0,
                       onTab: () {
                         controller.goToTicketDetails(
-                          guiId: ticketsList?[index].guiId,
-                          id: ticketsList?[index].id,
-                          incidentType: ticketsList?[index].incidentType,
+                          guiId: ticketsList[index].guiId,
+                          id: ticketsList[index].id,
+                          incidentType: ticketsList[index].incidentType,
                         );
                       },
                     );
                   },
-                  itemCount: ticketsList?.length,
+                  itemCount: ticketsList.length,
                 ),
                 fallback: (context) {
-                  return controller.fallbackWidget;
+                  return Center(child: controller.fallbackWidget);
                 },
               );
             },

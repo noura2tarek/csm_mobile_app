@@ -7,6 +7,7 @@ import 'package:csm_app/data/models/open_tickets_model.dart';
 import 'package:csm_app/view/widgets/approvals/empty_approvals.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import '../../core/utils/app_routes.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 
@@ -17,12 +18,15 @@ abstract class ApprovalsController extends GetxController {
   goToApprovalDetails({required String id, required String guiId});
   // On refresh
   Future<void> onRefresh();
+  Future<void> onLoading();
   fallbackOfEmptyApprovals();
 }
 
 class ApprovalsControllerImp extends ApprovalsController {
   late LocaleController localeController;
   late Timer timer;
+  RefreshController refreshController =
+      RefreshController(initialRefresh: false);
   @override
   void onInit() async {
     localeController = Get.find();
@@ -71,15 +75,26 @@ class ApprovalsControllerImp extends ApprovalsController {
     });
   }
 
+  // on refresh
   @override
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getApprovals();
     update();
+    refreshController.refreshCompleted();
+  }
+  // on loading
+  @override
+  Future<void> onLoading() async {
+    // monitor network fetch
+    await Future.delayed(const Duration(milliseconds: 1000));
+    // if failed,use loadFailed(),if no data return,use LoadNodata()
+    getApprovals();
+    update();
+    refreshController.loadComplete();
   }
 
   // fallback
-
   Widget fallbackWidget = const SizedBox(
     height: 30.0,
     width: 20.0,
