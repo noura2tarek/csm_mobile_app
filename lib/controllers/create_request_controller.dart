@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'package:csm_app/controllers/category_item_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -20,7 +19,7 @@ abstract class CreateRequestController extends GetxController {
 }
 
 class CreateRequestControllerImp extends CreateRequestController {
-  CategoryItemControllerImp categoryItemController = Get.find();
+ //late CategoryItemControllerImp categoryItemController;
 
   // late TextEditingController dateController;
   String sDigitalCategoryId = '';
@@ -37,22 +36,23 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
-    print("digital category id is $sDigitalCategoryId");
-    print("digital sub category id is $sDigitalSubCategoryId");
-    print("digital item id is $sDigitalItemId");
+    // print("digital category id is $sDigitalCategoryId");
+    // print("digital sub category id is $sDigitalSubCategoryId");
+    // print("digital item id is $sDigitalItemId");
     controllersList = [];
     openTicketsController = Get.find();
     localeController = Get.find();
+    
   }
 
-  // d category one id -c5b9b56e-0acf-4d7f-95a9-bd4e3535cead
-  // sub cat one id is  5e697f39-bade-4027-9203-cb2b628445a2
-  // item two id is 461d6d23-2975-478c-b51c-b19be8200227
-  // item one is 4f1c7040-59b6-463a-bb3b-bbc0d4015dbd
-
-  // Digital Category Two id is  fa371c09-fc5c-40e2-8799-719246dda86a
-  // sub cat two id is 493997b6-f0a7-47e8-8799-f53ada402f75
-  // item three id is a7aa8f92-e6e4-4984-b291-e64aa1793544
+  // d category one id b4d8d1db-7214-4451-8e02-8d11c21925d9
+  // sub cat one id is  73b9aa56-e41a-400e-b307-18c3e8f0f707
+  // item two id is 6ab6d5cb-9cb4-4113-8640-888b24b201b9
+  // item one is f1841e5c-6707-44e0-af34-a7c90df12735
+ 
+  // Digital Category Two id is  61f985fa-f433-4f9a-9c7e-a11cf44467db
+  // sub cat two id is ccf19a21-1343-4306-b94c-6cedab529710
+  // item three id is  4f1e5e33-c26d-4797-861d-61d2e45bca5c
   // Add request method //
   RequestModel? requestModel;
 
@@ -76,7 +76,7 @@ class CreateRequestControllerImp extends CreateRequestController {
       requestModel = RequestModel.fromJson(value.data);
       log("request number is ${requestModel!.data!.requestNumber}");
       // if success
-      // call open tickets again -- Make it stream
+      // call open tickets again
       openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       Get.snackbar(
@@ -151,7 +151,16 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalItemId = '';
     super.onClose();
   }
+
+  @override
+  InternalFinalCallback<void> get onDelete {
+   // categoryItemController = null;
+    sDigitalCategoryId = '';
+    sDigitalSubCategoryId = '';
+    return super.onDelete;
+  }
 }
+
 
 // cat id : 460df6ed-403f-475a-8135-e30764592b57
 //  sub cat id : d3fbd6ef-ba6f-4fe4-a50e-b29d77e328e7

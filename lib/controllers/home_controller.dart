@@ -31,8 +31,6 @@ class HomeControllerImp extends HomeController {
   @override
   void onReady() {
     print("ready");
-    //openTicketsController = Get.find();
-    //approvalsController = Get.find();
     super.onReady();
   }
 

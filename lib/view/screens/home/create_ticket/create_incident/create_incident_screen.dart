@@ -21,7 +21,7 @@ class CreateIncidentScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: '65'.tr,
       ),
-      body: GetX<CreateIncidentControllerImp>(
+      body: GetBuilder<CreateIncidentControllerImp>(
         builder: (controller) {
           // final TextEditingController descriptionController = controller.descriptionController;
           final List<String> urgencyOptions = [AppStringsEn.low, AppStringsEn.high];

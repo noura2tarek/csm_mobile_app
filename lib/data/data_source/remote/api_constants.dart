@@ -4,7 +4,7 @@ class ApiConstants {
   //10.0.2.2
   //192.168.1.9 -- my network ip
   static const String baseUrl =
-      'http://192.168.1.8:5000/api/v1'; // real & virtual device
+      'http://192.168.1.3:5000/api/v1'; // real & virtual device
   //static const String baseUrl = 'http://localhost:5000/api/v1'; // remote database in post man and web, virtual
 
   // Auth

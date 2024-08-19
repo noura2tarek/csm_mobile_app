@@ -36,13 +36,17 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsetsDirectional.only(
                       start: 23.0, top: 23.0, end: 23.0, bottom: 15.0),
-                  child: TicketColumn(
-                    guiId: approvalDetailsData?.guiId,
-                    openedDate: approvalDetailsData?.openedDate,
-                    description: approvalDetailsData?.description,
-                    status: approvalDetailsData?.status,
-                    beforeDate: '17'.tr,
-                    widthStatusContainer: 84.0,
+                  child: SizedBox(
+                    height: Get.height * 0.12,
+                    child: TicketColumn(
+                      isOpenedvisible: true,
+                      guiId: approvalDetailsData?.guiId,
+                      openedDate: approvalDetailsData?.openedDate,
+                      description: approvalDetailsData?.description,
+                      status: approvalDetailsData?.status,
+                      beforeDate: '17'.tr,
+                      widthStatusContainer: 84.0,
+                    ),
                   ),
                 ),
                 const MyDivider(),

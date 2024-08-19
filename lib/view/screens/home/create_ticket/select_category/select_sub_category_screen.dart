@@ -16,7 +16,7 @@ class SelectSubCategoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SubCategoryControllerImp subController =
-        Get.put(SubCategoryControllerImp(), permanent: true);
+        Get.put(SubCategoryControllerImp(), permanent: false);
     //CategoryControllerImp categoryController = Get.find();
     List<SubCategories> subCategoriesList = [];
     List<String?> _subCategoriesNames = [];
@@ -48,9 +48,12 @@ class SelectSubCategoryScreen extends StatelessWidget {
                         _subCategoriesNames[index] ?? "sub category Name",
                     onTab: () {
                       // get sub category items or issues
+                      // subController.sDigitalSubCategoryId = subCategoriesList[index].id ?? "";
+                      //subController.sDigitalSubCategoryName = subCategoriesList[index].subCategoryName ?? "";
                       subController.getDataOfSubCat(
                         subCatId: subCategoriesList[index].id ?? "",
-                        subCatName: subCategoriesList[index].subCategoryName ?? "",
+                        subCatName:
+                            subCategoriesList[index].subCategoryName ?? "",
                       );
                     },
                   );

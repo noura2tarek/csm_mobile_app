@@ -18,7 +18,8 @@ class SelectIncidentIssue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    IssueControllerImp issueController = Get.put(IssueControllerImp());
+    IssueControllerImp issueController =
+        Get.put(IssueControllerImp(), permanent: false);
 
     return Scaffold(
       appBar: CustomAppBar(

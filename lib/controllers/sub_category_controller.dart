@@ -17,19 +17,23 @@ abstract class SubCategoryController extends GetxController {
 
 class SubCategoryControllerImp extends SubCategoryController {
   // to get the value of ticket type
-  ChooseTicketTypeControllerImp chooseTicketController = Get.find();
+  late ChooseTicketTypeControllerImp chooseTicketController;
+  //late CategoryControllerImp categoryController;
 
   //late CreateRequestControllerImp createRequestController;
   String sDigitalCategoryId = "";
   String sDigitalCategoryName = "";
+  //String sDigitalSubCategoryId = "";
+  //String sDigitalSubCategoryName = "";
   late List<ItemData> itemsList;
 
   @override
   void onInit() {
+    //categoryController = Get.find();
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalCategoryName = Get.arguments['sDigitalCategoryName'];
+    chooseTicketController = Get.find();
     itemsList = [];
-    //createRequestController = Get.put(CreateRequestControllerImp());
     super.onInit();
     update();
   }
@@ -47,6 +51,8 @@ class SubCategoryControllerImp extends SubCategoryController {
       },
       token: pToken,
     ).then((value) {
+      // sDigitalSubCategoryId = subCatId;
+      // sDigitalSubCategoryName = subCatName;
       print(value.data);
       itemsList = ItemModel.fromJson(value.data).data!;
       update();
@@ -65,23 +71,20 @@ class SubCategoryControllerImp extends SubCategoryController {
           'sDigitalSubCategoryName': subCatName,
         });
       }
-      sDigitalCategoryId = '';
-      sDigitalCategoryName = '';
+
       update();
     }).catchError((error) {
       log(error.toString());
     });
   }
 
-  @override
-  void dispose() {
-    itemsList = [];
-    sDigitalCategoryId = '';
-    sDigitalCategoryName = '';
-    super.dispose();
-  }
+  // @override
+  // void dispose() {
+  //   super.dispose();
+  // }
   @override
   void onClose() {
+   // categoryController = null;
     itemsList = [];
     sDigitalCategoryId = '';
     sDigitalCategoryName = '';

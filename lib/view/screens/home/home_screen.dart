@@ -19,7 +19,6 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeControllerImp hController = Get.put(HomeControllerImp());
-    //HomeLayoutControllerImp homeLayoutController = Get.find();
     return RefreshIndicator(
       onRefresh: hController.onRefresh,
       child: ListView(
@@ -90,7 +89,7 @@ class HomeScreen extends StatelessWidget {
                 return ConditionalBuilder(
                   condition: ticketsList.isNotEmpty,
                   builder: (context) => SizedBox(
-                    height: 160.0, //140
+                    height: Get.height * 0.19, //140
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       shrinkWrap: true,
@@ -171,7 +170,7 @@ class HomeScreen extends StatelessWidget {
                     return ConditionalBuilder(
                       condition: approvalsList.isNotEmpty,
                       builder: (context) => SizedBox(
-                        height: 160.0, //180- 140
+                        height: Get.height * 0.19, //180- 140
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           shrinkWrap: true,

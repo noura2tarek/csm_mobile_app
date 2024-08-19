@@ -1,3 +1,4 @@
+import 'package:csm_app/controllers/sub_category_controller.dart';
 import 'package:get/get.dart';
 import '../core/utils/app_routes.dart';
 
@@ -6,11 +7,16 @@ abstract class IssueController extends GetxController {
 }
 
 class IssueControllerImp extends IssueController {
+  SubCategoryControllerImp subCategoryController = Get.find();
   String sDigitalCategoryId = '';
   String sDigitalCategoryName = '';
   String sDigitalSubCategoryId = '';
   String sDigitalSubCategoryName = '';
-
+  
+  //issue 
+ // String sDigitalItemId = '';
+ // String sDigitalItemName = '';
+  
   @override
   void onInit() {
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];

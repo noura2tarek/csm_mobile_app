@@ -12,8 +12,10 @@ abstract class CategoryItemController extends GetxController {
 }
 
 class CategoryItemControllerImp extends CategoryItemController {
+  //late SubCategoryControllerImp subCategoryController;
   late String sDigitalCategoryId;
   late String sDigitalSubCategoryId;
+  //late String sDigitalItemId;
 
   @override
   void onInit() {
@@ -36,6 +38,7 @@ class CategoryItemControllerImp extends CategoryItemController {
       // get token from public variables
       token: pToken,
     ).then((value) {
+      //sDigitalItemId = itemId;
       print(value.data);
       itemQuestionModel = ItemQuestionModel.fromJson(value.data);
       itemQuestionsList = itemQuestionModel.data!;
@@ -61,6 +64,7 @@ class CategoryItemControllerImp extends CategoryItemController {
 
   @override
   void dispose() {
+    // subCategoryController = null;
     sDigitalCategoryId = '';
     sDigitalSubCategoryId = '';
     super.dispose();
@@ -68,8 +72,15 @@ class CategoryItemControllerImp extends CategoryItemController {
 
   @override
   void onClose() {
+    // subCategoryController = null;
     sDigitalCategoryId = '';
     sDigitalSubCategoryId = '';
     super.onClose();
+  }
+
+  @override
+  InternalFinalCallback<void> get onDelete {
+    // subCategoryController = null;
+    return super.onDelete;
   }
 }

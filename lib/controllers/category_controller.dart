@@ -15,7 +15,8 @@ class CategoryControllerImp extends CategoryController {
   DigitalCategoryModel? categoryModel;
   List<CategoryData>? categoriesList;
   List<SubCategories> subCategoriesList = [];
-
+  String selectedCategoryName = ' ';
+  String selectedCategoryId = ' ';
   // to get the user company id
   late HomeLayoutControllerImp homeLayoutController;
 

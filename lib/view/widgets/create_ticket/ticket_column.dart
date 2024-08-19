@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import '../../../core/functions/functions.dart';
 import '../../../core/utils/app_colors.dart';
@@ -13,6 +15,7 @@ class TicketColumn extends StatelessWidget {
     required this.description,
     required this.openedDate,
     this.createdFrom,
+    this.isOpenedvisible = false,
   });
 
   final double widthStatusContainer;
@@ -22,11 +25,11 @@ class TicketColumn extends StatelessWidget {
   final String? description;
   final String? openedDate;
   final String? createdFrom;
+  final bool isOpenedvisible;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      //mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         //-- First row --//
@@ -65,35 +68,46 @@ class TicketColumn extends StatelessWidget {
           height: 15.0,
         ),
         //-- Ticket description text --//
-        Text(
-          description ?? 'Ticket Description..',
-          style: Theme.of(context)
-              .textTheme
-              .bodySmall!
-              .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
+        Expanded(
+          child: Text(
+            description ?? 'Ticket Description..',
+            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall!
+                .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
+          ),
         ),
         const SizedBox(
           height: 15.0,
         ),
         //-- Second row --//
-        // Row(
-        //   children: [
-        //     // opened or submitted text
-        //     Text(
-        //       beforeDate,
-        //       style: Theme.of(context).textTheme.bodySmall,
-        //     ),
-        //     Text(
-        //       openedDate != null ? formatDate(openedDate!) : "opened date..",
-        //       textDirection: TextDirection.ltr,
-        //       style: Theme.of(context).textTheme.bodySmall,
-        //     ),
-        //   ],
-        // ),
-        // const SizedBox(
-        //   height: 10.0,
-        // ),
-        const Spacer(),
+        Visibility(
+          visible: isOpenedvisible,
+          child: Row(
+            children: [
+              // opened or submitted text
+              Text(
+                beforeDate,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              Text(
+                openedDate != null ? formatDate(openedDate!) : "opened date..",
+                textDirection: TextDirection.ltr,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+        Visibility(
+          visible:
+              isOpenedvisible && createdFrom != null && createdFrom!.isNotEmpty,
+          child: const SizedBox(
+            height: 10.0,
+          ),
+        ),
+
         //-- Third row - created from text --//
         if (createdFrom != null && createdFrom!.isNotEmpty)
           Row(
@@ -104,7 +118,7 @@ class TicketColumn extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               Text(
-                createdFrom ??  "created date..",
+                createdFrom ?? "created date..",
                 textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.bodySmall,
               ),

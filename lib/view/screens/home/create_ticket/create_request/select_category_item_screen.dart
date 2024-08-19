@@ -13,7 +13,8 @@ class SelectCategoryItemScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     CategoryItemControllerImp categoryItemController =
-        Get.put(CategoryItemControllerImp(), permanent: true);
+        Get.put(CategoryItemControllerImp(), permanent: false);
+
     return Scaffold(
       appBar: CustomAppBar(
         title: '66'.tr,
@@ -42,6 +43,7 @@ class SelectCategoryItemScreen extends StatelessWidget {
                     /*-------- Category item card  -------*/
                     (index) => CustomItemCard(
                       onTab: () {
+                        //   categoryItemController.sDigitalItemId = items[index].id;
                         categoryItemController.getItemQuestions(
                           itemId: items[index].id,
                         );

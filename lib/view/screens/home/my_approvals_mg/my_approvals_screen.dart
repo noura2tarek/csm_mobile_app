@@ -3,7 +3,7 @@ import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
 import '../../../../data/models/open_tickets_model.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
@@ -18,19 +18,19 @@ class MyApprovalsScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: '18'.tr,
       ),
-      body: SmartRefresher(
+      body: refresh.SmartRefresher(
         enablePullUp: false,
         enablePullDown: true,
-        footer: CustomFooter(
-          builder: (BuildContext context, LoadStatus? mode) {
+        footer: refresh.CustomFooter(
+          builder: (BuildContext context, refresh.LoadStatus? mode) {
             Widget body;
-            if (mode == LoadStatus.idle) {
+            if (mode == refresh.LoadStatus.idle) {
               body = Text("pull up load");
-            } else if (mode == LoadStatus.loading) {
+            } else if (mode == refresh.LoadStatus.loading) {
               body = CupertinoActivityIndicator();
-            } else if (mode == LoadStatus.failed) {
+            } else if (mode == refresh.LoadStatus.failed) {
               body = Text("Load Failed!Click retry!");
-            } else if (mode == LoadStatus.canLoading) {
+            } else if (mode == refresh.LoadStatus.canLoading) {
               body = Text("release to load more");
             } else {
               body = Text("No more Data");
@@ -53,27 +53,30 @@ class MyApprovalsScreen extends StatelessWidget {
               approvalsList = controller.approvalsList;
               return ConditionalBuilder(
                   condition: approvalsList.isNotEmpty,
-                  builder: (context) => ListView.builder(
-                        scrollDirection: Axis.vertical,
-                        itemBuilder: (context, index) {
-                          return TicketContainer(
-                            // pending approval
-                            createdFrom: approvalsList?[index].createdFrom,
-                            status: approvalsList?[index].status,
-                            description: approvalsList?[index].description,
-                            guiId: approvalsList?[index].guiId,
-                            openedDate: approvalsList?[index].openedDate,
-                            beforeDate: '17'.tr,
-                            widthStatusContainer: 84.0,
-                            onTab: () {
-                              // go to Approval details
-                              controller.goToApprovalDetails(
-                                  guiId: approvalsList![index].guiId!,
-                                  id: approvalsList[index].id!);
-                            },
-                          );
-                        },
-                        itemCount: approvalsList?.length,
+                  builder: (context) => RefreshIndicator(
+                        onRefresh: controller.onRefresh,
+                        child: ListView.builder(
+                          scrollDirection: Axis.vertical,
+                          itemBuilder: (context, index) {
+                            return TicketContainer(
+                              // pending approval
+                              createdFrom: approvalsList?[index].createdFrom,
+                              status: approvalsList?[index].status,
+                              description: approvalsList?[index].description,
+                              guiId: approvalsList?[index].guiId,
+                              openedDate: approvalsList?[index].openedDate,
+                              beforeDate: '17'.tr,
+                              widthStatusContainer: 84.0,
+                              onTab: () {
+                                // go to Approval details
+                                controller.goToApprovalDetails(
+                                    guiId: approvalsList![index].guiId!,
+                                    id: approvalsList[index].id!);
+                              },
+                            );
+                          },
+                          itemCount: approvalsList?.length,
+                        ),
                       ),
                   fallback: (context) {
                     return controller.fallbackWidget;

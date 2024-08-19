@@ -14,6 +14,7 @@ abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
   // On refresh
   Future<void> onRefresh();
+  // on loading
   Future<void> onLoading();
   goToTicketDetails({
     required String guiId,
@@ -35,13 +36,15 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   RefreshController refreshController =
       RefreshController(initialRefresh: false);
   @override
-  void onInit() async {
-    await getOpenTickets();
-    if (ticketsList.isEmpty) {
-      timer = Timer(const Duration(milliseconds: 1000), () {
-        fallbackOfEmptyTickets();
-      });
-    }
+  void onInit()  async{
+     await getOpenTickets().then((value) {
+       print('get open tickets finished');
+      if (value.isEmpty) {
+        timer = Timer(const Duration(milliseconds: 1200), () {
+          fallbackOfEmptyTickets();
+        });
+      }
+    });
     super.onInit();
   }
 
@@ -57,8 +60,8 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   }
 
   @override
-  Future? getOpenTickets() {
-    DioHelper.getData(
+  Future<List<TicketData>> getOpenTickets() async {
+    await DioHelper.getData(
       url: ApiConstants.myOpenTicketsPath,
       token: pToken,
     ).then((value) {
@@ -72,7 +75,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
     }).catchError((error) {
       log("my error is ${error.toString()}");
     });
-    return null;
+    return ticketsList;
   }
 
   @override

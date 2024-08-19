@@ -38,13 +38,17 @@ class TicketDetailsScreen extends StatelessWidget {
                 /*----------- Ticket Details column ----------*/
                 Padding(
                   padding: const EdgeInsetsDirectional.all(23.0),
-                  child: TicketColumn(
-                    beforeDate: '17'.tr,
-                    widthStatusContainer: 84.0,
-                    guiId: ticketModel?.guiId,
-                    description: ticketModel?.description,
-                    status: ticketModel?.status,
-                    openedDate: ticketModel?.openedDate,
+                  child: SizedBox(
+                    height: Get.height * 0.12,
+                    child: TicketColumn(
+                      isOpenedvisible: true,
+                      beforeDate: '17'.tr,
+                      widthStatusContainer: 84.0,
+                      guiId: ticketModel?.guiId,
+                      description: ticketModel?.description,
+                      status: ticketModel?.status,
+                      openedDate: ticketModel?.openedDate,
+                    ),
                   ),
                 ),
                 const MyDivider(),

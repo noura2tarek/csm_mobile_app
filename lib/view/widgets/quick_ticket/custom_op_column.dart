@@ -161,7 +161,7 @@ class CustomOpColumn extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    flex: 2,
+                    flex: 1,
                     child: Text(
                       issueName ?? 'Issue Name',
                       overflow: TextOverflow.ellipsis,

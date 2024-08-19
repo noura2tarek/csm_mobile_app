@@ -32,6 +32,7 @@ abstract class CreateIncidentController extends GetxController {
 }
 
 class CreateIncidentControllerImp extends CreateIncidentController {
+ // late IssueControllerImp issueController;
   String sDigitalCategoryId = '';
   String sDigitalCategoryName = '';
   String sDigitalSubCategoryId = '';
@@ -293,6 +294,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
     filesA = [];
+   // issueController = null;
     sDigitalItemName = '';
     sDigitalItemId = '';
     sDigitalCategoryName = '';
@@ -300,5 +302,10 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     sDigitalSubCategoryName = '';
     sDigitalSubCategoryId = '';
     super.onClose();
+  }
+  @override
+  InternalFinalCallback<void> get onDelete {
+   // issueController = null;
+    return super.onDelete;
   }
 }

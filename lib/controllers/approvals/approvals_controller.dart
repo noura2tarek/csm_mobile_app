@@ -30,10 +30,13 @@ class ApprovalsControllerImp extends ApprovalsController {
   @override
   void onInit() async {
     localeController = Get.find();
-    await getApprovals();
-    print('approvals finished');
-    timer = Timer(const Duration(milliseconds: 1000), () {
-      fallbackOfEmptyApprovals();
+    await getApprovals()?.then((value) {
+      print('approvals finished');
+      if(value.isEmpty){
+        timer = Timer(const Duration(milliseconds: 1200), () {
+          fallbackOfEmptyApprovals();
+        });
+      }
     });
     super.onInit();
   }
@@ -44,8 +47,8 @@ class ApprovalsControllerImp extends ApprovalsController {
   // List<TicketData> get approvalsList => _dataStream.value;
   List<TicketData> approvalsList = [];
   @override
-  Future<String?>? getApprovals() {
-    DioHelper.getData(
+  Future<List<TicketData?>>? getApprovals() async{
+    await DioHelper.getData(
       url: ApiConstants.getRequestApprovalsPath,
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
@@ -57,12 +60,10 @@ class ApprovalsControllerImp extends ApprovalsController {
       // _dataStream.value = approvalsModel.data!;
       approvalsList = approvalsModel.data!;
       update();
-      return 'get approvals success';
     }).catchError((error) {
-      return 'get approvals error';
       //log(error.toString());
     });
-    return null;
+    return approvalsList;
   }
 
   //--- Go to approval details method ---//

@@ -13,12 +13,11 @@ class SelectCategoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        Get.put(CategoryControllerImp(), permanent: true);
-    // these list will get from database
+    Get.put(CategoryControllerImp(), permanent: false);
     List<String?> _categoriesNames = [];
     return Scaffold(
       appBar: CustomAppBar(
-        title: "64".tr,
+        title: '64'.tr,
       ),
       body: GetBuilder<CategoryControllerImp>(
         builder: (controller) {
@@ -26,9 +25,9 @@ class SelectCategoryScreen extends StatelessWidget {
 
           if (categoriesList.isNotEmpty) {
             _categoriesNames = [];
-            categoriesList.forEach((element) {
+            for (var element in categoriesList) {
               _categoriesNames.add(element.categoryName);
-            });
+            }
           }
           return ConditionalBuilder(
             condition: categoriesList.isNotEmpty,
@@ -46,9 +45,8 @@ class SelectCategoryScreen extends StatelessWidget {
                           height: 50.0,
                           width: 62.0,
                           fit: BoxFit.cover,
-                          categoriesList[index]
-                              .categoryIcon ??
-                          "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Grey_background.jpg/424px-Grey_background.jpg?20140113173544"),
+                          categoriesList[index].categoryIcon ??
+                              "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Grey_background.jpg/424px-Grey_background.jpg?20140113173544"),
                       onTab: () {
                         //get sub category of selected category
                         if (categoriesList[index].subCategories.isNotEmpty) {
@@ -57,11 +55,17 @@ class SelectCategoryScreen extends StatelessWidget {
                         } else {
                           controller.subCategoriesList = [];
                         }
-                        Get.toNamed(AppRoutes.selectSubCategoryRoute,
-                            arguments: {
-                              'sDigitalCategoryId': categoriesList[index].id,
-                              'sDigitalCategoryName' : categoriesList[index].categoryName,
-                            });
+                        controller.selectedCategoryName =
+                            categoriesList[index].categoryName ?? '';
+                        controller.selectedCategoryId =
+                            categoriesList[index].id ?? '';
+                        Get.toNamed(
+                          AppRoutes.selectSubCategoryRoute,
+                          arguments: {
+                            'sDigitalCategoryId': categoriesList[index].id,
+                            'sDigitalCategoryName' : categoriesList[index].categoryName,
+                          }
+                        );
                       },
                     );
                   },
