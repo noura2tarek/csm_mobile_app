@@ -7,7 +7,7 @@ import 'custom_drop_down_button.dart';
 import 'custom_rich_text.dart';
 
 class CustomOpColumn extends StatelessWidget {
-  CustomOpColumn({
+  const CustomOpColumn({
     super.key,
     required this.descriptionController,
     this.operationalVisibility = false,
@@ -25,9 +25,9 @@ class CustomOpColumn extends StatelessWidget {
   final void Function(String?)? onChanged;
   final String urgencyValue;
   final List<String> urgencyOptions;
-  String? categoryName;
-  String? subCategoryName;
-  String? issueName;
+  final String? categoryName;
+  final String? subCategoryName;
+  final String? issueName;
   final bool starVisible;
 
   @override
