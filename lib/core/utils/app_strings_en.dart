@@ -122,5 +122,9 @@ class AppStringsEn {
   static const String noApprovalsText = 'No Approvals yet!';
   static const String writeYourAnswer = "Write your answer..";
   static const String pleaseAnswerTheQuestion = "please answer the question";
+  // call us
+  static const String callUs = 'Call Us';
+  // email us
+  static const String emailUs = 'Email Us';
 
 }

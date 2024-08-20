@@ -19,6 +19,7 @@ import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets_screen
 import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart';
 import 'package:csm_app/view/screens/layout/home_layout.dart';
 import 'package:csm_app/view/screens/more/more_page.dart';
+import 'package:csm_app/view/screens/more/privacy_policy_screen.dart';
 import 'package:csm_app/view/screens/more/terms_&conditions_screen.dart';
 import 'package:csm_app/view/screens/notifications/notifications.dart';
 import 'package:csm_app/view/screens/outages/outages.dart';
@@ -29,8 +30,8 @@ import '../../view/screens/home/create_ticket/create_incident/select_incident_is
 import '../../view/screens/home/my_open_tickets/ticket_details_screen.dart';
 import '../../view/screens/home/create_ticket/select_category/select_sub_category_screen.dart';
 import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
+import '../../view/screens/more/contact_screen.dart';
 import '../../view/screens/more/settings_screen.dart';
-
 
 // list of screens of bottom nav bar
 // public list
@@ -42,15 +43,13 @@ List<Widget> screens = [
   MoreScreen(),
 ];
 
-
 // get pages routes list
 List<GetPage<dynamic>>? getPages = [
   // auth
   GetPage(
-    name: AppRoutes.loginRoute,
-    page: () => LoginScreen(),
-    middlewares: [AuthMiddleWare()]
-  ),
+      name: AppRoutes.loginRoute,
+      page: () => LoginScreen(),
+      middlewares: [AuthMiddleWare()]),
   GetPage(
     name: AppRoutes.forgotPasswordRoute,
     page: () => ForgetPasswordScreen(),
@@ -143,24 +142,33 @@ List<GetPage<dynamic>>? getPages = [
   //   page: () => IssueQuestionsScreen(),
   // ),
   // Create Request route
-   GetPage(
+  GetPage(
     name: AppRoutes.createRequestRoute,
     page: () => CreateRequestScreen(),
   ),
-  // Settings Route
+  // Contact us Route
   GetPage(
-    name: AppRoutes.settingsRoute,
-    page: () => SettingsScreen(),
+    name: AppRoutes.contactRoute,
+    page: () => ContactScreen(),
   ),
   // Terms and conditions
   GetPage(
     name: AppRoutes.termsRoute,
     page: () => TermsAndConditions(),
   ),
+  // Privacy policy
+  GetPage(
+    name: AppRoutes.privacyRoute,
+    page: () => PrivacyPolicy(),
+  ),
+  // Settings Route
+  GetPage(
+    name: AppRoutes.settingsRoute,
+    page: () => SettingsScreen(),
+  ),
   // Chat
   GetPage(
     name: AppRoutes.chatFormRoute,
     page: () => ChatFormScreen(),
- ),
+  ),
 ];
-

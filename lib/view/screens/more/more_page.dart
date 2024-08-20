@@ -29,11 +29,15 @@ class MoreScreen extends StatelessWidget {
       '78'.tr,
     ];
     List<void Function()?> functions = [
-      () {},
+      () {
+        Get.toNamed(AppRoutes.contactRoute);
+      },
       () {
         Get.toNamed(AppRoutes.termsRoute);
       },
-      () {},
+      () {
+        Get.toNamed(AppRoutes.privacyRoute);
+      },
       () {
         Get.toNamed(AppRoutes.settingsRoute);
       },
@@ -44,8 +48,9 @@ class MoreScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
           horizontal: 5.0, vertical: 18.0),
+      // Options list
       child: ListView.separated(
-        itemCount: strings.length, // length of options list
+        itemCount: strings.length,
         scrollDirection: Axis.vertical,
         itemBuilder: (context, index) {
           return CustomListTile(

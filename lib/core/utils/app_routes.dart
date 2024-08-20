@@ -1,11 +1,12 @@
-class AppRoutes{
+class AppRoutes {
   //auth
-  static const String loginRoute = "/";   // '/'
+  static const String loginRoute = "/"; // '/'
   static const String forgotPasswordRoute = "/forgotPassword";
-   static const String verifyCodeRoute = "/verifyCode";
+  static const String verifyCodeRoute = "/verifyCode";
   static const String resetPasswordRoute = "/resetPassword";
-   static const String successResetPasswordRoute = "/successReset";
-   static const String notAuthorizedRoute = "/notAuthorized";
+  static const String successResetPasswordRoute = "/successReset";
+  static const String notAuthorizedRoute = "/notAuthorized";
+
   // static const String checkEmailRoute = "/checkemail";
 
   //home
@@ -14,14 +15,19 @@ class AppRoutes{
 
   //announcements
   static const String announcementRoute = "/announcement";
+
   //outages
   static const String outageRoute = "/outage";
+
   //notifications
   static const String notificationRoute = "/notification";
+
   // more
   static const String moreRoute = "/more";
-  static const String settingsRoute = "/settings";
+  static const String contactRoute = "/contact";
   static const String termsRoute = "/termsAndConditions";
+  static const String privacyRoute = "/privacy";
+  static const String settingsRoute = "/settings";
 
   //ticket
   static const String chooseTicketTypeRoute = "/chooseTicketType";
@@ -37,14 +43,10 @@ class AppRoutes{
   static const String createRequestRoute = "/createRequest";
   static const String addNoteRoute = "/addNote";
 
-
   // Approvals
   static const String myApprovalsRoute = "/myApprovals";
   static const String approvalDetailsRoute = "/approvalDetails";
 
   //Chat
   static const String chatFormRoute = "/chatForm";
-
 }
-
-

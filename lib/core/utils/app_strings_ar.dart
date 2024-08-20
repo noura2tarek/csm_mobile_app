@@ -119,4 +119,8 @@ class AppStringsAr {
   static const String noApprovalsText = 'لاتوجد موافقات قيد الانتظار حتي الان';
   static const String writeYourAnswer = "اكتب اجابتك..";
   static const String pleaseAnswerTheQuestion = "يرجي الاجابة علي السؤال";
+  // call us
+  static const String callUs = 'اتصل بنا';
+  // email us
+  static const String emailUs = 'راسلنا عبر البريد الالكتروني';
 }
