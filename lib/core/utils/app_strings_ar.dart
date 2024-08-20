@@ -114,7 +114,7 @@ class AppStringsAr {
   static const String reopenText = 'إعادة فتح';
   // no open tickets
   static const String noOpenTicketsText =
-      'لاتوجد طلبات مفتوحة.\nأنشا طلبا الان';
+      'لاتوجد طلبات مفتوحة.\nأنشا طلبا الان!';
   // no Approvals
   static const String noApprovalsText = 'لاتوجد موافقات قيد الانتظار حتي الان';
   static const String writeYourAnswer = "اكتب اجابتك..";

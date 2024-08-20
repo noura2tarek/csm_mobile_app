@@ -69,11 +69,14 @@ class HomeScreen extends StatelessWidget {
           /* ------------ My open Tickets & view all Texts ----------- */
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-            child: CustomRow(
-              title: '14'.tr,
-              onPressed: () {
-                hController.goToMyOpenTickets();
-              },
+            child: GetBuilder<OpenTicketsControllerImp>(
+              builder: (controller) => CustomRow(
+                title: '14'.tr,
+                onPressed: () {
+                  hController.goToMyOpenTickets();
+                },
+                isListEmpty: controller.ticketsList.isEmpty,
+              ),
             ),
           ),
           const SizedBox(height: 10.0),
@@ -141,9 +144,12 @@ class HomeScreen extends StatelessWidget {
               child: Padding(
                 padding:
                     const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-                child: CustomRow(
-                  title: '18'.tr,
-                  onPressed: () => hController.goToMyApprovals(),
+                child: GetBuilder<ApprovalsControllerImp>(
+                  builder: (controller) => CustomRow(
+                    isListEmpty: controller.approvalsList.isEmpty,
+                    title: '18'.tr,
+                    onPressed: () => hController.goToMyApprovals(),
+                  ),
                 ),
               ),
             ),

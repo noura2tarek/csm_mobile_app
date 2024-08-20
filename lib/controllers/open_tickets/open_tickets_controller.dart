@@ -38,7 +38,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   @override
   void onInit()  async{
      await getOpenTickets().then((value) {
-       print('get open tickets finished');
+       log('get open tickets finished');
       if (value.isEmpty) {
         timer = Timer(const Duration(milliseconds: 1200), () {
           fallbackOfEmptyTickets();

@@ -4,19 +4,24 @@ import '../../../core/utils/app_images.dart';
 
 class EmptyTickets extends StatelessWidget {
   const EmptyTickets({super.key, required this.text});
+
   final String text;
+
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(
-            Assets.imagesEmptyList,
-            height: 140.0,
-            width: 220.0,
-            fit: BoxFit.cover,
-            filterQuality: FilterQuality.high,
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: 15.0),
+            child: Image.asset(
+              Assets.imagesEmptyList,
+              height: 140.0,
+              width: 220.0,
+              fit: BoxFit.cover,
+              filterQuality: FilterQuality.high,
+            ),
           ),
           const SizedBox(
             height: 5.0,
@@ -24,13 +29,10 @@ class EmptyTickets extends StatelessWidget {
           Text(
             text,
             textAlign: TextAlign.center,
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(
-              color: AppColors.black,
-              fontWeight: FontWeight.w500,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.black,
+                  fontWeight: FontWeight.w500,
+                ),
           ),
         ],
       ),
