@@ -14,17 +14,21 @@ class CustomListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      onTap: onTab,
-      title: Text(
-        itemTitle,
-        style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0),
-      ),
-      // category name
-      leading: leadingIcon,
-      trailing: const Icon(
-        Icons.arrow_forward_ios,
-        size: 20.0,
+    // change directionality  if response language changed
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: ListTile(
+        onTap: onTab,
+        title: Text(
+          itemTitle,
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 18.0),
+        ),
+        // category name
+        leading: leadingIcon,
+        trailing: const Icon(
+          Icons.arrow_forward_ios,
+          size: 20.0,
+        ),
       ),
     );
   }

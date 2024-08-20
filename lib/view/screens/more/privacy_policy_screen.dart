@@ -1,3 +1,4 @@
+import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -10,7 +11,7 @@ class PrivacyPolicy extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(PrivacyPolicyControllerImp());
     return Scaffold(
-      appBar:  CustomAppBar(
+      appBar: CustomAppBar(
         title: '76'.tr,
       ),
       body: Padding(
@@ -18,13 +19,19 @@ class PrivacyPolicy extends StatelessWidget {
         child: ListView(
           children: [
             Text(
-              '76'.tr,
+              '76'.tr.toUpperCase(),
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            const SizedBox(height: 5.0,),
+            const SizedBox(
+              height: 20.0,
+            ),
             GetBuilder<PrivacyPolicyControllerImp>(
               builder: (controller) => Text(
-                "${controller.privacyData?.content}.",
+                // edit direction if response language changed
+                textDirection: TextDirection.ltr,
+                (controller.privacyData?.content != null)
+                    ? "${capitalize(controller.privacyData!.content!)}."
+                    : "Empty",
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
