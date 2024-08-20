@@ -4,7 +4,7 @@ import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
-import '../data/models/category_model.dart';
+import '../../data/models/category_model.dart';
 
 abstract class CategoryController extends GetxController {
   // abstract methods here
@@ -17,6 +17,7 @@ class CategoryControllerImp extends CategoryController {
   List<SubCategories> subCategoriesList = [];
   String selectedCategoryName = ' ';
   String selectedCategoryId = ' ';
+
   // to get the user company id
   late HomeLayoutControllerImp homeLayoutController;
 
@@ -52,13 +53,6 @@ class CategoryControllerImp extends CategoryController {
     }).catchError((error) {
       log(error.toString());
     });
-  }
-
-  @override
-  void dispose() {
-    categoriesList = [];
-    subCategoriesList = [];
-    super.dispose();
   }
 
   @override

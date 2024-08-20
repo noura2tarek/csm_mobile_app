@@ -7,6 +7,8 @@ import '../core/services/services.dart';
 import '../core/utils/app_routes.dart';
 import '../data/data_source/remote/api_constants.dart';
 import '../data/data_source/remote/dio_helper.dart';
+import 'approvals/approvals_controller.dart';
+import 'open_tickets/open_tickets_controller.dart';
 
 abstract class HomeLayoutController extends GetxController {
   // abstract methods here
@@ -25,14 +27,16 @@ class HomeLayoutControllerImp extends HomeLayoutController {
 
   @override
   void onInit() {
-    super.onInit();
     getCustomerInfo();
+    Get.put(OpenTicketsControllerImp(), permanent: true);
+    Get.put(ApprovalsControllerImp(), permanent: true);
     int? index = services.currentIndex;
     if (index == null) {
       currentIndex = 0;
     } else {
       currentIndex = index;
     }
+    super.onInit();
   }
 
   @override
@@ -78,5 +82,4 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       log(error.toString());
     });
   }
-  
 }

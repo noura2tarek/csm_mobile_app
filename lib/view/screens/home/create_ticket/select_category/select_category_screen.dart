@@ -1,5 +1,5 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/controllers/category_controller.dart';
+import 'package:csm_app/controllers/category/category_controller.dart';
 import 'package:csm_app/data/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

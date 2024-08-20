@@ -15,7 +15,7 @@ class TicketColumn extends StatelessWidget {
     required this.description,
     required this.openedDate,
     this.createdFrom,
-    this.isOpenedvisible = false,
+    this.isOpenedVisible = false,
   });
 
   final double widthStatusContainer;
@@ -25,7 +25,7 @@ class TicketColumn extends StatelessWidget {
   final String? description;
   final String? openedDate;
   final String? createdFrom;
-  final bool isOpenedvisible;
+  final bool isOpenedVisible;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +84,7 @@ class TicketColumn extends StatelessWidget {
         ),
         //-- Second row --//
         Visibility(
-          visible: isOpenedvisible,
+          visible: isOpenedVisible,
           child: Row(
             children: [
               // opened or submitted text
@@ -102,7 +102,7 @@ class TicketColumn extends StatelessWidget {
         ),
         Visibility(
           visible:
-              isOpenedvisible && createdFrom != null && createdFrom!.isNotEmpty,
+              isOpenedVisible && createdFrom != null && createdFrom!.isNotEmpty,
           child: const SizedBox(
             height: 10.0,
           ),

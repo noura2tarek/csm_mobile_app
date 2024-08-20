@@ -21,6 +21,7 @@ class AppRoutes{
   // more
   static const String moreRoute = "/more";
   static const String settingsRoute = "/settings";
+  static const String termsRoute = "/termsAndConditions";
 
   //ticket
   static const String chooseTicketTypeRoute = "/chooseTicketType";

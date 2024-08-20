@@ -4,8 +4,8 @@ import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
-import '../core/utils/app_routes.dart';
-import '../data/models/item_model.dart';
+import '../../core/utils/app_routes.dart';
+import '../../data/models/item_model.dart';
 
 abstract class SubCategoryController extends GetxController {
   // abstract methods here
@@ -18,11 +18,12 @@ abstract class SubCategoryController extends GetxController {
 class SubCategoryControllerImp extends SubCategoryController {
   // to get the value of ticket type
   late ChooseTicketTypeControllerImp chooseTicketController;
+
   //late CategoryControllerImp categoryController;
 
-  //late CreateRequestControllerImp createRequestController;
   String sDigitalCategoryId = "";
   String sDigitalCategoryName = "";
+
   //String sDigitalSubCategoryId = "";
   //String sDigitalSubCategoryName = "";
   late List<ItemData> itemsList;
@@ -78,13 +79,9 @@ class SubCategoryControllerImp extends SubCategoryController {
     });
   }
 
-  // @override
-  // void dispose() {
-  //   super.dispose();
-  // }
   @override
   void onClose() {
-   // categoryController = null;
+    // categoryController = null;
     itemsList = [];
     sDigitalCategoryId = '';
     sDigitalCategoryName = '';

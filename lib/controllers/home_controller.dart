@@ -12,6 +12,7 @@ abstract class HomeController extends GetxController {
   goToKnowledgeBase();
   goToMyOpenTickets();
   goToMyApprovals();
+
   // on refresh
   Future<void> onRefresh();
 }
@@ -22,9 +23,8 @@ class HomeControllerImp extends HomeController {
 
   @override
   void onInit() {
-    openTicketsController =
-        Get.put(OpenTicketsControllerImp(), permanent: true);
-    approvalsController = Get.put(ApprovalsControllerImp(), permanent: true);
+    openTicketsController = Get.find();
+    approvalsController = Get.find();
     super.onInit();
   }
 
@@ -62,6 +62,7 @@ class HomeControllerImp extends HomeController {
     // nav to my Approvals page for manager of customer
     Get.toNamed(AppRoutes.myApprovalsRoute);
   }
+
 // fallback
   Widget fallbackOfEmptyTickets() {
     Widget content = const SizedBox(

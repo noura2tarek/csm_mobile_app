@@ -41,7 +41,7 @@ class TicketDetailsScreen extends StatelessWidget {
                   child: SizedBox(
                     height: Get.height * 0.12,
                     child: TicketColumn(
-                      isOpenedvisible: true,
+                      isOpenedVisible: true,
                       beforeDate: '17'.tr,
                       widthStatusContainer: 84.0,
                       guiId: ticketModel?.guiId,

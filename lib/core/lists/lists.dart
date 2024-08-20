@@ -19,6 +19,7 @@ import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets_screen
 import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart';
 import 'package:csm_app/view/screens/layout/home_layout.dart';
 import 'package:csm_app/view/screens/more/more_page.dart';
+import 'package:csm_app/view/screens/more/terms_&conditions_screen.dart';
 import 'package:csm_app/view/screens/notifications/notifications.dart';
 import 'package:csm_app/view/screens/outages/outages.dart';
 import 'package:flutter/material.dart';
@@ -150,6 +151,11 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.settingsRoute,
     page: () => SettingsScreen(),
+  ),
+  // Terms and conditions
+  GetPage(
+    name: AppRoutes.termsRoute,
+    page: () => TermsAndConditions(),
   ),
   // Chat
   GetPage(

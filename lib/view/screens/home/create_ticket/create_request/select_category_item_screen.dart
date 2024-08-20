@@ -1,10 +1,10 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/controllers/category_item_controller.dart';
 import 'package:csm_app/data/models/item_model.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../controllers/sub_category_controller.dart';
+import '../../../../../controllers/category/category_item_controller.dart';
+import '../../../../../controllers/category/sub_category_controller.dart';
 import '../../../../widgets/create_request/custom_item_card.dart';
 
 class SelectCategoryItemScreen extends StatelessWidget {

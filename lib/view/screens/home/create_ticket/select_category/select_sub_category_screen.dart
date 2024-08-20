@@ -2,8 +2,8 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:csm_app/data/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../controllers/category_controller.dart';
-import '../../../../../controllers/sub_category_controller.dart';
+import '../../../../../controllers/category/category_controller.dart';
+import '../../../../../controllers/category/sub_category_controller.dart';
 import '../../../../widgets/custom_appBar.dart';
 import '../../../../widgets/myDivider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';

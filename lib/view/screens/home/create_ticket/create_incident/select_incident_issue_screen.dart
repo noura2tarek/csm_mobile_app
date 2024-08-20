@@ -2,7 +2,7 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:csm_app/controllers/issue_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../controllers/sub_category_controller.dart';
+import '../../../../../controllers/category/sub_category_controller.dart';
 import '../../../../../data/models/item_model.dart';
 import '../../../../widgets/custom_appBar.dart';
 import '../../../../widgets/myDivider.dart';

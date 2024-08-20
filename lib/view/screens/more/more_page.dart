@@ -30,7 +30,9 @@ class MoreScreen extends StatelessWidget {
     ];
     List<void Function()?> functions = [
       () {},
-      () {},
+      () {
+        Get.toNamed(AppRoutes.termsRoute);
+      },
       () {},
       () {
         Get.toNamed(AppRoutes.settingsRoute);
@@ -41,7 +43,7 @@ class MoreScreen extends StatelessWidget {
     ];
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: 5.0, vertical: 15.0),
+          horizontal: 5.0, vertical: 18.0),
       child: ListView.separated(
         itemCount: strings.length, // length of options list
         scrollDirection: Axis.vertical,
