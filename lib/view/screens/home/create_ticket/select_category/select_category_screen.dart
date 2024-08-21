@@ -13,7 +13,7 @@ class SelectCategoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(CategoryControllerImp(), permanent: false);
+    Get.put(CategoryControllerImp(), permanent: true);
     List<String?> _categoriesNames = [];
     return Scaffold(
       appBar: CustomAppBar(
