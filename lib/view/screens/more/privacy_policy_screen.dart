@@ -9,7 +9,7 @@ class PrivacyPolicy extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(PrivacyPolicyControllerImp());
+    Get.put(PrivacyPolicyControllerImp(), permanent: true);
     return Scaffold(
       appBar: CustomAppBar(
         title: '76'.tr,
