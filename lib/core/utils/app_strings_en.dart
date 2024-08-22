@@ -63,6 +63,10 @@ class AppStringsEn {
   static const String category = "Category";
   static const String approve = "Approve";
   static const String reject = "Reject";
+  // reject dialog
+  static const String writeRejectReason = "Write reject reason";
+  static const String pleaseWriteRejectReason = 'please write reject reason';
+  //
   static const String digitalCategories = "Digital Categories";
 
   // select category
@@ -110,21 +114,51 @@ class AppStringsEn {
 
   // note
   static const String typeYourComments = "Type your comments here..";
+
   // created from
-  static const String createdFromText = 'Created from: ' ;
-  // escalate
- static const String escalateText = 'Escalate';
+  static const String createdFromText = 'Created from: ';
+
+  // Escalate
+  static const String escalateText = 'Escalate';
+  // Escalate dialog
+  static String escalateThisIncident =  'Escalate this incident?';
+  static String escalateThisRequest =  'Escalate this request?';
+  static String yourEscalationBody = 'Your escalation will be sent to escalation team that will come to you soon.';
+  static String areYouSureEscalateIncident =  'Are you sure you want to escalate this incident?';
+  static String areYouSureEscalateRequest =  'Are you sure you want to escalate this request?';
+  static String yesEscalateIt =  'Yes, escalate it';
+
+  // cancel dialog
+  static String cancelThisIncident =  'Cancel this incident?';
+  static String cancelThisRequest =  'Cancel this request?';
+  static String cancelingThisTicket = 'Canceling this ticket will change its status to cancelled.';
+  static String areYouSureCancelIncident =  'Are you sure you want to cancel this incident?';
+  static String areYouSureCancelRequest =  'Are you sure you want to cancel this request?';
+  static String yesCancelIt =  'Yes, cancel it';
+  //
   // reopen
   static const String reopenText = 'Reopen';
+
+  // re open dialog
+  static String reopenThisIncident =  'Reopen this incident?';
+  static String reopenThisRequest =  'Reopen this request?';
+  static const String reOpeningThisTicket =
+      'Reopening this ticket will reassign it to the assigned with assigned status.';
+  static String areYouSureReopenIncident =  'Are you sure you want to reopen this incident?';
+  static String areYouSureReopenRequest =  'Are you sure you want to reopen this request?';
+
   // no open tickets
-  static const String noOpenTicketsText = 'No open tickets.\nLet\'s create a ticket!';
+  static const String noOpenTicketsText =
+      'No open tickets.\nLet\'s create a ticket!';
+
   // no Approvals
   static const String noApprovalsText = 'No Approvals yet!';
   static const String writeYourAnswer = "Write your answer..";
   static const String pleaseAnswerTheQuestion = "please answer the question";
+
   // call us
   static const String callUs = 'Call Us';
+
   // email us
   static const String emailUs = 'Email Us';
-
 }

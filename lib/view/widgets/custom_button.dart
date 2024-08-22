@@ -9,13 +9,14 @@ class CustomButton extends StatelessWidget {
       this.borderRadius,
       required this.onPressed,
       this.width = double.infinity,
-      this.bgColor = AppColors.primaryColor});
+      this.bgColor = AppColors.primaryColor, this.textColor = AppColors.white});
 
   final String buttonText;
   final double height;
   final double width;
   final double? borderRadius;
-  final Color bgColor;
+  final Color? bgColor;
+  final Color textColor;
   final void Function()? onPressed;
 
   @override
@@ -44,7 +45,7 @@ class CustomButton extends StatelessWidget {
           style: Theme.of(context)
               .textTheme
               .bodyMedium!
-              .copyWith(color: AppColors.white),
+              .copyWith(color: textColor),
         ),
       ),
     );

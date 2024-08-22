@@ -12,6 +12,7 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../../data/models/notes_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
+import '../../../widgets/default_dialog.dart';
 import '../../../widgets/myDivider.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
 import '../../../widgets/ticket_details/details_custom_row.dart';
@@ -21,11 +22,12 @@ class TicketDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(TicketDetailsControllerImp(), permanent: true);
+    Get.put(TicketDetailsControllerImp(), permanent: false);
     return GetBuilder<TicketDetailsControllerImp>(
       builder: (controller) {
         TicketDetailsData? ticketModel = controller.ticketDetailsData;
         List<NoteData> ticketNotes = controller.ticketNotes;
+        String ticketType = controller.incidentType;
         return Scaffold(
           /*----------- App Bar ------------*/
           appBar: CustomAppBar(
@@ -88,7 +90,7 @@ class TicketDetailsScreen extends StatelessWidget {
                     color: AppColors.lightWhite,
                   ),
                 ),
-                /*--------------- Escalate & reopen buttons -------------*/
+                /*--------------- Escalate & reopen & cancel buttons -------------*/
                 Padding(
                   padding: const EdgeInsetsDirectional.all(13.0),
                   child: Row(
@@ -98,8 +100,21 @@ class TicketDetailsScreen extends StatelessWidget {
                       Expanded(
                         child: ReopenButton(
                           onPressed: () {
-                            // reopen method
-                            controller.reopenTicket();
+                            // show alert dialog
+                            buildDefaultDialog(
+                              ticketType: ticketType,
+                              context: context,
+                              titleForIncident: '113'.tr,
+                              titleForRequest: '114'.tr,
+                              bodyText: '115'.tr,
+                              sureForIncident: '116'.tr,
+                              sureForRequest: '117'.tr,
+                              buttonColor:
+                                  AppColors.primaryColor.withOpacity(0.8),
+                              buttonText: '100'.tr,
+                              // re open method
+                              onPressed: () => controller.reopenTicket(),
+                            );
                           },
                         ),
                       ),
@@ -108,7 +123,19 @@ class TicketDetailsScreen extends StatelessWidget {
                       Expanded(
                         child: EscalateButton(
                           onPressed: () {
-                            controller.escalateTicket();
+                            // show alert dialog contain check & buttons
+                            buildDefaultDialog(
+                              ticketType: ticketType,
+                              context: context,
+                              titleForIncident: '118'.tr,
+                              titleForRequest: '119'.tr,
+                              bodyText: '120'.tr,
+                              sureForIncident: '121'.tr,
+                              sureForRequest: '122'.tr,
+                              buttonColor: AppColors.redColor.withOpacity(0.8),
+                              buttonText: '99'.tr,
+                              onPressed: () => controller.escalateTicket(),
+                            );
                           },
                         ),
                       ),
@@ -117,7 +144,20 @@ class TicketDetailsScreen extends StatelessWidget {
                       Expanded(
                         child: CancelTicketButton(
                           onPressed: () {
-                            controller.cancelTicket();
+                            buildDefaultDialog(
+                              ticketType: ticketType,
+                              context: context,
+                              titleForIncident: '107'.tr,
+                              titleForRequest: '108'.tr,
+                              bodyText: '109'.tr,
+                              sureForIncident: '110'.tr,
+                              sureForRequest: '111'.tr,
+                              buttonColor:
+                                  AppColors.primaryColor.withOpacity(0.8),
+                              buttonText: '112'.tr,
+                              // re open method
+                              onPressed: () => controller.cancelTicket(),
+                            );
                           },
                         ),
                       ),

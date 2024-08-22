@@ -273,6 +273,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   //-- Cancel ticket method --//
   @override
   cancelTicket() {
+    Get.back(); // close the dialog
     DioHelper.patchData(
       url: incidentType == "request"
           ? ApiConstants.cancelRequestPath(id: id)
@@ -308,6 +309,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   //-- Escalate ticket method --//
   @override
   escalateTicket() {
+    Get.back(); // close the dialog
     DioHelper.patchData(
       url: incidentType == "request"
           ? ApiConstants.escalateRequestPath(id: id)
@@ -342,6 +344,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   //-- Reopen ticket method --//
   @override
   reopenTicket() {
+    Get.back(); // close the dialog
     DioHelper.patchData(
       url: incidentType == "request"
           ? ApiConstants.reopenRequestPath(id: id)

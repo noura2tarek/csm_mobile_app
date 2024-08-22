@@ -58,6 +58,12 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     sDigitalSubCategoryName = Get.arguments['sDigitalSubCategoryName'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
     sDigitalItemName = Get.arguments['sDigitalItemName'];
+    print('sDigitalCategoryId is $sDigitalCategoryId');
+    print('sDigitalCategoryName is $sDigitalCategoryName');
+    print('sDigitalSubCategoryId is $sDigitalSubCategoryId');
+    print('sDigitalSubCategoryName is $sDigitalSubCategoryName');
+    print('sDigitalItemId is $sDigitalItemId');
+    print('sDigitalItemName is $sDigitalItemName');
     descriptionController = TextEditingController();
     openTicketsController = Get.find();
     localeController = Get.find();
@@ -68,6 +74,13 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     super.onInit();
   }
 
+
+  // category id : digital cat two : 61f985fa-f433-4f9a-9c7e-a11cf44467db
+  // category Name: Digital Category Two
+  // sub category id: ccf19a21-1343-4306-b94c-6cedab529710
+  // sub category Name: Sub Category Two
+  // item id :679b60ab-ec29-4914-adfd-28081c1109b2
+  // item name :  item four
   // -- Add incident method -- //
   @override
   addIncident({required String description}) async {

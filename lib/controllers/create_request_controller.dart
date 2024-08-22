@@ -35,15 +35,15 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
-    // print("digital category id is $sDigitalCategoryId");
-    // print("digital sub category id is $sDigitalSubCategoryId");
-    // print("digital item id is $sDigitalItemId");
+    print("digital category id is $sDigitalCategoryId");
+    print("digital sub category id is $sDigitalSubCategoryId");
+    print("digital item id is $sDigitalItemId");
     controllersList = [];
     openTicketsController = Get.find();
     localeController = Get.find();
   }
 
-  // d category one id b4d8d1db-7214-4451-8e02-8d11c21925d9
+  // Digital category one id b4d8d1db-7214-4451-8e02-8d11c21925d9
   // sub cat one id is  73b9aa56-e41a-400e-b307-18c3e8f0f707
   // item two id is 6ab6d5cb-9cb4-4113-8640-888b24b201b9
   // item one is f1841e5c-6707-44e0-af34-a7c90df12735

@@ -63,6 +63,10 @@ class AppStringsAr {
   static const String category = "الفئة";
   static const String approve = "موافقة";
   static const String reject = "رفض";
+  // reject dialog
+  static const String writeRejectReason = "اكتب سبب الرفض";
+  static const String pleaseWriteRejectReason = 'يرجى كتابة سبب الرفض';
+  //
   static const String digitalCategories = "الفئات الرقمية";
 
   // select category
@@ -70,11 +74,11 @@ class AppStringsAr {
   static const String selectCategoryItem = "اختر عنصر الفئة";
   static const String createIncident = "إنشاء حدث";
   static const String createRequest = "انشاء طلب";
-  static const String pleaseAnswer = "يرجي الاجابة علي الاسئلة التالية:";
+  static const String pleaseAnswer = "يرجى الاجابة علي الاسئلة التالية:";
   static const String pleaseConfirm = 'يرجي تأكيد الطلب: ';
   static const String addNote = "اضف ملاحظة";
   static const String notAuthorized = "غير مصرح به";
-  static const String pleaseContact = "يرجي التواصل مع المسؤول الخاص بك";
+  static const String pleaseContact = "يرجى التواصل مع المسؤول الخاص بك";
   static const String selectDate = 'اختر التاريخ..';
 
   // more & settings pages strings
@@ -106,21 +110,53 @@ class AppStringsAr {
 
   // note
   static const String typeYourComments = "اكتب تعليقاتك هنا..";
+
   // created from
   static const String createdFromText = 'تم الانشاء من: ';
+
   // escalate
   static const String escalateText = 'تصعيد';
+
   // reopen
   static const String reopenText = 'إعادة فتح';
+
   // no open tickets
   static const String noOpenTicketsText =
       'لاتوجد طلبات مفتوحة.\nأنشا طلبا الان!';
+
   // no Approvals
   static const String noApprovalsText = 'لاتوجد موافقات قيد الانتظار حتي الان';
   static const String writeYourAnswer = "اكتب اجابتك..";
-  static const String pleaseAnswerTheQuestion = "يرجي الاجابة علي السؤال";
+  static const String pleaseAnswerTheQuestion = "يرجى الاجابة علي السؤال";
+
   // call us
   static const String callUs = 'اتصل بنا';
+
   // email us
   static const String emailUs = 'راسلنا عبر البريد الالكتروني';
+
+  // cancel dialog
+  static String cancelThisIncident =  'إلغاء هذا الحدث؟';
+  static String cancelThisRequest =  'إلغاء هذا الطلب؟';
+  static String cancelingThisTicket = 'سيؤدي إلغاء هذه التذكرة إلى تغيير حالتها إلى ملغاة.';
+  static String areYouSureCancelIncident =  'هل أنت متأكد أنك تريد إلغاء هذا الحدث؟';
+  static String areYouSureCancelRequest =  'هل أنت متأكد أنك تريد إلغاء هذا الطلب؟';
+  static String yesCancelIt =  'نعم، قم بإلغائها';
+
+
+  // re open dialog
+  static String reopenThisIncident =  'إعادة فتح هذا الحدث؟';
+  static String reopenThisRequest =  'إعادة فتح هذا الطلب؟';
+  static const String reOpeningThisTicket =
+      'ستؤدي إعادة فتح هذه التذكرة إلى إعادة تعيينها في الحالة المخصصة لها';
+  static String areYouSureReopenIncident =  'هل أنت متأكد أنك تريد إعادة فتح هذا الحدث؟';
+  static String areYouSureReopenRequest =  'هل أنت متأكد أنك تريد إعادة فتح هذا الطلب؟';
+
+  // Escalate dialog
+  static String escalateThisIncident =  'تصعيد هذا الحدث؟';
+  static String escalateThisRequest =  'تصعيد هذا الطلب؟';
+  static String yourEscalationBody = 'سيتم إرسال التصعيد الخاص بك إلى فريق التصعيد الذي سيصل إليك قريبًا.';
+  static String areYouSureEscalateIncident =  'هل أنت متأكد أنك تريد تصعيد هذا الحدث؟';
+  static String areYouSureEscalateRequest =  'هل أنت متأكد أنك تريد تصعيد هذا الطلب؟';
+  static String yesEscalateIt =  'نعم، تصعيده';
 }

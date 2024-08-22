@@ -3,9 +3,11 @@ import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/view/widgets/approvals/reject_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/utils/app_colors.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/create_ticket/ticket_column.dart';
 import '../../../widgets/custom_appBar.dart';
+import '../../../widgets/custom_button.dart';
 import '../../../widgets/myDivider.dart';
 import '../../../widgets/approvals/approve_button.dart';
 import '../../../widgets/ticket_details/column_details.dart';
@@ -151,9 +153,11 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       /*------------ Reject button ----------*/
                       RejectButton(
                         onPressed: () {
+                          // show alert dialog
                           Get.defaultDialog(
                             radius: BorderSide.strokeAlignOutside,
-                            title: 'Write reject reason',
+                            backgroundColor: AppColors.white,
+                            title: '124'.tr,
                             content: Form(
                               key: formKey,
                               child: SizedBox(
@@ -161,7 +165,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                                 child: TextFormField(
                                   controller: controller.rejectReasonController,
                                   validator: (value) {
-                                    return 'please write reject reason';
+                                    return '125'.tr;
                                   },
                                   // use controller from approval dt controller
                                   decoration: const InputDecoration(
@@ -179,26 +183,41 @@ class ApprovalDetailsScreen extends StatelessWidget {
                                 ?.copyWith(fontWeight: FontWeight.w500),
                             contentPadding:
                                 const EdgeInsetsDirectional.all(15.0),
-                            cancel: OutlinedButton(
-                              child: const Text(
-                                'Cancel',
+                            actions: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  // --- cancel --- //
+                                  CustomButton(
+                                    width: 90.0,
+                                    height: 40.0,
+                                    textColor: AppColors.black,
+                                    bgColor:
+                                        AppColors.grey300!.withOpacity(0.6),
+                                    buttonText: '43'.tr,
+                                    onPressed: () => Get.back(),
+                                  ),
+                                  const SizedBox(width: 15.0),
+                                  //--  reject -- //
+                                  CustomButton(
+                                    width: 100.0,
+                                    height: 40.0,
+                                    buttonText: '62'.tr,
+                                    onPressed: () {
+                                      if (formKey.currentState!.validate()) {
+                                        //reject
+                                        controller.reject(
+                                          rejectReason: controller
+                                              .rejectReasonController.text,
+                                        );
+                                      }
+                                    },
+                                    bgColor:
+                                        AppColors.primaryColor.withOpacity(0.8),
+                                  ),
+                                ],
                               ),
-                              onPressed: () => Get.back(),
-                            ),
-                            confirm: OutlinedButton(
-                              child: const Text(
-                                'Reject',
-                              ),
-                              onPressed: () {
-                                if (formKey.currentState!.validate()) {
-                                  // reject
-                                  controller.reject(
-                                    rejectReason:
-                                        controller.rejectReasonController.text,
-                                  );
-                                }
-                              },
-                            ),
+                            ],
                           );
                         },
                       ),
