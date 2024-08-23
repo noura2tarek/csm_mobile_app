@@ -1,5 +1,4 @@
 import 'package:csm_app/core/localization/translations.dart';
-import 'package:csm_app/core/utils/bindings/initial_bindings.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -21,7 +20,7 @@ class CSM extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LocaleController controller = Get.find();
+    LocaleController controller = Get.put(LocaleController());
     return RefreshConfiguration(
       //headerBuilder: () => WaterDropHeader(),
       footerBuilder: () => const ClassicFooter(),
@@ -46,9 +45,7 @@ class CSM extends StatelessWidget {
         translations: MyTranslations(),
         // theme default in the beginning
         theme: controller.appTheme,
-        // Bindings
-        initialBinding: InitialBindings(),
-        //home: Test(),
+        //home: ContactScreen(),
         initialRoute: AppRoutes.loginRoute,
         //  or need to put initialRoute when use "/"
         getPages: getPages,
