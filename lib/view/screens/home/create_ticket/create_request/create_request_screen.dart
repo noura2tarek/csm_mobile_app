@@ -18,8 +18,7 @@ class CreateRequestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CreateRequestControllerImp createRequestController =
-        Get.put(CreateRequestControllerImp());
+    CreateRequestControllerImp createRequestController = Get.find();
     return Scaffold(
       appBar: CustomAppBar(title: '67'.tr),
       body: GetBuilder<CategoryItemControllerImp>(

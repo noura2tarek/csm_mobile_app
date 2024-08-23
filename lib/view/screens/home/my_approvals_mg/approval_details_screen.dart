@@ -21,7 +21,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
   final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    Get.put(ApprovalDetailsControllerImp(), permanent: true);
+
     return GetBuilder<ApprovalDetailsControllerImp>(
       builder: (controller) {
         CustomerInfoModel customerInfoModel = controller.customerInfoModel;
@@ -198,7 +198,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                                     onPressed: () => Get.back(),
                                   ),
                                   const SizedBox(width: 15.0),
-                                  //--  reject -- //
+                                  //--  reject --- //
                                   CustomButton(
                                     width: 100.0,
                                     height: 40.0,

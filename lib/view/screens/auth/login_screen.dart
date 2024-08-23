@@ -15,8 +15,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LoginControllerImp controller =
-        Get.put(LoginControllerImp(), permanent: true);
+    LoginControllerImp controller = Get.find();
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -197,8 +196,11 @@ class LoginScreen extends StatelessWidget {
                         },
                         child: Text(
                           '8'.tr,
-                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                              fontWeight: FontWeight.w500, fontSize: 13.0),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall!
+                              .copyWith(
+                                  fontWeight: FontWeight.w500, fontSize: 13.0),
                         ),
                       ),
                     ),

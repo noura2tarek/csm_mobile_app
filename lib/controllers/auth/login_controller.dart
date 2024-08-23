@@ -116,9 +116,3 @@ class LoginControllerImp extends LoginController {
     super.dispose();
   }
 }
-
-//  agent (ahmed )token : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlhZDZhMmMwLTI2ZGYtNDMxZC04NjRiLWYzNzk1NzM3MDcxYyIsImVtYWlsIjoiYWhtZWRAYWl0YmVnLmNvbSIsInVzZXJUeXBlIjoiYWdlbnQiLCJmaXJzdE5hbWUiOiJBaG1lZCIsIkxhc3ROYW1lIjoiQWxpIiwic3VwcG9ydFVzZXIiOjEsImltYWdlIjpudWxsLCJpYXQiOjE3MjIyNTM0MzcsImV4cCI6MTczMDAyOTQzN30.LfNDNjgwWX1mBME9EaX72R7njjuTe8jDzC3q6KP4wwc";
-// customer token:  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImM3YWJkMmYwLWVjYWEtNGVlZC04N2MxLWZmNmU3MmZkNzJmZCIsImVtYWlsIjoibWF6b0B2b2RhZm9uZS5jb20iLCJ1c2VyVHlwZSI6ImN1c3RvbWVyIiwiZmlyc3ROYW1lIjoiTWF6byIsIkxhc3ROYW1lIjoiSWJyYWhpbSIsInN1cHBvcnRVc2VyIjowLCJpbWFnZSI6bnVsbCwiaWF0IjoxNzIxNzQ5MzQ4LCJleHAiOjE3Mjk1MjUzNDh9.7bAQyXfQiF6bphsP0Aeg0rTEgG8DcIkohl05A8TG8XQ"
-// mazo company id : d1b6e97a-75aa-4b02-b481-955f9c269a43
-// ahmed company id: 153b916c-5ace-4026-ad27-9fafb0831552  //AITB
-//153b916c-5ace-4026-ad27-9fafb0831552

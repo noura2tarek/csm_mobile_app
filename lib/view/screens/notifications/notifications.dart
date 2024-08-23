@@ -1,4 +1,3 @@
-import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
 
@@ -27,7 +26,7 @@ class NotificationsScreen extends StatelessWidget {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: "Your ticket with ${AppStringsEn.randomId} is",
+                            text: "Your ticket with id is",
                             style: Theme.of(context).textTheme.bodyLarge,
                           ),
                           TextSpan(

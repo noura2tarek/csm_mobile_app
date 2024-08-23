@@ -1,5 +1,20 @@
 import 'package:csm_app/core/middleWare/auth_middleWare.dart';
 import 'package:csm_app/core/utils/app_routes.dart';
+import 'package:csm_app/core/utils/bindings/approval_details_bindings.dart';
+import 'package:csm_app/core/utils/bindings/category_bindings.dart';
+import 'package:csm_app/core/utils/bindings/category_item_bindings.dart';
+import 'package:csm_app/core/utils/bindings/contact_bindings.dart';
+import 'package:csm_app/core/utils/bindings/create_incident_bindings.dart';
+import 'package:csm_app/core/utils/bindings/create_request_bindings.dart';
+import 'package:csm_app/core/utils/bindings/home_bindings.dart';
+import 'package:csm_app/core/utils/bindings/home_layout_bindings.dart';
+import 'package:csm_app/core/utils/bindings/login_bindings.dart';
+import 'package:csm_app/core/utils/bindings/privacy_bindings.dart';
+import 'package:csm_app/core/utils/bindings/select_issue_bindings.dart';
+import 'package:csm_app/core/utils/bindings/sub_category_bindings.dart';
+import 'package:csm_app/core/utils/bindings/terms_bindings.dart';
+import 'package:csm_app/core/utils/bindings/ticket_details_bindings.dart';
+import 'package:csm_app/core/utils/bindings/ticket_type_bindings.dart';
 import 'package:csm_app/view/screens/announcements/announcements.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/forget_password_screen.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/reset_password_screen.dart';
@@ -49,6 +64,7 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
       name: AppRoutes.loginRoute,
       page: () => LoginScreen(),
+      binding: LoginBindings(),
       middlewares: [AuthMiddleWare()]),
   GetPage(
     name: AppRoutes.forgotPasswordRoute,
@@ -74,15 +90,18 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.homeLayoutRoute,
     page: () => HomeLayout(),
+    binding: LayoutBindings(),
   ),
   GetPage(
     name: AppRoutes.homeRoute,
     page: () => HomeScreen(),
+    binding: HomeBindings(),
   ),
   // Ticket
   GetPage(
     name: AppRoutes.chooseTicketTypeRoute,
     page: () => ChooseTicketTypeScreen(),
+    binding: TicketTypeBindings(),
   ),
   GetPage(
     name: AppRoutes.quickTicketRoute,
@@ -101,6 +120,7 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.ticketDetailsRoute,
     page: () => TicketDetailsScreen(),
+    binding: TicketDetailsBindings(),
   ),
   // Add Note route
   GetPage(
@@ -111,30 +131,36 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.approvalDetailsRoute,
     page: () => ApprovalDetailsScreen(),
+    binding: ApprovalDetailsBindings(),
   ),
   // Category
   GetPage(
     name: AppRoutes.selectCategoryRoute,
     page: () => SelectCategoryScreen(),
+    binding: CategoryBindings(),
   ),
   GetPage(
     name: AppRoutes.selectSubCategoryRoute,
     page: () => SelectSubCategoryScreen(),
+    binding: SubCategoryBindings(),
   ),
   // Issues route
   GetPage(
     name: AppRoutes.selectIncidentIssueRoute,
     page: () => SelectIncidentIssue(),
+    binding: IssueBindings(),
   ),
   // Create incident route
   GetPage(
     name: AppRoutes.createIncidentRoute,
     page: () => CreateIncidentScreen(),
+    binding: IncidentBindings(),
   ),
   // Items route
   GetPage(
     name: AppRoutes.selectCategoryItemRoute,
     page: () => SelectCategoryItemScreen(),
+    binding: CategoryItemBindings(),
   ),
   // Issues Questions -- delete later
   // GetPage(
@@ -145,21 +171,25 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.createRequestRoute,
     page: () => CreateRequestScreen(),
+    binding: RequestBindings(),
   ),
   // Contact us Route
   GetPage(
     name: AppRoutes.contactRoute,
     page: () => ContactScreen(),
+    binding: ContactBindings(),
   ),
   // Terms and conditions
   GetPage(
     name: AppRoutes.termsRoute,
     page: () => TermsAndConditions(),
+    binding: TermsBindings(),
   ),
   // Privacy policy
   GetPage(
     name: AppRoutes.privacyRoute,
     page: () => PrivacyPolicy(),
+    binding: PrivacyBindings(),
   ),
   // Settings Route
   GetPage(

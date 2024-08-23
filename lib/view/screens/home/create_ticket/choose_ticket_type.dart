@@ -12,8 +12,7 @@ class ChooseTicketTypeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ChooseTicketTypeControllerImp controller =
-        Get.put(ChooseTicketTypeControllerImp(), permanent: true);
+    ChooseTicketTypeControllerImp controller = Get.find();
     return Scaffold(
       appBar: CustomAppBar(
         title: '28'.tr,

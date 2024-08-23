@@ -18,7 +18,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    HomeControllerImp hController = Get.put(HomeControllerImp());
+    HomeControllerImp hController = Get.find();
     return RefreshIndicator(
       onRefresh: hController.onRefresh,
       child: ListView(

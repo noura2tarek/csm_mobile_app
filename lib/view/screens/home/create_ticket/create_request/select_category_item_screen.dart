@@ -12,8 +12,7 @@ class SelectCategoryItemScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CategoryItemControllerImp categoryItemController =
-        Get.put(CategoryItemControllerImp(), permanent: false);
+    CategoryItemControllerImp categoryItemController = Get.find();
 
     return Scaffold(
       appBar: CustomAppBar(

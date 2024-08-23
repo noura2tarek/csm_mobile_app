@@ -8,7 +8,7 @@ class TermsAndConditions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(TermsAndConditionsControllerImp(), permanent: true, );
+    
     return Scaffold(
       appBar:  CustomAppBar(
         title: '75'.tr,

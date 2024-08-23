@@ -1,4 +1,5 @@
 import 'package:csm_app/core/localization/translations.dart';
+import 'package:csm_app/core/utils/bindings/initial_bindings.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -20,26 +21,21 @@ class CSM extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LocaleController controller = Get.put(LocaleController(), permanent: true);
+    LocaleController controller = Get.find();
     return RefreshConfiguration(
       //headerBuilder: () => WaterDropHeader(),
-      footerBuilder: () =>
-          const ClassicFooter(),
+      footerBuilder: () => const ClassicFooter(),
       headerTriggerDistance: 80.0,
       springDescription: const SpringDescription(
         stiffness: 170,
         damping: 16,
         mass: 1.9,
       ),
-      maxOverScrollExtent:
-          100,
+      maxOverScrollExtent: 100,
       maxUnderScrollExtent: 0,
-      enableScrollWhenRefreshCompleted:
-          true,
-      enableLoadingWhenFailed:
-          true,
-      hideFooterWhenNotFull:
-          false,
+      enableScrollWhenRefreshCompleted: true,
+      enableLoadingWhenFailed: true,
+      hideFooterWhenNotFull: false,
       enableBallisticLoad: true,
       child: GetMaterialApp(
         title: 'CSM App',
@@ -50,9 +46,11 @@ class CSM extends StatelessWidget {
         translations: MyTranslations(),
         // theme default in the beginning
         theme: controller.appTheme,
+        // Bindings
+        initialBinding: InitialBindings(),
         //home: Test(),
-        initialRoute:
-            AppRoutes.loginRoute, //  or need to put initialRoute when use "/"
+        initialRoute: AppRoutes.loginRoute,
+        //  or need to put initialRoute when use "/"
         getPages: getPages,
       ),
     );

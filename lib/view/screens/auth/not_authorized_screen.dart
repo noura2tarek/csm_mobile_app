@@ -18,7 +18,7 @@ class NotAuthorizedScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
+                const Icon(
                   Icons.error_outline_outlined,
                   color: AppColors.redColor,
                   size: 60.0,

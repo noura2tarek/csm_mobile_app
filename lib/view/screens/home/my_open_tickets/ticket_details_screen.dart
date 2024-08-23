@@ -22,7 +22,7 @@ class TicketDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(TicketDetailsControllerImp(), permanent: false);
+
     return GetBuilder<TicketDetailsControllerImp>(
       builder: (controller) {
         TicketDetailsData? ticketModel = controller.ticketDetailsData;

@@ -13,8 +13,7 @@ class HomeLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    HomeLayoutControllerImp hController =
-        Get.put(HomeLayoutControllerImp(), permanent: true);
+    HomeLayoutControllerImp hController = Get.find();
 
     Get.put(LoginControllerImp());
     return Scaffold(
