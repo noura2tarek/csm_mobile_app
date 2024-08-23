@@ -9,7 +9,8 @@ class CustomButton extends StatelessWidget {
       this.borderRadius,
       required this.onPressed,
       this.width = double.infinity,
-      this.bgColor = AppColors.primaryColor, this.textColor = AppColors.white});
+      this.bgColor = AppColors.primaryColor,
+      this.textColor = AppColors.white});
 
   final String buttonText;
   final double height;
