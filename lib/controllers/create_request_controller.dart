@@ -5,11 +5,9 @@ import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
-import '../core/functions/functions.dart';
-import '../core/utils/app_colors.dart';
-import '../core/utils/app_styles.dart';
 import '../data/data_source/remote/dio_helper.dart';
 import '../data/models/question_model.dart';
+import '../view/widgets/default_snack_bar.dart';
 import 'open_tickets/open_tickets_controller.dart';
 
 abstract class CreateRequestController extends GetxController {
@@ -74,19 +72,7 @@ class CreateRequestControllerImp extends CreateRequestController {
       // call open tickets again
       openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
-      Get.snackbar(
-        "",
-        "${value.data['message']}",
-        colorText: AppColors.black2,
-        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
-        snackPosition: SnackPosition.BOTTOM,
-        messageText: Text(
-          "${value.data['message']}",
-          style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 17.0, color: AppColors.black2),
-        ),
-        titleText: Container(),
-      );
+      defaultSnackbar(value);
       log("questions data model list Length is ${questionsDataModel.length}");
       questionsDataModel = [];
       log("questions data model list Length is ${questionsDataModel.length}");

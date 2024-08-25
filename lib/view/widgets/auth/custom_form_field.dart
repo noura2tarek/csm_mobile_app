@@ -15,6 +15,7 @@ class CustomFormField extends StatelessWidget {
     this.height = 54.0,
     this.borderRadius = 0.0,
     this.onFieldSubmitted,
+    this.onChanged,
   });
 
   final String hintText;
@@ -28,12 +29,14 @@ class CustomFormField extends StatelessWidget {
   final void Function()? suffixPressed;
   final TextEditingController controller;
   final void Function(String)? onFieldSubmitted;
+  final void Function(String)? onChanged;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: height,
       child: TextFormField(
+        onChanged: onChanged,
         onFieldSubmitted: onFieldSubmitted,
         autovalidateMode: AutovalidateMode.disabled,
         controller: controller,

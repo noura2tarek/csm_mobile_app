@@ -31,7 +31,7 @@ class LoginScreen extends StatelessWidget {
                     padding: const EdgeInsetsDirectional.only(
                       start: 30.0,
                       top: 30.0,
-                      bottom: 30.0,
+                      bottom: 25.0,
                     ),
                     child: Image.asset(
                       Assets.imagesAitbLogo,

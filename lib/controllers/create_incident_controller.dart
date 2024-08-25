@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+
 //import 'dart:html';
 //import 'dart:typed_data';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
@@ -14,17 +15,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
 import '../core/functions/functions.dart';
-import '../core/utils/app_colors.dart';
-import '../core/utils/app_styles.dart';
 import '../data/data_source/remote/dio_helper.dart';
+import '../view/widgets/default_snack_bar.dart';
 
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
+
   //pick file
   addAttachment();
+
   // remove file
   removeFileAttachment({required int index});
+
   // add incident method
   addIncident({required String description});
 
@@ -32,7 +35,7 @@ abstract class CreateIncidentController extends GetxController {
 }
 
 class CreateIncidentControllerImp extends CreateIncidentController {
- // late IssueControllerImp issueController;
+  // late IssueControllerImp issueController;
   String sDigitalCategoryId = '';
   String sDigitalCategoryName = '';
   String sDigitalSubCategoryId = '';
@@ -73,7 +76,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     attachEnabled = true;
     super.onInit();
   }
-
 
   // category id : digital cat two : 61f985fa-f433-4f9a-9c7e-a11cf44467db
   // category Name: Digital Category Two
@@ -214,20 +216,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       // call get open tickets again from open tickets controller
       openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
-      Get.snackbar(
-        "",
-        "${value.data['message']}",
-        colorText: AppColors.black2,
-        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
-        snackPosition: SnackPosition.BOTTOM,
-        messageText: Text(
-          "${value.data['message']}",
-          style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 17.0, color: AppColors.black2),
-        ),
-        titleText: Container(),
-      );
-
+      defaultSnackbar(value);
       // then nav back to home
       update();
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
@@ -307,7 +296,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
     filesA = [];
-   // issueController = null;
+    // issueController = null;
     sDigitalItemName = '';
     sDigitalItemId = '';
     sDigitalCategoryName = '';
@@ -316,9 +305,10 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     sDigitalSubCategoryId = '';
     super.onClose();
   }
+
   @override
   InternalFinalCallback<void> get onDelete {
-   // issueController = null;
+    // issueController = null;
     return super.onDelete;
   }
 }

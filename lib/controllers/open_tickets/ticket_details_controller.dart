@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+
 //import 'dart:html';
 //import 'dart:typed_data';
 import 'package:csm_app/controllers/home_layout_controller.dart';
@@ -12,35 +13,44 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/functions/functions.dart';
-import '../../core/utils/app_colors.dart';
 import '../../core/utils/app_routes.dart';
-import '../../core/utils/app_styles.dart';
 import '../../core/values/values.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import 'package:dio/dio.dart' as diop;
 import '../../data/models/customer_info_model.dart';
+import '../../view/widgets/default_snack_bar.dart';
 
 abstract class TicketDetailsController extends GetxController {
   //get ticket details
   getTicketDetails();
+
   // go to add note route
   goToAddNote();
+
   //pick file
   pickFileAttachment();
+
   // add note to ticket
   addNoteToTicket({required String noteTxt});
+
   // post note
   postNote({required diop.FormData formData});
+
   // remove file attachment
   removeFileAttachment({required int index});
+
   // get ticket notes
   getTicketNotes();
+
   // escalate  ticket
   escalateTicket();
+
   // re open ticket
   reopenTicket();
+
   // cancel ticket
   cancelTicket();
+
   // On Refresh
   Future<void> onRefresh();
 }
@@ -187,19 +197,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       // go back to previous route
       Get.back();
       // then show snack bar
-      Get.snackbar(
-        "",
-        "${value.data['message']}",
-        colorText: AppColors.black2,
-        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
-        snackPosition: SnackPosition.BOTTOM,
-        messageText: Text(
-          "${value.data['message']}",
-          style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 17.0, color: AppColors.black2),
-        ),
-        titleText: Container(),
-      );
+      defaultSnackbar(value);
       // call get notes again -
       getTicketNotes();
       pickedFiles = <PlatformFile>[].obs;
@@ -221,9 +219,11 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 
   // -- Get Ticket Details method --//
   TicketDetailsModel? ticketDetailsModel;
+
   //final _dataStream = Rx<TicketDetailsData>(TicketDetailsData());
   //TicketDetailsData? get ticketDetailsData => _dataStream.value;
   TicketDetailsData? ticketDetailsData;
+
   @override
   getTicketDetails() {
     DioHelper.getData(
@@ -243,9 +243,11 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 
 // -- Get Ticket Notes method --//
   NotesModel? notesModel;
+
   //final _notesStream = Rx<List<NoteData>>([]);
   //List<NoteData> get ticketNotes => _notesStream.value;
   List<NoteData> ticketNotes = [];
+
   @override
   getTicketNotes() {
     DioHelper.getData(
@@ -286,19 +288,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       Get.back();
       // Show snack bar
       // Request Canceled Successfully
-      Get.snackbar(
-        "",
-        "${value.data['message']}",
-        colorText: AppColors.black2,
-        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
-        snackPosition: SnackPosition.BOTTOM,
-        messageText: Text(
-          "${value.data['message']}",
-          style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 17.0, color: AppColors.black2),
-        ),
-        titleText: Container(),
-      );
+      defaultSnackbar(value);
       // Call get open tickets again
       openTicketsController.getOpenTickets();
     }).catchError((error) {
@@ -320,19 +310,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       print(value.data);
       // Show snack bar
       // Request escalated Successfully
-      Get.snackbar(
-        "",
-        "${value.data['message']}",
-        colorText: AppColors.black2,
-        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
-        snackPosition: SnackPosition.BOTTOM,
-        messageText: Text(
-          "${value.data['message']}",
-          style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 17.0, color: AppColors.black2),
-        ),
-        titleText: Container(),
-      );
+      defaultSnackbar(value);
       // get ticket details & open tickets again
       getTicketDetails();
       openTicketsController.getOpenTickets();
@@ -352,22 +330,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      print(value.data);
+      // print(value.data);
       // Show snack bar
       // Request reopened Successfully
-      Get.snackbar(
-        "",
-        "${value.data['message']}",
-        colorText: AppColors.black2,
-        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
-        snackPosition: SnackPosition.BOTTOM,
-        messageText: Text(
-          "${value.data['message']}",
-          style: AppStyles.MediumStyle18.copyWith(
-              fontSize: 17.0, color: AppColors.black2),
-        ),
-        titleText: Container(),
-      );
+      defaultSnackbar(value);
       // get ticket details & open tickets again
       getTicketDetails();
       openTicketsController.getOpenTickets();

@@ -6,7 +6,6 @@ import 'package:csm_app/core/utils/bindings/category_item_bindings.dart';
 import 'package:csm_app/core/utils/bindings/contact_bindings.dart';
 import 'package:csm_app/core/utils/bindings/create_incident_bindings.dart';
 import 'package:csm_app/core/utils/bindings/create_request_bindings.dart';
-import 'package:csm_app/core/utils/bindings/home_bindings.dart';
 import 'package:csm_app/core/utils/bindings/home_layout_bindings.dart';
 import 'package:csm_app/core/utils/bindings/login_bindings.dart';
 import 'package:csm_app/core/utils/bindings/privacy_bindings.dart';
@@ -47,6 +46,9 @@ import '../../view/screens/home/create_ticket/select_category/select_sub_categor
 import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 import '../../view/screens/more/contact_screen.dart';
 import '../../view/screens/more/settings_screen.dart';
+import '../utils/bindings/forget_password_bindings.dart';
+import '../utils/bindings/reset_password_bindings.dart';
+import '../utils/bindings/verify_code_bindings.dart';
 
 // list of screens of bottom nav bar
 // public list
@@ -69,14 +71,17 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.forgotPasswordRoute,
     page: () => ForgetPasswordScreen(),
+    binding: ForgetPasswordBindings(),
   ),
   GetPage(
     name: AppRoutes.verifyCodeRoute,
     page: () => VerifyCodeScreen(),
+    binding: VerifyCodeBindings(),
   ),
   GetPage(
     name: AppRoutes.resetPasswordRoute,
     page: () => ResetPasswordScreen(),
+    binding: ResetPasswordBindings(),
   ),
   GetPage(
     name: AppRoutes.successResetPasswordRoute,
@@ -95,7 +100,7 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.homeRoute,
     page: () => HomeScreen(),
-    binding: HomeBindings(),
+   // binding: HomeBindings(),
   ),
   // Ticket
   GetPage(

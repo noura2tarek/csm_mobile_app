@@ -1,77 +1,84 @@
 import 'package:csm_app/view/widgets/auth/custom_text_auth.dart';
+import 'package:csm_app/view/widgets/choose_ticket_type/continue_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:get/get.dart';
 import '../../../../controllers/auth/verify_code_controller.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../widgets/custom_appBar.dart';
-import '../../../widgets/custom_button.dart';
-
 
 class VerifyCodeScreen extends StatelessWidget {
   const VerifyCodeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-     VerifyCodeControllerImp controller = Get.put(VerifyCodeControllerImp());
+    VerifyCodeControllerImp controller = Get.find();
     return Scaffold(
       appBar: const CustomAppBar(
         title: 'Verification',
       ),
-      body: ListView(
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: 25.0,
-          vertical: 33.0,
-        ),
-        children: [
-          //title text
-          Text(
-            'Verification Code',
-            style: Theme.of(context).textTheme.headlineLarge!,
-            textAlign: TextAlign.center,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: 25.0,
+            vertical: 33.0,
           ),
-          const SizedBox(
-            height: 10.0,
-          ),
-          const CustomTextAuth(
-            text: "Please enter the code sent to noura@gmail.com"),
+          child: Column(
+            children: [
+              //title text
+              Text(
+                'Verification Code',
+                style: Theme.of(context).textTheme.headlineLarge!,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(
+                height: 10.0,
+              ),
+              GetBuilder<VerifyCodeControllerImp>(
+                builder: (controller) => CustomTextAuth(
+                    text:
+                        "Please enter the code sent to ${controller.userEmail}"),
+              ),
 
-          //OTP field to receive code
-          Container(
-            margin: const EdgeInsets.symmetric(vertical: 90.0),
-            child: OtpTextField(
-              numberOfFields: 5,
-              borderColor: AppColors.darkGrey,
-              enabledBorderColor: AppColors.darkGrey,
-              focusedBorderColor: AppColors.primaryColor,
-              cursorColor: AppColors.primaryColor,
-              textStyle: const TextStyle(color: AppColors.darkGrey),
-              fieldWidth: 50.0,
-              margin: const EdgeInsets.symmetric(horizontal: 5.0),
-              borderRadius: BorderRadius.circular(17.0),
-              //set to true to show as box or false to show as dash
-              showFieldAsBox: true,
-              //runs when a code is typed in
-              onCodeChanged: (String code) {
-                //handle validation or checks here
-              },
-              //runs when every text field is filled
-              onSubmit: (String verificationCode){
-               controller.goToResetPassword();
-              }, // end onSubmit
-            ),
+              //OTP field to receive code
+              Container(
+                margin: const EdgeInsets.symmetric(vertical: 90.0),
+                child: OtpTextField(
+                  numberOfFields: 5,
+                  borderColor: AppColors.darkGrey,
+                  enabledBorderColor: AppColors.darkGrey,
+                  focusedBorderColor: AppColors.primaryColor,
+                  cursorColor: AppColors.primaryColor,
+                  textStyle: const TextStyle(color: AppColors.darkGrey),
+                  fieldWidth: 50.0,
+                  margin: const EdgeInsets.symmetric(horizontal: 5.0),
+                  borderRadius: BorderRadius.circular(17.0),
+                  //set to true to show as box or false to show as dash
+                  showFieldAsBox: true,
+                  //runs when a code is typed in
+                  onCodeChanged: (String code) {
+                    //handle validation or checks here
+                  },
+                  //runs when every text field is filled
+                  onSubmit: (String verificationCode) {
+                    controller.checkCode();
+                  }, // end onSubmit
+                ),
+              ),
+              ContinueButton(
+                onPressed: () {
+                  controller.checkCode();
+                },
+              ),
+              TextButton(
+                onPressed: () {
+                  controller.resendCode();
+                },
+                child: const Text('Resend OTP Code'),
+              ),
+            ],
           ),
-          CustomButton(
-            buttonText: "Continue",
-            onPressed: () {
-             controller.goToResetPassword();  // move function in controller
-            },
-          ),
-          TextButton(
-            onPressed: () {},
-            child: const Text( 'Resend OTP Code'),
-          ),
-        ],
+        ),
       ),
     );
   }
