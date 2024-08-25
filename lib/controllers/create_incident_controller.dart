@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:io';
-
 //import 'dart:html';
 //import 'dart:typed_data';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
@@ -21,16 +20,12 @@ import '../view/widgets/default_snack_bar.dart';
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
-
   //pick file
   addAttachment();
-
   // remove file
   removeFileAttachment({required int index});
-
   // add incident method
   addIncident({required String description});
-
   postIncident({required diop.FormData formData});
 }
 

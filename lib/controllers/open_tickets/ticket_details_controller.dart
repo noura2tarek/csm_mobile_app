@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:io';
-
 //import 'dart:html';
 //import 'dart:typed_data';
 import 'package:csm_app/controllers/home_layout_controller.dart';
@@ -23,34 +22,24 @@ import '../../view/widgets/default_snack_bar.dart';
 abstract class TicketDetailsController extends GetxController {
   //get ticket details
   getTicketDetails();
-
   // go to add note route
   goToAddNote();
-
   //pick file
   pickFileAttachment();
-
   // add note to ticket
   addNoteToTicket({required String noteTxt});
-
   // post note
   postNote({required diop.FormData formData});
-
   // remove file attachment
   removeFileAttachment({required int index});
-
   // get ticket notes
   getTicketNotes();
-
   // escalate  ticket
   escalateTicket();
-
   // re open ticket
   reopenTicket();
-
   // cancel ticket
   cancelTicket();
-
   // On Refresh
   Future<void> onRefresh();
 }
