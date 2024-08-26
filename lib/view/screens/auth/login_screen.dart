@@ -6,6 +6,7 @@ import '../../../controllers/auth/login_controller.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_strings_en.dart';
 import '../../widgets/auth/custom_form_field.dart';
+import '../../widgets/auth/loading_button.dart';
 import '../../widgets/custom_button.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -104,7 +105,7 @@ class LoginScreen extends StatelessWidget {
                         obsecure: controller.obsecure,
                         suffixIcon: controller.suffixIcon,
                         suffixPressed: () {
-                          controller.changePassword1Visibility();
+                          controller.changePasswordVisibility();
                         },
                         validatorMethod: (value) {
                           if (value!.isEmpty) {
@@ -148,26 +149,15 @@ class LoginScreen extends StatelessWidget {
                     child: GetX<LoginControllerImp>(
                       builder: (controller) {
                         if (controller.isLoading.value) {
-                          return Container(
-                            width: double.infinity,
-                            height: 50.0,
-                            decoration: BoxDecoration(
-                              color: AppColors.primaryColor.withOpacity(0.7),
-                            ),
-                            child: MaterialButton(
-                              height: 50.0,
-                              onPressed: () {},
-                              child: const CircularProgressIndicator(
-                                color: AppColors.white,
-                              ),
-                            ),
-                          );
+                          // Show loading container //
+                          return const LoadingAuthButton();
                         } else {
+                          // -- Login button --///
                           return CustomButton(
                             onPressed: () {
                               if (formKey.currentState!.validate()) {
                                 log(AppStringsEn.validData);
-                                ///// login method //////
+                                //----- login method ----//
                                 controller.login(
                                   email: controller.emailController.text,
                                   password: controller.passwordController.text,
@@ -191,7 +181,7 @@ class LoginScreen extends StatelessWidget {
                       alignment: Alignment.bottomRight,
                       child: TextButton(
                         onPressed: () {
-                          // nav to  forget password
+                          // nav to forget password
                           controller.goToForgetPassword();
                         },
                         child: Text(

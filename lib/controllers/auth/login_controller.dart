@@ -10,14 +10,16 @@ import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/models/login_model.dart';
 
 abstract class LoginController extends GetxController {
+  // login method //
   login({
     required String email,
     required String password,
   });
-
-  changePassword1Visibility();
+ // change password visibility //
+  changePasswordVisibility();
   rememberMeMethod(bool? value);
   goToForgetPassword();
+  // log out //
   logOut();
 }
 
@@ -44,7 +46,7 @@ class LoginControllerImp extends LoginController {
     required String email,
     required String password,
   }) {
-    isLoading = true.obs;
+    isLoading(true);
     DioHelper.postData(
       url: ApiConstants.loginPath,
       data: {
@@ -58,8 +60,7 @@ class LoginControllerImp extends LoginController {
       log("login success with token : $pToken");
       // After login success , save key to shared pref
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
-      isLoading = false.obs;
-      update();
+      isLoading(false);
       if (decodedToken["userType"] == "customer") {
         pUserId = decodedToken['id'];
         log("customer");
@@ -77,7 +78,7 @@ class LoginControllerImp extends LoginController {
   }
 
   @override
-  changePassword1Visibility() {
+  changePasswordVisibility() {
     obsecure = !obsecure;
     suffixIcon =
         obsecure ? Icons.visibility_outlined : Icons.visibility_off_outlined;
@@ -97,7 +98,6 @@ class LoginControllerImp extends LoginController {
 
   @override
   logOut() {
-    log("Start log out");
     CacheHelper.removeData(key: "token").then((value) {
       CacheHelper.removeData(key: "currentIndex").then((value) {
         currentIndex = 0;
@@ -114,5 +114,12 @@ class LoginControllerImp extends LoginController {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
+  }
+
+  @override
+  void onClose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.onClose();
   }
 }
