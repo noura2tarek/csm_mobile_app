@@ -36,7 +36,7 @@ class ForgotPasswordControllerImp extends ForgotPasswordController {
       print("check email success");
       update();
       // after finish go to verify code screen
-      Get.toNamed(AppRoutes.verifyCodeRoute, arguments: {'email': email});
+      Get.offNamed(AppRoutes.verifyCodeRoute, arguments: {'email': email});
     }).catchError((error) {
       log(error.toString());
     });

@@ -9,7 +9,7 @@ import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 
 abstract class ResetPasswordController extends GetxController {
-  // reset method
+  // reset method //
   resetPassword({required String password, required String confirmPassword});
   changePassword1Visibility();
   changePassword2Visibility();
@@ -23,26 +23,31 @@ class ResetPasswordControllerImp extends ResetPasswordController {
   bool obsecure1 = true;
   bool obsecure2 = true;
   late LocaleController localeController;
+  late String email;
 
   @override
   void onInit() {
     passwordController = TextEditingController();
     confirmPasswordController = TextEditingController();
     localeController = Get.find();
+    email = Get.arguments['email'];
     super.onInit();
   }
 
   @override
   resetPassword({required String password, required String confirmPassword}) {
     DioHelper.patchData(
-            url: ApiConstants.resetPasswordApi,
-            // get token from public variable
-            token: pToken,
-            lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
-            data: {"password": password, "passwordConfirm": confirmPassword})
-        .then((value) {
-      print("reset password successfully");
-      // show snack bar after success
+        url: ApiConstants.resetPasswordApi,
+        // get token from public variables
+        token: pToken,
+        lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
+        data: {
+          "password": password,
+          "confirmPassword": confirmPassword,
+          "email": email,
+        }).then((value) {
+       //print("reset password successfully");
+       // show snack bar after success
       defaultSnackbar(value);
       update();
       // after finish go to success reset password screen

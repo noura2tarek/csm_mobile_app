@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'package:csm_app/controllers/auth/forgot_password_controller.dart';
 import 'package:get/get.dart';
 import '../../core/localization/locale_controller.dart';
 import '../../core/utils/app_routes.dart';
@@ -18,28 +17,28 @@ abstract class VerifyCodeController extends GetxController {
 class VerifyCodeControllerImp extends VerifyCodeController {
   late String verifyCode;
   late String userEmail;
-  late ForgotPasswordControllerImp forgotPasswordController;
   late LocaleController localeController;
 
   @override
   void onInit() {
     userEmail = Get.arguments['email'];
-    forgotPasswordController = Get.find();
     localeController = Get.find();
     super.onInit();
   }
 
-  // continue method
-  // check correct otp code or token
+  // Continue method
+  // Check correct otp code or token
   @override
   checkCode() {
     // after check code
     // go to reset password screen
     // off named
-    Get.toNamed(AppRoutes.resetPasswordRoute);
+    Get.offNamed(AppRoutes.resetPasswordRoute, arguments: {
+      'email': userEmail,
+    });
   }
 
-  // resend otp code or token
+  // Resend otp code or token
   @override
   resendCode() {
     DioHelper.postData(

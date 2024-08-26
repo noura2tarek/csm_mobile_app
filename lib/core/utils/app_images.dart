@@ -1,13 +1,14 @@
 class Assets {
   Assets._();
-  
+
   /// Assets for imagesAitbLogo
   /// assets/images/aitb-logo.png
   static const String imagesAitbLogo = "assets/images/aitb-logo.png";
 
   /// Assets for imagesAnnouncementIcon
   /// assets/images/announcement_icon.png
-  static const String imagesAnnouncementIcon = "assets/images/announcement_icon.png";
+  static const String imagesAnnouncementIcon =
+      "assets/images/announcement_icon.png";
 
   /// Assets for imagesAttachment
   /// assets/images/attachment.png
@@ -42,7 +43,7 @@ class Assets {
   static const String imagesPdf = "assets/images/pdf.png";
 
   ///Assets for images file photo
-  static const String imagesFileIcon= "assets/images/file.png";
+  static const String imagesFileIcon = "assets/images/file.png";
 
   /// Assets for imagesProfileIcon
   /// assets/images/profile_icon.png
@@ -55,12 +56,10 @@ class Assets {
   ///Assets for images grey photo
   static const String imagesGreyPhoto = "assets/images/grey_photo.jpg";
 
-
   ///Assets for images grey photo
-  static const String imagesPhotoIcon= "assets/images/image_icon.png";
+  static const String imagesPhotoIcon = "assets/images/image_icon.png";
 
   ///Assets for images empty list photo
-  static const String imagesEmptyList= "assets/images/empty-list.jpg";
-
+  static const String imagesEmptyList = "assets/images/empty-list.jpg";
+  static const String imagesCheckSuccess = "assets/images/check photo.png";
 }
-

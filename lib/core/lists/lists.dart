@@ -11,6 +11,7 @@ import 'package:csm_app/core/utils/bindings/login_bindings.dart';
 import 'package:csm_app/core/utils/bindings/privacy_bindings.dart';
 import 'package:csm_app/core/utils/bindings/select_issue_bindings.dart';
 import 'package:csm_app/core/utils/bindings/sub_category_bindings.dart';
+import 'package:csm_app/core/utils/bindings/success_reset_bindings.dart';
 import 'package:csm_app/core/utils/bindings/terms_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_details_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_type_bindings.dart';
@@ -86,6 +87,7 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.successResetPasswordRoute,
     page: () => SuccessResetPasswordScreen(),
+    binding: SuccessResetBindings(),
   ),
   GetPage(
     name: AppRoutes.notAuthorizedRoute,

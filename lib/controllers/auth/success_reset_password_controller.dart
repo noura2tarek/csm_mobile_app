@@ -6,10 +6,6 @@ abstract class SuccessResetPasswordController extends GetxController {
 }
 
 class SuccessResetPasswordControllerImp extends SuccessResetPasswordController {
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   @override
   goToLogin() {

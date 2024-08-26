@@ -20,7 +20,7 @@ class CSM extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LocaleController controller = Get.put(LocaleController());
+    LocaleController controller = Get.put(LocaleController(), permanent: true);
     return RefreshConfiguration(
       //headerBuilder: () => WaterDropHeader(),
       footerBuilder: () => const ClassicFooter(),
@@ -45,7 +45,7 @@ class CSM extends StatelessWidget {
         translations: MyTranslations(),
         // theme default in the beginning
         theme: controller.appTheme,
-        //home: ContactScreen(),
+        //home: SuccessResetPasswordScreen(),
         initialRoute: AppRoutes.loginRoute,
         //  or need to put initialRoute when use "/"
         getPages: getPages,
