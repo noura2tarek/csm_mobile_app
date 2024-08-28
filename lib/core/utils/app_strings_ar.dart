@@ -9,12 +9,15 @@ class AppStringsAr {
   static const String rememberMe = "تذكرني";
   static const String login = 'تسجيل الدخول';
   static const String forgotPassword = 'هل نسيت كلمة المرور؟';
+
   // forget password
-  static const String pleaseEnterYourEmailToReceive = 'الرجاء إدخال بريدك الالكتروني لتلقي رمز التحقق';
+  static const String pleaseEnterYourEmailToReceive =
+      'الرجاء إدخال بريدك الالكتروني لتلقي رمز التحقق';
   static const String verification = 'التحقق';
   static const String verificationCode = 'كود التحقق';
   static const String pleaseEnterTheCode = 'الرجاء إدخال الرمز المرسل إلى';
   static const String resendOtp = 'إعادة إرسال كود التحقق';
+
   //
   static const String enterValidEmail = 'من فضلك ادخل بريد الكتروني صحيح';
   static const String passwordCantBeEmpt = 'لا يمكن ان تكون كلمة المرور فارغة!';
@@ -70,9 +73,11 @@ class AppStringsAr {
   static const String category = "الفئة";
   static const String approve = "موافقة";
   static const String reject = "رفض";
+
   // reject dialog
   static const String writeRejectReason = "اكتب سبب الرفض";
   static const String pleaseWriteRejectReason = 'يرجى كتابة سبب الرفض';
+
   //
   static const String digitalCategories = "الفئات الرقمية";
 
@@ -135,37 +140,45 @@ class AppStringsAr {
   static const String noApprovalsText = 'لاتوجد موافقات قيد الانتظار حتي الان';
   static const String writeYourAnswer = "اكتب اجابتك..";
   static const String pleaseAnswerTheQuestion = "يرجى الاجابة علي السؤال";
+
   // -- Contact us page strings //
   static const String callUs = 'اتصل بنا';
   static const String emailUs = 'راسلنا عبر البريد الالكترونى';
   static const String contactInfo = 'معلومات الاتصال';
   static const String mobile = 'الهاتف';
-  static const String emailOnly =  'البريد الالكترونى';
+  static const String emailOnly = 'البريد الالكترونى';
 
   // cancel dialog
-  static String cancelThisIncident =  'إلغاء هذا الحدث؟';
-  static String cancelThisRequest =  'إلغاء هذا الطلب؟';
-  static String cancelingThisTicket = 'سيؤدي إلغاء هذه التذكرة إلى تغيير حالتها إلى ملغاة.';
-  static String areYouSureCancelIncident =  'هل أنت متأكد أنك تريد إلغاء هذا الحدث؟';
-  static String areYouSureCancelRequest =  'هل أنت متأكد أنك تريد إلغاء هذا الطلب؟';
-  static String yesCancelIt =  'نعم، قم بإلغائها';
-
+  static String cancelThisIncident = 'إلغاء هذا الحدث؟';
+  static String cancelThisRequest = 'إلغاء هذا الطلب؟';
+  static String cancelingThisTicket =
+      'سيؤدي إلغاء هذه التذكرة إلى تغيير حالتها إلى ملغاة.';
+  static String areYouSureCancelIncident =
+      'هل أنت متأكد أنك تريد إلغاء هذا الحدث؟';
+  static String areYouSureCancelRequest =
+      'هل أنت متأكد أنك تريد إلغاء هذا الطلب؟';
+  static String yesCancelIt = 'نعم، قم بإلغائها';
 
   // re open dialog
-  static String reopenThisIncident =  'إعادة فتح هذا الحدث؟';
-  static String reopenThisRequest =  'إعادة فتح هذا الطلب؟';
+  static String reopenThisIncident = 'إعادة فتح هذا الحدث؟';
+  static String reopenThisRequest = 'إعادة فتح هذا الطلب؟';
   static const String reOpeningThisTicket =
       'ستؤدي إعادة فتح هذه التذكرة إلى إعادة تعيينها في الحالة المخصصة لها';
-  static String areYouSureReopenIncident =  'هل أنت متأكد أنك تريد إعادة فتح هذا الحدث؟';
-  static String areYouSureReopenRequest =  'هل أنت متأكد أنك تريد إعادة فتح هذا الطلب؟';
+  static String areYouSureReopenIncident =
+      'هل أنت متأكد أنك تريد إعادة فتح هذا الحدث؟';
+  static String areYouSureReopenRequest =
+      'هل أنت متأكد أنك تريد إعادة فتح هذا الطلب؟';
 
   // Escalate dialog
-  static String escalateThisIncident =  'تصعيد هذا الحدث؟';
-  static String escalateThisRequest =  'تصعيد هذا الطلب؟';
-  static String yourEscalationBody = 'سيتم إرسال التصعيد الخاص بك إلى فريق التصعيد الذي سيصل إليك قريبًا.';
-  static String areYouSureEscalateIncident =  'هل أنت متأكد أنك تريد تصعيد هذا الحدث؟';
-  static String areYouSureEscalateRequest =  'هل أنت متأكد أنك تريد تصعيد هذا الطلب؟';
-  static String yesEscalateIt =  'نعم، تصعيده';
+  static String escalateThisIncident = 'تصعيد هذا الحدث؟';
+  static String escalateThisRequest = 'تصعيد هذا الطلب؟';
+  static String yourEscalationBody =
+      'سيتم إرسال التصعيد الخاص بك إلى فريق التصعيد الذي سيصل إليك قريبًا.';
+  static String areYouSureEscalateIncident =
+      'هل أنت متأكد أنك تريد تصعيد هذا الحدث؟';
+  static String areYouSureEscalateRequest =
+      'هل أنت متأكد أنك تريد تصعيد هذا الطلب؟';
+  static String yesEscalateIt = 'نعم، تصعيده';
 
   //-- Reset password
   static const String resetPassword = 'إعادة تعيين كلمة المرور';
@@ -173,7 +186,9 @@ class AppStringsAr {
   static const String confirmPassword = 'تأكيد كلمة المرور';
   static const String reEnterPassword = 'إعادة إدخال كلمة المرور ';
   static const String passwordsDntMatch = 'كلمات المرور غير متطابقة';
-  static const String pleaseEnterYourPassword = 'الرجاء إدخال كلمة المرور الجديدة';
-  static const String yourPasswordResetSuccessfully = 'لقد تم تغيير كلمة المرور\nبنجاح!';
+  static const String pleaseEnterYourPassword =
+      'الرجاء إدخال كلمة المرور الجديدة';
+  static const String yourPasswordResetSuccessfully =
+      'لقد تم تغيير كلمة المرور\nبنجاح!';
 //
 }
