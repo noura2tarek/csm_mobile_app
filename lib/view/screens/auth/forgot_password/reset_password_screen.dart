@@ -14,8 +14,8 @@ class ResetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     ResetPasswordControllerImp controller = Get.find();
     return Scaffold(
-      appBar: const CustomAppBar(
-        title: 'Reset password',
+      appBar: CustomAppBar(
+        title: '135'.tr,
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -27,24 +27,25 @@ class ResetPasswordScreen extends StatelessWidget {
             key: formKey,
             child: Column(
               children: [
-                //title text
+                //-- New password text --//
                 Text(
-                  'New Password',
+                  '136'.tr,
                   style: Theme.of(context).textTheme.headlineLarge,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(
                   height: 3.0,
                 ),
-                const Text("Please enter your new password"),
-
+                // Please enter password text //
+                Text('140'.tr),
+                //----- New password text field -----//
                 GetBuilder<ResetPasswordControllerImp>(
                   builder: (controller) => Container(
                     margin: const EdgeInsets.only(top: 70.0, bottom: 9.0),
                     child: CustomFormField(
                       controller: controller.passwordController,
-                      labelText: "New Password",
-                      hintText: "Enter your password",
+                      labelText: '136'.tr,
+                      hintText: '5'.tr,
                       suffixIcon: controller.suffixIcon1,
                       suffixPressed: () {
                         controller.changePassword1Visibility();
@@ -61,11 +62,12 @@ class ResetPasswordScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                //----- Confirm password text field -----//
                 GetBuilder<ResetPasswordControllerImp>(
                   builder: (controller) => CustomFormField(
                     controller: controller.confirmPasswordController,
-                    labelText: "Confirm Password",
-                    hintText: "Renter your password",
+                    labelText: '137'.tr,
+                    hintText: '138'.tr,
                     suffixIcon: controller.suffixIcon2,
                     suffixPressed: () {
                       controller.changePassword2Visibility();
@@ -85,7 +87,7 @@ class ResetPasswordScreen extends StatelessWidget {
                     validatorMethod: (String? v) {
                       if (!(v?.compareTo(controller.passwordController.text) ==
                           0)) {
-                        return 'Passwords don\'t match ';
+                        return '139'.tr;
                       } else {
                         return null;
                       }

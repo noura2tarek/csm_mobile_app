@@ -9,6 +9,13 @@ class AppStringsAr {
   static const String rememberMe = "تذكرني";
   static const String login = 'تسجيل الدخول';
   static const String forgotPassword = 'هل نسيت كلمة المرور؟';
+  // forget password
+  static const String pleaseEnterYourEmailToReceive = 'الرجاء إدخال بريدك الالكتروني لتلقي رمز التحقق';
+  static const String verification = 'التحقق';
+  static const String verificationCode = 'كود التحقق';
+  static const String pleaseEnterTheCode = 'الرجاء إدخال الرمز المرسل إلى';
+  static const String resendOtp = 'إعادة إرسال كود التحقق';
+  //
   static const String enterValidEmail = 'من فضلك ادخل بريد الكتروني صحيح';
   static const String passwordCantBeEmpt = 'لا يمكن ان تكون كلمة المرور فارغة!';
   static const String validData = 'بيانات صحيحة';
@@ -128,12 +135,12 @@ class AppStringsAr {
   static const String noApprovalsText = 'لاتوجد موافقات قيد الانتظار حتي الان';
   static const String writeYourAnswer = "اكتب اجابتك..";
   static const String pleaseAnswerTheQuestion = "يرجى الاجابة علي السؤال";
-
-  // call us
+  // -- Contact us page strings //
   static const String callUs = 'اتصل بنا';
-
-  // email us
-  static const String emailUs = 'راسلنا عبر البريد الالكتروني';
+  static const String emailUs = 'راسلنا عبر البريد الالكترونى';
+  static const String contactInfo = 'معلومات الاتصال';
+  static const String mobile = 'الهاتف';
+  static const String emailOnly =  'البريد الالكترونى';
 
   // cancel dialog
   static String cancelThisIncident =  'إلغاء هذا الحدث؟';
@@ -159,4 +166,14 @@ class AppStringsAr {
   static String areYouSureEscalateIncident =  'هل أنت متأكد أنك تريد تصعيد هذا الحدث؟';
   static String areYouSureEscalateRequest =  'هل أنت متأكد أنك تريد تصعيد هذا الطلب؟';
   static String yesEscalateIt =  'نعم، تصعيده';
+
+  //-- Reset password
+  static const String resetPassword = 'إعادة تعيين كلمة المرور';
+  static const String newPassword = 'كلمة المرور الجديدة';
+  static const String confirmPassword = 'تأكيد كلمة المرور';
+  static const String reEnterPassword = 'إعادة إدخال كلمة المرور ';
+  static const String passwordsDntMatch = 'كلمات المرور غير متطابقة';
+  static const String pleaseEnterYourPassword = 'الرجاء إدخال كلمة المرور الجديدة';
+  static const String yourPasswordResetSuccessfully = 'لقد تم تغيير كلمة المرور\nبنجاح!';
+//
 }

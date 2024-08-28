@@ -12,8 +12,8 @@ class SuccessResetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SuccessResetPasswordControllerImp controller = Get.find();
     return Scaffold(
-      appBar: const CustomAppBar(
-        title: 'Reset password',
+      appBar:  CustomAppBar(
+        title: '135'.tr,
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 33.0),
@@ -26,29 +26,20 @@ class SuccessResetPasswordScreen extends StatelessWidget {
               size: 170.0,
               color: AppColors.primaryColor,
             ),
-            // AspectRatio(
-            //   aspectRatio: 4/3.5,
-            //   child: Image.asset(
-            //     Assets.imagesCheckSuccess,
-            //     height: 250.0,
-            //     filterQuality: FilterQuality.high,
-            //     fit: BoxFit.fill,
-            //   ),
-            // ),
-            //title text
+            //-- Success text --//
             Text(
-              'Your Password has been reset \n Successfully!',
+              '141'.tr,
               style: Theme.of(context)
                   .textTheme
                   .headlineMedium!
                   .copyWith(fontSize: 20.0),
               textAlign: TextAlign.center,
             ),
-            // login button
+            //-- Back to login button -- //
             CustomButton(
               borderRadius: 29.0,
               height: 46.0,
-              buttonText: "Back to login",
+              buttonText: '95'.tr,
               onPressed: () {
                 controller.goToLogin();
               },

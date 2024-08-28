@@ -14,8 +14,8 @@ class VerifyCodeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     VerifyCodeControllerImp controller = Get.find();
     return Scaffold(
-      appBar: const CustomAppBar(
-        title: 'Verification',
+      appBar: CustomAppBar(
+        title: '131'.tr,
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -25,9 +25,9 @@ class VerifyCodeScreen extends StatelessWidget {
           ),
           child: Column(
             children: [
-              //title text
+              //-- Verification text --//
               Text(
-                'Verification Code',
+                '132'.tr,
                 style: Theme.of(context).textTheme.headlineLarge!,
                 textAlign: TextAlign.center,
               ),
@@ -36,11 +36,11 @@ class VerifyCodeScreen extends StatelessWidget {
               ),
               GetBuilder<VerifyCodeControllerImp>(
                 builder: (controller) => CustomTextAuth(
-                    text:
-                        "Please enter the code sent to ${controller.userEmail}"),
+                  text: "${"133".tr}${controller.userEmail}",
+                ),
               ),
 
-              //OTP field to receive code
+              //-- OTP field to receive code --//
               Container(
                 margin: const EdgeInsets.symmetric(vertical: 90.0),
                 child: OtpTextField(
@@ -70,11 +70,12 @@ class VerifyCodeScreen extends StatelessWidget {
                   controller.checkCode();
                 },
               ),
+              //-- Resend OTP code button --//
               TextButton(
                 onPressed: () {
                   controller.resendCode();
                 },
-                child: const Text('Resend OTP Code'),
+                child: Text('134'.tr),
               ),
             ],
           ),

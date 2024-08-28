@@ -12,7 +12,6 @@ class ContactScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //ContactControllerImp controller = Get.find();
     return Scaffold(
       appBar: CustomAppBar(
         title: '74'.tr,
@@ -24,8 +23,9 @@ class ContactScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             const SizedBox(height: 10.0),
+            //-- Contact info text --//
             Text(
-              'Contact Info',
+              '126'.tr,
               style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                     color: AppColors.black,
                     fontSize: 20,
@@ -33,8 +33,9 @@ class ContactScreen extends StatelessWidget {
                   ),
             ),
             const SizedBox(height: 50.0),
+            //--- Call us text ---//
             Text(
-              'Call Us',
+              '105'.tr,
               style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                     fontWeight: FontWeight.w500,
                     color: AppColors.primaryColor,
@@ -42,7 +43,7 @@ class ContactScreen extends StatelessWidget {
                   ),
             ),
             const SizedBox(height: 10.0),
-            // Mobile row
+            //-- Mobile contact row --//
             Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 10.0),
               child: InkWell(
@@ -59,8 +60,9 @@ class ContactScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // -- Mobile text --//
                           Text(
-                            'Mobile',
+                            '127'.tr,
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium!
@@ -68,6 +70,7 @@ class ContactScreen extends StatelessWidget {
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.black),
                           ),
+                          // -- Mobile number from database --//
                           GetBuilder<ContactControllerImp>(
                             builder: (controller) => Text(
                               controller.contactData?.phone ?? "+0201548587416",
@@ -94,8 +97,9 @@ class ContactScreen extends StatelessWidget {
                 horizontalPadding: 0.0,
               ),
             ),
+            //--- Email us text ---//
             Text(
-              'Email Us',
+              '106'.tr,
               style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                     fontWeight: FontWeight.w500,
                     color: AppColors.primaryColor,
@@ -103,7 +107,7 @@ class ContactScreen extends StatelessWidget {
                   ),
             ),
             const SizedBox(height: 10.0),
-            // message with email row
+            //-- Message with email row --//
             Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 10.0),
               child: InkWell(
@@ -125,8 +129,9 @@ class ContactScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // -- Email text --//
                           Text(
-                            'Email',
+                            '128'.tr,
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium!
@@ -134,6 +139,7 @@ class ContactScreen extends StatelessWidget {
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.black),
                           ),
+                          // -- Email value from database --//
                           GetBuilder<ContactControllerImp>(
                             builder: (controller) => Text(
                               controller.contactData?.email ??

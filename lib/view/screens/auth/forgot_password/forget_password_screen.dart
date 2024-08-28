@@ -15,8 +15,8 @@ class ForgetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     ForgotPasswordControllerImp controller = Get.find();
     return Scaffold(
-      appBar: const CustomAppBar(
-        title: 'Forgot Password',
+      appBar: CustomAppBar(
+        title: '129'.tr,
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -28,26 +28,25 @@ class ForgetPasswordScreen extends StatelessWidget {
             key: formKey,
             child: Column(
               children: [
-                //title text
+                //-- Forgot password text --//
                 Text(
-                  'Forgot Password',
+                  '129'.tr,
                   style: Theme.of(context).textTheme.headlineLarge,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(
                   height: 10.0,
                 ),
-                const CustomTextAuth(
-                  text:
-                      'Please enter your email address to receive a verification code',
+                //-- please enter email text --//
+                CustomTextAuth(
+                  text: '130'.tr,
                 ),
-            
                 Container(
                   margin: const EdgeInsets.symmetric(vertical: 70.0),
                   child: CustomFormField(
                     controller: controller.emailController,
-                    labelText: 'Email',
-                    hintText: 'Enter your email',
+                    labelText: '128'.tr,
+                    hintText: '4'.tr,
                     suffixIcon: Icons.email_outlined,
                     keyboardType: TextInputType.emailAddress,
                     validatorMethod: (String? v) {
@@ -62,7 +61,8 @@ class ForgetPasswordScreen extends StatelessWidget {
                 ContinueButton(
                   onPressed: () {
                     if (formKey.currentState!.validate()) {
-                      controller.checkMail(email: controller.emailController.text);
+                      controller.checkMail(
+                          email: controller.emailController.text);
                     }
                   },
                 ),

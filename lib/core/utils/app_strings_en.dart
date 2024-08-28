@@ -9,6 +9,22 @@ class AppStringsEn {
   static const String rememberMe = "Remember me";
   static const String login = 'Login';
   static const String forgotPassword = 'Forgot Password?';
+  // forget password
+  static const String forgotPasswordOnly = 'Forgot Password';
+  static const String verification = 'Verification';
+  static const String verificationCode = 'Verification Code';
+  static const String pleaseEnterTheCode = 'Please enter the code sent to';
+  static const String resendOtp = 'Resend OTP Code';
+  static const String pleaseEnterYourEmailToReceive = 'Please enter your email address to receive a verification code';
+  //-- Reset password
+  static const String resetPassword = 'Reset password';
+  static const String newPassword = 'New Password';
+  static const String confirmPassword = 'Confirm Password';
+  static const String reEnterPassword = 'Renter your password';
+  static const String passwordsDntMatch = 'Passwords don\'t match';
+  static const String pleaseEnterYourPassword = 'Please enter your new password';
+  static const String yourPasswordResetSuccessfully = 'Your Password has been reset \n Successfully!';
+  //
   static const String enterValidEmail = 'Please enter valid email';
   static const String passwordCantBeEmpt = 'password can\'t be empty';
   static const String validData = 'valid data';
@@ -155,10 +171,10 @@ class AppStringsEn {
   static const String noApprovalsText = 'No Approvals yet!';
   static const String writeYourAnswer = "Write your answer..";
   static const String pleaseAnswerTheQuestion = "please answer the question";
-
-  // call us
+ // Contact us page
   static const String callUs = 'Call Us';
-
-  // email us
   static const String emailUs = 'Email Us';
+  static const String contactInfo = 'Contact Info';
+  static const String mobile = 'Mobile';
+  static const String emailOnly =  'Email';
 }
