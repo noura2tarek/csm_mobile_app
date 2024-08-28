@@ -35,7 +35,7 @@ class TicketData {
   String? assignee;
   String? urgency;
   String? impact;
-  String? incidentType;
+  String? ticketType;
   String? openedDate;
   String? expectedResolution;
   String? userMobileNumber;
@@ -75,7 +75,7 @@ class TicketData {
     assigneeUserId = json['assigneeUserId'];
     urgency = json['urgency'];
     impact = json['impact'];
-    incidentType = json['incidentType'];
+    ticketType = json['incidentType'];
     openedDate = json['openedDate'];
     expectedResolution = json['expectedResolution'];
     userMobileNumber = json['userMobileNumber'];

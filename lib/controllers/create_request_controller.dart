@@ -16,8 +16,6 @@ abstract class CreateRequestController extends GetxController {
 }
 
 class CreateRequestControllerImp extends CreateRequestController {
-  //late CategoryItemControllerImp categoryItemController;
-
   // late TextEditingController dateController;
   String sDigitalCategoryId = '';
   String sDigitalSubCategoryId = '';
@@ -61,6 +59,7 @@ class CreateRequestControllerImp extends CreateRequestController {
         "digitalCategoryId": sDigitalCategoryId,
         "digitalSubCategoryId": sDigitalSubCategoryId,
         "digitalItemId": sDigitalItemId,
+        // "questionsAndAnswers" : [],
         "questionsAndAnswers": (questions != null)
             ? questions.map((e) => e.toJson()).toList()
             : [],
@@ -91,22 +90,9 @@ class CreateRequestControllerImp extends CreateRequestController {
     });
   }
 
-  //-- Get item Questions List --//
   // questions text
   // List<String> questions = [];
   List<QuestionModel> questionsDataModel = [];
-
-  //List<QuestionData> itemQuestionsList = [];
-  // @override
-  // init() {
-  //   // if (categoryItemController.itemQuestionsList!.isNotEmpty) {
-  //   //   itemQuestionsList = categoryItemController.itemQuestionsList!;
-  //   //   for (var element in itemQuestionsList) {
-  //   //     questions.add(element.question ?? "Question text");
-  //   //   }
-  //   // }
-  //   // update();
-  // }
 
   @override
   dispose() {
@@ -135,7 +121,6 @@ class CreateRequestControllerImp extends CreateRequestController {
 
   @override
   InternalFinalCallback<void> get onDelete {
-    // categoryItemController = null;
     sDigitalCategoryId = '';
     sDigitalSubCategoryId = '';
     return super.onDelete;

@@ -12,6 +12,7 @@ class TicketColumn extends StatelessWidget {
     required this.status,
     required this.description,
     required this.openedDate,
+    this.digitalItemName,
     this.createdFrom,
     this.isOpenedVisible = false,
   });
@@ -22,6 +23,7 @@ class TicketColumn extends StatelessWidget {
   final String? status;
   final String? description;
   final String? openedDate;
+  final String? digitalItemName;
   final String? createdFrom;
   final bool isOpenedVisible;
 
@@ -65,10 +67,10 @@ class TicketColumn extends StatelessWidget {
         const SizedBox(
           height: 15.0,
         ),
-        //-- Ticket description text --//
+        //-- Ticket description or digital item name text --//
         Expanded(
           child: Text(
-            description ?? 'Ticket Description..',
+            capitalize(description ?? digitalItemName ?? ""),
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
             style: Theme.of(context)
@@ -76,9 +78,6 @@ class TicketColumn extends StatelessWidget {
                 .bodySmall!
                 .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
           ),
-        ),
-        const SizedBox(
-          height: 15.0,
         ),
         //-- Second row --//
         Visibility(

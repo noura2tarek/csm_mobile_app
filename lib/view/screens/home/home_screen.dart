@@ -4,7 +4,7 @@ import 'package:csm_app/controllers/home_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/core/values/values.dart';
-import 'package:csm_app/data/models/open_tickets_model.dart';
+import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
@@ -98,6 +98,7 @@ class HomeScreen extends StatelessWidget {
                       shrinkWrap: true,
                       itemBuilder: (context, index) {
                         return TicketContainer(
+                         // digitalItemName: ticketsList[index].description,
                           createdFrom: ticketsList[index].createdFrom,
                           status: ticketsList[index].status,
                           description: ticketsList[index].description,
@@ -109,7 +110,7 @@ class HomeScreen extends StatelessWidget {
                             controller.goToTicketDetails(
                               guiId: ticketsList[index].guiId,
                               id: ticketsList[index].id,
-                              incidentType: ticketsList[index].incidentType,
+                              ticketType: ticketsList[index].ticketType,
                             );
                           },
                         );
@@ -183,6 +184,7 @@ class HomeScreen extends StatelessWidget {
                           itemCount: approvalsList.length,
                           itemBuilder: (context, index) {
                             return TicketContainer(
+                             // digitalItemName: approvalsList[index].description,
                               createdFrom: approvalsList[index].createdFrom,
                               status: approvalsList[index].status,
                               description: approvalsList[index].description,

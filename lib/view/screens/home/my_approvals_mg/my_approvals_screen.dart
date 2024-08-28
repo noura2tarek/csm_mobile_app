@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
-import '../../../../data/models/open_tickets_model.dart';
+import '../../../../data/models/tickets_model.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
 
@@ -59,6 +59,7 @@ class MyApprovalsScreen extends StatelessWidget {
                           scrollDirection: Axis.vertical,
                           itemBuilder: (context, index) {
                             return TicketContainer(
+                              digitalItemName: approvalsList?[index].description,
                               // pending approval
                               createdFrom: approvalsList?[index].createdFrom,
                               status: approvalsList?[index].status,

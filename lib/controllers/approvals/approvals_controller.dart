@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
-import 'package:csm_app/data/models/open_tickets_model.dart';
+import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:csm_app/view/widgets/approvals/empty_approvals.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

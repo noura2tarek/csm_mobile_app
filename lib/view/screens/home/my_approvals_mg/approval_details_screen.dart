@@ -41,6 +41,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                   child: SizedBox(
                     height: Get.height * 0.12,
                     child: TicketColumn(
+                      digitalItemName: "",
                       isOpenedVisible: true,
                       guiId: approvalDetailsData?.guiId,
                       openedDate: approvalDetailsData?.openedDate,

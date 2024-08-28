@@ -1,6 +1,6 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
-import 'package:csm_app/data/models/open_tickets_model.dart';
+import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -59,6 +59,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
                     scrollDirection: Axis.vertical,
                     itemBuilder: (context, index) {
                       return TicketContainer(
+                        digitalItemName: ticketsList[index].description,
                         createdFrom: ticketsList[index].createdFrom,
                         status: ticketsList[index].status,
                         description: ticketsList[index].description,
@@ -70,7 +71,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
                           controller.goToTicketDetails(
                             guiId: ticketsList[index].guiId,
                             id: ticketsList[index].id,
-                            incidentType: ticketsList[index].incidentType,
+                            ticketType: ticketsList[index].ticketType,
                           );
                         },
                       );

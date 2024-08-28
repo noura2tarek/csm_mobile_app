@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
-import 'package:csm_app/data/models/open_tickets_model.dart';
+import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:csm_app/view/widgets/open_tickets/empty_open_tickets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,7 +18,7 @@ abstract class OpenTicketsController extends GetxController {
   Future<void> onLoading();
   goToTicketDetails({
     required String guiId,
-    required String incidentType,
+    required String ticketType,
     required String? id,
   });
   // empty tickets widget
@@ -81,13 +81,13 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   @override
   goToTicketDetails(
       {required String? guiId,
-      required String? incidentType,
+      required String? ticketType,
       required String? id}) {
     // nav to request details
     Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
       'guiId': guiId,
       'id': id,
-      'incidentType': incidentType,
+      'ticketType': ticketType,
     });
   }
 

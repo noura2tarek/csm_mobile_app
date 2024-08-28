@@ -34,7 +34,7 @@ class TicketDetailsData {
   String? assigneeMobileNumber;
   String? urgency;
   String? impact;
-  String? incidentType;
+  String? ticketType;
   String? openedDate;
   String? expectedResolution;
   String? userMobileNumber;
@@ -51,6 +51,7 @@ class TicketDetailsData {
   String? resolutionSlaStage;
   String? responseSlaStage;
   String? digitalItemId;
+  String? digitalItemName;
 
   TicketDetailsData(
       {this.id,
@@ -69,7 +70,7 @@ class TicketDetailsData {
       this.assigneeMobileNumber,
       this.urgency,
       this.impact,
-      this.incidentType,
+      this.ticketType,
       this.openedDate,
       this.expectedResolution,
       this.userMobileNumber,
@@ -85,6 +86,7 @@ class TicketDetailsData {
       this.statusReason,
       this.resolutionSlaStage,
       this.responseSlaStage,
+      this.digitalItemName,
       this.digitalItemId});
 
   TicketDetailsData.fromJson(Map<String, dynamic> json) {
@@ -104,7 +106,7 @@ class TicketDetailsData {
     assigneeMobileNumber = json['assigneeMobileNumber'];
     urgency = json['urgency'];
     impact = json['impact'];
-    incidentType = json['incidentType'];
+    ticketType = json['incidentType'];
     openedDate = json['openedDate'];
     expectedResolution = json['expectedResolution'];
     userMobileNumber = json['userMobileNumber'];
@@ -121,5 +123,6 @@ class TicketDetailsData {
     resolutionSlaStage = json['resolutionSlaStage'];
     responseSlaStage = json['responseSlaStage'];
     digitalItemId = json['digitalItemId'];
+    digitalItemName = json['digitalItemName'];
   }
 }

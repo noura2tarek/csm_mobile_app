@@ -44,7 +44,7 @@ class CustomQuestionColumn extends StatelessWidget {
             keyboardType: TextInputType.text,
             hintText: '103'.tr,
             validatorMethod: (String? v) {
-              if (v!.isEmpty) {
+              if (v!.trim().isEmpty) {
                 return '104'.tr;
               }
               return null;

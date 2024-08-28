@@ -264,11 +264,12 @@ class CreateIncidentControllerImp extends CreateIncidentController {
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
         filesA.add(File(file.path!));
+        attachEnabled = false;
+        update();
         // print(files[0]);
       }
     });
-    attachEnabled = false;
-    update();
+
   }
 
   @override

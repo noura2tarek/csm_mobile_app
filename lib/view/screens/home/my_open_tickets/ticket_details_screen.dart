@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
+import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:csm_app/view/widgets/ticket_details/cancel_tickt_button.dart';
@@ -27,11 +28,11 @@ class TicketDetailsScreen extends StatelessWidget {
       builder: (controller) {
         TicketDetailsData? ticketModel = controller.ticketDetailsData;
         List<NoteData> ticketNotes = controller.ticketNotes;
-        String ticketType = controller.incidentType;
+        String ticketType = controller.ticketType;
         return Scaffold(
           /*----------- App Bar ------------*/
           appBar: CustomAppBar(
-            title: ticketModel?.description ?? "Ticket description..",
+            title: capitalize(ticketModel?.description ?? ticketModel?.digitalItemName ?? "Loading.."),
           ),
           body: RefreshIndicator(
             onRefresh: controller.onRefresh,
@@ -43,6 +44,7 @@ class TicketDetailsScreen extends StatelessWidget {
                   child: SizedBox(
                     height: Get.height * 0.12,
                     child: TicketColumn(
+                      digitalItemName: ticketModel?.digitalItemName,
                       isOpenedVisible: true,
                       beforeDate: '17'.tr,
                       widthStatusContainer: 84.0,
@@ -63,7 +65,7 @@ class TicketDetailsScreen extends StatelessWidget {
                     text3: '46'.tr,
                     text4: '47'.tr,
                     text5: ticketModel?.statusReason ?? "Status reason..",
-                    text6: ticketModel?.incidentType ?? "type",
+                    text6: ticketModel?.ticketType ?? "type",
                     text7: ticketModel?.priority ?? "priority..",
                     text8: ticketModel?.expectedResolution ??
                         "Expected resolution..",

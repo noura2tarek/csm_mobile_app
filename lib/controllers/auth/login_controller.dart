@@ -15,7 +15,7 @@ abstract class LoginController extends GetxController {
     required String email,
     required String password,
   });
- // change password visibility //
+  // change password visibility //
   changePasswordVisibility();
   rememberMeMethod(bool? value);
   goToForgetPassword();

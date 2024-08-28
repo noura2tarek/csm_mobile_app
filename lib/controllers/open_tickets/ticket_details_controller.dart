@@ -47,7 +47,7 @@ abstract class TicketDetailsController extends GetxController {
 class TicketDetailsControllerImp extends TicketDetailsController {
   late String guiId;
   late String id;
-  late String incidentType;
+  late String ticketType;
   late String authorId;
   late bool attachEnabled;
   CustomerInfoModel? customerInfoModel;
@@ -66,7 +66,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   void onInit() {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['id'];
-    incidentType = Get.arguments['incidentType'];
+    ticketType = Get.arguments['ticketType'];
     noteController = TextEditingController();
     attachEnabled = true;
     homeLayoutController = Get.find();
@@ -139,8 +139,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     //       ),
     //       'noteTxt': noteTxt,
     //       'authorId': pUserId,
-    //       if (incidentType == 'request') 'requestId': id,
-    //       if (incidentType == 'incident') 'incidentId': id,
+    //       if (ticketType == 'request') 'requestId': id,
+    //       if (ticketType == 'incident') 'incidentId': id,
     //     });
     //     postNote(formData: formData);
     //   });
@@ -149,8 +149,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     //     'noteAttachement': null,
     //     'noteTxt': noteTxt,
     //     'authorId': pUserId,
-    //     if (incidentType == 'request') 'requestId': id,
-    //     if (incidentType == 'incident') 'incidentId': id,
+    //     if (ticketType == 'request') 'requestId': id,
+    //     if (ticketType == 'incident') 'incidentId': id,
     //   });
     //   postNote(formData: formData);
     // }
@@ -165,8 +165,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
           : null,
       "noteTxt": noteTxt,
       "authorId": pUserId,
-      if (incidentType == 'request') 'requestId': id,
-      if (incidentType == 'incident') 'incidentId': id,
+      if (ticketType == 'request') 'requestId': id,
+      if (ticketType == 'incident') 'incidentId': id,
     });
     postNote(formData: formData);
   }
@@ -174,7 +174,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   @override
   postNote({required diop.FormData formData}) {
     DioHelper.postFormData(
-      url: incidentType == 'request'
+      url: ticketType == 'request'
           ? ApiConstants.addRequestNotePath
           : ApiConstants.addIncidentNotePath,
       data: formData,
@@ -216,7 +216,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   @override
   getTicketDetails() {
     DioHelper.getData(
-      url: incidentType == "request"
+      url: ticketType == "request"
           ? ApiConstants.getRequestDetailsPath(id: guiId)
           : ApiConstants.getIncidentDetailsPath(id: guiId),
       token: pToken,
@@ -240,7 +240,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   @override
   getTicketNotes() {
     DioHelper.getData(
-      url: incidentType == "request"
+      url: ticketType == "request"
           ? ApiConstants.getRequestNotesPath(id: id)
           : ApiConstants.getIncidentNotesPath(id: id),
       token: pToken,
@@ -266,7 +266,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   cancelTicket() {
     Get.back(); // close the dialog
     DioHelper.patchData(
-      url: incidentType == "request"
+      url: ticketType == "request"
           ? ApiConstants.cancelRequestPath(id: id)
           : ApiConstants.cancelIncidentPath(id: id),
       token: pToken,
@@ -290,7 +290,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   escalateTicket() {
     Get.back(); // close the dialog
     DioHelper.patchData(
-      url: incidentType == "request"
+      url: ticketType == "request"
           ? ApiConstants.escalateRequestPath(id: id)
           : ApiConstants.escalateIncidentPath(id: id),
       token: pToken,
@@ -313,7 +313,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   reopenTicket() {
     Get.back(); // close the dialog
     DioHelper.patchData(
-      url: incidentType == "request"
+      url: ticketType == "request"
           ? ApiConstants.reopenRequestPath(id: id)
           : ApiConstants.reopenIncidentPath(id: id),
       token: pToken,
