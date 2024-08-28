@@ -12,7 +12,7 @@ class SuccessResetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SuccessResetPasswordControllerImp controller = Get.find();
     return Scaffold(
-      appBar:  CustomAppBar(
+      appBar: CustomAppBar(
         title: '135'.tr,
       ),
       body: Padding(
