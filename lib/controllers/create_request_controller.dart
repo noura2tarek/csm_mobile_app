@@ -5,6 +5,7 @@ import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
+import '../core/functions/functions.dart';
 import '../data/data_source/remote/dio_helper.dart';
 import '../data/models/question_model.dart';
 import '../view/widgets/default_snack_bar.dart';
@@ -38,16 +39,6 @@ class CreateRequestControllerImp extends CreateRequestController {
     openTicketsController = Get.find();
     localeController = Get.find();
   }
-
-  // Digital category one id b4d8d1db-7214-4451-8e02-8d11c21925d9
-  // sub cat one id is  73b9aa56-e41a-400e-b307-18c3e8f0f707
-  // item two id is 6ab6d5cb-9cb4-4113-8640-888b24b201b9
-  // item one is f1841e5c-6707-44e0-af34-a7c90df12735
-
-  // Digital Category Two id is  61f985fa-f433-4f9a-9c7e-a11cf44467db
-  // sub cat two id is ccf19a21-1343-4306-b94c-6cedab529710
-  // item three id is  4f1e5e33-c26d-4797-861d-61d2e45bca5c
-
   // Add request method //
   @override
   Future addRequest({
@@ -59,10 +50,10 @@ class CreateRequestControllerImp extends CreateRequestController {
         "digitalCategoryId": sDigitalCategoryId,
         "digitalSubCategoryId": sDigitalSubCategoryId,
         "digitalItemId": sDigitalItemId,
-        // "questionsAndAnswers" : [],
-        "questionsAndAnswers": (questions != null)
-            ? questions.map((e) => e.toJson()).toList()
-            : [],
+        "questionsAndAnswers": [],
+        // "questionsAndAnswers": (questions != null)
+        //     ? questions.map((e) => e.toJson()).toList()
+        //     : [],
       },
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       token: pToken,
@@ -71,7 +62,9 @@ class CreateRequestControllerImp extends CreateRequestController {
       // call open tickets again
       openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
-      defaultSnackbar(value);
+      defaultSnackBar(
+          message: "${value.data['message']}",
+          color: chooseToastColor(ToastStates.SUCCESS));
       log("questions data model list Length is ${questionsDataModel.length}");
       questionsDataModel = [];
       log("questions data model list Length is ${questionsDataModel.length}");
@@ -102,7 +95,6 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalSubCategoryId = '';
     sDigitalCategoryId = '';
     sDigitalItemId = '';
-    // itemQuestionsList = [];
     super.dispose();
   }
 
@@ -111,7 +103,6 @@ class CreateRequestControllerImp extends CreateRequestController {
     for (var element in controllersList) {
       element.dispose();
     }
-    //itemQuestionsList = [];
     questionsDataModel = [];
     sDigitalSubCategoryId = '';
     sDigitalCategoryId = '';

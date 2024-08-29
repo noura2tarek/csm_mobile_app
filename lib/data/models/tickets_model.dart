@@ -48,6 +48,7 @@ class TicketData {
   String? description;
   String? statusReason;
   String? responseSlaStage;
+  String? resolutionSlaStage;
   String? additionalData;
   String? slaStatus;
   String? createdFrom;
@@ -55,7 +56,7 @@ class TicketData {
   String? digitalCategoryId;
   String? subCategoryOne;
   String? subCategoryTwo;
-  String? resolutionSlaStage;
+  String? digitalCatalogItem;
 
   TicketData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -96,5 +97,6 @@ class TicketData {
     subCategoryOne = json['subCategoryOne'];
     subCategoryTwo = json['subCategoryTwo'];
     resolutionSlaStage = json['resolutionSlaStage'];
+    digitalCatalogItem = json['digital_catalog_item'];
   }
 }

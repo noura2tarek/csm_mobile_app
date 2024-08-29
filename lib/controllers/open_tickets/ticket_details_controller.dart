@@ -186,7 +186,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       // go back to previous route
       Get.back();
       // then show snack bar
-      defaultSnackbar(value);
+      defaultSnackBar(
+          message: "${value.data['message']}",
+          color: chooseToastColor(ToastStates.SUCCESS));
       // call get notes again -
       getTicketNotes();
       pickedFiles = <PlatformFile>[].obs;
@@ -277,7 +279,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       Get.back();
       // Show snack bar
       // Request Canceled Successfully
-      defaultSnackbar(value);
+      defaultSnackBar(
+          message: "${value.data['message']}",
+          color: chooseToastColor(ToastStates.SUCCESS));
       // Call get open tickets again
       openTicketsController.getOpenTickets();
     }).catchError((error) {
@@ -299,7 +303,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       print(value.data);
       // Show snack bar
       // Request escalated Successfully
-      defaultSnackbar(value);
+      defaultSnackBar(
+          message: "${value.data['message']}",
+          color: chooseToastColor(ToastStates.SUCCESS));
       // get ticket details & open tickets again
       getTicketDetails();
       openTicketsController.getOpenTickets();
@@ -322,7 +328,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       // print(value.data);
       // Show snack bar
       // Request reopened Successfully
-      defaultSnackbar(value);
+      defaultSnackBar(
+          message: "${value.data['message']}",
+          color: chooseToastColor(ToastStates.SUCCESS));
       // get ticket details & open tickets again
       getTicketDetails();
       openTicketsController.getOpenTickets();

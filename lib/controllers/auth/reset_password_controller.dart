@@ -1,7 +1,6 @@
 import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
-import 'package:csm_app/view/widgets/default_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
@@ -10,7 +9,8 @@ import '../../data/data_source/remote/dio_helper.dart';
 
 abstract class ResetPasswordController extends GetxController {
   // reset method //
-  resetPassword({required String password, required String confirmPassword});
+  resetPassword({String? password, String? confirmPassword});
+
   changePassword1Visibility();
   changePassword2Visibility();
 }
@@ -23,32 +23,30 @@ class ResetPasswordControllerImp extends ResetPasswordController {
   bool obsecure1 = true;
   bool obsecure2 = true;
   late LocaleController localeController;
-  late String email;
+  late String userEmail;
 
   @override
   void onInit() {
     passwordController = TextEditingController();
     confirmPasswordController = TextEditingController();
     localeController = Get.find();
-    email = Get.arguments['email'];
+    userEmail = Get.arguments['email'];
     super.onInit();
   }
 
   @override
-  resetPassword({required String password, required String confirmPassword}) {
+  resetPassword({String? password, String? confirmPassword}) {
     DioHelper.patchData(
-        url: ApiConstants.resetPasswordApi,
+        url: ApiConstants.resetPasswordApi(code: resetToken ?? "0000"),
         // get token from public variables
         token: pToken,
         lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
         data: {
           "password": password,
           "confirmPassword": confirmPassword,
-          "email": email,
+          "email": userEmail,
         }).then((value) {
-       //print("reset password successfully");
-       // show snack bar after success
-      defaultSnackbar(value);
+      resetToken = null;
       update();
       // after finish go to success reset password screen
       Get.offNamed(AppRoutes.successResetPasswordRoute);

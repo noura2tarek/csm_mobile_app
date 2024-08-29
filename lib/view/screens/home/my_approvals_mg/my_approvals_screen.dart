@@ -59,7 +59,8 @@ class MyApprovalsScreen extends StatelessWidget {
                           scrollDirection: Axis.vertical,
                           itemBuilder: (context, index) {
                             return TicketContainer(
-                              digitalItemName: approvalsList?[index].description,
+                              ticketType: approvalsList?[index].ticketType,
+                              digitalItemName: approvalsList?[index].digitalCatalogItem,
                               // pending approval
                               createdFrom: approvalsList?[index].createdFrom,
                               status: approvalsList?[index].status,

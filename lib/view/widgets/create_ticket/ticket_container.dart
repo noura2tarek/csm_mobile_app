@@ -15,6 +15,7 @@ class TicketContainer extends StatelessWidget {
     required this.openedDate,
     this.createdFrom,
     this.digitalItemName,
+    required this.ticketType,
   });
 
   final String beforeDate;
@@ -26,6 +27,7 @@ class TicketContainer extends StatelessWidget {
   final String? openedDate;
   final String? createdFrom;
   final String? digitalItemName;
+  final String? ticketType;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +60,7 @@ class TicketContainer extends StatelessWidget {
             ],
           ),
           child: TicketColumn(
+            ticketType: ticketType,
             digitalItemName: digitalItemName,
             createdFrom: createdFrom,
             beforeDate: beforeDate,

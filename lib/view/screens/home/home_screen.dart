@@ -98,7 +98,9 @@ class HomeScreen extends StatelessWidget {
                       shrinkWrap: true,
                       itemBuilder: (context, index) {
                         return TicketContainer(
-                         // digitalItemName: ticketsList[index].description,
+                          digitalItemName:
+                              ticketsList[index].digitalCatalogItem,
+                          ticketType: ticketsList[index].ticketType,
                           createdFrom: ticketsList[index].createdFrom,
                           status: ticketsList[index].status,
                           description: ticketsList[index].description,
@@ -184,7 +186,9 @@ class HomeScreen extends StatelessWidget {
                           itemCount: approvalsList.length,
                           itemBuilder: (context, index) {
                             return TicketContainer(
-                             // digitalItemName: approvalsList[index].description,
+                              digitalItemName:
+                                  approvalsList[index].digitalCatalogItem,
+                              ticketType: approvalsList[index].ticketType,
                               createdFrom: approvalsList[index].createdFrom,
                               status: approvalsList[index].status,
                               description: approvalsList[index].description,

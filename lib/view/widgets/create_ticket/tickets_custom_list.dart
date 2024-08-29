@@ -14,6 +14,7 @@ class TicketsCustomList extends StatelessWidget {
     required this.openedDate,
     this.createdFrom,
     required this.digitalItemName,
+    required this.ticketType,
   });
 
 
@@ -27,6 +28,7 @@ class TicketsCustomList extends StatelessWidget {
   final String? openedDate;
   final String? createdFrom;
   final String? digitalItemName;
+  final String ticketType;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +39,7 @@ class TicketsCustomList extends StatelessWidget {
         scrollDirection: Axis.vertical,
         itemBuilder: (context, index) {
           return TicketContainer(
+            ticketType: ticketType,
             digitalItemName: digitalItemName,
             createdFrom: createdFrom,
             status: status,

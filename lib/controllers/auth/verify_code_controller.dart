@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:get/get.dart';
+import '../../core/functions/functions.dart';
 import '../../core/localization/locale_controller.dart';
 import '../../core/utils/app_routes.dart';
 import '../../core/values/values.dart';
@@ -9,9 +10,11 @@ import '../../view/widgets/default_snack_bar.dart';
 
 abstract class VerifyCodeController extends GetxController {
   // check the code which user entered correct or not
-  checkCode();
+  checkCode({required String? code});
   // resend code to user email method
   resendCode();
+  // continue to reset password screen
+  continueM();
 }
 
 class VerifyCodeControllerImp extends VerifyCodeController {
@@ -26,13 +29,24 @@ class VerifyCodeControllerImp extends VerifyCodeController {
     super.onInit();
   }
 
-  // Continue method
   // Check correct otp code or token
   @override
-  checkCode() {
-    // after check code
-    // go to reset password screen
-    // off named
+  checkCode({required String? code}) {
+    //compare code with resetToken in global variables
+    if (code?.compareTo(resetToken!) == 0) {
+      // after check code
+      // go to reset password screen
+    } else {
+      defaultSnackBar(
+        message: '142'.tr,
+        color: chooseToastColor(ToastStates.ERROR),
+      );
+    }
+  }
+
+  // Continue method
+  @override
+  continueM() {
     Get.offNamed(AppRoutes.resetPasswordRoute, arguments: {
       'email': userEmail,
     });
@@ -47,10 +61,11 @@ class VerifyCodeControllerImp extends VerifyCodeController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       data: {"email": userEmail},
-    ).then((v) {
-      print("check email success");
+    ).then((value) {
       // after finish show snack bar
-      defaultSnackbar(v);
+      defaultSnackBar(
+          message: "${value.data['message']}",
+          color: chooseToastColor(ToastStates.SUCCESS));
       update();
     }).catchError((error) {
       log(error.toString());

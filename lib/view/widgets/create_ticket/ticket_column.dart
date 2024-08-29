@@ -15,6 +15,7 @@ class TicketColumn extends StatelessWidget {
     this.digitalItemName,
     this.createdFrom,
     this.isOpenedVisible = false,
+    required this.ticketType,
   });
 
   final double widthStatusContainer;
@@ -26,6 +27,7 @@ class TicketColumn extends StatelessWidget {
   final String? digitalItemName;
   final String? createdFrom;
   final bool isOpenedVisible;
+  final String? ticketType;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +72,7 @@ class TicketColumn extends StatelessWidget {
         //-- Ticket description or digital item name text --//
         Expanded(
           child: Text(
-            capitalize(description ?? digitalItemName ?? ""),
+            capitalize(description ?? '$digitalItemName $ticketType'),
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
             style: Theme.of(context)

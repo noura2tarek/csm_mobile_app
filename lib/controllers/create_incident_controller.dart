@@ -72,12 +72,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     super.onInit();
   }
 
-  // category id : digital cat two : 61f985fa-f433-4f9a-9c7e-a11cf44467db
-  // category Name: Digital Category Two
-  // sub category id: ccf19a21-1343-4306-b94c-6cedab529710
-  // sub category Name: Sub Category Two
-  // item id :679b60ab-ec29-4914-adfd-28081c1109b2
-  // item name :  item four
   // -- Add incident method -- //
   @override
   addIncident({required String description}) async {
@@ -211,7 +205,9 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       // call get open tickets again from open tickets controller
       openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
-      defaultSnackbar(value);
+      defaultSnackBar(
+          message: "${value.data['message']}",
+          color: chooseToastColor(ToastStates.SUCCESS));
       // then nav back to home
       update();
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
@@ -269,7 +265,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
         // print(files[0]);
       }
     });
-
   }
 
   @override
@@ -300,11 +295,5 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     sDigitalSubCategoryName = '';
     sDigitalSubCategoryId = '';
     super.onClose();
-  }
-
-  @override
-  InternalFinalCallback<void> get onDelete {
-    // issueController = null;
-    return super.onDelete;
   }
 }

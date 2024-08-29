@@ -44,6 +44,7 @@ class TicketDetailsScreen extends StatelessWidget {
                   child: SizedBox(
                     height: Get.height * 0.12,
                     child: TicketColumn(
+                      ticketType: ticketModel?.ticketType,
                       digitalItemName: ticketModel?.digitalItemName,
                       isOpenedVisible: true,
                       beforeDate: '17'.tr,

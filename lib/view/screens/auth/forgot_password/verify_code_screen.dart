@@ -42,9 +42,9 @@ class VerifyCodeScreen extends StatelessWidget {
 
               //-- OTP field to receive code --//
               Container(
-                margin: const EdgeInsets.symmetric(vertical: 90.0),
+                margin: const EdgeInsets.symmetric(vertical: 70.0),
                 child: OtpTextField(
-                  numberOfFields: 5,
+                  numberOfFields: 4,
                   borderColor: AppColors.darkGrey,
                   enabledBorderColor: AppColors.darkGrey,
                   focusedBorderColor: AppColors.primaryColor,
@@ -61,13 +61,13 @@ class VerifyCodeScreen extends StatelessWidget {
                   },
                   //runs when every text field is filled
                   onSubmit: (String verificationCode) {
-                    controller.checkCode();
+                    controller.checkCode(code: verificationCode);
                   }, // end onSubmit
                 ),
               ),
               ContinueButton(
                 onPressed: () {
-                  controller.checkCode();
+                  controller.continueM();
                 },
               ),
               //-- Resend OTP code button --//

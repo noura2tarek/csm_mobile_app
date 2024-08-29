@@ -15,11 +15,11 @@ class AppStringsAr {
       'الرجاء إدخال بريدك الالكتروني لتلقي رمز التحقق';
   static const String verification = 'التحقق';
   static const String verificationCode = 'كود التحقق';
-  static const String pleaseEnterTheCode = 'الرجاء إدخال الرمز المرسل إلى';
+  static const String pleaseEnterTheCode = 'الرجاء إدخال الرمز المرسل إلى ';
   static const String resendOtp = 'إعادة إرسال كود التحقق';
 
   //
-  static const String enterValidEmail = 'من فضلك ادخل بريد الكتروني صحيح';
+  static const String enterValidEmail = 'من فضلك ادخل بريد الكترونى صحيح';
   static const String passwordCantBeEmpt = 'لا يمكن ان تكون كلمة المرور فارغة!';
   static const String validData = 'بيانات صحيحة';
   static const String chooseType = "اختر النوع";
@@ -69,7 +69,7 @@ class AppStringsAr {
   //
   static const String customerInfo = "معلومات العميل";
   static const String phone = "رقم الهاتف: ";
-  static const String email = "الايميل: ";
+  static const String email = "البريد الالكترونى: ";
   static const String category = "الفئة";
   static const String approve = "موافقة";
   static const String reject = "رفض";
@@ -190,5 +190,8 @@ class AppStringsAr {
       'الرجاء إدخال كلمة المرور الجديدة';
   static const String yourPasswordResetSuccessfully =
       'لقد تم تغيير كلمة المرور\nبنجاح!';
-//
+
+  //
+  // Otp
+  static const String invalidOtpCode = 'كود تحقق خاطئ';
 }

@@ -136,6 +136,7 @@ class MyTranslations extends Translations {
           '139': AppStringsEn.passwordsDntMatch,
           '140': AppStringsEn.pleaseEnterYourPassword,
           '141': AppStringsEn.yourPasswordResetSuccessfully,
+          '142': AppStringsEn.invalidOtpCode,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -268,6 +269,7 @@ class MyTranslations extends Translations {
           '139': AppStringsAr.passwordsDntMatch,
           '140': AppStringsAr.pleaseEnterYourPassword,
           '141': AppStringsAr.yourPasswordResetSuccessfully,
+          '142': AppStringsAr.invalidOtpCode,
         },
       };
 }

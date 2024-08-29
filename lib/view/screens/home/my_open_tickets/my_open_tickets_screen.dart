@@ -59,7 +59,8 @@ class MyOpenTicketsScreen extends StatelessWidget {
                     scrollDirection: Axis.vertical,
                     itemBuilder: (context, index) {
                       return TicketContainer(
-                        digitalItemName: ticketsList[index].description,
+                        ticketType: ticketsList[index].ticketType,
+                        digitalItemName: ticketsList[index].digitalCatalogItem,
                         createdFrom: ticketsList[index].createdFrom,
                         status: ticketsList[index].status,
                         description: ticketsList[index].description,

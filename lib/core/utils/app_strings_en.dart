@@ -9,21 +9,27 @@ class AppStringsEn {
   static const String rememberMe = "Remember me";
   static const String login = 'Login';
   static const String forgotPassword = 'Forgot Password?';
+
   // forget password
   static const String forgotPasswordOnly = 'Forgot Password';
   static const String verification = 'Verification';
   static const String verificationCode = 'Verification Code';
-  static const String pleaseEnterTheCode = 'Please enter the code sent to';
+  static const String pleaseEnterTheCode = 'Please enter the code sent to ';
   static const String resendOtp = 'Resend OTP Code';
-  static const String pleaseEnterYourEmailToReceive = 'Please enter your email address to receive a verification code';
+  static const String pleaseEnterYourEmailToReceive =
+      'Please enter your email address to receive a verification code';
+
   //-- Reset password
   static const String resetPassword = 'Reset password';
   static const String newPassword = 'New Password';
   static const String confirmPassword = 'Confirm Password';
   static const String reEnterPassword = 'Renter your password';
   static const String passwordsDntMatch = 'Passwords don\'t match';
-  static const String pleaseEnterYourPassword = 'Please enter your new password';
-  static const String yourPasswordResetSuccessfully = 'Your Password has been reset \n Successfully!';
+  static const String pleaseEnterYourPassword =
+      'Please enter your new password';
+  static const String yourPasswordResetSuccessfully =
+      'Your Password has been reset \n Successfully!';
+
   //
   static const String enterValidEmail = 'Please enter valid email';
   static const String passwordCantBeEmpt = 'password can\'t be empty';
@@ -79,9 +85,11 @@ class AppStringsEn {
   static const String category = "Category";
   static const String approve = "Approve";
   static const String reject = "Reject";
+
   // reject dialog
   static const String writeRejectReason = "Write reject reason";
   static const String pleaseWriteRejectReason = 'please write reject reason';
+
   //
   static const String digitalCategories = "Digital Categories";
 
@@ -136,32 +144,42 @@ class AppStringsEn {
 
   // Escalate
   static const String escalateText = 'Escalate';
+
   // Escalate dialog
-  static String escalateThisIncident =  'Escalate this incident?';
-  static String escalateThisRequest =  'Escalate this request?';
-  static String yourEscalationBody = 'Your escalation will be sent to escalation team that will come to you soon.';
-  static String areYouSureEscalateIncident =  'Are you sure you want to escalate this incident?';
-  static String areYouSureEscalateRequest =  'Are you sure you want to escalate this request?';
-  static String yesEscalateIt =  'Yes, escalate it';
+  static String escalateThisIncident = 'Escalate this incident?';
+  static String escalateThisRequest = 'Escalate this request?';
+  static String yourEscalationBody =
+      'Your escalation will be sent to escalation team that will come to you soon.';
+  static String areYouSureEscalateIncident =
+      'Are you sure you want to escalate this incident?';
+  static String areYouSureEscalateRequest =
+      'Are you sure you want to escalate this request?';
+  static String yesEscalateIt = 'Yes, escalate it';
 
   // cancel dialog
-  static String cancelThisIncident =  'Cancel this incident?';
-  static String cancelThisRequest =  'Cancel this request?';
-  static String cancelingThisTicket = 'Canceling this ticket will change its status to cancelled.';
-  static String areYouSureCancelIncident =  'Are you sure you want to cancel this incident?';
-  static String areYouSureCancelRequest =  'Are you sure you want to cancel this request?';
-  static String yesCancelIt =  'Yes, cancel it';
+  static String cancelThisIncident = 'Cancel this incident?';
+  static String cancelThisRequest = 'Cancel this request?';
+  static String cancelingThisTicket =
+      'Canceling this ticket will change its status to cancelled.';
+  static String areYouSureCancelIncident =
+      'Are you sure you want to cancel this incident?';
+  static String areYouSureCancelRequest =
+      'Are you sure you want to cancel this request?';
+  static String yesCancelIt = 'Yes, cancel it';
+
   //
   // reopen
   static const String reopenText = 'Reopen';
 
   // re open dialog
-  static String reopenThisIncident =  'Reopen this incident?';
-  static String reopenThisRequest =  'Reopen this request?';
+  static String reopenThisIncident = 'Reopen this incident?';
+  static String reopenThisRequest = 'Reopen this request?';
   static const String reOpeningThisTicket =
       'Reopening this ticket will reassign it to the assigned with assigned status.';
-  static String areYouSureReopenIncident =  'Are you sure you want to reopen this incident?';
-  static String areYouSureReopenRequest =  'Are you sure you want to reopen this request?';
+  static String areYouSureReopenIncident =
+      'Are you sure you want to reopen this incident?';
+  static String areYouSureReopenRequest =
+      'Are you sure you want to reopen this request?';
 
   // no open tickets
   static const String noOpenTicketsText =
@@ -171,10 +189,14 @@ class AppStringsEn {
   static const String noApprovalsText = 'No Approvals yet!';
   static const String writeYourAnswer = "Write your answer..";
   static const String pleaseAnswerTheQuestion = "please answer the question";
- // Contact us page
+
+  // Contact us page
   static const String callUs = 'Call Us';
   static const String emailUs = 'Email Us';
   static const String contactInfo = 'Contact Info';
   static const String mobile = 'Mobile';
-  static const String emailOnly =  'Email';
+  static const String emailOnly = 'Email';
+
+  // Otp
+  static const String invalidOtpCode = 'Invalid OTP Code';
 }
