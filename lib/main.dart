@@ -1,5 +1,6 @@
 import 'package:csm_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'core/lists/lists.dart';
@@ -10,7 +11,9 @@ import 'core/utils/app_routes.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initialServices();
-  runApp(CSM());
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]).then((_) => runApp(CSM()));
 }
 
 class CSM extends StatelessWidget {
