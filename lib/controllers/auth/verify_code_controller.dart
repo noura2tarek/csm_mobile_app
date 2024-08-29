@@ -35,7 +35,7 @@ class VerifyCodeControllerImp extends VerifyCodeController {
     //compare code with resetToken in global variables
     if (code?.compareTo(resetToken!) == 0) {
       // after check code
-      // go to reset password screen
+      // do nothing , by pressing continue the app will go to next screen
     } else {
       defaultSnackBar(
         message: '142'.tr,

@@ -3,7 +3,8 @@ class ApiConstants {
   //static const String baseUrl = 'http://51.21.2.127:5000/api/v1';
   //10.0.2.2
   //192.168.1.9 -- my network ip
-  static const String baseUrl = 'http://192.168.1.4:5000/api/v1'; // real & virtual device
+  static const String baseUrl =
+      'http://192.168.1.5:5000/api/v1'; // real & virtual device
   //static const String baseUrl = 'http://localhost:5000/api/v1'; // remote database in post man and web
 
   // Auth
@@ -12,8 +13,11 @@ class ApiConstants {
 
   // type: post - take email in data , verify it and send token to it.
   static const String forgetPasswordApi = '$baseUrl/auth/forgot-password';
+
   // type: patch - reset p
-  static const String resetPasswordApi = '$baseUrl/auth/reset-password/0000';
+  static String resetPasswordApi({required String code}) =>
+      '$baseUrl/auth/reset-password/$code';
+
   // categories using company id
   static String getDigitalCategories({required String id}) =>
       '${ApiConstants.baseUrl}/digital-catalog/$id/company-id';
@@ -105,4 +109,8 @@ class ApiConstants {
 
   // Get Contact us info
   static const String getContactPath = "$baseUrl/system/contact-info";
+
+  // Search ticket API by item name in path and token
+  static String searchTicketPath({required String itemName}) =>
+      "$baseUrl/ticket/$itemName/search";
 }

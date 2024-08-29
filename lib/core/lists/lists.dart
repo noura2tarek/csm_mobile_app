@@ -9,6 +9,7 @@ import 'package:csm_app/core/utils/bindings/create_request_bindings.dart';
 import 'package:csm_app/core/utils/bindings/home_layout_bindings.dart';
 import 'package:csm_app/core/utils/bindings/login_bindings.dart';
 import 'package:csm_app/core/utils/bindings/privacy_bindings.dart';
+import 'package:csm_app/core/utils/bindings/search_bindings.dart';
 import 'package:csm_app/core/utils/bindings/select_issue_bindings.dart';
 import 'package:csm_app/core/utils/bindings/sub_category_bindings.dart';
 import 'package:csm_app/core/utils/bindings/success_reset_bindings.dart';
@@ -38,6 +39,7 @@ import 'package:csm_app/view/screens/more/privacy_policy_screen.dart';
 import 'package:csm_app/view/screens/more/terms_&conditions_screen.dart';
 import 'package:csm_app/view/screens/notifications/notifications.dart';
 import 'package:csm_app/view/screens/outages/outages.dart';
+import 'package:csm_app/view/screens/search/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import '../../view/screens/home/create_ticket/choose_ticket_type.dart';
@@ -207,5 +209,11 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.chatFormRoute,
     page: () => ChatFormScreen(),
+  ),
+  // Chat
+  GetPage(
+    name: AppRoutes.searchRoute,
+    page: () => SearchScreen(),
+    binding: SearchBindings(),
   ),
 ];

@@ -48,6 +48,17 @@ class CustomFormField extends StatelessWidget {
               fontSize: 16.0,
             ),
         decoration: InputDecoration(
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(borderRadius),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(borderRadius),
+            borderSide: const BorderSide(color: AppColors.grey),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(borderRadius),
+            borderSide: const BorderSide(color: AppColors.grey),
+          ),
           contentPadding: const EdgeInsetsDirectional.all(10.0),
           hintStyle: Theme.of(context)
               .textTheme

@@ -72,7 +72,8 @@ class TicketColumn extends StatelessWidget {
         //-- Ticket description or digital item name text --//
         Expanded(
           child: Text(
-            capitalize(description ?? '$digitalItemName $ticketType'),
+            capitalize(description ??
+                '${digitalItemName ?? "loading"} ${ticketType ?? ""}'),
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
             style: Theme.of(context)
@@ -81,7 +82,7 @@ class TicketColumn extends StatelessWidget {
                 .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
           ),
         ),
-        //-- Second row --//
+        //--- Second row ---//
         Visibility(
           visible: isOpenedVisible,
           child: Row(

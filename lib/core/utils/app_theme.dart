@@ -19,19 +19,6 @@ ThemeData englishTheme = ThemeData(
     iconTheme: IconThemeData(color: AppColors.white),
     elevation: 4.0,
   ),
-  inputDecorationTheme: InputDecorationTheme(
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(0.0),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(0.0),
-      borderSide: const BorderSide(color: AppColors.grey),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(0.0),
-      borderSide: const BorderSide(color: AppColors.grey),
-    ),
-  ),
   textTheme: const TextTheme(
     titleSmall: TextStyle(
       color: AppColors.black,
@@ -126,19 +113,6 @@ ThemeData arabicTheme = ThemeData(
     titleTextStyle: AppStyles.MediumStyle18,
     iconTheme: IconThemeData(color: AppColors.white),
     elevation: 4.0,
-  ),
-  inputDecorationTheme: InputDecorationTheme(
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(0.0),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(0.0),
-      borderSide: const BorderSide(color: AppColors.grey),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(0.0),
-      borderSide: const BorderSide(color: AppColors.grey),
-    ),
   ),
   textTheme: const TextTheme(
     titleSmall: TextStyle(

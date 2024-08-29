@@ -19,17 +19,19 @@ import '../../../widgets/ticket_details/info_custom_text.dart';
 
 class ApprovalDetailsScreen extends StatelessWidget {
   ApprovalDetailsScreen({super.key});
+
   final formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
-
     return GetBuilder<ApprovalDetailsControllerImp>(
       builder: (controller) {
         CustomerInfoModel customerInfoModel = controller.customerInfoModel;
         TicketDetailsData? approvalDetailsData = controller.approvalDetailsData;
         return Scaffold(
           appBar: CustomAppBar(
-            title: capitalize(approvalDetailsData?.description ?? approvalDetailsData?.digitalItemName ?? "Loading.."),
+            title: capitalize(approvalDetailsData?.description ??
+                '${approvalDetailsData?.digitalItemName ?? "loading"} ${approvalDetailsData?.ticketType ?? ""}'),
           ),
           body: RefreshIndicator(
             onRefresh: controller.onRefresh,

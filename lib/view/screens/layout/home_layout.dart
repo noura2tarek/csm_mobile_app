@@ -18,7 +18,7 @@ class HomeLayout extends StatelessWidget {
     Get.put(LoginControllerImp());
     return Scaffold(
       appBar: AppBar(
-        // user name
+        //-- User name --//
         title: GetBuilder<HomeLayoutControllerImp>(
           builder: (controller) => Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -79,6 +79,7 @@ class HomeLayout extends StatelessWidget {
             ),
           ),
         ],
+        //-------- Search -------//
         bottom: PreferredSize(
           preferredSize: const Size(double.infinity, 60.0),
           child: Container(
@@ -88,7 +89,7 @@ class HomeLayout extends StatelessWidget {
                 horizontal: 14.0, vertical: 14.0),
             child: GestureDetector(
               onTap: () {
-                // nav to search screen
+                hController.goToSearchPage();
               },
               child: Container(
                 padding: const EdgeInsetsDirectional.only(

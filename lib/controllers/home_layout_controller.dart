@@ -12,7 +12,7 @@ import 'open_tickets/open_tickets_controller.dart';
 
 abstract class HomeLayoutController extends GetxController {
   // abstract methods here
-  // go to search page ()
+  goToSearchPage();
   // get customer info in page initialization
   getCustomerInfo();
   goToChatPage();
@@ -81,5 +81,11 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     }).catchError((error) {
       log(error.toString());
     });
+  }
+
+  // -- Go to search page method --//
+  @override
+  goToSearchPage() {
+    Get.toNamed(AppRoutes.searchRoute);
   }
 }

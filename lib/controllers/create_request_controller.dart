@@ -39,6 +39,7 @@ class CreateRequestControllerImp extends CreateRequestController {
     openTicketsController = Get.find();
     localeController = Get.find();
   }
+
   // Add request method //
   @override
   Future addRequest({
@@ -50,10 +51,9 @@ class CreateRequestControllerImp extends CreateRequestController {
         "digitalCategoryId": sDigitalCategoryId,
         "digitalSubCategoryId": sDigitalSubCategoryId,
         "digitalItemId": sDigitalItemId,
-        "questionsAndAnswers": [],
-        // "questionsAndAnswers": (questions != null)
-        //     ? questions.map((e) => e.toJson()).toList()
-        //     : [],
+        "questionsAndAnswers": (questions != null)
+            ? questions.map((e) => e.toJson()).toList()
+            : [],
       },
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       token: pToken,
@@ -76,9 +76,6 @@ class CreateRequestControllerImp extends CreateRequestController {
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
     }).catchError((error) {
       log("Error exception is ${error.toString()}");
-      sDigitalCategoryId = '';
-      sDigitalSubCategoryId = '';
-      sDigitalItemId = '';
       update();
     });
   }
@@ -108,12 +105,5 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalCategoryId = '';
     sDigitalItemId = '';
     super.onClose();
-  }
-
-  @override
-  InternalFinalCallback<void> get onDelete {
-    sDigitalCategoryId = '';
-    sDigitalSubCategoryId = '';
-    return super.onDelete;
   }
 }

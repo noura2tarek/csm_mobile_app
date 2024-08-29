@@ -58,22 +58,24 @@ class CreateIncidentScreen extends StatelessWidget {
                 /*--------- List of attachment files --------*/
                 ...List.generate(
                   controller.pickedFiles.length, //controller.pickedFiles.length
-                  (index) => FileRow(
-                    onPressed: () {
-                      controller.removeFileAttachment(index: index);
-                    },
-                    fileName: controller.pickedFiles[index].name,
-                    fileSize: controller.filesSizes[index],
-                    fileImage: (controller.pickedFiles[index].extension ==
-                                'jpg' ||
-                            controller.pickedFiles[index].extension == 'png' ||
-                            controller.pickedFiles[index].extension == 'svg')
-                        ? Assets.imagesPhotoIcon
-                        : Assets.imagesFileIcon,
-                    //   controller.pickedFiles[index].type.split('/').first ==
-                    //                                 'image'
-                    //                             ? Assets.imagesPhotoIcon
-                    //                             : Assets.imagesFileIcon,
+                  (index) => GetX<CreateIncidentControllerImp>(
+                    builder: (controller) => FileRow(
+                      onPressed: () {
+                        controller.removeFileAttachment(index: index);
+                      },
+                      fileName: controller.pickedFiles[index].name,
+                      fileSize: controller.filesSizes[index],
+                      fileImage: (controller.pickedFiles[index].extension ==
+                                  'jpg' ||
+                              controller.pickedFiles[index].extension == 'png' ||
+                              controller.pickedFiles[index].extension == 'svg')
+                          ? Assets.imagesPhotoIcon
+                          : Assets.imagesFileIcon,
+                      //   controller.pickedFiles[index].type.split('/').first ==
+                      //                                 'image'
+                      //                             ? Assets.imagesPhotoIcon
+                      //                             : Assets.imagesFileIcon,
+                    ),
                   ),
                 ),
                 if (controller.pickedFiles.isEmpty)

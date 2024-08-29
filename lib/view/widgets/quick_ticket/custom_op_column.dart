@@ -51,6 +51,7 @@ class CustomOpColumn extends StatelessWidget {
           padding: const EdgeInsetsDirectional.symmetric(horizontal: 18.0),
           child: TextField(
             controller: descriptionController,
+            keyboardType: TextInputType.text,
             cursorHeight: 25.0,
             maxLines: 2,
             decoration: InputDecoration(

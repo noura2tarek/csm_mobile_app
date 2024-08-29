@@ -80,7 +80,7 @@ class LoginScreen extends StatelessWidget {
                     child: CustomFormField(
                       controller: controller.emailController,
                       hintText: '4'.tr,
-                      keyboardType: TextInputType.text,
+                      keyboardType: TextInputType.emailAddress,
                       validatorMethod: (value) {
                         if (value!.isEmpty) {
                           return '41'.tr;

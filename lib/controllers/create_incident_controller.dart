@@ -30,7 +30,6 @@ abstract class CreateIncidentController extends GetxController {
 }
 
 class CreateIncidentControllerImp extends CreateIncidentController {
-  // late IssueControllerImp issueController;
   String sDigitalCategoryId = '';
   String sDigitalCategoryName = '';
   String sDigitalSubCategoryId = '';
@@ -256,13 +255,11 @@ class CreateIncidentControllerImp extends CreateIncidentController {
         String formattedSize = getFileSizeString(bytes: file.size);
         log(formattedSize);
         print(file.extension);
-        // print(file.path);
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
         filesA.add(File(file.path!));
         attachEnabled = false;
         update();
-        // print(files[0]);
       }
     });
   }
@@ -287,7 +284,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
     filesA = [];
-    // issueController = null;
     sDigitalItemName = '';
     sDigitalItemId = '';
     sDigitalCategoryName = '';

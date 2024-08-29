@@ -69,7 +69,6 @@ class DioHelper {
                 break;
               case 404:
                 log('error: 404 - Not found');
-                // delete snack bar later
                 getOb.Get.snackbar(
                   "",
                   e.response?.data['message'],
