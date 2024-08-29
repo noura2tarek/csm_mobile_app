@@ -73,6 +73,7 @@ class LoginControllerImp extends LoginController {
         Get.offNamed(AppRoutes.notAuthorizedRoute);
       }
     }).catchError((error) {
+      isLoading(false);
       log(error.toString());
     });
   }
