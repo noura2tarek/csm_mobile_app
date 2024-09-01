@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +27,7 @@ abstract class LoginController extends GetxController {
 class LoginControllerImp extends LoginController {
   late TextEditingController emailController;
   late TextEditingController passwordController;
+  late LocaleController localeController;
   IconData suffixIcon = Icons.visibility_outlined;
   bool obsecure = true;
   bool check = false;
@@ -37,6 +39,7 @@ class LoginControllerImp extends LoginController {
   void onInit() {
     emailController = TextEditingController();
     passwordController = TextEditingController();
+    localeController = Get.find();
     super.onInit();
   }
 
@@ -53,6 +56,7 @@ class LoginControllerImp extends LoginController {
         "email": email,
         "password": password,
       },
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       // successful API Call
       loginModel = LoginModel.fromJson(value.data);

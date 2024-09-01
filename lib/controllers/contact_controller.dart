@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/models/contact_model.dart';
 import 'package:get/get.dart';
@@ -10,8 +11,11 @@ abstract class ContactController extends GetxController {
 }
 
 class ContactControllerImp extends ContactController {
+  late LocaleController localeController;
+
   @override
   void onInit() {
+    localeController = Get.find();
     getContactData();
     super.onInit();
   }
@@ -24,9 +28,10 @@ class ContactControllerImp extends ContactController {
   @override
   getContactData() {
     DioHelper.getData(
-      url: ApiConstants.getContactPath,
-      token: pToken,
-    ).then((value) {
+            url: ApiConstants.getContactPath,
+            token: pToken,
+            lang: (localeController.languageValue == 'English') ? 'en' : 'ar')
+        .then((value) {
       log(value.data['message']);
       contactModel = ContactModel.fromJson(value.data);
       contactData = contactModel!.data!.result!.first;

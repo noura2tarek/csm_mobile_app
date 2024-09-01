@@ -9,7 +9,6 @@ import '../../../core/functions/functions.dart';
 
 class DioHelper {
   static late Dio _dio;
-
   static init() {
     _dio = Dio(
       BaseOptions(

@@ -1,5 +1,6 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/search/search_controller.dart';
+import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:substring_highlight/substring_highlight.dart';
@@ -14,6 +15,7 @@ class SearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SearchControllerImp searchController = Get.find();
+    LocaleController localeController = Get.find();
     List<String> items = searchController.stringItems;
     return Scaffold(
       appBar: AppBar(
@@ -28,6 +30,7 @@ class SearchScreen extends StatelessWidget {
         ),
         title: SizedBox(
           height: 48.0,
+          width: double.infinity,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -86,35 +89,52 @@ class SearchScreen extends StatelessWidget {
                 },
                 optionsViewBuilder:
                     (context, void Function(String) onSelected, options) {
-                  return Material(
-                    elevation: 4.0,
-                    color: AppColors.white,
-                    child: ListView.separated(
-                        padding: EdgeInsets.zero,
-                        itemBuilder: (context, index) {
-                          final option = options.elementAt(index);
-                          return ListTile(
-                            title: SubstringHighlight(
-                              text: option.toString(),
-                              textStyle: const TextStyle(
-                                fontSize: 17.0,
-                                color: AppColors.black,
-                              ),
-                              term: searchController.searchController.text,
-                              textStyleHighlight: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            onTap: () {
-                              onSelected(option.toString());
+                  return Directionality(
+                    textDirection:
+                    localeController.languageValue == "English"
+                        ? TextDirection.ltr
+                        : TextDirection.rtl,
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Material(
+                        elevation: 4.0,
+                        color: AppColors.white,
+                        child: ListView.separated(
+                            itemBuilder: (context, index) {
+                              final option = options.elementAt(index);
+                              return Directionality(
+                                textDirection:
+                                    localeController.languageValue == "English"
+                                        ? TextDirection.ltr
+                                        : TextDirection.rtl,
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.symmetric(horizontal: 56.0),
+                                  child: ListTile(
+                                    title: SubstringHighlight(
+                                      text: option.toString(),
+                                      textStyle: const TextStyle(
+                                        fontSize: 17.0,
+                                        color: AppColors.black,
+                                      ),
+                                      term: searchController.searchController.text,
+                                      textStyleHighlight: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    onTap: () {
+                                      onSelected(option.toString());
+                                    },
+                                  ),
+                                ),
+                              );
                             },
-                          );
-                        },
-                        separatorBuilder: (context, index) => const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 0.5),
-                              child: MyDivider(horizontalPadding: 0.0),
-                            ),
-                        itemCount: options.length),
+                            separatorBuilder: (context, index) => const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 0.5),
+                                  child: MyDivider(horizontalPadding: 0.0),
+                                ),
+                            itemCount: options.length),
+                      ),
+                    ),
                   );
                 },
               ),

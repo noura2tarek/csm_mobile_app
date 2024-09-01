@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
+import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
@@ -12,21 +13,26 @@ import '../../data/data_source/remote/dio_helper.dart';
 
 abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
+
   // On refresh
   Future<void> onRefresh();
+
   // on loading
   Future<void> onLoading();
+
   goToTicketDetails({
     required String guiId,
     required String ticketType,
     required String? id,
   });
+
   // empty tickets widget
   fallbackOfEmptyTickets();
 }
 
 class OpenTicketsControllerImp extends OpenTicketsController {
   late TicketsModel openTicketsModel;
+  late LocaleController localeController;
 
   //RxList<TicketData>? ticketsList = <TicketData>[].obs;
   //final _dataStream = Rx<List<TicketData>>([]);
@@ -35,10 +41,12 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   late Timer timer;
   RefreshController refreshController =
       RefreshController(initialRefresh: false);
+
   @override
-  void onInit()  async{
-     await getOpenTickets().then((value) {
-       log('get open tickets finished');
+  void onInit() async {
+    localeController = Get.find();
+    await getOpenTickets().then((value) {
+      log('get open tickets finished');
       if (value.isEmpty) {
         timer = Timer(const Duration(milliseconds: 1200), () {
           fallbackOfEmptyTickets();
@@ -64,6 +72,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
     await DioHelper.getData(
       url: ApiConstants.myOpenTicketsPath,
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       print(value.data);
       openTicketsModel = TicketsModel.fromJson(value.data);

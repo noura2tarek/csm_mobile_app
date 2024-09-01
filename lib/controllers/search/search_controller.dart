@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:csm_app/controllers/home_layout_controller.dart';
+import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
@@ -24,12 +25,15 @@ class SearchControllerImp extends SearchController {
 
   RxList<TicketData> ticketsList = <TicketData>[].obs;
   late HomeLayoutControllerImp homeLayoutController;
+  late LocaleController localeController;
   List<String> stringItems = [];
-
+ // String  language = 'English';
   @override
   void onInit() {
     searchController = TextEditingController();
     homeLayoutController = Get.find();
+    localeController = Get.find();
+   // language = localeController.languageValue;
     stringItems = homeLayoutController.stringItems;
     super.onInit();
   }
@@ -42,14 +46,15 @@ class SearchControllerImp extends SearchController {
     ticketsList.value = <TicketData>[].obs;
     noResults('');
     DioHelper.getData(
-      url: ApiConstants.searchTicketPath(
-        itemName: (searchString == null || searchString.isEmpty)
-            ? "item"
-            : searchString,
-      ),
-      // get token from public variables
-      token: pToken,
-    ).then((value) {
+            url: ApiConstants.searchTicketPath(
+              itemName: (searchString == null || searchString.isEmpty)
+                  ? "item"
+                  : searchString,
+            ),
+            // get token from public variables
+            token: pToken,
+            lang: (localeController.languageValue == 'English') ? 'en' : 'ar')
+        .then((value) {
       ticketsModel = TicketsModel.fromJson(value.data);
       ticketsList.value = ticketsModel.data!;
     }).catchError((error) {

@@ -3,6 +3,7 @@ import '../../core/utils/app_routes.dart';
 
 abstract class ChooseTicketTypeController extends GetxController {
   goToSelectCategory();
+
   onContainerTab();
 }
 
@@ -14,14 +15,11 @@ class ChooseTicketTypeControllerImp extends ChooseTicketTypeController {
     super.onInit();
   }
 
-
-
   @override
   goToSelectCategory() {
     // send request variable to method
     // nav to select category screen
     Get.toNamed(AppRoutes.selectCategoryRoute);
-
   }
 
   @override
@@ -29,6 +27,4 @@ class ChooseTicketTypeControllerImp extends ChooseTicketTypeController {
     request = !request;
     update();
   }
-
-
 }
