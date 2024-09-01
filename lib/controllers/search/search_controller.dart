@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'package:csm_app/controllers/home_layout_controller.dart';
-import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
