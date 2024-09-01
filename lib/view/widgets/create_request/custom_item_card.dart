@@ -60,7 +60,7 @@ class CustomItemCard extends StatelessWidget {
                       ),
                 // item name
                 Text(
-                  itemModel.catalogItemName,
+                  itemModel.itemName,
                   textDirection: TextDirection.ltr,
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                       fontWeight: FontWeight.w500,

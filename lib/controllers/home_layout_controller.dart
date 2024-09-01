@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:csm_app/data/models/customer_info_model.dart';
+import 'package:csm_app/data/models/item_model.dart';
 import 'package:get/get.dart';
 import '../core/services/services.dart';
 import '../core/utils/app_routes.dart';
@@ -17,10 +18,12 @@ abstract class HomeLayoutController extends GetxController {
   getCustomerInfo();
   goToChatPage();
   changeBottomIndex(int index);
+  getAllItems();
 }
 
 class HomeLayoutControllerImp extends HomeLayoutController {
   MyServices services = Get.find();
+
   // LoginControllerImp loginController = Get.find();
   CustomerInfoModel? customerInfoModel;
   String? token = pToken;
@@ -30,6 +33,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     getCustomerInfo();
     Get.put(OpenTicketsControllerImp(), permanent: true);
     Get.put(ApprovalsControllerImp(), permanent: true);
+    getAllItems();
     int? index = services.currentIndex;
     if (index == null) {
       currentIndex = 0;
@@ -87,5 +91,30 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   @override
   goToSearchPage() {
     Get.toNamed(AppRoutes.searchRoute);
+  }
+  //--- Get all items method ----//
+  List<String> stringItems = [];
+  ItemModel? itemsModel;
+  @override
+  getAllItems() {
+    DioHelper.getData(
+      url: ApiConstants.allItemsPath,
+      // get token from public variable
+      token: pToken,
+    ).then((value) {
+      itemsModel = ItemModel.fromJson(value.data);
+      final List<ItemData> itemsData = itemsModel!.data!;
+      final List<ItemData> itemsOfUserCom = itemsData
+          .where((element) =>
+      (element.companyId == customerInfoModel?.data?.companyId))
+          .toList();
+      for (var element in itemsOfUserCom) {
+        stringItems.add(element.itemName);
+      }
+      print("String items is $stringItems");
+      update();
+    }).catchError((error) {
+      log(error.toString());
+    });
   }
 }

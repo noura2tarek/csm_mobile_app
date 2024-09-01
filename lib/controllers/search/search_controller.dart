@@ -1,4 +1,6 @@
 import 'dart:developer';
+import 'package:csm_app/controllers/home_layout_controller.dart';
+import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
@@ -22,16 +24,24 @@ class SearchControllerImp extends SearchController {
   late TicketsModel ticketsModel;
 
   RxList<TicketData> ticketsList = <TicketData>[].obs;
+  late HomeLayoutControllerImp homeLayoutController;
+  List<String> stringItems = [];
 
   @override
   void onInit() {
     searchController = TextEditingController();
+    homeLayoutController = Get.find();
+    stringItems = homeLayoutController.stringItems;
     super.onInit();
   }
+
+  Rx<String> noResults = ''.obs;
 
   //-- Search method --//
   @override
   search({required String? searchString}) {
+    ticketsList.value = <TicketData>[].obs;
+    noResults('');
     DioHelper.getData(
       url: ApiConstants.searchTicketPath(
         itemName: (searchString == null || searchString.isEmpty)
@@ -43,9 +53,9 @@ class SearchControllerImp extends SearchController {
     ).then((value) {
       ticketsModel = TicketsModel.fromJson(value.data);
       ticketsList.value = ticketsModel.data!;
-      update();
     }).catchError((error) {
-      log(error.toString());
+      noResults('143'.tr);
+      log("error occured=============");
     });
   }
 

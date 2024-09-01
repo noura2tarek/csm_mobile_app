@@ -194,4 +194,6 @@ class AppStringsAr {
   //
   // Otp
   static const String invalidOtpCode = 'كود تحقق خاطئ';
+  static const String noResultsFound = 'لم يتم العثور علي نتائج!';
+
 }

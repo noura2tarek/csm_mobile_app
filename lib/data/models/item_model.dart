@@ -21,8 +21,9 @@ class ItemModel {
 
 class ItemData {
   late String id;
-  late String catalogItemName;
+  late String itemName;
   late String itemType;
+  int? needApprove;
   String? itemIcon;
   int? price;
   String? priceUnit;
@@ -39,10 +40,11 @@ class ItemData {
   int? isDeleted;
   String? createdAt;
   String? updatedAt;
+  String? companyName;
 
   ItemData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    catalogItemName = json['catalogItemName'];
+    itemName = json['itemName'];
     itemType = json['itemType'];
     itemIcon = json['itemIcon'];
     price = json['price'];
@@ -60,5 +62,7 @@ class ItemData {
     isDeleted = json['is_deleted'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    companyName = json['companyName'];
+    needApprove = json['needApprove'];
   }
 }

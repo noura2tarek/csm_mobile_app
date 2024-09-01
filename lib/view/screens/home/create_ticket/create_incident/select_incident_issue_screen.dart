@@ -42,11 +42,11 @@ class SelectIncidentIssue extends StatelessWidget {
                   /*-------- Issue card  -------*/
                   return CustomListTile(
                     leadingIcon: null,
-                    itemTitle: issuesList[index].catalogItemName,
+                    itemTitle: issuesList[index].itemName,
                     onTab: () {
                       issueController.continueMethod(
                           issueId: issuesList[index].id,
-                          issueName: issuesList[index].catalogItemName);
+                          issueName: issuesList[index].itemName);
                     },
                   );
                 },

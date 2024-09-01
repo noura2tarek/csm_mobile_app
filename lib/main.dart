@@ -1,4 +1,5 @@
 import 'package:csm_app/core/localization/translations.dart';
+import 'package:csm_app/view/screens/test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -48,7 +49,7 @@ class CSM extends StatelessWidget {
         translations: MyTranslations(),
         // theme default in the beginning
         theme: controller.appTheme,
-        //home: SuccessResetPasswordScreen(),
+       // home: AutoComplete(),
         initialRoute: AppRoutes.loginRoute,
         //  or need to put initialRoute when use "/"
         getPages: getPages,

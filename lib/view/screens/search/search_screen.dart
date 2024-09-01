@@ -2,9 +2,11 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:csm_app/controllers/search/search_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:substring_highlight/substring_highlight.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../data/models/tickets_model.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
+import '../../widgets/myDivider.dart';
 
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});
@@ -12,6 +14,7 @@ class SearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SearchControllerImp searchController = Get.find();
+    List<String> items = searchController.stringItems;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -23,30 +26,99 @@ class SearchScreen extends StatelessWidget {
             Get.back();
           },
         ),
-        title: TextFormField(
-          controller: searchController.searchController,
-          keyboardType: TextInputType.text,
-          cursorColor: AppColors.white.withOpacity(0.7),
-          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                color: AppColors.white,
-                fontSize: 16.0,
+        title: SizedBox(
+          height: 48.0,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Auto complete text field and suggest options. //
+              Autocomplete(
+                optionsBuilder: (TextEditingValue textEditingValue) {
+                  if (textEditingValue.text.isEmpty) {
+                    return const Iterable<String>.empty();
+                  } else {
+                    return items
+                        .where((word) => word
+                            .toLowerCase()
+                            .contains(textEditingValue.text.toLowerCase()))
+                        .toList();
+                  }
+                },
+                fieldViewBuilder: (context, textEditingController, focusNode,
+                    onEditingComplete) {
+                  searchController.searchController = textEditingController;
+                  return TextField(
+                    keyboardType: TextInputType.text,
+                    controller: textEditingController,
+                    focusNode: focusNode,
+                    onEditingComplete: onEditingComplete,
+                    cursorColor: AppColors.white.withOpacity(0.7),
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          color: AppColors.white,
+                          fontSize: 16.0,
+                        ),
+                    onSubmitted: (value) {
+                      //searchController.search(searchString: value);
+                    },
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: '10'.tr,
+                      hintStyle: Theme.of(context)
+                          .textTheme
+                          .bodySmall!
+                          .copyWith(
+                              fontSize: 16.0,
+                              color: AppColors.white.withOpacity(0.7)),
+                      suffixIcon: IconButton(
+                          onPressed: () {
+                            searchController.searchController.clear();
+                          },
+                          icon: const Icon(
+                            Icons.cancel_outlined,
+                            color: AppColors.white,
+                          )),
+                    ),
+                  );
+                },
+                onSelected: (option) {
+                  searchController.search(searchString: option.toString());
+                  print(option.toString());
+                },
+                optionsViewBuilder:
+                    (context, void Function(String) onSelected, options) {
+                  return Material(
+                    elevation: 4.0,
+                    color: AppColors.white,
+                    child: ListView.separated(
+                        padding: EdgeInsets.zero,
+                        itemBuilder: (context, index) {
+                          final option = options.elementAt(index);
+                          return ListTile(
+                            title: SubstringHighlight(
+                              text: option.toString(),
+                              textStyle: const TextStyle(
+                                fontSize: 17.0,
+                                color: AppColors.black,
+                              ),
+                              term: searchController.searchController.text,
+                              textStyleHighlight: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            onTap: () {
+                              onSelected(option.toString());
+                            },
+                          );
+                        },
+                        separatorBuilder: (context, index) => const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 0.5),
+                              child: MyDivider(horizontalPadding: 0.0),
+                            ),
+                        itemCount: options.length),
+                  );
+                },
               ),
-          onChanged: (value) {
-            searchController.searchController.text.isNotEmpty
-                ? searchController.search(
-                    searchString: searchController.searchController.text)
-                : null;
-          },
-          onFieldSubmitted: (value) {
-            // searchController.search(searchString: searchController.searchController.text);
-          },
-          decoration: InputDecoration(
-            border: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            hintText: '10'.tr,
-            hintStyle: Theme.of(context).textTheme.bodySmall!.copyWith(
-                fontSize: 14.0, color: AppColors.white.withOpacity(0.7)),
+            ],
           ),
         ),
       ),
@@ -85,7 +157,13 @@ class SearchScreen extends StatelessWidget {
                 itemCount: ticketsList.length,
               ),
               fallback: (context) {
-                return const Center(child: Text('No Results Found'));
+                return GetX<SearchControllerImp>(
+                  builder: (controller) => Center(
+                      child: Text(
+                    controller.noResults.value,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  )),
+                );
               },
             );
           },

@@ -19,18 +19,12 @@ class SubCategoryControllerImp extends SubCategoryController {
   // to get the value of ticket type
   late ChooseTicketTypeControllerImp chooseTicketController;
 
-  //late CategoryControllerImp categoryController;
-
   String sDigitalCategoryId = "";
   String sDigitalCategoryName = "";
-
-  //String sDigitalSubCategoryId = "";
-  //String sDigitalSubCategoryName = "";
   late List<ItemData> itemsList;
 
   @override
   void onInit() {
-    //categoryController = Get.find();
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalCategoryName = Get.arguments['sDigitalCategoryName'];
     chooseTicketController = Get.find();
@@ -52,8 +46,6 @@ class SubCategoryControllerImp extends SubCategoryController {
       },
       token: pToken,
     ).then((value) {
-      // sDigitalSubCategoryId = subCatId;
-      // sDigitalSubCategoryName = subCatName;
       print(value.data);
       itemsList = ItemModel.fromJson(value.data).data!;
       update();
