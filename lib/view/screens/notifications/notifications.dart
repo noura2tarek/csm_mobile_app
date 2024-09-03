@@ -14,7 +14,8 @@ class NotificationsScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           return Card(
             elevation: 0.0,
-            margin: const EdgeInsetsDirectional.only(bottom: 15.0, start: 15.0, end: 15.0),
+            margin: const EdgeInsetsDirectional.only(
+                bottom: 15.0, start: 15.0, end: 15.0),
             child: Padding(
               padding: const EdgeInsets.all(0.5),
               child: Container(
@@ -26,7 +27,6 @@ class NotificationsScreen extends StatelessWidget {
                   boxShadow: [
                     BoxShadow(
                       color: Colors.grey.withOpacity(0.1),
-                      // Shadow color //grey.withOpacity(0.2)
                       spreadRadius: 3,
                       // Spread radius
                       blurRadius: 4,
