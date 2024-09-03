@@ -28,6 +28,11 @@ class TicketDetailsScreen extends StatelessWidget {
         TicketDetailsData? ticketModel = controller.ticketDetailsData;
         List<NoteData> ticketNotes = controller.ticketNotes;
         String ticketType = controller.ticketType;
+        String? userImage;
+        if (controller.customerInfoModel?.data!.image != null) {
+          userImage = controller.customerInfoModel?.data!.image;
+        }
+
         return Scaffold(
           /*----------- App Bar ------------*/
           appBar: CustomAppBar(
@@ -113,7 +118,7 @@ class TicketDetailsScreen extends StatelessWidget {
                               sureForIncident: '116'.tr,
                               sureForRequest: '117'.tr,
                               buttonColor:
-                              AppColors.primaryColor.withOpacity(0.8),
+                                  AppColors.primaryColor.withOpacity(0.8),
                               buttonText: '100'.tr,
                               // re open method
                               onPressed: () => controller.reopenTicket(),
@@ -156,7 +161,7 @@ class TicketDetailsScreen extends StatelessWidget {
                               sureForIncident: '110'.tr,
                               sureForRequest: '111'.tr,
                               buttonColor:
-                              AppColors.primaryColor.withOpacity(0.8),
+                                  AppColors.primaryColor.withOpacity(0.8),
                               buttonText: '112'.tr,
                               // re open method
                               onPressed: () => controller.cancelTicket(),
@@ -184,40 +189,44 @@ class TicketDetailsScreen extends StatelessWidget {
                       padding: const EdgeInsetsDirectional.all(10.0),
                       child: Row(
                         children: [
-                          // user photo
+                          //--  User Photo  --//
                           Container(
                             width: 45.75,
                             height: 45.75,
                             clipBehavior: Clip.antiAliasWithSaveLayer,
                             decoration: const BoxDecoration(
                               borderRadius:
-                              BorderRadius.all(Radius.circular(45.0)),
+                                  BorderRadius.all(Radius.circular(45.0)),
                             ),
-                            child: CachedNetworkImage(
-                              width: 45.75,
-                              height: 45.75,
-                              imageUrl: controller
-                                  .customerInfoModel?.data?.image ??
-                                  "https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg?20200418092106",
-                              progressIndicatorBuilder:
-                                  (context, url, downloadProgress) =>
-                                  CircularProgressIndicator(
-                                      value: downloadProgress.progress),
-                              errorWidget: (context, url, error) =>
-                              const Icon(Icons.error),
-                            ),
+                            child: (userImage != null && userImage.isNotEmpty)
+                                ? CachedNetworkImage(
+                                    width: 45.75,
+                                    height: 45.75,
+                                    placeholder: (context, url) => Container(
+                                      height: 45.75,
+                                      width: 45.75,
+                                      color: AppColors.grey,
+                                    ),
+                                    imageUrl: userImage,
+                                    progressIndicatorBuilder: (context, url,
+                                            downloadProgress) =>
+                                        CircularProgressIndicator(
+                                            value: downloadProgress.progress),
+                                    errorWidget: (context, url, error) =>
+                                        const Icon(Icons.error),
+                                  )
+                                : Image.asset(Assets.imagesProfileIcon),
                           ),
                           const SizedBox(
                             width: 15.0,
                           ),
                           Text(
                             '69'.tr,
-                            style: Theme
-                                .of(context)
+                            style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium!
                                 .copyWith(
-                                fontSize: 16.0, color: AppColors.grey3),
+                                    fontSize: 16.0, color: AppColors.grey3),
                           ),
                           const Spacer(),
                           Image.asset(Assets.imagesAttachment),
@@ -235,166 +244,166 @@ class TicketDetailsScreen extends StatelessWidget {
                 /*-------------- List of notes -------------*/
                 Padding(
                   padding:
-                  const EdgeInsetsDirectional.symmetric(horizontal: 23.0),
+                      const EdgeInsetsDirectional.symmetric(horizontal: 23.0),
                   child: ListView.separated(
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemCount: ticketNotes.length,
-                    itemBuilder: (context, index) =>
-                        Padding(
-                          padding:
+                    itemBuilder: (context, index) => Padding(
+                      padding:
                           const EdgeInsetsDirectional.symmetric(vertical: 15.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
                             children: [
-                              Row(
-                                children: [
-                                  // user photo
-                                  Container(
-                                    width: 45.75,
-                                    height: 45.75,
-                                    clipBehavior: Clip.antiAliasWithSaveLayer,
-                                    decoration: const BoxDecoration(
-                                      borderRadius:
+                              //-- Note's User Photo  --//
+                              Container(
+                                width: 45.75,
+                                height: 45.75,
+                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                decoration: const BoxDecoration(
+                                  borderRadius:
                                       BorderRadius.all(Radius.circular(45.0)),
-                                    ),
-                                    child: CachedNetworkImage(
-                                      width: 45.75,
-                                      height: 45.75,
-                                      imageUrl: ticketNotes[index]
-                                          .authorImage ??
-                                          "https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg?20200418092106",
-                                      progressIndicatorBuilder:
-                                          (context, url, downloadProgress) =>
-                                          CircularProgressIndicator(
-                                              value: downloadProgress.progress),
-                                      errorWidget: (context, url, error) =>
-                                      const Icon(Icons.error),
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 15.0,
-                                  ),
-                                  Column(
-                                    crossAxisAlignment: CrossAxisAlignment
-                                        .start,
-                                    children: [
-                                      // user name
-                                      Text(
-                                        ticketNotes[index].authorName ??
-                                            "User Name",
-                                        style: Theme
-                                            .of(context)
-                                            .textTheme
-                                            .bodyMedium!
-                                            .copyWith(
+                                ),
+                                child: (ticketNotes[index].authorImage !=
+                                            null &&
+                                        ticketNotes[index]
+                                            .authorImage!
+                                            .isNotEmpty)
+                                    ? CachedNetworkImage(
+                                        width: 45.75,
+                                        height: 45.75,
+                                        placeholder: (context, url) =>
+                                            Container(
+                                          height: 45.75,
+                                          width: 45.75,
+                                          color: AppColors.grey,
+                                        ),
+                                        imageUrl: ticketNotes[index].authorImage ?? "",
+                                        progressIndicatorBuilder: (context, url,
+                                                downloadProgress) =>
+                                            CircularProgressIndicator(
+                                                value:
+                                                    downloadProgress.progress),
+                                        errorWidget: (context, url, error) =>
+                                            const Icon(Icons.error),
+                                      )
+                                    : Image.asset(Assets.imagesProfileIcon),
+                              ),
+                              const SizedBox(
+                                width: 15.0,
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // user name
+                                  Text(
+                                    ticketNotes[index].authorName ??
+                                        "User Name",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium!
+                                        .copyWith(
                                           fontSize: 16.0,
                                           color: AppColors.black,
                                         ),
-                                      ),
-                                      const SizedBox(
-                                        height: 5.0,
-                                      ),
-                                      // note date
-                                      Text(
-                                          ticketNotes[index]
-                                              .createdAt
-                                              ?.substring(0, 15) ??
-                                              " date..",
-                                          style: Theme
-                                              .of(context)
-                                              .textTheme
-                                              .bodySmall!
-                                              .copyWith(
-                                            color: AppColors.grey2,
-                                            fontSize: 10.0,
-                                          )),
-                                    ],
                                   ),
-                                  const Spacer(),
-                                  IconButton(
-                                      onPressed: () {
-                                        // nav to edit note
-                                      },
-                                      icon: const Icon(
-                                        Icons.more_vert_outlined,
-                                        color: AppColors.lightGrey,
-                                      )),
-                                ],
-                              ),
-                              const SizedBox(
-                                height: 5.0,
-                              ),
-                              const MyDivider(
-                                horizontalPadding: 0.0,
-                                color: AppColors.grey4,
-                              ),
-                              if (ticketNotes[index].noteTxt != null)
-                                ConditionalBuilder(
-                                  condition: ticketNotes[index].noteTxt!
-                                      .isNotEmpty,
-                                  builder: (context) =>
-                                  const SizedBox(
-                                    height: 15.0,
-                                  ),
-                                  fallback: (context) =>
                                   const SizedBox(
                                     height: 5.0,
                                   ),
-                                ),
-                              if (ticketNotes[index].noteTxt != null)
-                                Visibility(
-                                  visible: ticketNotes[index].noteTxt!
-                                      .isNotEmpty,
-                                  child: Text(
-                                    ticketNotes[index].noteTxt ?? "Note Text",
-                                    style: Theme
-                                        .of(context)
-                                        .textTheme
-                                        .bodySmall
-                                        ?.copyWith(fontSize: 14),
-                                  ),
-                                ),
-                              if (ticketNotes[index].noteTxt != null)
-                                Visibility(
-                                  visible: ticketNotes[index].noteTxt!
-                                      .isNotEmpty,
-                                  child: const SizedBox(
-                                    height: 15.0,
-                                  ),
-                                ),
-                              // note file
-                              if (ticketNotes[index].noteAttachement != null &&
-                                  ticketNotes[index].noteAttachement!
-                                      .isNotEmpty)
-                                FileRow(
-                                  fileName: ticketNotes[index]
-                                      .noteAttachement
-                                      ?.substring(15) ??
-                                      "File..",
-                                  fileImage: ticketNotes[index]
-                                      .noteAttachement!
-                                      .split('.')
-                                      .last ==
-                                      'png' ||
+                                  // note date
+                                  Text(
                                       ticketNotes[index]
-                                          .noteAttachement!
-                                          .split('.')
-                                          .last ==
-                                          'jpg' ||
-                                      ticketNotes[index]
-                                          .noteAttachement!
-                                          .split('.')
-                                          .last ==
-                                          'svg'
-                                      ? Assets.imagesPhotoIcon
-                                      : Assets.imagesFileIcon,
-                                  isTrailing: false,
-                                  startPadding: 0.0,
-                                ),
+                                              .createdAt
+                                              ?.substring(0, 15) ??
+                                          " date..",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall!
+                                          .copyWith(
+                                            color: AppColors.grey2,
+                                            fontSize: 10.0,
+                                          )),
+                                ],
+                              ),
+                              const Spacer(),
+                              IconButton(
+                                  onPressed: () {
+                                    // nav to edit note
+                                  },
+                                  icon: const Icon(
+                                    Icons.more_vert_outlined,
+                                    color: AppColors.lightGrey,
+                                  )),
                             ],
                           ),
-                        ),
+                          const SizedBox(
+                            height: 5.0,
+                          ),
+                          const MyDivider(
+                            horizontalPadding: 0.0,
+                            color: AppColors.grey4,
+                          ),
+                          if (ticketNotes[index].noteTxt != null)
+                            ConditionalBuilder(
+                              condition: ticketNotes[index].noteTxt!.isNotEmpty,
+                              builder: (context) => const SizedBox(
+                                height: 15.0,
+                              ),
+                              fallback: (context) => const SizedBox(
+                                height: 5.0,
+                              ),
+                            ),
+                          if (ticketNotes[index].noteTxt != null)
+                            Visibility(
+                              visible: ticketNotes[index].noteTxt!.isNotEmpty,
+                              child: Text(
+                                ticketNotes[index].noteTxt ?? "Note Text",
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(fontSize: 14),
+                              ),
+                            ),
+                          if (ticketNotes[index].noteTxt != null)
+                            Visibility(
+                              visible: ticketNotes[index].noteTxt!.isNotEmpty,
+                              child: const SizedBox(
+                                height: 15.0,
+                              ),
+                            ),
+                          // note file
+                          if (ticketNotes[index].noteAttachement != null &&
+                              ticketNotes[index].noteAttachement!.isNotEmpty)
+                            FileRow(
+                              fileName: ticketNotes[index]
+                                      .noteAttachement
+                                      ?.substring(15) ??
+                                  "File..",
+                              fileImage: ticketNotes[index]
+                                              .noteAttachement!
+                                              .split('.')
+                                              .last ==
+                                          'png' ||
+                                      ticketNotes[index]
+                                              .noteAttachement!
+                                              .split('.')
+                                              .last ==
+                                          'jpg' ||
+                                      ticketNotes[index]
+                                              .noteAttachement!
+                                              .split('.')
+                                              .last ==
+                                          'svg'
+                                  ? Assets.imagesPhotoIcon
+                                  : Assets.imagesFileIcon,
+                              isTrailing: false,
+                              startPadding: 0.0,
+                            ),
+                        ],
+                      ),
+                    ),
                     separatorBuilder: (context, index) {
                       return const MyDivider(
                         horizontalPadding: 0.0,

@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:csm_app/controllers/auth/login_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/home_layout_controller.dart';
@@ -14,8 +13,6 @@ class HomeLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeLayoutControllerImp hController = Get.find();
-
-    Get.put(LoginControllerImp());
     return Scaffold(
       appBar: AppBar(
         //-- User name --//
@@ -47,14 +44,16 @@ class HomeLayout extends StatelessWidget {
           ),
         ),
         actions: [
+          // -- User image --//
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Padding(
-              padding: const EdgeInsetsDirectional.only(end: 18.0, top: 4.0),
-              child: InkWell(
-                borderRadius: const BorderRadius.all(Radius.circular(35.0)),
-                onTap: () {
-                  // navigate to profile screen
-                },
+            builder: (controller) {
+              String? userImage;
+              if (controller.customerInfoModel?.data?.image != null) {
+                userImage = controller.customerInfoModel?.data?.image!;
+              }
+              return Padding(
+                padding: const EdgeInsetsDirectional.only(end: 18.0, top: 4.0),
+                //35 radius
                 child: Container(
                   width: 32.0,
                   height: 32.0,
@@ -62,21 +61,27 @@ class HomeLayout extends StatelessWidget {
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(15.0)),
                   ),
-                  child: CachedNetworkImage(
-                    width: 32.0,
-                    height: 32.0,
-                    imageUrl: controller.customerInfoModel?.data?.image ??
-                        "https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg?20200418092106",
-                    progressIndicatorBuilder:
-                        (context, url, downloadProgress) =>
-                            CircularProgressIndicator(
-                                value: downloadProgress.progress),
-                    errorWidget: (context, url, error) =>
-                        const Icon(Icons.error),
-                  ),
+                  child: (userImage != null && userImage.isNotEmpty)
+                      ? CachedNetworkImage(
+                          width: 32.0,
+                          height: 32.0,
+                          placeholder: (context, url) => Container(
+                            height: 32.0,
+                            width: 32.0,
+                            color: AppColors.grey,
+                          ),
+                          imageUrl: userImage,
+                          progressIndicatorBuilder:
+                              (context, url, downloadProgress) =>
+                                  CircularProgressIndicator(
+                                      value: downloadProgress.progress),
+                          errorWidget: (context, url, error) =>
+                              const Icon(Icons.error),
+                        )
+                      : Image.asset(Assets.imagesProfileIcon),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ],
         //-------- Search -------//

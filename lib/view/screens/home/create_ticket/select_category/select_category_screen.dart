@@ -1,8 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/category/category_controller.dart';
 import 'package:csm_app/data/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../../core/utils/app_colors.dart';
+import '../../../../../core/utils/app_images.dart';
 import '../../../../../core/utils/app_routes.dart';
 import '../../../../widgets/custom_appBar.dart';
 import '../../../../widgets/myDivider.dart';
@@ -13,7 +16,6 @@ class SelectCategoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     List<String?> _categoriesNames = [];
     return Scaffold(
       appBar: CustomAppBar(
@@ -41,12 +43,22 @@ class SelectCategoryScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return CustomListTile(
                       itemTitle: _categoriesNames[index] ?? "category Name",
-                      leadingIcon: Image.network(
-                          height: 50.0,
-                          width: 62.0,
-                          fit: BoxFit.cover,
-                          categoriesList[index].categoryIcon ??
-                              "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Grey_background.jpg/424px-Grey_background.jpg?20140113173544"),
+                      leadingIcon: (categoriesList[index].categoryIcon !=
+                                  null &&
+                              categoriesList[index].categoryIcon!.isNotEmpty)
+                          ? CachedNetworkImage(
+                              height: 33.0,
+                              width: 33.0,
+                              //fit: BoxFit.cover,
+                              placeholder: (context, url) => Container(
+                                height: 33.0,
+                                width: 33.0,
+                                color: AppColors.grey,
+                              ),
+                              imageUrl:
+                                  categoriesList[index].categoryIcon ?? "",
+                            )
+                          : Image.asset(Assets.imagesGreyPhoto),
                       onTab: () {
                         //get sub category of selected category
                         if (categoriesList[index].subCategories.isNotEmpty) {
@@ -59,13 +71,12 @@ class SelectCategoryScreen extends StatelessWidget {
                             categoriesList[index].categoryName ?? '';
                         controller.selectedCategoryId =
                             categoriesList[index].id ?? '';
-                        Get.toNamed(
-                          AppRoutes.selectSubCategoryRoute,
-                          arguments: {
-                            'sDigitalCategoryId': categoriesList[index].id,
-                            'sDigitalCategoryName' : categoriesList[index].categoryName,
-                          }
-                        );
+                        Get.toNamed(AppRoutes.selectSubCategoryRoute,
+                            arguments: {
+                              'sDigitalCategoryId': categoriesList[index].id,
+                              'sDigitalCategoryName':
+                                  categoriesList[index].categoryName,
+                            });
                       },
                     );
                   },

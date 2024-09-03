@@ -96,8 +96,8 @@ class ApprovalsControllerImp extends ApprovalsController {
   }
 
   // fallback
-  Widget fallbackWidget = const SizedBox(
-    height: 30.0,
+  Widget fallbackWidget =  SizedBox(
+    height: Get.height * 0.19,
     width: 20.0,
   );
   @override

@@ -109,7 +109,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       (element.companyId == customerInfoModel?.data?.companyId))
           .toList();
       for (var element in itemsOfUserCom) {
-        stringItems.add(element.itemName);
+        stringItems.add(element.itemName!);
       }
       print("String items is $stringItems");
       update();

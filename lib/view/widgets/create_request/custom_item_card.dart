@@ -1,6 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
+import '../../../core/utils/app_images.dart';
 import '../../../data/models/item_model.dart';
 
 class CustomItemCard extends StatelessWidget {
@@ -44,23 +46,25 @@ class CustomItemCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                itemModel.itemIcon != null
-                    ? Image.network(
-                        itemModel.itemIcon ??
-                            "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Grey_background.jpg/424px-Grey_background.jpg?20140113173544",
+                (itemModel.itemIcon != null && itemModel.itemIcon!.isNotEmpty)
+                    ? CachedNetworkImage(
+                        imageUrl: itemModel.itemIcon ?? "",
                         height: 57.0,
                         width: 62.0,
                         fit: BoxFit.cover,
                         alignment: Alignment.topLeft,
+                        placeholder: (context, url) => Container(
+                          height: 57.0,
+                          width: 62.0,
+                          color: AppColors.grey,
+                        ),
+                        errorWidget: (context, url, error) =>
+                            const Icon(Icons.error),
                       )
-                    : Container(
-                        height: 57.0,
-                        width: 62.0,
-                        color: AppColors.grey2,
-                      ),
+                    : Image.asset(Assets.imagesGreyPhoto),
                 // item name
                 Text(
-                  itemModel.itemName,
+                  itemModel.catalogItemName ?? "Item Name",
                   textDirection: TextDirection.ltr,
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                       fontWeight: FontWeight.w500,

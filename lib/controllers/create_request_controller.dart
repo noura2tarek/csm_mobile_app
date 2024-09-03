@@ -40,7 +40,7 @@ class CreateRequestControllerImp extends CreateRequestController {
     localeController = Get.find();
   }
 
-  // Add request method //
+  //-- Add request method --//
   @override
   Future addRequest({
     List<QuestionModel>? questions,
@@ -65,9 +65,7 @@ class CreateRequestControllerImp extends CreateRequestController {
       defaultSnackBar(
           message: "${value.data['message']}",
           color: chooseToastColor(ToastStates.SUCCESS));
-      log("questions data model list Length is ${questionsDataModel.length}");
       questionsDataModel = [];
-      log("questions data model list Length is ${questionsDataModel.length}");
       sDigitalCategoryId = '';
       sDigitalSubCategoryId = '';
       sDigitalItemId = '';

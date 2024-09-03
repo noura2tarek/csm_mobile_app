@@ -44,15 +44,14 @@ class AppStringsAr {
 
   //
   static const String home = "الرئيسية";
+  // الاعلانات
   static const String announcements = "التصريحات";
   static const String announcement = "تصريح:  ";
-  static const String outages = "الانقطاعات";
+  static const String outages = "التنبيهات";
   static const String notification = "الاشعارات";
   static const String more = "المزيد";
   static const String description = "الوصف";
-  static const String urgency = "الاستعجال";
-  static const String low = "قليل";
-  static const String high = "عالي";
+  static const String urgency = "الضرورة";
   static const String addAttachment = "اضافة مرفق";
   static const String submit = "إرسال";
   static const String cancel = "إلغاء";
@@ -143,7 +142,7 @@ class AppStringsAr {
 
   // -- Contact us page strings //
   static const String callUs = 'اتصل بنا';
-  static const String emailUs = 'راسلنا عبر البريد الالكترونى';
+  static const String emailUs = 'أرسل إلينا بريد الالكترونى';
   static const String contactInfo = 'معلومات الاتصال';
   static const String mobile = 'الهاتف';
   static const String emailOnly = 'البريد الالكترونى';

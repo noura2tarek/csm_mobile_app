@@ -20,7 +20,7 @@ class MoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LoginControllerImp controller = Get.find();
+    LoginControllerImp controller = Get.put((LoginControllerImp()));
     List<String> strings = [
       '74'.tr,
       '75'.tr,

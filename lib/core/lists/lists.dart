@@ -50,6 +50,7 @@ import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 import '../../view/screens/more/contact_screen.dart';
 import '../../view/screens/more/settings_screen.dart';
 import '../utils/bindings/forget_password_bindings.dart';
+import '../utils/bindings/quick_ticket_bindings.dart';
 import '../utils/bindings/reset_password_bindings.dart';
 import '../utils/bindings/verify_code_bindings.dart';
 
@@ -115,6 +116,7 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.quickTicketRoute,
     page: () => QuickTicketScreen(),
+    binding: QuickTicketBindings(),
   ),
   GetPage(
     name: AppRoutes.myOpenTicketsRoute,

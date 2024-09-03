@@ -56,8 +56,8 @@ class OpenTicketsControllerImp extends OpenTicketsController {
     super.onInit();
   }
 
-  Widget fallbackWidget = const SizedBox(
-    height: 30.0,
+  Widget fallbackWidget = SizedBox(
+    height: Get.height * 0.19, //140
     width: 20.0,
   );
 

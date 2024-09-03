@@ -38,7 +38,8 @@ class TicketContainer extends StatelessWidget {
         child: AnimatedContainer(
           curve: Curves.easeInOut,
           // make it takes the height of its components.
-          height: Get.height * 0.19, //156
+          height: Get.height * 0.19,
+          //156
           padding: const EdgeInsetsDirectional.symmetric(
             horizontal: 18.0,
             vertical: 20.0,
@@ -52,9 +53,8 @@ class TicketContainer extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                 color: Colors.grey.withOpacity(0.1),
-                // Shadow color //grey.withOpacity(0.2)
-                spreadRadius: 3,
                 // Spread radius
+                spreadRadius: 3,
                 blurRadius: 5,
               ),
             ],

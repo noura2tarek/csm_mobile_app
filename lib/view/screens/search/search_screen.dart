@@ -30,7 +30,6 @@ class SearchScreen extends StatelessWidget {
         ),
         title: SizedBox(
           height: 48.0,
-          width: double.infinity,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

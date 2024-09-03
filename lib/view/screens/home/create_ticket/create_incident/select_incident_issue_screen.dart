@@ -11,10 +11,6 @@ import '../../../../widgets/select_category/custom_list_tile.dart';
 class SelectIncidentIssue extends StatelessWidget {
   const SelectIncidentIssue({super.key});
 
-  // List<String> issues = [
-  //   AppStringsEn.networkDown,
-  //   AppStringsEn.networkPerformanceIssue,
-  // ];
 
   @override
   Widget build(BuildContext context) {
@@ -42,11 +38,11 @@ class SelectIncidentIssue extends StatelessWidget {
                   /*-------- Issue card  -------*/
                   return CustomListTile(
                     leadingIcon: null,
-                    itemTitle: issuesList[index].itemName,
+                    itemTitle: issuesList[index].catalogItemName ?? "Issue Name",
                     onTab: () {
                       issueController.continueMethod(
                           issueId: issuesList[index].id,
-                          issueName: issuesList[index].itemName);
+                          issueName: issuesList[index].catalogItemName ?? "");
                     },
                   );
                 },

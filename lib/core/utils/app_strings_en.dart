@@ -63,6 +63,7 @@ class AppStringsEn {
   static const String description = "Description";
   static const String urgency = "Urgency";
   static const String low = "Low";
+  static const String medium = "Medium";
   static const String high = "High";
   static const String addAttachment = "Add Attachment";
   static const String submit = "Submit";
