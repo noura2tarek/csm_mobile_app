@@ -35,8 +35,6 @@ class SelectCategoryItemScreen extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
                   crossAxisCount: 2,
-                  mainAxisSpacing: 1.0,
-                  crossAxisSpacing: 1.0,
                   children: List.generate(
                     items.length,
                     /*-------- Category item card  -------*/

@@ -38,7 +38,7 @@ ThemeData englishTheme = ThemeData(
     displaySmall: TextStyle(
       color: AppColors.black,
       fontWeight: FontWeight.w600,
-      fontSize: 14,
+      fontSize: 14.0,
     ),
     headlineLarge: TextStyle(
       fontSize: 25.0,

@@ -22,11 +22,12 @@ class CustomItemCard extends StatelessWidget {
           elevation: 0.0,
           child: Container(
             // equal to MediaQuery.size.width
-            width: Get.width * 0.44,
+            // 183
+            width: Get.width * 0.4,
             height: Get.height * 0.7,
             padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: 10.0,
-              vertical: 10.0,
+              horizontal: 11.0,
+              vertical: 11.0,
             ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4.0),
@@ -35,73 +36,90 @@ class CustomItemCard extends StatelessWidget {
               boxShadow: [
                 BoxShadow(
                   color: Colors.grey.withOpacity(0.2),
-                  // Shadow color //grey.withOpacity(0.2)
                   spreadRadius: 2,
                   // Spread radius
                   blurRadius: 4,
                 ),
               ],
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                (itemModel.itemIcon != null && itemModel.itemIcon!.isNotEmpty)
-                    ? CachedNetworkImage(
-                        imageUrl: itemModel.itemIcon ?? "",
-                        height: 57.0,
-                        width: 62.0,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.topLeft,
-                        placeholder: (context, url) => Container(
-                          height: 57.0,
-                          width: 62.0,
-                          color: AppColors.grey,
-                        ),
-                        errorWidget: (context, url, error) =>
-                            const Icon(Icons.error),
-                      )
-                    : Image.asset(Assets.imagesGreyPhoto),
-                // item name
-                Text(
-                  itemModel.catalogItemName ?? "Item Name",
-                  textDirection: TextDirection.ltr,
-                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16.0,
-                      color: AppColors.black),
-                ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.symmetric(vertical: 2.0),
-                  child: Text(
-                    itemModel.description ?? "Item Description",
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textDirection: TextDirection.ltr,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall!
-                        .copyWith(color: AppColors.grey2),
+            child: SizedBox(
+              width: Get.width * 0.4,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  (itemModel.itemIcon != null && itemModel.itemIcon!.isNotEmpty)
+                      ? Padding(
+                          padding: const EdgeInsetsDirectional.only(top: 5.0),
+                          child: CachedNetworkImage(
+                            imageUrl: itemModel.itemIcon ?? "",
+                            height: 45.0,
+                            //57
+                            width: 63.0,
+                            //62
+                            alignment: Alignment.topLeft,
+                            placeholder: (context, url) => Container(
+                              height: 45.0,
+                              width: 63.0,
+                              color: AppColors.grey,
+                            ),
+                            errorWidget: (context, url, error) =>
+                                const Icon(Icons.error),
+                          ),
+                        )
+                      : Image.asset(Assets.imagesGreyPhoto),
+                  //const SizedBox(height: 2.0,),
+                  // --- Item name --- //
+                  Padding(
+                    padding:
+                        const EdgeInsetsDirectional.symmetric(vertical: 3.0),
+                    child: Text(
+                      itemModel.catalogItemName ?? "Item Name",
+                      textDirection: TextDirection.ltr,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 15.0,
+                          color: AppColors.black),
+                    ),
                   ),
-                ),
-                Row(
-                  children: [
-                    Text(
-                      "${itemModel.price}",
-                      style: Theme.of(context).textTheme.displaySmall,
+                  Padding(
+                    padding:
+                        const EdgeInsetsDirectional.symmetric(vertical: 2.0),
+                    child: Text(
+                      itemModel.description ?? "Item Description",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       textDirection: TextDirection.ltr,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodySmall!
+                          .copyWith(color: AppColors.grey2),
                     ),
-                    const SizedBox(
-                      width: 5.0,
+                  ),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: 2.0),
+                    child: Row(
+                      children: [
+                        Text(
+                          "${itemModel.price}",
+                          style: Theme.of(context).textTheme.displaySmall,
+                          textDirection: TextDirection.ltr,
+                        ),
+                        const SizedBox(
+                          width: 5.0,
+                        ),
+                        Text(
+                          itemModel.priceUnit?.toUpperCase() ?? "",
+                          style: Theme.of(context).textTheme.displaySmall,
+                          textDirection: TextDirection.ltr,
+                        ),
+                      ],
                     ),
-                    Text(
-                      itemModel.priceUnit?.toUpperCase() ?? "",
-                      style: Theme.of(context).textTheme.displaySmall,
-                      textDirection: TextDirection.ltr,
-                    ),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
