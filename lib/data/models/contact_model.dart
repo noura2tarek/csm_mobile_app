@@ -1,29 +1,16 @@
 class ContactModel {
   String? status;
   String? message;
-  Data? data;
+  ContactData? data;
 
   ContactModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? ContactData.fromJson(json['data']) : null;
   }
 }
 
-class Data {
-  List<ContactResult>? result;
-
-  Data.fromJson(Map<String, dynamic> json) {
-    if (json['result'] != null) {
-      result = <ContactResult>[];
-      json['result'].forEach((v) {
-        result!.add(ContactResult.fromJson(v));
-      });
-    }
-  }
-}
-
-class ContactResult {
+class ContactData {
   String? id;
   String? email;
   String? phone;
@@ -33,7 +20,7 @@ class ContactResult {
   String? createdAt;
   String? updatedAt;
 
-  ContactResult.fromJson(Map<String, dynamic> json) {
+  ContactData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     email = json['email'];
     phone = json['phone'];

@@ -22,7 +22,7 @@ class ContactControllerImp extends ContactController {
 
 // model variables
   ContactModel? contactModel;
-  ContactResult? contactData;
+  ContactData? contactData;
 
 //-- Get Contact Info of support company --//
   @override
@@ -34,7 +34,7 @@ class ContactControllerImp extends ContactController {
         .then((value) {
       log(value.data['message']);
       contactModel = ContactModel.fromJson(value.data);
-      contactData = contactModel!.data!.result!.first;
+      contactData = contactModel!.data;
       update();
     }).catchError((error) {
       log(error.toString());

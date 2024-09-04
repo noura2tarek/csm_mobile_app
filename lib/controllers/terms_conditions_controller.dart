@@ -18,7 +18,7 @@ class TermsAndConditionsControllerImp extends TermsAndConditionsController {
 
 // model variables
   TermsAndPLModel? termsModel;
-  Result? termsData;
+  Data? termsData;
 
 //-- Get terms and conditions of support company --//
   @override
@@ -29,7 +29,7 @@ class TermsAndConditionsControllerImp extends TermsAndConditionsController {
     ).then((value) {
       log(value.data['message']);
       termsModel = TermsAndPLModel.fromJson(value.data);
-      termsData = termsModel!.data!.result!.first;
+      termsData = termsModel!.data;
       update();
     }).catchError((error) {
       log(error.toString());

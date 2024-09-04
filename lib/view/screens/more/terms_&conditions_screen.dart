@@ -8,9 +8,8 @@ class TermsAndConditions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     return Scaffold(
-      appBar:  CustomAppBar(
+      appBar: CustomAppBar(
         title: '75'.tr,
       ),
       body: Padding(
@@ -27,7 +26,7 @@ class TermsAndConditions extends StatelessWidget {
                 textDirection: TextDirection.ltr,
                 (controller.termsData?.content != null)
                     ? "${controller.termsData?.content}."
-                    : "Empty Terms data",
+                    : "",
 
                 style: Theme.of(context).textTheme.bodyLarge,
               ),

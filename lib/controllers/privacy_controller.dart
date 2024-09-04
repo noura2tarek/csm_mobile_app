@@ -18,7 +18,7 @@ class PrivacyPolicyControllerImp extends PrivacyPolicyController {
 
 // model variables
   TermsAndPLModel? privacyModel;
-  Result? privacyData;
+  Data? privacyData;
 
 //-- Get Privacy policy of support company --//
   @override
@@ -29,7 +29,7 @@ class PrivacyPolicyControllerImp extends PrivacyPolicyController {
     ).then((value) {
       log(value.data['message']);
       privacyModel = TermsAndPLModel.fromJson(value.data);
-      privacyData = privacyModel!.data!.result!.first;
+      privacyData = privacyModel!.data;
       update();
     }).catchError((error) {
       log(error.toString());

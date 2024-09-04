@@ -8,28 +8,12 @@ class TermsAndPLModel {
   TermsAndPLModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    data = json['data'] != null ?  Data.fromJson(json['data']) : null;
   }
 }
 
 class Data {
-  List<Result>? result;
-
-  Data({this.result});
-
-  Data.fromJson(Map<String, dynamic> json) {
-    if (json['result'] != null) {
-      result = <Result>[];
-      json['result'].forEach((v) {
-        result!.add(Result.fromJson(v));
-      });
-    }
-  }
-}
-
-class Result {
-  late String id;
-  String? version;
+  String? id;
   String? content;
   String? createdBy;
   String? lastModifiedBy;
@@ -37,19 +21,17 @@ class Result {
   String? createdAt;
   String? updatedAt;
 
-  Result(
-      {required this.id,
-      this.version,
-      this.content,
-      this.createdBy,
-      this.lastModifiedBy,
-      this.isActive,
-      this.createdAt,
-      this.updatedAt});
+  Data(
+      {this.id,
+        this.content,
+        this.createdBy,
+        this.lastModifiedBy,
+        this.isActive,
+        this.createdAt,
+        this.updatedAt});
 
-  Result.fromJson(Map<String, dynamic> json) {
+  Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    version = json['version'];
     content = json['content'];
     createdBy = json['created_by'];
     lastModifiedBy = json['last_modified_by'];

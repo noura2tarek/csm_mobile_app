@@ -31,7 +31,7 @@ class PrivacyPolicy extends StatelessWidget {
                 textDirection: TextDirection.ltr,
                 (controller.privacyData?.content != null)
                     ? "${capitalize(controller.privacyData!.content!)}."
-                    : "Empty Privacy data",
+                    : "",
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),

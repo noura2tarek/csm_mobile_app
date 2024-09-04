@@ -12,6 +12,7 @@ class ContactScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ContactControllerImp contactController = Get.find();
     return Scaffold(
       appBar: CustomAppBar(
         title: '74'.tr,
@@ -48,9 +49,8 @@ class ContactScreen extends StatelessWidget {
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 10.0),
               child: InkWell(
                 onTap: () async {
-                  // use phone from controller
-                  //${controller.contactData?.phone}
-                  await launchUrlString("tel://01027089615");
+                  await launchUrlString(
+                      "tel://${contactController.contactData?.phone}");
                 },
                 child: Padding(
                   padding: const EdgeInsetsDirectional.all(8.0),
@@ -73,7 +73,7 @@ class ContactScreen extends StatelessWidget {
                           // -- Mobile number from database --//
                           GetBuilder<ContactControllerImp>(
                             builder: (controller) => Text(
-                              controller.contactData?.phone ?? "+201027089615",
+                              '+${controller.contactData?.phone}',
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall!
@@ -112,11 +112,9 @@ class ContactScreen extends StatelessWidget {
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 10.0),
               child: InkWell(
                 onTap: () async {
-                  // use email from controller
-                  //${controller.contactData?.email}
                   final email = Uri(
                     scheme: 'mailto',
-                    path: 'Info@aitbeg.com',
+                    path: '${contactController.contactData?.email}',
                     query: 'subject=Hello&body=Test',
                   );
                   await launchUrl(email);
@@ -143,7 +141,7 @@ class ContactScreen extends StatelessWidget {
                           GetBuilder<ContactControllerImp>(
                             builder: (controller) => Text(
                               controller.contactData?.email ??
-                                  "Info@aitbeg.com",
+                                  "Inn@aitbeg.com",
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall!
