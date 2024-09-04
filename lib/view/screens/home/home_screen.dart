@@ -110,7 +110,6 @@ class HomeScreen extends StatelessWidget {
                           guiId: ticketsList[index].guiId,
                           openedDate: ticketsList[index].openedDate,
                           beforeDate: '17'.tr,
-                          widthStatusContainer: 84.0,
                           onTab: () {
                             controller.goToTicketDetails(
                               guiId: ticketsList[index].guiId,
@@ -202,7 +201,6 @@ class HomeScreen extends StatelessWidget {
                               openedDate: approvalsList[index].openedDate,
                               guiId: approvalsList[index].guiId,
                               beforeDate: '17'.tr,
-                              widthStatusContainer: 84.0,
                               onTab: () {
                                 controller.goToApprovalDetails(
                                   id: approvalsList[index].id ?? "",

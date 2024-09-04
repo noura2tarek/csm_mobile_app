@@ -52,7 +52,6 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       description: approvalDetailsData?.description,
                       status: approvalDetailsData?.status,
                       beforeDate: '17'.tr,
-                      widthStatusContainer: 84.0,
                     ),
                   ),
                 ),

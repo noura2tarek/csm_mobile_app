@@ -13,6 +13,7 @@ abstract class SearchController extends GetxController {
   // Search method
   search({required String? searchString});
 
+  refreshCancel({required TextEditingController controller});
   goToTicketDetails(
       {required String? guiId,
       required String? ticketType,
@@ -77,6 +78,16 @@ class SearchControllerImp extends SearchController {
     });
   }
 
+  bool cancelView = false;
+  @override
+  refreshCancel({required TextEditingController controller}){
+    if(controller.text.isEmpty) {
+      cancelView = false;
+    } else {
+      cancelView = true;
+    }
+    update();
+  }
   @override
   void dispose() {
     searchController.dispose();

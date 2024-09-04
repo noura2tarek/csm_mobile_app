@@ -53,7 +53,6 @@ class TicketDetailsScreen extends StatelessWidget {
                       digitalItemName: ticketModel?.digitalItemName,
                       isOpenedVisible: true,
                       beforeDate: '17'.tr,
-                      widthStatusContainer: 84.0,
                       guiId: ticketModel?.guiId,
                       description: ticketModel?.description,
                       status: ticketModel?.status,

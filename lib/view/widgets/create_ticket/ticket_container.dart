@@ -7,7 +7,7 @@ class TicketContainer extends StatelessWidget {
   const TicketContainer({
     super.key,
     required this.beforeDate,
-    required this.widthStatusContainer,
+    this.widthStatusContainer,
     required this.onTab,
     required this.guiId,
     required this.status,
@@ -19,7 +19,7 @@ class TicketContainer extends StatelessWidget {
   });
 
   final String beforeDate;
-  final double widthStatusContainer;
+  final double? widthStatusContainer;
   final void Function()? onTab;
   final String? guiId;
   final String? status;

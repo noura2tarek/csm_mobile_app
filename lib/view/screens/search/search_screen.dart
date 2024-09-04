@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/search/search_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
@@ -19,6 +20,7 @@ class SearchScreen extends StatelessWidget {
     List<String> items = searchController.stringItems;
     return Scaffold(
       appBar: AppBar(
+        centerTitle: false,
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_ios,
@@ -31,7 +33,7 @@ class SearchScreen extends StatelessWidget {
         title: SizedBox(
           height: 48.0,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            //mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // Auto complete text field and suggest options. //
               Autocomplete(
@@ -62,6 +64,10 @@ class SearchScreen extends StatelessWidget {
                     onSubmitted: (value) {
                       //searchController.search(searchString: value);
                     },
+                    onChanged: (value) {
+                      searchController.refreshCancel(
+                          controller: textEditingController);
+                    },
                     decoration: InputDecoration(
                       border: InputBorder.none,
                       hintText: '10'.tr,
@@ -71,20 +77,28 @@ class SearchScreen extends StatelessWidget {
                           .copyWith(
                               fontSize: 16.0,
                               color: AppColors.white.withOpacity(0.7)),
-                      suffixIcon: IconButton(
-                          onPressed: () {
-                            searchController.searchController.clear();
-                          },
-                          icon: const Icon(
-                            Icons.cancel_outlined,
-                            color: AppColors.white,
-                          )),
+                      suffixIcon: GetBuilder<SearchControllerImp>(
+                        builder: (controller) {
+                          return Visibility(
+                            visible: controller.cancelView,
+                            child: IconButton(
+                                onPressed: () {
+                                  controller.searchController.clear();
+                                },
+                                icon: const Icon(
+                                  Icons.cancel_outlined,
+                                  color: AppColors.white,
+                                  size: 22.0,
+                                )),
+                          );
+                        },
+                      ),
                     ),
                   );
                 },
                 onSelected: (option) {
                   searchController.search(searchString: option.toString());
-                  print(option.toString());
+                  log(option.toString());
                 },
                 optionsViewBuilder:
                     (context, void Function(String) onSelected, options) {

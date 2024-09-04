@@ -70,7 +70,6 @@ class MyOpenTicketsScreen extends StatelessWidget {
                         guiId: ticketsList[index].guiId,
                         openedDate: ticketsList[index].openedDate,
                         beforeDate: '17'.tr,
-                        widthStatusContainer: 84.0,
                         onTab: () {
                           controller.goToTicketDetails(
                             guiId: ticketsList[index].guiId,

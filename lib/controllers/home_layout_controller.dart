@@ -14,10 +14,14 @@ import 'open_tickets/open_tickets_controller.dart';
 abstract class HomeLayoutController extends GetxController {
   // abstract methods here
   goToSearchPage();
+
   // get customer info in page initialization
   getCustomerInfo();
+
   goToChatPage();
+
   changeBottomIndex(int index);
+
   getAllItems();
 }
 
@@ -30,7 +34,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
 
   @override
   void onInit() {
-    getCustomerInfo();
+    if (customerInfoModel == null) getCustomerInfo();
     Get.put(OpenTicketsControllerImp(), permanent: true);
     Get.put(ApprovalsControllerImp(), permanent: true);
     getAllItems();
@@ -92,9 +96,11 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   goToSearchPage() {
     Get.toNamed(AppRoutes.searchRoute);
   }
+
   //--- Get all items method ----//
   List<String> stringItems = [];
   ItemModel? itemsModel;
+
   @override
   getAllItems() {
     DioHelper.getData(
@@ -106,7 +112,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       final List<ItemData> itemsData = itemsModel!.data!;
       final List<ItemData> itemsOfUserCom = itemsData
           .where((element) =>
-      (element.companyId == customerInfoModel?.data?.companyId))
+              (element.companyId == customerInfoModel?.data?.companyId))
           .toList();
       for (var element in itemsOfUserCom) {
         stringItems.add(element.itemName!);

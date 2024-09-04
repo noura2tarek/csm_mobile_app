@@ -71,7 +71,6 @@ class MyApprovalsScreen extends StatelessWidget {
                               guiId: approvalsList?[index].guiId,
                               openedDate: approvalsList?[index].openedDate,
                               beforeDate: '17'.tr,
-                              widthStatusContainer: 84.0,
                               onTab: () {
                                 // go to Approval details
                                 controller.goToApprovalDetails(
