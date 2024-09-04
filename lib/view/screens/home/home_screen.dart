@@ -5,6 +5,7 @@ import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
+import 'package:csm_app/view/widgets/approvals/empty_approvals.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
@@ -12,6 +13,8 @@ import '../../../core/utils/app_colors.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
+import '../../widgets/open_tickets/empty_open_tickets.dart';
+import '../../widgets/loading_widgets/tikcet_loading_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -119,14 +122,18 @@ class HomeScreen extends StatelessWidget {
                       },
                       separatorBuilder: (context, index) {
                         return const SizedBox(
-                          width: 5.0,
+                          width: 7.0,
                         );
                       },
                       itemCount: ticketsList.length,
                     ),
                   ),
                   fallback: (context) {
-                    return controller.fallbackWidget;
+                    if (controller.openTicketsLoading) {
+                      return const TicketsLoadingWidget();
+                    } else {
+                      return const EmptyOpenTickets();
+                    }
                   },
                 );
               },
@@ -206,13 +213,17 @@ class HomeScreen extends StatelessWidget {
                           },
                           separatorBuilder: (context, index) {
                             return const SizedBox(
-                              width: 10.0,
+                              width: 7.0,
                             );
                           },
                         ),
                       ),
                       fallback: (context) {
-                        return controller.fallbackWidget;
+                        if (controller.approvalsLoading) {
+                          return const TicketsLoadingWidget();
+                        } else {
+                          return const EmptyApprovals();
+                        }
                       },
                     );
                   },

@@ -7,9 +7,12 @@ import 'package:get/get.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
+import '../../../widgets/open_tickets/empty_open_tickets.dart';
+import '../../../widgets/loading_widgets/tikcet_loading_widget.dart';
 
 class MyOpenTicketsScreen extends StatelessWidget {
   const MyOpenTicketsScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     OpenTicketsControllerImp openTicketsController = Get.find();
@@ -81,7 +84,11 @@ class MyOpenTicketsScreen extends StatelessWidget {
                   ),
                 ),
                 fallback: (context) {
-                  return Center(child: controller.fallbackWidget);
+                  if (controller.openTicketsLoading) {
+                    return const TicketsLoadingWidget();
+                  } else {
+                    return const EmptyOpenTickets();
+                  }
                 },
               );
             },

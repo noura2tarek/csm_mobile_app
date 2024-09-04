@@ -35,13 +35,16 @@ class CategoryControllerImp extends CategoryController {
     super.onInit();
   }
 
+  bool isLoading = false;
   //-- Get Categories of user company --//
   @override
   getDCategoriesOfCompany({required String companyId, required String token}) {
+    isLoading = true;
     DioHelper.getData(
       url: ApiConstants.getDigitalCategories(id: companyId),
       token: token,
     ).then((value) {
+      isLoading = false;
       print(value.data);
       categoryModel = DigitalCategoryModel.fromJson(value.data);
       log(categoryModel!.message);
@@ -51,6 +54,8 @@ class CategoryControllerImp extends CategoryController {
       print(categoriesList![0].subCategories);
       update();
     }).catchError((error) {
+      isLoading = false;
+      update();
       log(error.toString());
     });
   }

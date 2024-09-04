@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../../../../../controllers/category/category_item_controller.dart';
 import '../../../../../controllers/category/sub_category_controller.dart';
 import '../../../../widgets/create_request/custom_item_card.dart';
+import '../../../../widgets/loading_widgets/item_loading_widget.dart';
 
 class SelectCategoryItemScreen extends StatelessWidget {
   const SelectCategoryItemScreen({super.key});
@@ -51,9 +52,17 @@ class SelectCategoryItemScreen extends StatelessWidget {
                 ),
               ),
             ),
-            fallback: (context) => const Center(
-              child: CircularProgressIndicator(),
-            ),
+            fallback: (context) {
+              if (controller.isLoading) {
+                return const ItemLoadingWidget();
+              } else {
+                return Center(
+                    child: Text(
+                  'No Items Found',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ));
+              }
+            },
           );
         },
       ),

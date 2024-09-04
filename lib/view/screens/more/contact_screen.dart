@@ -50,7 +50,7 @@ class ContactScreen extends StatelessWidget {
                 onTap: () async {
                   // use phone from controller
                   //${controller.contactData?.phone}
-                  await launchUrlString("tel://01548587416");
+                  await launchUrlString("tel://01027089615");
                 },
                 child: Padding(
                   padding: const EdgeInsetsDirectional.all(8.0),
@@ -73,7 +73,7 @@ class ContactScreen extends StatelessWidget {
                           // -- Mobile number from database --//
                           GetBuilder<ContactControllerImp>(
                             builder: (controller) => Text(
-                              controller.contactData?.phone ?? "+0201548587416",
+                              controller.contactData?.phone ?? "+201027089615",
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall!
@@ -116,7 +116,7 @@ class ContactScreen extends StatelessWidget {
                   //${controller.contactData?.email}
                   final email = Uri(
                     scheme: 'mailto',
-                    path: 'codoweb.tech@gmail.com',
+                    path: 'Info@aitbeg.com',
                     query: 'subject=Hello&body=Test',
                   );
                   await launchUrl(email);
@@ -143,7 +143,7 @@ class ContactScreen extends StatelessWidget {
                           GetBuilder<ContactControllerImp>(
                             builder: (controller) => Text(
                               controller.contactData?.email ??
-                                  "codoweb.tech@gmail.com",
+                                  "Info@aitbeg.com",
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall!

@@ -33,12 +33,30 @@ class SubCategoryControllerImp extends SubCategoryController {
     update();
   }
 
+  bool isLoading = false;
+
   // get items or issues method according to ticket type and sub category id
   @override
   getDataOfSubCat({
     required String subCatId,
     required String subCatName,
   }) {
+    isLoading = true;
+    if (chooseTicketController.request) {
+      log("number of items is ${itemsList.length}");
+      Get.toNamed(AppRoutes.selectCategoryItemRoute, arguments: {
+        'sDigitalCategoryId': sDigitalCategoryId,
+        'sDigitalSubCategoryId': subCatId,
+      });
+    } else if (!chooseTicketController.request) {
+      log("number of issues is ${itemsList.length}");
+      Get.toNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
+        'sDigitalCategoryId': sDigitalCategoryId,
+        'sDigitalCategoryName': sDigitalCategoryName,
+        'sDigitalSubCategoryId': subCatId,
+        'sDigitalSubCategoryName': subCatName,
+      });
+    }
     DioHelper.getData(
       url: ApiConstants.getItemsOfSubCategory(id: subCatId),
       query: {
@@ -46,27 +64,13 @@ class SubCategoryControllerImp extends SubCategoryController {
       },
       token: pToken,
     ).then((value) {
+      isLoading = false;
       print(value.data);
       itemsList = ItemModel.fromJson(value.data).data!;
       update();
-      if (chooseTicketController.request) {
-        log("number of items is ${itemsList.length}");
-        Get.toNamed(AppRoutes.selectCategoryItemRoute, arguments: {
-          'sDigitalCategoryId': sDigitalCategoryId,
-          'sDigitalSubCategoryId': subCatId,
-        });
-      } else if (!chooseTicketController.request) {
-        log("number of issues is ${itemsList.length}");
-        Get.toNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
-          'sDigitalCategoryId': sDigitalCategoryId,
-          'sDigitalCategoryName': sDigitalCategoryName,
-          'sDigitalSubCategoryId': subCatId,
-          'sDigitalSubCategoryName': subCatName,
-        });
-      }
-
-      update();
     }).catchError((error) {
+      isLoading = false;
+      update();
       log(error.toString());
     });
   }

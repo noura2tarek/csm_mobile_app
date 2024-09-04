@@ -4,8 +4,6 @@ import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
-import 'package:csm_app/view/widgets/open_tickets/empty_open_tickets.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import '../../core/utils/app_routes.dart';
@@ -25,9 +23,6 @@ abstract class OpenTicketsController extends GetxController {
     required String ticketType,
     required String? id,
   });
-
-  // empty tickets widget
-  fallbackOfEmptyTickets();
 }
 
 class OpenTicketsControllerImp extends OpenTicketsController {
@@ -47,33 +42,21 @@ class OpenTicketsControllerImp extends OpenTicketsController {
     localeController = Get.find();
     await getOpenTickets().then((value) {
       log('get open tickets finished');
-      if (value.isEmpty) {
-        timer = Timer(const Duration(milliseconds: 1200), () {
-          fallbackOfEmptyTickets();
-        });
-      }
     });
     super.onInit();
   }
 
-  Widget fallbackWidget = SizedBox(
-    height: Get.height * 0.19, //140
-    width: 20.0,
-  );
-
-  @override
-  void fallbackOfEmptyTickets() {
-    fallbackWidget = const EmptyOpenTickets();
-    update();
-  }
+  bool openTicketsLoading = false;
 
   @override
   Future<List<TicketData>> getOpenTickets() async {
+    openTicketsLoading = true;
     await DioHelper.getData(
       url: ApiConstants.myOpenTicketsPath,
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
+      openTicketsLoading = false;
       print(value.data);
       openTicketsModel = TicketsModel.fromJson(value.data);
       // length of tickets list
@@ -82,6 +65,8 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       update();
       // _dataStream.value = openTicketsModel.data!;
     }).catchError((error) {
+      openTicketsLoading = false;
+      update();
       log("my error is ${error.toString()}");
     });
     return ticketsList;

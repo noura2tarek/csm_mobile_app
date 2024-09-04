@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
 import '../../../../data/models/tickets_model.dart';
+import '../../../widgets/approvals/empty_approvals.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
 import '../../../widgets/custom_appBar.dart';
+import '../../../widgets/loading_widgets/tikcet_loading_widget.dart';
 
 class MyApprovalsScreen extends StatelessWidget {
   const MyApprovalsScreen({super.key});
@@ -60,7 +62,8 @@ class MyApprovalsScreen extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return TicketContainer(
                               ticketType: approvalsList?[index].ticketType,
-                              digitalItemName: approvalsList?[index].digitalCatalogItem,
+                              digitalItemName:
+                                  approvalsList?[index].digitalCatalogItem,
                               // pending approval
                               createdFrom: approvalsList?[index].createdFrom,
                               status: approvalsList?[index].status,
@@ -81,7 +84,11 @@ class MyApprovalsScreen extends StatelessWidget {
                         ),
                       ),
                   fallback: (context) {
-                    return controller.fallbackWidget;
+                    if (controller.approvalsLoading) {
+                      return const TicketsLoadingWidget();
+                    } else {
+                      return const EmptyApprovals();
+                    }
                   });
             },
           ),

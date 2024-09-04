@@ -89,8 +89,7 @@ class SearchScreen extends StatelessWidget {
                 optionsViewBuilder:
                     (context, void Function(String) onSelected, options) {
                   return Directionality(
-                    textDirection:
-                    localeController.languageValue == "English"
+                    textDirection: localeController.languageValue == "English"
                         ? TextDirection.ltr
                         : TextDirection.rtl,
                     child: SizedBox(
@@ -107,7 +106,9 @@ class SearchScreen extends StatelessWidget {
                                         ? TextDirection.ltr
                                         : TextDirection.rtl,
                                 child: Padding(
-                                  padding: const EdgeInsetsDirectional.symmetric(horizontal: 56.0),
+                                  padding:
+                                      const EdgeInsetsDirectional.symmetric(
+                                          horizontal: 56.0),
                                   child: ListTile(
                                     title: SubstringHighlight(
                                       text: option.toString(),
@@ -115,7 +116,8 @@ class SearchScreen extends StatelessWidget {
                                         fontSize: 17.0,
                                         color: AppColors.black,
                                       ),
-                                      term: searchController.searchController.text,
+                                      term: searchController
+                                          .searchController.text,
                                       textStyleHighlight: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                       ),

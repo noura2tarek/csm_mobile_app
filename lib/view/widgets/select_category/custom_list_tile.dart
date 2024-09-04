@@ -6,11 +6,13 @@ class CustomListTile extends StatelessWidget {
     required this.onTab,
     required this.itemTitle,
     this.leadingIcon,
+    this.isTrailing = true,
   });
 
   final void Function()? onTab;
   final String itemTitle;
   final Widget? leadingIcon;
+  final bool isTrailing;
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +25,12 @@ class CustomListTile extends StatelessWidget {
       ),
       // category name
       leading: leadingIcon,
-      trailing: const Icon(
-        Icons.arrow_forward_ios,
-        size: 20.0,
-      ),
+      trailing: isTrailing
+          ? const Icon(
+              Icons.arrow_forward_ios,
+              size: 20.0,
+            )
+          : null,
     );
   }
 }

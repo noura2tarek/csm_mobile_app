@@ -24,7 +24,11 @@ class TermsAndConditions extends StatelessWidget {
             const SizedBox(height: 5.0),
             GetBuilder<TermsAndConditionsControllerImp>(
               builder: (controller) => Text(
-                "${controller.termsData?.content}.",
+                textDirection: TextDirection.ltr,
+                (controller.termsData?.content != null)
+                    ? "${controller.termsData?.content}."
+                    : "Empty Terms data",
+
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),

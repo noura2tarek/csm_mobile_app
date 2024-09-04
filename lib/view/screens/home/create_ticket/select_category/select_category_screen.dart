@@ -8,6 +8,7 @@ import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_images.dart';
 import '../../../../../core/utils/app_routes.dart';
 import '../../../../widgets/custom_appBar.dart';
+import '../../../../widgets/loading_widgets/category_loading_widget.dart';
 import '../../../../widgets/myDivider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';
 
@@ -89,9 +90,16 @@ class SelectCategoryScreen extends StatelessWidget {
               );
             },
             fallback: (BuildContext context) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+              if (controller.isLoading) {
+                return const CategoryLoadingWidget();
+              } else {
+                return Center(
+                  child: Text(
+                    'No Categories Found',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                );
+              }
             },
           );
         },
