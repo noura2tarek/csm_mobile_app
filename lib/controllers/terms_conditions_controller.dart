@@ -27,7 +27,7 @@ class TermsAndConditionsControllerImp extends TermsAndConditionsController {
       url: ApiConstants.getTermsPath,
       token: pToken,
     ).then((value) {
-      log(value.data['message']);
+      //log(value.data['message']);
       termsModel = TermsAndPLModel.fromJson(value.data);
       termsData = termsModel!.data;
       update();

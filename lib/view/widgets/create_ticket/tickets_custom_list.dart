@@ -5,7 +5,6 @@ class TicketsCustomList extends StatelessWidget {
   const TicketsCustomList({
     super.key,
     required this.beforeDate,
-    required this.widthStatusContainer,
     required this.onTab,
     required this.itemCount,
     required this.guiId,
@@ -19,7 +18,6 @@ class TicketsCustomList extends StatelessWidget {
 
 
   final String beforeDate;
-  final double widthStatusContainer;
   final void Function() onTab;
   final int itemCount;
   final String? guiId;
@@ -47,7 +45,6 @@ class TicketsCustomList extends StatelessWidget {
             guiId: guiId,
             openedDate: openedDate,
             beforeDate: beforeDate,
-            widthStatusContainer: widthStatusContainer,
             onTab: onTab,
           );
         },

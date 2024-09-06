@@ -7,7 +7,6 @@ class CustomTicketsScaffold extends StatelessWidget {
     super.key,
     required this.pageTitle,
     required this.beforeDate,
-    required this.widthStatusContainer,
     required this.onTab,
     required this.itemCount,
     required this.guiId,
@@ -21,7 +20,6 @@ class CustomTicketsScaffold extends StatelessWidget {
 
   final String pageTitle;
   final String beforeDate;
-  final double widthStatusContainer;
   final void Function() onTab;
   final int itemCount;
   final String? guiId;
@@ -48,7 +46,6 @@ class CustomTicketsScaffold extends StatelessWidget {
         guiId: guiId,
         itemCount: itemCount,
         beforeDate: beforeDate,
-        widthStatusContainer: widthStatusContainer,
         onTab: onTab,
       ),
     );

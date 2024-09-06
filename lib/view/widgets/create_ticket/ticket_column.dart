@@ -6,7 +6,6 @@ import '../../../core/utils/app_colors.dart';
 class TicketColumn extends StatelessWidget {
   const TicketColumn({
     super.key,
-    this.widthStatusContainer,
     required this.beforeDate,
     required this.guiId,
     required this.status,
@@ -18,7 +17,6 @@ class TicketColumn extends StatelessWidget {
     required this.ticketType,
   });
 
-  final double? widthStatusContainer;
   final String beforeDate;
   final String? guiId;
   final String? status;
@@ -48,7 +46,6 @@ class TicketColumn extends StatelessWidget {
             ),
             Container(
               height: 24.0,
-              //width: widthStatusContainer,
               alignment: Alignment.center,
               padding: const EdgeInsetsDirectional.symmetric(
                   vertical: 4.0, horizontal: 15.0),
