@@ -92,6 +92,7 @@ class AddNoteScreen extends StatelessWidget {
                   shrinkWrap: true,
                   itemCount: pickedFiles.length,
                   itemBuilder: (context, index) => FileRow(
+                    icon: Icons.cancel_outlined,
                     onPressed: () {
                       controller.removeFileAttachment(index: index);
                     },

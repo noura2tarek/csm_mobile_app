@@ -70,7 +70,10 @@ class LoginControllerImp extends LoginController {
         log("customer");
         CacheHelper.savaData(key: 'token', value: pToken).then((value) {
           CacheHelper.savaData(key: 'userId', value: pUserId)
-              .then((value) => Get.offAllNamed(AppRoutes.homeLayoutRoute));
+              .then((value) {
+
+                return Get.offAllNamed(AppRoutes.homeLayoutRoute);
+              });
         });
       } else {
         log("not customer");

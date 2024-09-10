@@ -10,6 +10,7 @@ import 'package:csm_app/data/models/notes_model.dart';
 import 'package:csm_app/data/models/ticket_details_model.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+//import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 import 'package:get/get.dart';
 import '../../core/functions/functions.dart';
 import '../../core/utils/app_routes.dart';
@@ -18,6 +19,7 @@ import '../../data/data_source/remote/dio_helper.dart';
 import 'package:dio/dio.dart' as diop;
 import '../../data/models/customer_info_model.dart';
 import '../../view/widgets/default_snack_bar.dart';
+import 'package:path_provider/path_provider.dart';
 
 abstract class TicketDetailsController extends GetxController {
   //get ticket details
@@ -42,6 +44,8 @@ abstract class TicketDetailsController extends GetxController {
   cancelTicket();
   // On Refresh
   Future<void> onRefresh();
+  // Download note
+  downloadNote({required String noteAttachment});
 }
 
 class TicketDetailsControllerImp extends TicketDetailsController {
@@ -59,7 +63,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   // picked file variables
   late RxList<PlatformFile> pickedFiles;
   late RxList<String> filesSizes;
-
   late List<File> filesA;
 
   @override
@@ -73,7 +76,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     customerInfoModel = homeLayoutController.customerInfoModel;
     openTicketsController = Get.find();
     localeController = Get.find();
-    //(ticketDetailsModel == null || ticketDetailsModel?.data?[0].guiId != guiId) ?
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
     filesA = [];
@@ -117,11 +119,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
         filesA.add(File(file.path!));
-        // print(files[0]);
+        attachEnabled = false;
+        update();
       }
     });
-    attachEnabled = false;
-    update();
   }
 
   @override
@@ -171,6 +172,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     postNote(formData: formData);
   }
 
+  //-- Post ticket note --//
   @override
   postNote({required diop.FormData formData}) {
     DioHelper.postFormData(
@@ -189,7 +191,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       defaultSnackBar(
           message: "${value.data['message']}",
           color: chooseToastColor(ToastStates.SUCCESS));
-      // call get notes again -
+      // call get notes again //
       getTicketNotes();
       pickedFiles = <PlatformFile>[].obs;
       filesSizes = <String>[].obs;
@@ -210,9 +212,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 
   // -- Get Ticket Details method --//
   TicketDetailsModel? ticketDetailsModel;
-
-  //final _dataStream = Rx<TicketDetailsData>(TicketDetailsData());
-  //TicketDetailsData? get ticketDetailsData => _dataStream.value;
   TicketDetailsData? ticketDetailsData;
 
   @override
@@ -224,7 +223,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
     ).then((value) {
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
-      //_dataStream.value = ticketDetailsModel!.data!.first;
       ticketDetailsData = ticketDetailsModel!.data!.first;
       update();
     }).catchError((error) {
@@ -234,9 +232,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 
 // -- Get Ticket Notes method --//
   NotesModel? notesModel;
-
-  //final _notesStream = Rx<List<NoteData>>([]);
-  //List<NoteData> get ticketNotes => _notesStream.value;
   List<NoteData> ticketNotes = [];
 
   @override
@@ -249,7 +244,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ).then((value) {
       notesModel = NotesModel.fromJson(value.data);
       ticketNotes = notesModel!.data!;
-      //_notesStream.value = notesModel!.data!;
       log("the length of ticket notes is ${ticketNotes.length}");
       update();
     }).catchError((error) {
@@ -266,7 +260,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   //-- Cancel ticket method --//
   @override
   cancelTicket() {
-    Get.back(); // close the dialog
+    // close the dialog
+    Get.back();
     DioHelper.patchData(
       url: ticketType == "request"
           ? ApiConstants.cancelRequestPath(id: id)
@@ -292,7 +287,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   //-- Escalate ticket method --//
   @override
   escalateTicket() {
-    Get.back(); // close the dialog
+    // close the dialog
+    Get.back();
     DioHelper.patchData(
       url: ticketType == "request"
           ? ApiConstants.escalateRequestPath(id: id)
@@ -317,7 +313,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   //-- Reopen ticket method --//
   @override
   reopenTicket() {
-    Get.back(); // close the dialog
+    // close the dialog
+    Get.back();
     DioHelper.patchData(
       url: ticketType == "request"
           ? ApiConstants.reopenRequestPath(id: id)
@@ -345,6 +342,80 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     getTicketDetails();
     getTicketNotes();
     update();
+  }
+
+  //-- Get download path method --//
+  Future<String?> getDownloadPath() async {
+    Directory? directory;
+    try {
+      if (Platform.isIOS) {
+        directory = await getApplicationDocumentsDirectory();
+      } else {
+        directory = Directory('/storage/emulated/0/Download');
+        // Put file in global download folder, if for an unknown reason it didn't exist, we fallback
+        // ignore: avoid_slow_async_io
+        if (!await directory.exists()) {
+          directory = await getExternalStorageDirectory();
+        }
+      }
+    } catch (err) {
+      print("Cannot get download folder path");
+    }
+    return directory?.path;
+  }
+
+  //--  Download note method --//
+  @override
+  downloadNote({required String noteAttachment}) async {
+    try {
+      // Get the directory to store the downloaded file
+      // Directory? directory = await getDownloadsDirectory();
+      String? directory = await getDownloadPath();
+      String filePath = '$directory/$noteAttachment';
+
+      // Using file downloader package //
+      // FileDownloader.downloadFile(
+      //     url: "https://tinypng.com/images/social/website.jpg",
+      //     name: "PANDA",//(optional)
+      //     notificationType: NotificationType.all,
+      //     //subPath: "your/desired/sub/path",
+      //     onDownloadCompleted: (String path) {
+      //       print('FILE DOWNLOADED TO PATH: $path');
+      //     },
+      //     onDownloadError: (String error) {
+      //       print('DOWNLOAD ERROR: $error');
+      //     });
+      // Make a request to download the file //
+      DioHelper.downloadFile(
+        url: ticketType == "request"
+            ? ApiConstants.downloadRequestNotePath(
+                requestId: id, noteAttachment: noteAttachment)
+            : ApiConstants.downloadIncidentNotePath(
+                incidentId: id, noteAttachment: noteAttachment),
+        savePath: filePath,
+        token: pToken,
+      ).then((value) {
+        if (value.statusCode == 200) {
+          print('File downloaded successfully to $filePath');
+          update();
+          defaultSnackBar(
+              message: "File downloaded successfully in your downloads folder",
+              color: chooseToastColor(ToastStates.SUCCESS));
+        } else {
+          print('Failed to download file: ${value.statusCode}');
+          defaultSnackBar(
+              message: "Failed to download file",
+              color: chooseToastColor(ToastStates.ERROR));
+        }
+      }).catchError((error) {
+        print('Error downloading file: $error');
+        defaultSnackBar(
+            message: "Error downloading file",
+            color: chooseToastColor(ToastStates.ERROR));
+      });
+    } catch (e) {
+      print('Error downloading file: $e');
+    }
   }
 
   @override

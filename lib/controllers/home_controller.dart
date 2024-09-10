@@ -1,5 +1,6 @@
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
+import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/view/widgets/open_tickets/empty_open_tickets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -24,7 +25,9 @@ class HomeControllerImp extends HomeController {
   @override
   void onInit() {
     openTicketsController = Get.find();
-    approvalsController = Get.find();
+    if (isManager == true) {
+      approvalsController = Get.find();
+    }
     super.onInit();
   }
 
@@ -85,7 +88,7 @@ class HomeControllerImp extends HomeController {
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     openTicketsController.getOpenTickets();
-    approvalsController.getApprovals();
+    if (isManager == true) approvalsController.getApprovals();
     update();
   }
 }

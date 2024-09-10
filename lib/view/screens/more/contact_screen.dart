@@ -72,13 +72,21 @@ class ContactScreen extends StatelessWidget {
                           ),
                           // -- Mobile number from database --//
                           GetBuilder<ContactControllerImp>(
-                            builder: (controller) => Text(
-                              '+${controller.contactData?.phone}',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall!
-                                  .copyWith(color: AppColors.grey2),
-                            ),
+                            builder: (controller) {
+                              String? phone;
+                              if (controller.contactData?.phone == null) {
+                                phone = "+201027089615";
+                              } else {
+                                phone = '+2${controller.contactData?.phone}';
+                              }
+                              return Text(
+                                phone,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall!
+                                    .copyWith(color: AppColors.grey2),
+                              );
+                            },
                           ),
                         ],
                       ),
@@ -140,8 +148,7 @@ class ContactScreen extends StatelessWidget {
                           // -- Email value from database --//
                           GetBuilder<ContactControllerImp>(
                             builder: (controller) => Text(
-                              controller.contactData?.email ??
-                                  "Inn@aitbeg.com",
+                              controller.contactData?.email ?? "Inf@aitbeg.com",
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall!

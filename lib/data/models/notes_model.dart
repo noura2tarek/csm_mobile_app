@@ -21,7 +21,7 @@ class NotesModel {
 class NoteData {
   String? requestId;
   String? noteTxt;
-  String? noteAttachement; // string
+  String? noteAttachement; // string //foramted date - file name + extension
   String? authorName;
   String? authorImage;
   String? createdAt;

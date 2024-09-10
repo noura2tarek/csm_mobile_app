@@ -9,6 +9,7 @@ import '../../../core/functions/functions.dart';
 
 class DioHelper {
   static late Dio _dio;
+
   static init() {
     _dio = Dio(
       BaseOptions(
@@ -27,7 +28,7 @@ class DioHelper {
         },
         onResponse: (response, handler) {
           // Do something with the response data
-         // log('Response ${response.statusCode}: ${response.data}');
+          log('Response ${response.statusCode}: ${response.data}');
           return handler.next(response); // continue with the response
         },
         onError: (DioException e, ErrorInterceptorHandler handler) {
@@ -142,7 +143,7 @@ class DioHelper {
     );
   }
 
-  //method to get data from api
+  // Method to get data from api
   static Future<Response> getData({
     required String url,
     Map<String, dynamic>? query,
@@ -159,27 +160,44 @@ class DioHelper {
     return await _dio.get(url, queryParameters: query, data: data);
   }
 
-  //method to get stream data from api
-  static Future<Response> getStreamData({
+  // Method to download data from api //
+  static Future<Response> downloadFile({
     required String url,
-    Map<String, dynamic>? query,
+    required String savePath,
     // API body
     Map<String, dynamic>? data,
     String lang = 'en',
     String? token,
   }) async {
     _dio.options.headers = {
-      // 'Content-Type': 'application/json',
+      'Content-Type': 'application/json',
       'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
-    return await _dio.get(url,
-        queryParameters: query,
-        data: data,
-        options: Options(
-          responseType: ResponseType.stream,
-        ));
+    return await _dio.download(url, savePath, data: data);
   }
+
+  //method to get stream data from api
+  // static Future<Response> getStreamData({
+  //   required String url,
+  //   Map<String, dynamic>? query,
+  //   // API body
+  //   Map<String, dynamic>? data,
+  //   String lang = 'en',
+  //   String? token,
+  // }) async {
+  //   _dio.options.headers = {
+  //     // 'Content-Type': 'application/json',
+  //     'Accept-Language': lang,
+  //     'Authorization': "Bearer $token",
+  //   };
+  //   return await _dio.get(url,
+  //       queryParameters: query,
+  //       data: data,
+  //       options: Options(
+  //         responseType: ResponseType.stream,
+  //       ));
+  // }
 
   //method to send data to api
   static Future<Response> postData({
@@ -210,7 +228,7 @@ class DioHelper {
     String? token,
   }) async {
     _dio.options.headers = {
-      //'Content-Type': 'multipart/form-data',
+      'Content-Type': 'multipart/form-data',
       'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
@@ -218,6 +236,9 @@ class DioHelper {
       url,
       queryParameters: query,
       data: data,
+      onSendProgress: (int sent, int total) {
+        log('$sent bytes of $total bytes sent');
+      },
     );
   }
 

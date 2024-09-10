@@ -75,6 +75,7 @@ class CreateIncidentScreen extends StatelessWidget {
                       onPressed: () {
                         controller.removeFileAttachment(index: index);
                       },
+                      icon: Icons.cancel_outlined,
                       fileName: pickedFiles[index].name,
                       fileSize: filesSizes[index],
                       fileImage: (pickedFiles[index].extension == 'jpg' ||

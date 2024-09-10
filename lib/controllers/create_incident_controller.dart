@@ -1,5 +1,5 @@
 import 'dart:developer';
-import 'dart:io';
+//import 'dart:io';
 //import 'dart:html';
 //import 'dart:typed_data';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
@@ -26,6 +26,7 @@ abstract class CreateIncidentController extends GetxController {
   removeFileAttachment({required int index});
   // add incident method
   addIncident({required String description});
+
   postIncident({required diop.FormData formData});
 }
 
@@ -45,7 +46,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   // picked file variables
   late RxList<PlatformFile> pickedFiles;
   late RxList<String> filesSizes;
-  late List<File> filesA;
 
   @override
   void onInit() {
@@ -66,7 +66,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     localeController = Get.find();
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
-    filesA = [];
     attachEnabled = true;
     super.onInit();
   }
@@ -109,6 +108,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       "attachment": (pickedFiles.isNotEmpty)
           ? diop.MultipartFile.fromFile(
               pickedFiles[0].path!,
+              filename: pickedFiles[0].name,
             )
           : null,
       "description": description,
@@ -148,7 +148,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     });
   }
 
-  // on changed urgency  drop down
+  // on changed urgency  drop down //
   @override
   onChanged({required String? value}) {
     if (value != null) {
@@ -190,7 +190,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
         print(file.extension);
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
-        filesA.add(File(file.path!));
         attachEnabled = false;
         update();
       }
@@ -216,7 +215,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     attachEnabled = true;
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
-    filesA = [];
     sDigitalItemName = '';
     sDigitalItemId = '';
     sDigitalCategoryName = '';

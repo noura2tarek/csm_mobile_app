@@ -1,3 +1,5 @@
+//import 'dart:io';
+//import 'dart:html';
 import 'package:csm_app/controllers/quick_ticket/quick_ticket_controller.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -101,17 +103,19 @@ class QuickTicketScreen extends StatelessWidget {
                       onPressed: () {
                         controller.removeFileAttachment(index: index);
                       },
+                      icon: Icons.cancel_outlined,
                       fileName: pickedFiles[index].name,
                       fileSize: filesSizes[index],
+                      // fileImage:
+                      //     controller.pickedFiles[index].type.split('/').first ==
+                      //             'image'
+                      //         ? Assets.imagesPhotoIcon
+                      //         : Assets.imagesFileIcon,
                       fileImage: (pickedFiles[index].extension == 'jpg' ||
                               pickedFiles[index].extension == 'png' ||
                               pickedFiles[index].extension == 'svg')
                           ? Assets.imagesPhotoIcon
                           : Assets.imagesFileIcon,
-                      //   controller.pickedFiles[index].type.split('/').first ==
-                      //                                 'image'
-                      //                             ? Assets.imagesPhotoIcon
-                      //                             : Assets.imagesFileIcon,
                     );
                   },
                 );
@@ -130,7 +134,7 @@ class QuickTicketScreen extends StatelessWidget {
             /*------------ Submit button ----------*/
             SubmitButton(
               onPressed: () {
-                quickTicketController.addQuickTicket(
+                quickTicketController.submitQuickTicket(
                     description:
                         quickTicketController.descriptionController.text);
               },

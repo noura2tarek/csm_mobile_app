@@ -201,12 +201,8 @@ class TicketDetailsScreen extends StatelessWidget {
                                 ? CachedNetworkImage(
                                     width: 45.75,
                                     height: 45.75,
-                                    placeholder: (context, url) => Container(
-                                      height: 45.75,
-                                      width: 45.75,
-                                      color: AppColors.grey,
-                                    ),
                                     imageUrl: userImage,
+                                    fit: BoxFit.cover,
                                     progressIndicatorBuilder: (context, url,
                                             downloadProgress) =>
                                         CircularProgressIndicator(
@@ -273,13 +269,10 @@ class TicketDetailsScreen extends StatelessWidget {
                                     ? CachedNetworkImage(
                                         width: 45.75,
                                         height: 45.75,
-                                        placeholder: (context, url) =>
-                                            Container(
-                                          height: 45.75,
-                                          width: 45.75,
-                                          color: AppColors.grey,
-                                        ),
-                                        imageUrl: ticketNotes[index].authorImage ?? "",
+                                        fit: BoxFit.cover,
+                                        imageUrl:
+                                            ticketNotes[index].authorImage ??
+                                                "",
                                         progressIndicatorBuilder: (context, url,
                                                 downloadProgress) =>
                                             CircularProgressIndicator(
@@ -372,10 +365,17 @@ class TicketDetailsScreen extends StatelessWidget {
                                 height: 15.0,
                               ),
                             ),
-                          // note file
+                          //-- Note File --//
                           if (ticketNotes[index].noteAttachement != null &&
                               ticketNotes[index].noteAttachement!.isNotEmpty)
                             FileRow(
+                              icon: Icons.download_outlined,
+                              onPressed: () {
+                                // download file
+                                controller.downloadNote(
+                                    noteAttachment:
+                                        ticketNotes[index].noteAttachement!);
+                              },
                               fileName: ticketNotes[index]
                                       .noteAttachement
                                       ?.substring(15) ??
@@ -397,7 +397,6 @@ class TicketDetailsScreen extends StatelessWidget {
                                           'svg'
                                   ? Assets.imagesPhotoIcon
                                   : Assets.imagesFileIcon,
-                              isTrailing: false,
                               startPadding: 0.0,
                             ),
                         ],

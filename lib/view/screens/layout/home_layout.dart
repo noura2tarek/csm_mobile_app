@@ -65,12 +65,8 @@ class HomeLayout extends StatelessWidget {
                       ? CachedNetworkImage(
                           width: 32.0,
                           height: 32.0,
-                          placeholder: (context, url) => Container(
-                            height: 32.0,
-                            width: 32.0,
-                            color: AppColors.grey,
-                          ),
                           imageUrl: userImage,
+                          fit: BoxFit.cover,
                           progressIndicatorBuilder:
                               (context, url, downloadProgress) =>
                                   CircularProgressIndicator(

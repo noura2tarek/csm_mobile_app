@@ -17,11 +17,8 @@ abstract class HomeLayoutController extends GetxController {
 
   // get customer info in page initialization
   getCustomerInfo();
-
   goToChatPage();
-
   changeBottomIndex(int index);
-
   getAllItems();
 }
 
@@ -79,6 +76,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       } else {
         print(" user is  manager");
         isManager = true;
+        Get.put(ApprovalsControllerImp(), permanent: true);
       }
       // get from model:
       // get image

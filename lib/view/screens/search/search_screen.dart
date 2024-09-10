@@ -29,129 +29,126 @@ class SearchScreen extends StatelessWidget {
             Get.back();
           },
         ),
-        title: SizedBox(
-          height: 48.0,
-          child: Column(
-            children: [
-              // Auto complete text field and suggest options. //
-              Autocomplete(
-                optionsBuilder: (TextEditingValue textEditingValue) {
-                  if (textEditingValue.text.isEmpty) {
-                    return const Iterable<String>.empty();
-                  } else {
-                    return items
-                        .where((word) => word
-                            .toLowerCase()
-                            .contains(textEditingValue.text.toLowerCase()))
-                        .toList();
-                  }
-                },
-                fieldViewBuilder: (context, textEditingController, focusNode,
-                    onEditingComplete) {
-                  searchController.searchController = textEditingController;
-                  return TextField(
-                    keyboardType: TextInputType.text,
-                    controller: textEditingController,
-                    focusNode: focusNode,
-                    onEditingComplete: onEditingComplete,
-                    cursorColor: AppColors.white.withOpacity(0.7),
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: AppColors.white,
-                          fontSize: 16.0,
-                        ),
-                    onSubmitted: (value) {
-                      //searchController.search(searchString: value);
-                    },
-                    onChanged: (value) {
-                      searchController.refreshCancel(
-                          controller: textEditingController);
-                    },
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: '10'.tr,
-                      hintStyle: Theme.of(context)
-                          .textTheme
-                          .bodySmall!
-                          .copyWith(
-                              fontSize: 16.0,
-                              color: AppColors.white.withOpacity(0.7)),
-                      suffixIcon: GetBuilder<SearchControllerImp>(
-                        builder: (controller) {
-                          return Visibility(
-                            visible: controller.cancelView,
-                            child: IconButton(
-                                onPressed: () {
-                                  controller.searchController.clear();
-                                },
-                                icon: const Icon(
-                                  Icons.cancel_outlined,
-                                  color: AppColors.white,
-                                  size: 22.0,
-                                )),
-                          );
-                        },
-                      ),
-                    ),
-                  );
-                },
-                onSelected: (option) {
-                  searchController.search(searchString: option.toString());
-                },
-                optionsViewBuilder:
-                    (context, void Function(String) onSelected, options) {
-                  return Directionality(
-                    textDirection: localeController.languageValue == "English"
-                        ? TextDirection.ltr
-                        : TextDirection.rtl,
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Material(
-                        elevation: 4.0,
+        title: Column(
+          children: [
+            // Auto complete text field and suggest options. //
+            Autocomplete(
+              optionsBuilder: (TextEditingValue textEditingValue) {
+                if (textEditingValue.text.isEmpty) {
+                  return const Iterable<String>.empty();
+                } else {
+                  return items
+                      .where((word) => word
+                          .toLowerCase()
+                          .contains(textEditingValue.text.toLowerCase()))
+                      .toList();
+                }
+              },
+              fieldViewBuilder: (context, textEditingController, focusNode,
+                  onEditingComplete) {
+                searchController.searchController = textEditingController;
+                return TextField(
+                  keyboardType: TextInputType.text,
+                  controller: textEditingController,
+                  focusNode: focusNode,
+                  onEditingComplete: onEditingComplete,
+                  cursorColor: AppColors.white.withOpacity(0.7),
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                         color: AppColors.white,
-                        child: ListView.separated(
-                            itemBuilder: (context, index) {
-                              final option = options.elementAt(index);
-                              return Directionality(
-                                textDirection:
-                                    localeController.languageValue == "English"
-                                        ? TextDirection.ltr
-                                        : TextDirection.rtl,
-                                child: Padding(
-                                  padding:
-                                      const EdgeInsetsDirectional.symmetric(
-                                          horizontal: 56.0),
-                                  child: ListTile(
-                                    title: SubstringHighlight(
-                                      text: option.toString(),
-                                      textStyle: const TextStyle(
-                                        fontSize: 17.0,
-                                        color: AppColors.black,
-                                      ),
-                                      term: searchController
-                                          .searchController.text,
-                                      textStyleHighlight: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    onTap: () {
-                                      onSelected(option.toString());
-                                    },
-                                  ),
-                                ),
-                              );
-                            },
-                            separatorBuilder: (context, index) => const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 0.5),
-                                  child: MyDivider(horizontalPadding: 0.0),
-                                ),
-                            itemCount: options.length),
+                        fontSize: 16.0,
                       ),
+                  onSubmitted: (value) {
+                    //searchController.search(searchString: value);
+                  },
+                  onChanged: (value) {
+                    searchController.refreshCancel(
+                        controller: textEditingController);
+                  },
+                  decoration: InputDecoration(
+                    border: InputBorder.none,
+                    hintText: '10'.tr,
+                    hintStyle: Theme.of(context)
+                        .textTheme
+                        .bodySmall!
+                        .copyWith(
+                            fontSize: 16.0,
+                            color: AppColors.white.withOpacity(0.7)),
+                    suffixIcon: GetBuilder<SearchControllerImp>(
+                      builder: (controller) {
+                        return Visibility(
+                          visible: controller.cancelView,
+                          child: IconButton(
+                              onPressed: () {
+                                controller.searchController.clear();
+                              },
+                              icon: const Icon(
+                                Icons.cancel_outlined,
+                                color: AppColors.white,
+                                size: 22.0,
+                              )),
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
-            ],
-          ),
+                  ),
+                );
+              },
+              onSelected: (option) {
+                searchController.search(searchString: option.toString());
+              },
+              optionsViewBuilder:
+                  (context, void Function(String) onSelected, options) {
+                return Directionality(
+                  textDirection: localeController.languageValue == "English"
+                      ? TextDirection.ltr
+                      : TextDirection.rtl,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Material(
+                      elevation: 4.0,
+                      color: AppColors.white,
+                      child: ListView.separated(
+                          itemBuilder: (context, index) {
+                            final option = options.elementAt(index);
+                            return Directionality(
+                              textDirection:
+                                  localeController.languageValue == "English"
+                                      ? TextDirection.ltr
+                                      : TextDirection.rtl,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsetsDirectional.symmetric(
+                                        horizontal: 56.0),
+                                child: ListTile(
+                                  title: SubstringHighlight(
+                                    text: option.toString(),
+                                    textStyle: const TextStyle(
+                                      fontSize: 17.0,
+                                      color: AppColors.black,
+                                    ),
+                                    term: searchController
+                                        .searchController.text,
+                                    textStyleHighlight: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  onTap: () {
+                                    onSelected(option.toString());
+                                  },
+                                ),
+                              ),
+                            );
+                          },
+                          separatorBuilder: (context, index) => const Padding(
+                                padding: EdgeInsets.symmetric(vertical: 0.5),
+                                child: MyDivider(horizontalPadding: 0.0),
+                              ),
+                          itemCount: options.length),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
         ),
       ),
       body: Padding(
