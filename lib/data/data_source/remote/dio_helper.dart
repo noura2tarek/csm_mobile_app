@@ -164,17 +164,27 @@ class DioHelper {
   static Future<Response> downloadFile({
     required String url,
     required String savePath,
+    void Function(int, int)? onReceiveProgress,
+    CancelToken? cancelToken,
     // API body
     Map<String, dynamic>? data,
     String lang = 'en',
     String? token,
+
   }) async {
     _dio.options.headers = {
       'Content-Type': 'application/json',
       'Accept-Language': lang,
       'Authorization': "Bearer $token",
     };
-    return await _dio.download(url, savePath, data: data);
+    return await _dio.download(url, savePath,
+        data: data,
+        onReceiveProgress: onReceiveProgress,
+        cancelToken: cancelToken,
+        options: Options(
+            responseType: ResponseType.bytes,
+            followRedirects: false,
+        ));
   }
 
   //method to get stream data from api

@@ -73,13 +73,14 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: GetBuilder<OpenTicketsControllerImp>(
-              builder: (controller) => CustomRow(
-                title: '14'.tr,
-                onPressed: () {
-                  hController.goToMyOpenTickets();
-                },
-                isListEmpty: controller.ticketsList.isEmpty,
-              ),
+              builder: (controller) =>
+                  CustomRow(
+                    title: '14'.tr,
+                    onPressed: () {
+                      hController.goToMyOpenTickets();
+                    },
+                    listLength: controller.ticketsList.length,
+                  ),
             ),
           ),
           const SizedBox(height: 10.0),
@@ -94,45 +95,37 @@ class HomeScreen extends StatelessWidget {
                 }
                 return ConditionalBuilder(
                   condition: ticketsList.isNotEmpty,
-                  builder: (context) => SizedBox(
-                    height: Get.height * 0.19, //140
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      shrinkWrap: true,
-                      itemBuilder: (context, index) {
-                        return TicketContainer(
-                          digitalItemName:
-                              ticketsList[index].digitalCatalogItem,
-                          ticketType: ticketsList[index].ticketType,
-                          createdFrom: ticketsList[index].createdFrom,
-                          status: ticketsList[index].status,
-                          description: ticketsList[index].description,
-                          guiId: ticketsList[index].guiId,
-                          openedDate: ticketsList[index].openedDate,
-                          beforeDate: '17'.tr,
-                          onTab: () {
-                            controller.goToTicketDetails(
-                              guiId: ticketsList[index].guiId,
-                              id: ticketsList[index].id,
-                              ticketType: ticketsList[index].ticketType,
-                            );
-                          },
-                        );
-                      },
-                      separatorBuilder: (context, index) {
-                        return const SizedBox(
-                          width: 7.0,
-                        );
-                      },
-                      itemCount: ticketsList.length,
-                    ),
-                  ),
+                  builder: (context) {
+                    // Check it user is manager or not , if not the list will be vertical
+                    return ConditionalBuilder(
+                      condition: isManager,
+                      builder: (context) =>
+                          SizedBox(
+                            height: Get.height * 0.19, //140
+                            child: TicketsListFilled(
+                              ticketsList: ticketsList,
+                              controller: controller,
+                              scrollDirection: Axis.horizontal,
+                            ),
+                          ),
+                      fallback: (context) =>
+                          TicketsListFilled(
+                            physics: const NeverScrollableScrollPhysics(),
+                            ticketsList: ticketsList,
+                            controller: controller,
+                            scrollDirection: Axis.vertical,
+                          ),
+                    );
+                  },
                   fallback: (context) {
                     if (controller.openTicketsLoading) {
-                      return const TicketsLoadingWidget();
-                    } else {
-                      return const EmptyOpenTickets();
+                      if (isManager) {
+                        return const TicketsLoadingHorizontalWidget();
+                      } else if (!isManager) {
+                        return const TicketsLoadingVerticalWidget();
+                      }
                     }
+                    return const EmptyOpenTickets();
                   },
                 );
               },
@@ -148,92 +141,184 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 25.0),
           /* ------------ My Approvals & view all Texts ----------- */
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
-              visible: isManager,
-              child: Padding(
-                padding:
+            builder: (controller) =>
+                Visibility(
+                  visible: isManager,
+                  child: Padding(
+                    padding:
                     const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-                child: GetBuilder<ApprovalsControllerImp>(
-                  builder: (controller) => CustomRow(
-                    isListEmpty: controller.approvalsList.isEmpty,
-                    title: '18'.tr,
-                    onPressed: () => hController.goToMyApprovals(),
+                    child: GetBuilder<ApprovalsControllerImp>(
+                      builder: (controller) =>
+                          CustomRow(
+                            listLength: controller.approvalsList.length,
+                            title: '18'.tr,
+                            onPressed: () => hController.goToMyApprovals(),
+                          ),
+                    ),
                   ),
                 ),
-              ),
-            ),
           ),
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
-              visible: isManager,
-              child: const SizedBox(height: 10.0),
-            ),
+            builder: (controller) =>
+                Visibility(
+                  visible: isManager,
+                  child: const SizedBox(height: 10.0),
+                ),
           ),
           /* ----------- List horizontal of my Approvals ---------- */
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
-              visible: isManager,
-              child: Padding(
-                padding:
+            builder: (controller) =>
+                Visibility(
+                  visible: isManager,
+                  child: Padding(
+                    padding:
                     const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-                child: GetBuilder<ApprovalsControllerImp>(
-                  builder: (controller) {
-                    List<TicketData> approvalsList = [];
-                    if (controller.approvalsList.isNotEmpty) {
-                      approvalsList = controller.approvalsList;
-                    }
-                    return ConditionalBuilder(
-                      condition: approvalsList.isNotEmpty,
-                      builder: (context) => SizedBox(
-                        height: Get.height * 0.19, //180- 140
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          shrinkWrap: true,
-                          itemCount: approvalsList.length,
-                          itemBuilder: (context, index) {
-                            return TicketContainer(
-                              digitalItemName:
-                                  approvalsList[index].digitalCatalogItem,
-                              ticketType: approvalsList[index].ticketType,
-                              createdFrom: approvalsList[index].createdFrom,
-                              status: approvalsList[index].status,
-                              description: approvalsList[index].description,
-                              openedDate: approvalsList[index].openedDate,
-                              guiId: approvalsList[index].guiId,
-                              beforeDate: '17'.tr,
-                              onTab: () {
-                                controller.goToApprovalDetails(
-                                  id: approvalsList[index].id ?? "",
-                                  guiId: approvalsList[index].guiId ?? "",
-                                );
-                              },
-                            );
-                          },
-                          separatorBuilder: (context, index) {
-                            return const SizedBox(
-                              width: 7.0,
-                            );
-                          },
-                        ),
-                      ),
-                      fallback: (context) {
-                        if (controller.approvalsLoading) {
-                          return const TicketsLoadingWidget();
-                        } else {
-                          return const EmptyApprovals();
+                    child: GetBuilder<ApprovalsControllerImp>(
+                      builder: (controller) {
+                        List<TicketData> approvalsList = [];
+                        if (controller.approvalsList.isNotEmpty) {
+                          approvalsList = controller.approvalsList;
                         }
+                        return ConditionalBuilder(
+                          condition: approvalsList.isNotEmpty,
+                          builder: (context) =>
+                              SizedBox(
+                                height: Get.height * 0.19, //180- 140
+                                child: ListView.separated(
+                                  scrollDirection: Axis.horizontal,
+                                  shrinkWrap: true,
+                                  itemCount: approvalsList.length,
+                                  itemBuilder: (context, index) {
+                                    return TicketContainer(
+                                      digitalItemName:
+                                      approvalsList[index].digitalCatalogItem,
+                                      ticketType: approvalsList[index]
+                                          .ticketType,
+                                      createdFrom: approvalsList[index]
+                                          .createdFrom,
+                                      status: approvalsList[index].status,
+                                      description: approvalsList[index]
+                                          .description,
+                                      openedDate: approvalsList[index]
+                                          .openedDate,
+                                      guiId: approvalsList[index].guiId,
+                                      beforeDate: '17'.tr,
+                                      onTab: () {
+                                        controller.goToApprovalDetails(
+                                          id: approvalsList[index].id ?? "",
+                                          guiId: approvalsList[index].guiId ??
+                                              "",
+                                        );
+                                      },
+                                    );
+                                  },
+                                  separatorBuilder: (context, index) {
+                                    return const SizedBox(
+                                      width: 7.0,
+                                    );
+                                  },
+                                ),
+                              ),
+                          fallback: (context) {
+                            if (controller.approvalsLoading) {
+                              return const TicketsLoadingHorizontalWidget();
+                            } else {
+                              return const EmptyApprovals();
+                            }
+                          },
+                        );
                       },
-                    );
-                  },
+                    ),
+                  ),
                 ),
-              ),
-            ),
           ),
           const SizedBox(
             height: 20.0,
           ),
         ],
       ),
+    );
+  }
+}
+
+//------  Filled widgets  -----//
+class TicketsListFilled extends StatelessWidget {
+  const TicketsListFilled({
+    super.key,
+    required this.ticketsList,
+    required this.controller,
+    required this.scrollDirection,
+    this.physics,
+  });
+
+  final List<TicketData> ticketsList;
+  final OpenTicketsControllerImp controller;
+  final Axis scrollDirection;
+  final ScrollPhysics? physics;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      scrollDirection: scrollDirection,
+      physics: physics,
+      shrinkWrap: true,
+      itemBuilder: (context, index) {
+        return TicketContainerFilled(
+          ticketsList: ticketsList,
+          index: index,
+          controller: controller,
+        );
+      },
+      separatorBuilder: (context, index) {
+        double height = 0;
+        double width = 0;
+        if (scrollDirection == Axis.vertical) {
+          height = 5.0;
+        } else {
+          width = 7.0;
+        }
+        return SizedBox(
+        height: height,
+        width: width,
+        );
+      },
+      itemCount: (ticketsList.length >= 4)
+          ? (ticketsList.length - 3)
+          : ticketsList.length,
+    );
+  }
+}
+
+class TicketContainerFilled extends StatelessWidget {
+  const TicketContainerFilled({
+    super.key,
+    required this.ticketsList,
+    required this.index,
+    required this.controller,
+  });
+
+  final List<TicketData> ticketsList;
+  final int index;
+  final OpenTicketsControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return TicketContainer(
+      digitalItemName: ticketsList[index].digitalCatalogItem,
+      ticketType: ticketsList[index].ticketType,
+      createdFrom: ticketsList[index].createdFrom,
+      status: ticketsList[index].status,
+      description: ticketsList[index].description,
+      guiId: ticketsList[index].guiId,
+      openedDate: ticketsList[index].openedDate,
+      beforeDate: '17'.tr,
+      onTab: () {
+        controller.goToTicketDetails(
+          guiId: ticketsList[index].guiId,
+          id: ticketsList[index].id,
+          ticketType: ticketsList[index].ticketType,
+        );
+      },
     );
   }
 }

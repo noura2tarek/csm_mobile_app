@@ -15,7 +15,7 @@ import '../../../../data/models/notes_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/default_dialog.dart';
 import '../../../widgets/myDivider.dart';
-import '../../../widgets/quick_ticket/file_row.dart';
+import '../../../widgets/reactive_file_row.dart';
 import '../../../widgets/ticket_details/details_custom_row.dart';
 
 class TicketDetailsScreen extends StatelessWidget {
@@ -368,17 +368,8 @@ class TicketDetailsScreen extends StatelessWidget {
                           //-- Note File --//
                           if (ticketNotes[index].noteAttachement != null &&
                               ticketNotes[index].noteAttachement!.isNotEmpty)
-                            FileRow(
-                              icon: Icons.download_outlined,
-                              onPressed: () {
-                                // download file
-                                controller.downloadNote(
-                                    noteAttachment:
-                                        ticketNotes[index].noteAttachement!);
-                              },
-                              fileName: ticketNotes[index]
-                                      .noteAttachement
-                                      ?.substring(15) ??
+                            ReactiveFileRow(
+                              fileName: ticketNotes[index].noteAttachement ??
                                   "File..",
                               fileImage: ticketNotes[index]
                                               .noteAttachement!

@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -16,6 +17,7 @@ abstract class LoginController extends GetxController {
     required String email,
     required String password,
   });
+
   // change password visibility //
   changePasswordVisibility();
   rememberMeMethod(bool? value);
@@ -69,11 +71,9 @@ class LoginControllerImp extends LoginController {
         pUserId = decodedToken['id'];
         log("customer");
         CacheHelper.savaData(key: 'token', value: pToken).then((value) {
-          CacheHelper.savaData(key: 'userId', value: pUserId)
-              .then((value) {
-
-                return Get.offAllNamed(AppRoutes.homeLayoutRoute);
-              });
+          CacheHelper.savaData(key: 'userId', value: pUserId).then((value) {
+            return Get.offAllNamed(AppRoutes.homeLayoutRoute);
+          });
         });
       } else {
         log("not customer");
@@ -109,7 +109,7 @@ class LoginControllerImp extends LoginController {
     CacheHelper.removeData(key: "token").then((value) {
       CacheHelper.removeData(key: "currentIndex").then((value) {
         currentIndex = 0;
-        update();
+        HomeLayoutControllerImp().onDelete;
         Get.offAllNamed(AppRoutes.loginRoute);
       });
     }).catchError((error) {

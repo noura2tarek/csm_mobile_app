@@ -9,8 +9,10 @@ class FileRow extends StatelessWidget {
     this.fileSize,
     this.fileImage = Assets.imagesFileIcon,
     this.onPressed,
-    this.icon,
+    this.icon = Icons.cancel_outlined,
     this.startPadding = 18.0,
+    this.trailingVisibility = true,
+    this.onTap,
   });
 
   final String fileName;
@@ -19,10 +21,13 @@ class FileRow extends StatelessWidget {
   final void Function()? onPressed;
   final IconData? icon;
   final double startPadding;
+  final bool trailingVisibility;
+  final void Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onTap: onTap,
       contentPadding:
           EdgeInsetsDirectional.only(start: startPadding, end: 10.0),
       title: Text(
@@ -44,11 +49,14 @@ class FileRow extends StatelessWidget {
         width: 35.0,
         fit: BoxFit.cover,
       ),
-      trailing: IconButton(
-        onPressed: onPressed,
-        icon: Icon(
-          icon,
-          color: AppColors.grey2,
+      trailing: Visibility(
+        visible: trailingVisibility,
+        child: IconButton(
+          onPressed: onPressed,
+          icon: Icon(
+            icon,
+            color: AppColors.grey2,
+          ),
         ),
       ),
     );

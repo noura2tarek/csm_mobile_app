@@ -48,7 +48,7 @@ class CSM extends StatelessWidget {
         translations: MyTranslations(),
         // theme default in the beginning
         theme: controller.appTheme,
-        //home: LoadingListPage(),
+        //home: FileList(),
         initialRoute: AppRoutes.loginRoute,
         //  or need to put initialRoute when use "/"
         getPages: getPages,

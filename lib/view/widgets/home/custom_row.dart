@@ -3,10 +3,14 @@ import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 
 class CustomRow extends StatelessWidget {
-  const CustomRow({super.key, required this.title, required this.onPressed, required this.isListEmpty});
+  const CustomRow(
+      {super.key,
+      required this.title,
+      required this.onPressed,
+      required this.listLength});
 
   final String title;
-  final bool isListEmpty;
+  final int listLength;
   final void Function() onPressed;
 
   @override
@@ -19,12 +23,15 @@ class CustomRow extends StatelessWidget {
         ),
         const Spacer(),
         Visibility(
-          visible: !isListEmpty,
+          visible: listLength == 0 || listLength == 1 ? false : true,
           child: TextButton(
             onPressed: onPressed,
             child: Text(
               '15'.tr,
-              style:Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.primaryColor),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall!
+                  .copyWith(fontSize: 14.0, color: AppColors.primaryColor),
             ),
           ),
         ),

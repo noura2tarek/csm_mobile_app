@@ -9,7 +9,6 @@ import '../core/utils/app_routes.dart';
 import '../data/data_source/remote/api_constants.dart';
 import '../data/data_source/remote/dio_helper.dart';
 import 'approvals/approvals_controller.dart';
-import 'open_tickets/open_tickets_controller.dart';
 
 abstract class HomeLayoutController extends GetxController {
   // abstract methods here
@@ -24,16 +23,13 @@ abstract class HomeLayoutController extends GetxController {
 
 class HomeLayoutControllerImp extends HomeLayoutController {
   MyServices services = Get.find();
-
-  // LoginControllerImp loginController = Get.find();
   CustomerInfoModel? customerInfoModel;
   String? token = pToken;
 
   @override
   void onInit() {
-    if (customerInfoModel == null) getCustomerInfo();
-    Get.put(OpenTicketsControllerImp(), permanent: true);
-    Get.put(ApprovalsControllerImp(), permanent: true);
+    getCustomerInfo();
+    //Get.put(OpenTicketsControllerImp(), permanent: false);
     getAllItems();
     int? index = services.currentIndex;
     if (index == null) {
@@ -76,7 +72,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       } else {
         print(" user is  manager");
         isManager = true;
-        Get.put(ApprovalsControllerImp(), permanent: true);
+        Get.put(ApprovalsControllerImp(), permanent: false);
       }
       // get from model:
       // get image

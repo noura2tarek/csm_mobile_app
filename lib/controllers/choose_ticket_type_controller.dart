@@ -3,7 +3,6 @@ import '../../core/utils/app_routes.dart';
 
 abstract class ChooseTicketTypeController extends GetxController {
   goToSelectCategory();
-
   onContainerTab();
 }
 

@@ -49,6 +49,7 @@ import '../../view/screens/home/create_ticket/select_category/select_sub_categor
 import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 import '../../view/screens/more/contact_screen.dart';
 import '../../view/screens/more/settings_screen.dart';
+import '../utils/bindings/add_note_bindings.dart';
 import '../utils/bindings/forget_password_bindings.dart';
 import '../utils/bindings/quick_ticket_bindings.dart';
 import '../utils/bindings/reset_password_bindings.dart';
@@ -137,6 +138,7 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.addNoteRoute,
     page: () => AddNoteScreen(),
+    binding: AddNoteBindings(),
   ),
   // Approval Details route
   GetPage(

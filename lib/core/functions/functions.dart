@@ -1,7 +1,9 @@
+import 'dart:io';
 import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:path_provider/path_provider.dart';
 import '../utils/app_colors.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:basic_utils/basic_utils.dart';
@@ -86,4 +88,45 @@ String formatDate(String date) {
 String capitalize(String value) {
   String cValue = StringUtils.capitalize(value);
   return cValue;
+}
+
+//--  get path --//
+Future<String?>? getPath() async {
+  Directory? directory;
+  try {
+    if (Platform.isIOS) {
+      directory = await getApplicationDocumentsDirectory();
+      return directory.path;
+    } else {
+      directory = await getExternalStorageDirectory();
+      ///storage/emulated/0/Android/data/com.example.csm/files/Thu Sep 12 2024To-do app.pdf
+      return directory?.path;
+    }
+  } catch (e) {
+    print("Cannot get download folder path");
+  }
+  return null;
+}
+
+//-- Get download path method --//
+Future<String?> getDownloadPath() async {
+  Directory? directory;
+
+  try {
+    if (Platform.isIOS) {
+      directory = await getApplicationDocumentsDirectory();
+    } else {
+      directory = Directory('/storage/emulated/0/Download');
+      //storage/emulated/0/Download/Tue Sep 10 2024preview.jpg
+      // Put file in global download folder, if for an unknown reason it didn't exist, we fallback
+      // ignore: avoid_slow_async_io
+      if (!await directory.exists()) {
+        directory =
+            await getApplicationDocumentsDirectory(); //getExternalStorageDirectory
+      }
+    }
+  } catch (err) {
+    print("Cannot get download folder path");
+  }
+  return directory?.path; //  directory?.path;
 }
