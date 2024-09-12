@@ -29,7 +29,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   @override
   void onInit() {
     getCustomerInfo();
-    //Get.put(OpenTicketsControllerImp(), permanent: false);
     getAllItems();
     int? index = services.currentIndex;
     if (index == null) {

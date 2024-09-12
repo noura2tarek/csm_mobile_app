@@ -1,6 +1,7 @@
 import 'package:csm_app/core/middleWare/auth_middleWare.dart';
 import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/core/utils/bindings/approval_details_bindings.dart';
+import 'package:csm_app/core/utils/bindings/approvals_bindings.dart';
 import 'package:csm_app/core/utils/bindings/category_bindings.dart';
 import 'package:csm_app/core/utils/bindings/category_item_bindings.dart';
 import 'package:csm_app/core/utils/bindings/contact_bindings.dart';
@@ -8,6 +9,7 @@ import 'package:csm_app/core/utils/bindings/create_incident_bindings.dart';
 import 'package:csm_app/core/utils/bindings/create_request_bindings.dart';
 import 'package:csm_app/core/utils/bindings/home_layout_bindings.dart';
 import 'package:csm_app/core/utils/bindings/login_bindings.dart';
+import 'package:csm_app/core/utils/bindings/open_tickets_bindings.dart';
 import 'package:csm_app/core/utils/bindings/privacy_bindings.dart';
 import 'package:csm_app/core/utils/bindings/search_bindings.dart';
 import 'package:csm_app/core/utils/bindings/select_issue_bindings.dart';
@@ -122,11 +124,13 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.myOpenTicketsRoute,
     page: () => MyOpenTicketsScreen(),
+    binding: OpenTicketsBindings(),
   ),
   // Approvals route
   GetPage(
     name: AppRoutes.myApprovalsRoute,
     page: () => MyApprovalsScreen(),
+    binding: ApprovalsBindings(),
   ),
   // Ticket Details Route
   GetPage(

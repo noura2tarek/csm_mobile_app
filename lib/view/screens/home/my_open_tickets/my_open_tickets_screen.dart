@@ -27,15 +27,15 @@ class MyOpenTicketsScreen extends StatelessWidget {
           builder: (BuildContext context, refresh.LoadStatus? mode) {
             Widget body;
             if (mode == refresh.LoadStatus.idle) {
-              body = Text("pull up load");
+              body = const Text("pull up load");
             } else if (mode == refresh.LoadStatus.loading) {
-              body = CupertinoActivityIndicator();
+              body = const CupertinoActivityIndicator();
             } else if (mode == refresh.LoadStatus.failed) {
-              body = Text("Load Failed!Click retry!");
+              body = const Text("Load Failed!Click retry!");
             } else if (mode == refresh.LoadStatus.canLoading) {
-              body = Text("release to load more");
+              body = const Text("release to load more");
             } else {
-              body = Text("No more Data");
+              body = const Text("No more Data");
             }
             return SizedBox(
               height: 55.0,
@@ -84,7 +84,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
                 ),
                 fallback: (context) {
                   if (controller.openTicketsLoading) {
-                    return const TicketsLoadingWidget();
+                    return const TicketsLoadingVerticalWidget();
                   } else {
                     return const EmptyOpenTickets();
                   }
