@@ -46,7 +46,7 @@ class TicketsLoadingHorizontalWidget extends StatelessWidget {
               width: 7.0,
             );
           },
-          itemCount: 5,
+          itemCount: 3,
         ),
       ),
     );
@@ -95,7 +95,7 @@ class TicketsLoadingVerticalWidget extends StatelessWidget {
             height: 7.0,
           );
         },
-        itemCount: 5,
+        itemCount: 3,
       ),
     );
   }

@@ -1,10 +1,10 @@
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
+import '../../data/data_source/local/secure_storage.dart';
 import '../values/values.dart';
 
 class MyServices extends GetxService {
-
   int? currentIndex = 0;
   String? userId = '';
   // put here any function need to be done in the beginning
@@ -16,8 +16,10 @@ class MyServices extends GetxService {
     currentIndex = CacheHelper.getData(key: 'currentIndex') as int?;
     userId = CacheHelper.getData(key: 'userId') as String?;
     pUserId = userId ?? '';
+    rememberMeValue = await SecureStorage.read(key: "rememberMe");
+    userEmail = await SecureStorage.read(key: "userEmail");
+    userPassword = await SecureStorage.read(key: "userPassword");
     // End services
-
     return this;
   }
 }

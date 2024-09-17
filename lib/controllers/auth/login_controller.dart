@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import '../../core/utils/app_routes.dart';
 import '../../core/values/values.dart';
+import '../../data/data_source/local/secure_storage.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/models/login_model.dart';
 
@@ -20,7 +21,9 @@ abstract class LoginController extends GetxController {
 
   // change password visibility //
   changePasswordVisibility();
-  rememberMeMethod(bool? value);
+  rememberMeMethod(bool? value,
+      {required String email, required String password});
+
   goToForgetPassword();
   // log out //
   logOut();
@@ -32,7 +35,7 @@ class LoginControllerImp extends LoginController {
   late LocaleController localeController;
   IconData suffixIcon = Icons.visibility_outlined;
   bool obsecure = true;
-  bool check = false;
+  late bool checkValue;
   String? loginToken;
   late LoginModel loginModel;
   Rx<bool> isLoading = false.obs;
@@ -41,7 +44,10 @@ class LoginControllerImp extends LoginController {
   void onInit() {
     emailController = TextEditingController();
     passwordController = TextEditingController();
+    emailController.text = userEmail ?? '';
+    passwordController.text = userPassword ?? '';
     localeController = Get.find();
+    checkValue = rememberMeValue == 'true' ? true : false;
     super.onInit();
   }
 
@@ -63,7 +69,6 @@ class LoginControllerImp extends LoginController {
       // successful API Call
       loginModel = LoginModel.fromJson(value.data);
       pToken = loginModel.data!.token;
-      log("login success with token : $pToken");
       // After login success , save key to shared pref
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
       isLoading(false);
@@ -79,6 +84,8 @@ class LoginControllerImp extends LoginController {
         log("not customer");
         Get.offNamed(AppRoutes.notAuthorizedRoute);
       }
+      emailController.text = '';
+      passwordController.text = '';
     }).catchError((error) {
       isLoading(false);
       log(error.toString());
@@ -98,12 +105,23 @@ class LoginControllerImp extends LoginController {
     Get.toNamed(AppRoutes.forgotPasswordRoute); // off named
   }
 
+  //---- Remember me logic ----//
   @override
-  rememberMeMethod(bool? value) {
-    if (value != null) check = value;
+  rememberMeMethod(bool? value,
+      {required String email, required String password}) async {
+    if (value != null) checkValue = value;
+    await SecureStorage.storage
+        .write(key: "rememberMe", value: value.toString());
+    SecureStorage.storage.write(key: "userEmail", value: email);
+    SecureStorage.storage.write(key: "userPassword", value: password).then(
+      (value) {
+        print("login data stored successfully");
+      },
+    );
     update();
   }
 
+  //--- Log out method ---//
   @override
   logOut() {
     CacheHelper.removeData(key: "token").then((value) {

@@ -126,10 +126,13 @@ class LoginScreen extends StatelessWidget {
                       children: [
                         GetBuilder<LoginControllerImp>(
                           builder: (LoginControllerImp controller) => Checkbox(
-                            value: controller.check,
+                            value: controller.checkValue,
                             activeColor: AppColors.orange,
-                            onChanged: (value) =>
-                                controller.rememberMeMethod(value),
+                            onChanged: (value) => controller.rememberMeMethod(
+                              value,
+                              email: controller.emailController.text,
+                              password: controller.passwordController.text,
+                            ),
                           ),
                         ),
                         Text(

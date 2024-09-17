@@ -25,18 +25,18 @@ class CacheHelper {
       return await sharedPreferences.setStringList(key, value);
     }
   }
-//get data with a certain key
+ //get data with a certain key
   static Object? getData({required String key}) {
     return sharedPreferences.get(key);
   }
 
-//save (set) boolean value
+ //save (set) boolean value
   static Future<bool> putBoolean(
       {required String key, required bool value}) async {
     return await sharedPreferences.setBool(key, value);
   }
 
-//get boolean value
+ //get boolean value
   static bool? getBoolean({required String key}) {
     return sharedPreferences.getBool(key);
   }
