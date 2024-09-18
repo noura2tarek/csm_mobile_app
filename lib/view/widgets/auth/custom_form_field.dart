@@ -65,10 +65,10 @@ class CustomFormField extends StatelessWidget {
               .bodySmall!
               .copyWith(fontSize: 14.0, color: AppColors.grey2),
           hintText: hintText,
-          suffixIcon: IconButton(
+          suffixIcon: suffixIcon != null ? IconButton(
             icon: Icon(suffixIcon),
             onPressed: suffixPressed,
-          ),
+          ) : null,
           labelText: labelText,
         ),
       ),

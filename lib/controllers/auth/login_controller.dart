@@ -84,8 +84,6 @@ class LoginControllerImp extends LoginController {
         log("not customer");
         Get.offNamed(AppRoutes.notAuthorizedRoute);
       }
-      emailController.text = '';
-      passwordController.text = '';
     }).catchError((error) {
       isLoading(false);
       log(error.toString());
