@@ -39,7 +39,7 @@ class TicketContainer extends StatelessWidget {
           height: Get.height * 0.19,
           //156
           padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: 18.0,
+            horizontal: 15.0,
             vertical: 20.0,
           ),
           // equal to MediaQuery.of(context).size.width

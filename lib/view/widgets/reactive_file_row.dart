@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:csm_app/controllers/open_tickets/ticket_details_controller.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:open_file/open_file.dart';
@@ -76,6 +77,13 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
     }
   }
 
+   //-- Cancel download --//
+  cancelDownload(){
+    cancelToken.cancel();
+    setState(() {
+      downloading = false;
+    });
+  }
   //-- Check if file exists method --//
   checkFileExist() async {
     var storePath = await getPath();
@@ -89,7 +97,6 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
   //-- Open file method --//
   openFile() {
     OpenFile.open(filePath);
-    print("file open in $filePath");
   }
 
   @override
@@ -150,12 +157,9 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
                           valueColor:
                               const AlwaysStoppedAnimation<Color>(Colors.blue),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: Text(
-                            (progress * 100).toStringAsFixed(2),
-                            style: const TextStyle(fontSize: 12),
-                          ),
+                        IconButton(
+                          icon: const Icon(CupertinoIcons.clear, size: 16.0,),
+                          onPressed: cancelDownload,
                         )
                       ],
                     )

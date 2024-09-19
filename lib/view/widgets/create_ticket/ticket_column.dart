@@ -38,7 +38,7 @@ class TicketColumn extends StatelessWidget {
           children: [
             //-- Request guiId --//
             Text(
-              guiId ?? "id loading..",
+              guiId ?? "id loading",
               style: Theme.of(context)
                   .textTheme
                   .bodySmall!
@@ -48,17 +48,17 @@ class TicketColumn extends StatelessWidget {
               height: 24.0,
               alignment: Alignment.center,
               padding: const EdgeInsetsDirectional.symmetric(
-                  vertical: 4.0, horizontal: 15.0),
+                  vertical: 4.0, horizontal: 8.0),
               decoration: BoxDecoration(
                 color: AppColors.orange.withOpacity(0.22),
                 borderRadius: const BorderRadius.all(Radius.circular(2.0)),
               ),
               child: Text(
-                status != null ? capitalize(status!) : "Status..",
+                status != null ? capitalize(status!) : "Status",
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall!
-                    .copyWith(color: AppColors.redColor),
+                    .copyWith(color: AppColors.redColor, fontSize: 11.0),
               ), // ticket status
             ),
           ],

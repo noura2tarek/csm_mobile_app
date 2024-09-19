@@ -80,6 +80,7 @@ class TicketDetailsScreen extends StatelessWidget {
                 /*----------- Second Row (Assignee) details ----------*/
                 Padding(
                   padding: const EdgeInsetsDirectional.all(23.0),
+
                   child: DetailsCustomRow(
                     text1: '50'.tr,
                     text2: '51'.tr,

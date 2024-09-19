@@ -21,10 +21,12 @@ abstract class LoginController extends GetxController {
 
   // change password visibility //
   changePasswordVisibility();
+
   rememberMeMethod(bool? value,
       {required String email, required String password});
 
   goToForgetPassword();
+
   // log out //
   logOut();
 }
@@ -108,14 +110,16 @@ class LoginControllerImp extends LoginController {
   rememberMeMethod(bool? value,
       {required String email, required String password}) async {
     if (value != null) checkValue = value;
-    await SecureStorage.storage
-        .write(key: "rememberMe", value: value.toString());
-    SecureStorage.storage.write(key: "userEmail", value: email);
-    SecureStorage.storage.write(key: "userPassword", value: password).then(
-      (value) {
-        print("login data stored successfully");
-      },
-    );
+    if (value == true) {
+      await SecureStorage.storage
+          .write(key: "rememberMe", value: value.toString());
+      SecureStorage.storage.write(key: "userEmail", value: email);
+      SecureStorage.storage.write(key: "userPassword", value: password).then(
+        (value) {
+          print("login data stored successfully");
+        },
+      );
+    }
     update();
   }
 
