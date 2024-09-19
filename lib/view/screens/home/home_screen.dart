@@ -283,7 +283,7 @@ class TicketsListFilled extends StatelessWidget {
         );
       },
       itemCount: (ticketsList.length >= 4)
-          ? (ticketsList.length - 2)
+          ? (ticketsList.length - 3)
           : ticketsList.length,
     );
   }

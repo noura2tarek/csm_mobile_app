@@ -138,6 +138,7 @@ class MyTranslations extends Translations {
           '141': AppStringsEn.yourPasswordResetSuccessfully,
           '142': AppStringsEn.invalidOtpCode,
           '143': AppStringsEn.noResultsFound,
+          '144': AppStringsEn.ticketInfo,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -272,6 +273,7 @@ class MyTranslations extends Translations {
           '141': AppStringsAr.yourPasswordResetSuccessfully,
           '142': AppStringsAr.invalidOtpCode,
           '143': AppStringsAr.noResultsFound,
+          '144': AppStringsAr.ticketInfo,
         },
       };
 }

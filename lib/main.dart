@@ -7,6 +7,7 @@ import 'core/lists/lists.dart';
 import 'core/localization/locale_controller.dart';
 import 'core/services/services.dart';
 import 'core/utils/app_routes.dart';
+import 'core/utils/app_strings_en.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,7 +41,7 @@ class CSM extends StatelessWidget {
       hideFooterWhenNotFull: false,
       enableBallisticLoad: true,
       child: GetMaterialApp(
-        title: 'CSM App',
+        title: AppStringsEn.appTitle,
         debugShowCheckedModeBanner: false,
         // default locale
         locale: controller.initialLanguage,

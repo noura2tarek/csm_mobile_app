@@ -20,7 +20,7 @@ class TicketColumn extends StatelessWidget {
   final String beforeDate;
   final String? guiId;
   final String? status;
-  final String? description;
+  final String description;
   final String? openedDate;
   final String? digitalItemName;
   final String? createdFrom;
@@ -69,8 +69,11 @@ class TicketColumn extends StatelessWidget {
         //-- Ticket description or digital item name text --//
         Expanded(
           child: Text(
-            capitalize(description ??
-                '${digitalItemName ?? "loading"} ${ticketType ?? ""}'),
+            capitalize(
+              (description.trim().isEmpty)
+                  ? '${digitalItemName ?? "loading"} ${ticketType ?? ""}'
+                  : description,
+            ),
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
             style: Theme.of(context)

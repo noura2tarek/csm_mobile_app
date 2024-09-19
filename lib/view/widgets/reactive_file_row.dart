@@ -155,7 +155,7 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
                           strokeWidth: 2.4,
                           backgroundColor: Colors.grey,
                           valueColor:
-                              const AlwaysStoppedAnimation<Color>(Colors.blue),
+                              const AlwaysStoppedAnimation<Color>(AppColors.primaryColor),
                         ),
                         IconButton(
                           icon: const Icon(CupertinoIcons.clear, size: 16.0,),

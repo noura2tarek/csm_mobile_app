@@ -201,4 +201,8 @@ class AppStringsEn {
   // Otp
   static const String invalidOtpCode = 'Invalid OTP Code';
   static const String noResultsFound = 'No Results Found';
+  //
+  static const String ticketInfo = 'Ticket Info';
+
+
 }

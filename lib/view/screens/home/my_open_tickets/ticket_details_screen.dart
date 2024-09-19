@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:csm_app/view/widgets/custom_appBar.dart';
 import 'package:csm_app/view/widgets/ticket_details/cancel_tickt_button.dart';
@@ -26,6 +25,7 @@ class TicketDetailsScreen extends StatelessWidget {
     return GetBuilder<TicketDetailsControllerImp>(
       builder: (controller) {
         TicketDetailsData? ticketModel = controller.ticketDetailsData;
+        String description = ticketModel?.description ?? "";
         List<NoteData> ticketNotes = controller.ticketNotes;
         String ticketType = controller.ticketType;
         String? userImage;
@@ -36,8 +36,7 @@ class TicketDetailsScreen extends StatelessWidget {
         return Scaffold(
           /*----------- App Bar ------------*/
           appBar: CustomAppBar(
-            title: capitalize(ticketModel?.description ??
-                '${ticketModel?.digitalItemName ?? "loading"} ${ticketModel?.ticketType ?? ""}'),
+            title: '144'.tr,
           ),
           body: RefreshIndicator(
             onRefresh: controller.onRefresh,
@@ -54,7 +53,7 @@ class TicketDetailsScreen extends StatelessWidget {
                       isOpenedVisible: true,
                       beforeDate: '17'.tr,
                       guiId: ticketModel?.guiId,
-                      description: ticketModel?.description,
+                      description: description,
                       status: ticketModel?.status,
                       openedDate: ticketModel?.openedDate,
                     ),
@@ -80,7 +79,6 @@ class TicketDetailsScreen extends StatelessWidget {
                 /*----------- Second Row (Assignee) details ----------*/
                 Padding(
                   padding: const EdgeInsetsDirectional.all(23.0),
-
                   child: DetailsCustomRow(
                     text1: '50'.tr,
                     text2: '51'.tr,
@@ -320,15 +318,6 @@ class TicketDetailsScreen extends StatelessWidget {
                                           )),
                                 ],
                               ),
-                              const Spacer(),
-                              IconButton(
-                                  onPressed: () {
-                                    // nav to edit note
-                                  },
-                                  icon: const Icon(
-                                    Icons.more_vert_outlined,
-                                    color: AppColors.lightGrey,
-                                  )),
                             ],
                           ),
                           const SizedBox(
@@ -340,7 +329,7 @@ class TicketDetailsScreen extends StatelessWidget {
                           ),
                           if (ticketNotes[index].noteTxt != null)
                             ConditionalBuilder(
-                              condition: ticketNotes[index].noteTxt!.isNotEmpty,
+                              condition: ticketNotes[index].noteTxt?.isNotEmpty ?? false,
                               builder: (context) => const SizedBox(
                                 height: 15.0,
                               ),
@@ -350,7 +339,7 @@ class TicketDetailsScreen extends StatelessWidget {
                             ),
                           if (ticketNotes[index].noteTxt != null)
                             Visibility(
-                              visible: ticketNotes[index].noteTxt!.isNotEmpty,
+                              visible: ticketNotes[index].noteTxt?.isNotEmpty ?? false,
                               child: Text(
                                 ticketNotes[index].noteTxt ?? "Note Text",
                                 style: Theme.of(context)
@@ -361,7 +350,7 @@ class TicketDetailsScreen extends StatelessWidget {
                             ),
                           if (ticketNotes[index].noteTxt != null)
                             Visibility(
-                              visible: ticketNotes[index].noteTxt!.isNotEmpty,
+                              visible: ticketNotes[index].noteTxt?.isNotEmpty ?? false,
                               child: const SizedBox(
                                 height: 15.0,
                               ),

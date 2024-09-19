@@ -129,7 +129,7 @@ class LoginControllerImp extends LoginController {
     CacheHelper.removeData(key: "token").then((value) {
       CacheHelper.removeData(key: "currentIndex").then((value) {
         currentIndex = 0;
-        HomeLayoutControllerImp().onDelete;
+        HomeLayoutControllerImp().dispose();
         Get.offAllNamed(AppRoutes.loginRoute);
       });
     }).catchError((error) {

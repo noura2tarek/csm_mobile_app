@@ -60,9 +60,9 @@ class AppStringsAr {
   static const String priority = "الاولوية";
   static const String expectedResolution = "تاريخ الحل المتوقع";
   static const String assignedGroup = "المجموعة المخصصة";
-  static const String assignee = "المعين للعمل";
-  static const String assigneePhone = "هاتف المعين للعمل";
-  static const String assigneeEmail = "ايميل المعين للعمل";
+  static const String assignee = "المستخدم الداعم";
+  static const String assigneePhone = "هاتف المستخدم الداعم";
+  static const String assigneeEmail = "البريد الالكتروني للمستخدم الداعم";
   static const String serviceDesk = "مكتب الخدمات";
 
   //
@@ -194,5 +194,7 @@ class AppStringsAr {
   // Otp
   static const String invalidOtpCode = 'كود تحقق خاطئ';
   static const String noResultsFound = 'لم يتم العثور علي نتائج!';
+ //
+  static const String ticketInfo = 'معلومات البطاقة';
 
 }

@@ -8,7 +8,6 @@ import '../core/services/services.dart';
 import '../core/utils/app_routes.dart';
 import '../data/data_source/remote/api_constants.dart';
 import '../data/data_source/remote/dio_helper.dart';
-import 'approvals/approvals_controller.dart';
 
 abstract class HomeLayoutController extends GetxController {
   // abstract methods here
@@ -71,7 +70,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       } else {
         print(" user is  manager");
         isManager = true;
-        Get.put(ApprovalsControllerImp(), permanent: false);
       }
       // get from model:
       // get image

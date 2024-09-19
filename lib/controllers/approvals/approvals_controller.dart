@@ -15,10 +15,10 @@ abstract class ApprovalsController extends GetxController {
 
   // Go to Approval details method
   goToApprovalDetails({required String id, required String guiId});
+
   // On refresh
   Future<void> onRefresh();
   Future<void> onLoading();
-
 }
 
 class ApprovalsControllerImp extends ApprovalsController {
@@ -30,9 +30,11 @@ class ApprovalsControllerImp extends ApprovalsController {
   @override
   void onInit() async {
     localeController = Get.find();
-    await getApprovals()?.then((value) {
-      log('approvals finished');
-    });
+    if (isManager) {
+      await getApprovals()?.then((value) {
+        log('approvals finished');
+      });
+    }
     super.onInit();
   }
 

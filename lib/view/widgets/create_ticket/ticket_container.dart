@@ -65,7 +65,7 @@ class TicketContainer extends StatelessWidget {
             guiId: guiId,
             status: status,
             openedDate: openedDate,
-            description: description,
+            description: description ?? "",
           ),
         ),
       ),

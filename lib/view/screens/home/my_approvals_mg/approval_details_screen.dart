@@ -3,7 +3,6 @@ import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/view/widgets/approvals/reject_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../core/functions/functions.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/create_ticket/ticket_column.dart';
@@ -28,10 +27,10 @@ class ApprovalDetailsScreen extends StatelessWidget {
       builder: (controller) {
         CustomerInfoModel customerInfoModel = controller.customerInfoModel;
         TicketDetailsData? approvalDetailsData = controller.approvalDetailsData;
+        String description = approvalDetailsData?.description ?? "";
         return Scaffold(
           appBar: CustomAppBar(
-            title: capitalize(approvalDetailsData?.description ??
-                '${approvalDetailsData?.digitalItemName ?? "loading"} ${approvalDetailsData?.ticketType ?? ""}'),
+            title: '144'.tr,
           ),
           body: RefreshIndicator(
             onRefresh: controller.onRefresh,
@@ -49,7 +48,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       isOpenedVisible: true,
                       guiId: approvalDetailsData?.guiId,
                       openedDate: approvalDetailsData?.openedDate,
-                      description: approvalDetailsData?.description,
+                      description: description,
                       status: approvalDetailsData?.status,
                       beforeDate: '17'.tr,
                     ),
