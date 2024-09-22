@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../controllers/category/category_controller.dart';
 import '../../../../../controllers/category/sub_category_controller.dart';
-import '../../../../widgets/custom_appBar.dart';
-import '../../../../widgets/myDivider.dart';
+import '../../../../widgets/custom_appbar.dart';
+import '../../../../widgets/my_divider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';
 
 class SelectSubCategoryScreen extends StatelessWidget {
@@ -17,7 +17,7 @@ class SelectSubCategoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SubCategoryControllerImp subController = Get.find();
     List<SubCategories> subCategoriesList = [];
-    List<String?> _subCategoriesNames = [];
+    List<String?> subCategoriesNames = [];
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -27,9 +27,9 @@ class SelectSubCategoryScreen extends StatelessWidget {
         builder: (controller) {
           subCategoriesList = controller.subCategoriesList;
           if (subCategoriesList.isNotEmpty) {
-            _subCategoriesNames = [];
+            subCategoriesNames = [];
             for (var element in subCategoriesList) {
-              _subCategoriesNames.add(element.subCategoryName);
+              subCategoriesNames.add(element.subCategoryName);
             }
           }
           return ConditionalBuilder(
@@ -37,13 +37,12 @@ class SelectSubCategoryScreen extends StatelessWidget {
             builder: (context) => Padding(
               padding: const EdgeInsetsDirectional.only(top: 8.0),
               child: ListView.separated(
-                itemCount: _subCategoriesNames.length,
+                itemCount: subCategoriesNames.length,
                 // length of categories
                 scrollDirection: Axis.vertical,
                 itemBuilder: (context, index) {
                   return CustomListTile(
-                    itemTitle:
-                        _subCategoriesNames[index] ?? "sub category Name",
+                    itemTitle: subCategoriesNames[index] ?? "sub category Name",
                     onTab: () {
                       // get sub category items or issues
                       // subController.sDigitalSubCategoryId = subCategoriesList[index].id ?? "";

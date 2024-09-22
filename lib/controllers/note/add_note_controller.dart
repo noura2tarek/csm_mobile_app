@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 import 'package:csm_app/controllers/open_tickets/ticket_details_controller.dart';
 import 'package:file_picker/file_picker.dart';
@@ -50,32 +49,10 @@ class AddNoteControllerImp extends AddNoteController {
   @override
   pickFileAttachment() {
     // add attachment method in web
-    // Create a file input element
-    // final input = FileUploadInputElement()..multiple = false;
-    // // Listen for file selection
-    // input.click();
-    // input.onChange.listen((e) async {
-    //   final files = input.files;
-    //   if (files!.isEmpty) return;
-    //
-    //   final file = files[0];
-    //   String formattedSize = getFileSizeString(bytes: file.size);
-    //   print(file.name);
-    //   print(file.type);
-    //   pickedFiles.add(file);
-    //   filesSizes.add(formattedSize);
-    //   // filesA.add(file);
-    // });
-    // attachEnabled = false;
-    // update();
     // pick file from phone
     pickFile().then((file) async {
       if (file != null) {
-        print(file.name);
         String formattedSize = getFileSizeString(bytes: file.size);
-        log(formattedSize);
-        print(file.extension);
-        print(file.path);
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
         filesA.add(File(file.path!));
@@ -87,35 +64,6 @@ class AddNoteControllerImp extends AddNoteController {
 
   @override
   addNoteToTicket({required String noteTxt}) {
-    //final reader = FileReader();
-    // form data object to upload file
-    // diop.FormData formData = diop.FormData();
-    // if (pickedFiles.isNotEmpty) {
-    //   reader.readAsArrayBuffer(pickedFiles[0]);
-    //   reader.onLoadEnd.listen((e) async {
-    //     formData = diop.FormData.fromMap({
-    //       'noteAttachement': diop.MultipartFile.fromBytes(
-    //         reader.result as Uint8List,
-    //         filename: pickedFiles[0].name,
-    //       ),
-    //       'noteTxt': noteTxt,
-    //       'authorId': pUserId,
-    //       if (ticketType == 'request') 'requestId': id,
-    //       if (ticketType == 'incident') 'incidentId': id,
-    //     });
-    //     postNote(formData: formData);
-    //   });
-    // } else {
-    //   formData = diop.FormData.fromMap({
-    //     'noteAttachement': null,
-    //     'noteTxt': noteTxt,
-    //     'authorId': pUserId,
-    //     if (ticketType == 'request') 'requestId': id,
-    //     if (ticketType == 'incident') 'incidentId': id,
-    //   });
-    //   postNote(formData: formData);
-    // }
-
     // from phone
     diop.FormData formData = diop.FormData.fromMap({
       'noteAttachement': (pickedFiles.isNotEmpty)
@@ -143,7 +91,6 @@ class AddNoteControllerImp extends AddNoteController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       token: pToken,
     ).then((value) {
-      log("Note added successfully");
       // if success
       // go back to previous route
       Get.back();
@@ -157,9 +104,7 @@ class AddNoteControllerImp extends AddNoteController {
       filesSizes = <String>[].obs;
       noteController.text = '';
       update();
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
 // -- Remove Attachment method --//

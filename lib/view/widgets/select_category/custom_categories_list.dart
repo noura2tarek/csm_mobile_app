@@ -1,4 +1,4 @@
-import 'package:csm_app/view/widgets/myDivider.dart';
+import 'package:csm_app/view/widgets/my_divider.dart';
 import 'package:flutter/material.dart';
 import 'custom_list_tile.dart';
 

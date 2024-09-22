@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../custom_appBar.dart';
-import '../myDivider.dart';
+import '../custom_appbar.dart';
+import '../my_divider.dart';
 import 'custom_list_tile.dart';
 
 class CustomCategoriesScaffold extends StatelessWidget {

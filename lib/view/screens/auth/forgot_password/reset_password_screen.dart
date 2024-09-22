@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../controllers/auth/reset_password_controller.dart';
 import '../../../widgets/auth/custom_form_field.dart';
-import '../../../widgets/custom_appBar.dart';
+import '../../../widgets/custom_appbar.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
   ResetPasswordScreen({super.key});
@@ -77,12 +77,9 @@ class ResetPasswordScreen extends StatelessWidget {
                     onChanged: (v) {
                       if (!(v.compareTo(controller.passwordController.text) ==
                           0)) {
-                        print('passwords don\'t match');
                       } else if ((v
                               .compareTo(controller.passwordController.text) ==
-                          0)) {
-                        print('passwords  match');
-                      }
+                          0)) {}
                     },
                     validatorMethod: (String? v) {
                       if (!(v?.compareTo(controller.passwordController.text) ==

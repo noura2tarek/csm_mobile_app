@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/models/terms&p_model.dart';
 import 'package:get/get.dart';
@@ -27,12 +26,10 @@ class PrivacyPolicyControllerImp extends PrivacyPolicyController {
       url: ApiConstants.getPoliciesPath,
       token: pToken,
     ).then((value) {
-      log(value.data['message']);
       privacyModel = TermsAndPLModel.fromJson(value.data);
       privacyData = privacyModel!.data;
       update();
     }).catchError((error) {
-      log(error.toString());
     });
   }
 }

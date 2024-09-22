@@ -1,7 +1,3 @@
-import 'dart:developer';
-//import 'dart:io';
-//import 'dart:html';
-//import 'dart:typed_data';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
@@ -72,9 +68,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
       ticketDetailsData = ticketDetailsModel!.data!.first;
       update();
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
 // -- Get Ticket Notes method --//
@@ -91,19 +85,17 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ).then((value) {
       notesModel = NotesModel.fromJson(value.data);
       ticketNotes = notesModel!.data!;
-      log("the length of ticket notes is ${ticketNotes.length}");
+
       update();
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
   // -- Go to add note route --//
   @override
   goToAddNote() {
-    Get.toNamed(AppRoutes.addNoteRoute , arguments: {
-      'ticketType' : ticketType,
-      'id' : id,
+    Get.toNamed(AppRoutes.addNoteRoute, arguments: {
+      'ticketType': ticketType,
+      'id': id,
     });
   }
 
@@ -119,7 +111,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      print(value.data);
       // go back to previous route
       Get.back();
       // Show snack bar
@@ -129,9 +120,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
           color: chooseToastColor(ToastStates.SUCCESS));
       // Call get open tickets again
       openTicketsController.getOpenTickets();
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
   //-- Escalate ticket method --//
@@ -146,7 +135,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      print(value.data);
       // Show snack bar
       // Request escalated Successfully
       defaultSnackBar(
@@ -155,9 +143,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       // get ticket details & open tickets again
       getTicketDetails();
       openTicketsController.getOpenTickets();
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
   //-- Reopen ticket method --//
@@ -172,7 +158,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      // print(value.data);
       // Show snack bar
       // Request reopened Successfully
       defaultSnackBar(
@@ -181,9 +166,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       // get ticket details & open tickets again
       getTicketDetails();
       openTicketsController.getOpenTickets();
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
   @override
@@ -193,122 +176,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     getTicketNotes();
     update();
   }
-
-  //
-  // //-- Get download path method --//
-  // Future<String?> getDownloadPath() async {
-  //   Directory? directory;
-  //
-  //   try {
-  //      if (Platform.isIOS) {
-  //      directory = await getApplicationDocumentsDirectory();
-  //     } else {
-  //       directory = Directory('/storage/emulated/0/Download');
-  //       // Put file in global download folder, if for an unknown reason it didn't exist, we fallback
-  //       // ignore: avoid_slow_async_io
-  //       if (!await directory.exists()) {
-  //         directory = await getApplicationDocumentsDirectory(); //getExternalStorageDirectory
-  //       }
-  //      }
-  //   } catch (err) {
-  //     print("Cannot get download folder path");
-  //   }
-  //   return directory?.path; //  directory?.path;
-  // }
-  //
-  // RxBool downloadComplete = false.obs;
-  // String filePathString = '';
-  //
-  // //--  Download note method --//
-  // @override
-  // downloadNote({required String noteAttachment}) async {
-  //   if (await Permission.storage.request().isGranted) {
-  //     try {
-  //       // Get the directory to store the downloaded file
-  //       // Directory? directory = await getDownloadsDirectory();
-  //       String? directory = await getDownloadPath();
-  //       String filePath = '$directory/$noteAttachment';
-  //       filePathString = filePath;
-  //       // Make a request to download the file //
-  //       DioHelper.downloadFile(
-  //         url: ticketType == "request"
-  //             ? ApiConstants.downloadRequestNotePath(
-  //                 requestId: id, noteAttachment: noteAttachment)
-  //             : ApiConstants.downloadIncidentNotePath(
-  //                 incidentId: id, noteAttachment: noteAttachment),
-  //         savePath: filePath,
-  //         token: pToken,
-  //       ).then((value) {
-  //         if (value.statusCode == 200) {
-  //           print('File downloaded successfully to $filePath');
-  //           downloadComplete(true);
-  //           defaultSnackBar(
-  //               message:
-  //                   "File downloaded successfully in your downloads folder",
-  //               color: chooseToastColor(ToastStates.SUCCESS));
-  //         } else {
-  //
-  //           print('Failed to download file: ${value.statusCode}');
-  //           downloadComplete(false);
-  //           defaultSnackBar(
-  //               message: "Failed to download file",
-  //               color: chooseToastColor(ToastStates.ERROR));
-  //         }
-  //       }).catchError((error) {
-  //         print('Error downloading file: $error');
-  //         defaultSnackBar(
-  //             message: "Error downloading file",
-  //             color: chooseToastColor(ToastStates.ERROR));
-  //       });
-  //     } catch (e) {
-  //       print('Error downloading file: $e');
-  //     }
-  //   }
-  // }
-  //
-  // //-- Open file --//
-  // @override
-  // openFile() async {
-  //   //Support for custom add types
-  //   final Map? types;
-  //   if (Platform.isAndroid) {
-  //     types = {
-  //       ".pdf": "application/pdf",
-  //       ".dwg": "application/x-autocad",
-  //       ".doc": "application/msword",
-  //       ".docx":
-  //           "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  //       ".ppt": "application/vnd.ms-powerpoint",
-  //       ".jpeg": "image/jpeg",
-  //       ".jpg": "image/jpeg",
-  //       ".png": "image/png",
-  //       ".xml": "text/plain",
-  //     };
-  //   } else {
-  //     types = {
-  //       ".pdf": "com.adobe.pdf",
-  //       ".doc": "com.microsoft.word.doc",
-  //       ".docx":
-  //           "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  //       ".jpeg": "public.jpeg",
-  //       ".jpg": "public.jpeg",
-  //       ".png": "public.png",
-  //       ".xml": "text/plain",
-  //       ".ppt": "com.microsoft.powerpoint.​ppt"
-  //     };
-  //   }
-  //
-  //   final extension = path.extension(filePathString);
-  //   await OpenFile.open(filePathString);
-  //
-  //   // //final String filePath = testFile.absolute.path;
-  //   // final Uri uri = Uri.file(filePathString);
-  //   //
-  //   // if (!File(uri.toFilePath()).existsSync()) {
-  //   //   throw Exception('$uri does not exist!');
-  //   // }
-  //   // await launchUrl(uri);
-  // }
 
   @override
   void onClose() {

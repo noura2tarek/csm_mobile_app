@@ -1,7 +1,4 @@
-import 'dart:developer';
 import 'dart:io';
-//import 'dart:html';
-//import 'dart:typed_data';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -59,24 +56,6 @@ class QuickTicketControllerImp extends QuickTicketController {
 
   @override
   submitQuickTicket({required String description}) {
-    //  final reader = FileReader();
-    //  // form data object to upload file
-    // diop.FormData formData = diop.FormData();
-    // if (pickedFiles.isNotEmpty) {
-    //   reader.readAsArrayBuffer(pickedFiles[0]);
-    //   reader.onLoadEnd.listen((e) async {
-    //     formData = diop.FormData.fromMap({
-    //             'attachment': diop.MultipartFile.fromBytes(
-    //               reader.result as Uint8List,
-    //               filename: pickedFiles[0].name,
-    //             ),
-    //             "description": description,
-    //             "urgency": urgencyValue,
-    //           });
-    //     postQuickTicket(formData: formData);
-    //   });
-    // }
-
     diop.FormData formData = diop.FormData.fromMap({
       "attachment": (pickedFiles.isNotEmpty)
           ? diop.MultipartFile.fromFileSync(
@@ -112,9 +91,7 @@ class QuickTicketControllerImp extends QuickTicketController {
       // then nav back to home
       update();
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
   // on changed urgency  drop down
@@ -138,35 +115,10 @@ class QuickTicketControllerImp extends QuickTicketController {
   //-- Add attachment method --//
   @override
   addAttachment() {
-    // Add attachment method in web
-    // Create a file input element
-    // final input = FileUploadInputElement()
-    //   //..accept = 'image/*'
-    //   ..multiple = false;
-    // // Listen for file selection
-    // input.click();
-    // input.onChange.listen((e) async {
-    //   final files = input.files;
-    //   if (files!.isEmpty) return;
-    //
-    //   final file = files[0];
-    //   String formattedSize = getFileSizeString(bytes: file.size);
-    //   print(file.name);
-    //   print(file.type);
-    //   pickedFiles.add(file);
-    //   filesSizes.add(formattedSize);
-    //   attachEnabled = false;
-    //   update();
-    //  // filesA.add(file);
-    // });
-
     // Attach file in user phone
     pickFile().then((file) async {
       if (file != null) {
-        print(file.name);
         String formattedSize = getFileSizeString(bytes: file.size);
-        log(formattedSize);
-        print(file.extension);
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
         filesA.add(File(file.path!));

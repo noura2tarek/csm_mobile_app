@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -45,18 +44,13 @@ class CategoryControllerImp extends CategoryController {
       token: token,
     ).then((value) {
       isLoading = false;
-      print(value.data);
       categoryModel = DigitalCategoryModel.fromJson(value.data);
-      log(categoryModel!.message);
-      log("length of Categories list  ${categoryModel!.data!.length}"); // length of list of categories
       categoriesList = categoryModel!.data;
-      print(categoriesList);
-      print(categoriesList![0].subCategories);
+
       update();
     }).catchError((error) {
       isLoading = false;
       update();
-      log(error.toString());
     });
   }
 

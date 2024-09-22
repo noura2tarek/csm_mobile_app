@@ -5,7 +5,7 @@ abstract class AppStyles {
   static const TextStyle boldStyle = TextStyle(fontWeight: FontWeight.w600, fontSize: 18.0, color: AppColors.black);
 
   ///// --app bar title text style ----//////
-  static const TextStyle MediumStyle18 =
+  static const TextStyle mediumStyle18 =
   TextStyle(
     color: AppColors.white,
     fontWeight: FontWeight.w500,

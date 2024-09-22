@@ -7,9 +7,9 @@ import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_images.dart';
 import '../../../../../core/utils/app_routes.dart';
-import '../../../../widgets/custom_appBar.dart';
+import '../../../../widgets/custom_appbar.dart';
 import '../../../../widgets/loading_widgets/category_loading_widget.dart';
-import '../../../../widgets/myDivider.dart';
+import '../../../../widgets/my_divider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';
 
 class SelectCategoryScreen extends StatelessWidget {
@@ -17,7 +17,7 @@ class SelectCategoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<String?> _categoriesNames = [];
+    List<String?> categoriesNames = [];
     return Scaffold(
       appBar: CustomAppBar(
         title: '64'.tr,
@@ -27,9 +27,9 @@ class SelectCategoryScreen extends StatelessWidget {
           List<CategoryData>? categoriesList = controller.categoriesList ?? [];
 
           if (categoriesList.isNotEmpty) {
-            _categoriesNames = [];
+            categoriesNames = [];
             for (var element in categoriesList) {
-              _categoriesNames.add(element.categoryName);
+              categoriesNames.add(element.categoryName);
             }
           }
           return ConditionalBuilder(
@@ -43,7 +43,7 @@ class SelectCategoryScreen extends StatelessWidget {
                   scrollDirection: Axis.vertical,
                   itemBuilder: (context, index) {
                     return CustomListTile(
-                      itemTitle: _categoriesNames[index] ?? "category Name",
+                      itemTitle: categoriesNames[index] ?? "category Name",
                       leadingIcon: (categoriesList[index].categoryIcon !=
                                   null &&
                               categoriesList[index].categoryIcon!.isNotEmpty)

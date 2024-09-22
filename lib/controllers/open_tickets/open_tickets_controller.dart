@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -28,10 +27,6 @@ abstract class OpenTicketsController extends GetxController {
 class OpenTicketsControllerImp extends OpenTicketsController {
   late TicketsModel openTicketsModel;
   late LocaleController localeController;
-
-  //RxList<TicketData>? ticketsList = <TicketData>[].obs;
-  //final _dataStream = Rx<List<TicketData>>([]);
-  //List<TicketData> get ticketsList => _dataStream.value;
   List<TicketData> ticketsList = [];
   late Timer timer;
   RefreshController refreshController =
@@ -40,9 +35,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   @override
   void onInit() async {
     localeController = Get.find();
-    await getOpenTickets().then((value) {
-      log('get open tickets finished');
-    });
+    await getOpenTickets().then((value) {});
     super.onInit();
   }
 
@@ -57,17 +50,13 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       openTicketsLoading = false;
-      print(value.data);
       openTicketsModel = TicketsModel.fromJson(value.data);
-      // length of tickets list
-      log("length of tickets list  ${openTicketsModel.data!.length}");
       ticketsList = openTicketsModel.data!;
       update();
       // _dataStream.value = openTicketsModel.data!;
     }).catchError((error) {
       openTicketsLoading = false;
       update();
-      log("my error is ${error.toString()}");
     });
     return ticketsList;
   }

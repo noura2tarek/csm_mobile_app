@@ -31,7 +31,6 @@ class HomeControllerImp extends HomeController {
     super.onInit();
   }
 
-
   @override
   goToChooseTicketType() {
     // nav to choose ticket type page
@@ -72,11 +71,6 @@ class HomeControllerImp extends HomeController {
       update();
     });
     return content;
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
   }
 
   @override

@@ -1,4 +1,4 @@
-import 'package:csm_app/core/middleWare/auth_middleWare.dart';
+import 'package:csm_app/core/middleWare/auth_middleware.dart';
 import 'package:csm_app/core/utils/app_routes.dart';
 import 'package:csm_app/core/utils/bindings/approval_details_bindings.dart';
 import 'package:csm_app/core/utils/bindings/approvals_bindings.dart';
@@ -38,7 +38,7 @@ import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart'
 import 'package:csm_app/view/screens/layout/home_layout.dart';
 import 'package:csm_app/view/screens/more/more_page.dart';
 import 'package:csm_app/view/screens/more/privacy_policy_screen.dart';
-import 'package:csm_app/view/screens/more/terms_&conditions_screen.dart';
+import 'package:csm_app/view/screens/more/terms_conditions_screen.dart';
 import 'package:csm_app/view/screens/notifications/notifications.dart';
 import 'package:csm_app/view/screens/outages/outages.dart';
 import 'package:csm_app/view/screens/search/search_screen.dart';

@@ -1,6 +1,6 @@
 import 'package:csm_app/controllers/contact_controller.dart';
-import 'package:csm_app/view/widgets/custom_appBar.dart';
-import 'package:csm_app/view/widgets/myDivider.dart';
+import 'package:csm_app/view/widgets/custom_appbar.dart';
+import 'package:csm_app/view/widgets/my_divider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';

@@ -14,7 +14,7 @@ class CustomRichText extends StatelessWidget {
       text: TextSpan(
         children: [
           if (starVisible)
-            TextSpan(
+            const TextSpan(
               text: "*",
               style: TextStyle(color: AppColors.redColor),
             ),

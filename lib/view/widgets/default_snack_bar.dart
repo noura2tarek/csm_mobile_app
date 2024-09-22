@@ -12,7 +12,7 @@ SnackbarController defaultSnackBar({required String message, required Color colo
     snackPosition: SnackPosition.BOTTOM,
     messageText: Text(
       message,
-      style: AppStyles.MediumStyle18.copyWith(
+      style: AppStyles.mediumStyle18.copyWith(
           fontSize: 16.0, color: AppColors.black2),
     ),
     titleText: Container(),

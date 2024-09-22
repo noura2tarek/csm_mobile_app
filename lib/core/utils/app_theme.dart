@@ -15,7 +15,7 @@ ThemeData englishTheme = ThemeData(
   appBarTheme: const AppBarTheme(
     backgroundColor: AppColors.primaryColor,
     centerTitle: true,
-    titleTextStyle: AppStyles.MediumStyle18,
+    titleTextStyle: AppStyles.mediumStyle18,
     iconTheme: IconThemeData(color: AppColors.white),
     elevation: 4.0,
   ),
@@ -110,7 +110,7 @@ ThemeData arabicTheme = ThemeData(
   appBarTheme: const AppBarTheme(
     backgroundColor: AppColors.primaryColor,
     centerTitle: true,
-    titleTextStyle: AppStyles.MediumStyle18,
+    titleTextStyle: AppStyles.mediumStyle18,
     iconTheme: IconThemeData(color: AppColors.white),
     elevation: 4.0,
   ),

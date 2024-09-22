@@ -7,7 +7,7 @@ import 'package:substring_highlight/substring_highlight.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../data/models/tickets_model.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
-import '../../widgets/myDivider.dart';
+import '../../widgets/my_divider.dart';
 
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});

@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/utils/app_strings_en.dart';
@@ -67,37 +66,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   // -- Add incident method -- //
   @override
   addIncident({required String description}) async {
-    //  final reader = FileReader();
-    //  // form data object to upload file
-    // diop.FormData formData = diop.FormData();
-    // if (pickedFiles.isNotEmpty) {
-    //   reader.readAsArrayBuffer(pickedFiles[0]);
-    //   reader.onLoadEnd.listen((e) async {
-    //     formData = diop.FormData.fromMap({
-    //       'attachment': diop.MultipartFile.fromBytes(
-    //         reader.result as Uint8List,
-    //         filename: pickedFiles[0].name,
-    //       ),
-    //       "description": description,
-    //       "urgency": urgencyValue,
-    //       "categoryName": sDigitalCategoryName,
-    //       "digitalSubCategoryId": sDigitalSubCategoryId,
-    //       "issueId": sDigitalItemId,
-    //     });
-    //     postIncident(formData: formData);
-    //   });
-    // } else {
-    //   formData = diop.FormData.fromMap({
-    //     'attachment': null,
-    //     "description": description,
-    //     "urgency": urgencyValue,
-    //     "categoryName": sDigitalCategoryName,
-    //     "digitalSubCategoryId": sDigitalSubCategoryId,
-    //     "issueId": sDigitalItemId,
-    //   });
-    //   postIncident(formData: formData);
-    // }
-
     diop.FormData formData = diop.FormData.fromMap({
       "attachment": (pickedFiles.isNotEmpty)
           ? diop.MultipartFile.fromFile(
@@ -125,8 +93,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      //print(value.data);
-      log("incident created successfully");
       // if success
       // call get open tickets again from open tickets controller
       openTicketsController.getOpenTickets();
@@ -137,9 +103,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       // then nav back to home
       update();
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
   // on changed urgency  drop down //
@@ -154,28 +118,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   //-- Add attachment method --//
   @override
   addAttachment() {
-    // add attachment method in web
-    // Create a file input element
-    // final input = FileUploadInputElement()
-    //   //..accept = 'image/*'
-    //   ..multiple = false;
-    // // Listen for file selection
-    // input.click();
-    // input.onChange.listen((e) async {
-    //   final files = input.files;
-    //   if (files!.isEmpty) return;
-    //
-    //   final file = files[0];
-    //   String formattedSize = getFileSizeString(bytes: file.size);
-    //   print(file.name);
-    //   print(file.type);
-    //   pickedFiles.add(file);
-    //   filesSizes.add(formattedSize);
-    //  // filesA.add(file);
-    // });
-    // attachEnabled = false;
-    // update();
-
     pickFile().then((file) async {
       if (file != null) {
         String formattedSize = getFileSizeString(bytes: file.size);

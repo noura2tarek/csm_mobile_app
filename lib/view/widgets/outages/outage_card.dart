@@ -15,15 +15,18 @@ class OutageCard extends StatelessWidget {
           text: TextSpan(
             children: <TextSpan>[
               TextSpan(
-                  text: "ATTENTION:  ",
-                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold, fontSize: 16.0),
+                text: "ATTENTION:  ",
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium!
+                    .copyWith(fontWeight: FontWeight.bold, fontSize: 16.0),
               ),
               TextSpan(
                 text: 'We are facing issues with our E-Mail',
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16.0,
-                ),
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16.0,
+                    ),
               ),
             ],
           ),
@@ -34,12 +37,15 @@ class OutageCard extends StatelessWidget {
         Container(
           padding: const EdgeInsetsDirectional.all(10.0),
           decoration: BoxDecoration(
-            color: Color(0xffeaf1e9),
+            color: const Color(0xffeaf1e9),
             borderRadius: BorderRadius.circular(10.0),
           ),
           child: Text(
             "No system is reporting an issue",
-            style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.black),
+            style: Theme.of(context)
+                .textTheme
+                .bodyMedium!
+                .copyWith(color: AppColors.black),
           ),
         ),
         const SizedBox(
@@ -49,11 +55,14 @@ class OutageCard extends StatelessWidget {
           padding: const EdgeInsetsDirectional.all(10.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.0),
-            color: Color(0xffffcaca).withOpacity(0.6),
+            color: const Color(0xffffcaca).withOpacity(0.6),
           ),
           child: Text(
             "We are facing issues with our E-Mail Services",
-            style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.black),
+            style: Theme.of(context)
+                .textTheme
+                .bodyMedium!
+                .copyWith(color: AppColors.black),
           ),
         ),
       ],

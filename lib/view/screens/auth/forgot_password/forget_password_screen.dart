@@ -1,4 +1,4 @@
-import 'package:csm_app/view/widgets/custom_appBar.dart';
+import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../controllers/auth/forgot_password_controller.dart';

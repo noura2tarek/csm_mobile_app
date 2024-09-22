@@ -99,12 +99,11 @@ Future<String?>? getPath() async {
       return directory.path;
     } else {
       directory = await getExternalStorageDirectory();
-      ///storage/emulated/0/Android/data/com.example.csm/files/Thu Sep 12 2024To-do app.pdf
+
       return directory?.path;
     }
-  } catch (e) {
-    print("Cannot get download folder path");
-  }
+  // ignore: empty_catches
+  } catch (e) {}
   return null;
 }
 
@@ -125,8 +124,7 @@ Future<String?> getDownloadPath() async {
             await getApplicationDocumentsDirectory(); //getExternalStorageDirectory
       }
     }
-  } catch (err) {
-    print("Cannot get download folder path");
-  }
+  // ignore: empty_catches
+  } catch (err) {}
   return directory?.path; //  directory?.path;
 }

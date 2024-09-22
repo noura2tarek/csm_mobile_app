@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_routes.dart';
-import '../myDivider.dart';
+import '../my_divider.dart';
 import 'custom_drop_down_button.dart';
 import 'custom_rich_text.dart';
 

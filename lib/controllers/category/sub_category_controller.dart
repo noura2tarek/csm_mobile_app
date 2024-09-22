@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/controllers/choose_ticket_type_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -43,13 +42,11 @@ class SubCategoryControllerImp extends SubCategoryController {
   }) {
     isLoading = true;
     if (chooseTicketController.request) {
-      log("number of items is ${itemsList.length}");
       Get.toNamed(AppRoutes.selectCategoryItemRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
         'sDigitalSubCategoryId': subCatId,
       });
     } else if (!chooseTicketController.request) {
-      log("number of issues is ${itemsList.length}");
       Get.toNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
         'sDigitalCategoryName': sDigitalCategoryName,
@@ -65,19 +62,16 @@ class SubCategoryControllerImp extends SubCategoryController {
       token: pToken,
     ).then((value) {
       isLoading = false;
-      print(value.data);
       itemsList = ItemModel.fromJson(value.data).data!;
       update();
     }).catchError((error) {
       isLoading = false;
       update();
-      log(error.toString());
     });
   }
 
   @override
   void onClose() {
-    // categoryController = null;
     itemsList = [];
     sDigitalCategoryId = '';
     sDigitalCategoryName = '';

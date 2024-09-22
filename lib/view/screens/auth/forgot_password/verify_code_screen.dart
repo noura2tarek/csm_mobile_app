@@ -5,7 +5,7 @@ import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:get/get.dart';
 import '../../../../controllers/auth/verify_code_controller.dart';
 import '../../../../core/utils/app_colors.dart';
-import '../../../widgets/custom_appBar.dart';
+import '../../../widgets/custom_appbar.dart';
 
 class VerifyCodeScreen extends StatelessWidget {
   const VerifyCodeScreen({super.key});

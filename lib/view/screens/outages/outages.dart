@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../widgets/outages/outage_card.dart';
 
 class OutagesScreen extends StatelessWidget {
-  const OutagesScreen({Key? key}) : super(key: key);
+  const OutagesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

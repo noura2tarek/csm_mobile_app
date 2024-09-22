@@ -2,19 +2,20 @@ import 'package:flutter/material.dart';
 import '../quick_ticket/custom_drop_down_button.dart';
 
 class CustomOptionColumn extends StatelessWidget {
-  CustomOptionColumn({
+  const CustomOptionColumn({
     super.key,
     required this.optionText,
     this.startPadding = 18.0,
     required this.aValue,
-    required this.dropDownFunction, required this.answerOptions,
+    required this.dropDownFunction,
+    required this.answerOptions,
   });
 
   final String optionText;
   final List<String> answerOptions;
   final double startPadding;
   final void Function(String?)? dropDownFunction;
-  late String aValue;
+  final String aValue;
 
   @override
   Widget build(BuildContext context) {
@@ -25,10 +26,7 @@ class CustomOptionColumn extends StatelessWidget {
           padding: EdgeInsetsDirectional.only(start: startPadding, top: 20.0),
           child: Text(
             optionText,
-            style: Theme
-                .of(context)
-                .textTheme
-                .headlineSmall,
+            style: Theme.of(context).textTheme.headlineSmall,
           ),
         ),
         const SizedBox(

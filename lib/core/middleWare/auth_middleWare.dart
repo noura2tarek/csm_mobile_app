@@ -11,7 +11,6 @@ class AuthMiddleWare extends GetMiddleware {
   @override
   int? get priority => 1;
 
-  //{id: cfe0576a-f97a-418c-a209-99c14b61d67b, email: ahmed@aitbeg.com, userType: agent, firstName: Ahmed, LastName: Ali, supportUser: 1, image: null, iat: 1720534070, exp: 1728310070}
   @override
   RouteSettings? redirect(String? route) {
     String? token = CacheHelper.getData(key: 'token') as String?;

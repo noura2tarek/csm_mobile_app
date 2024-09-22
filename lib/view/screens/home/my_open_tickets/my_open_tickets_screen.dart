@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
-import '../../../widgets/custom_appBar.dart';
+import '../../../widgets/custom_appbar.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
 import '../../../widgets/open_tickets/empty_open_tickets.dart';
 import '../../../widgets/loading_widgets/tikcet_loading_widget.dart';

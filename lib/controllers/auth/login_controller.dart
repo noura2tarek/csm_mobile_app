@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
@@ -76,19 +75,16 @@ class LoginControllerImp extends LoginController {
       isLoading(false);
       if (decodedToken["userType"] == "customer") {
         pUserId = decodedToken['id'];
-        log("customer");
         CacheHelper.savaData(key: 'token', value: pToken).then((value) {
           CacheHelper.savaData(key: 'userId', value: pUserId).then((value) {
             return Get.offAllNamed(AppRoutes.homeLayoutRoute);
           });
         });
       } else {
-        log("not customer");
         Get.offNamed(AppRoutes.notAuthorizedRoute);
       }
     }).catchError((error) {
       isLoading(false);
-      log(error.toString());
     });
   }
 
@@ -115,10 +111,8 @@ class LoginControllerImp extends LoginController {
           .write(key: "rememberMe", value: value.toString());
       SecureStorage.storage.write(key: "userEmail", value: email);
       SecureStorage.storage.write(key: "userPassword", value: password).then(
-        (value) {
-          print("login data stored successfully");
-        },
-      );
+            (value) {},
+          );
     }
     update();
   }
@@ -132,9 +126,7 @@ class LoginControllerImp extends LoginController {
         HomeLayoutControllerImp().dispose();
         Get.offAllNamed(AppRoutes.loginRoute);
       });
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
   @override

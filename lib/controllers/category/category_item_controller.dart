@@ -6,7 +6,6 @@ import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/models/item_question_model.dart';
 
-
 abstract class CategoryItemController extends GetxController {
   // get item questions
   getItemQuestions({required String itemId});
@@ -37,8 +36,6 @@ class CategoryItemControllerImp extends CategoryItemController {
       // get token from public variables
       token: pToken,
     ).then((value) {
-      //sDigitalItemId = itemId;
-      print(value.data);
       itemQuestionModel = ItemQuestionModel.fromJson(value.data);
       itemQuestionsList = itemQuestionModel.data!;
       log("the length of item questions is ${itemQuestionsList.length}");
@@ -56,9 +53,7 @@ class CategoryItemControllerImp extends CategoryItemController {
       //     "sDigitalItemId": itemId,
       //   });
       // }
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
   @override

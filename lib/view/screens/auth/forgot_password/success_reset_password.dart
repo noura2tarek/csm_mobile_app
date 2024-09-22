@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../controllers/auth/success_reset_password_controller.dart';
 import '../../../../core/utils/app_colors.dart';
-import '../../../widgets/custom_appBar.dart';
+import '../../../widgets/custom_appbar.dart';
 import '../../../widgets/custom_button.dart';
 
 class SuccessResetPasswordScreen extends StatelessWidget {

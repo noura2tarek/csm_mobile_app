@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../controllers/category/sub_category_controller.dart';
 import '../../../../../data/models/item_model.dart';
-import '../../../../widgets/custom_appBar.dart';
-import '../../../../widgets/myDivider.dart';
+import '../../../../widgets/custom_appbar.dart';
+import '../../../../widgets/my_divider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';
 
 class SelectIncidentIssue extends StatelessWidget {

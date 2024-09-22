@@ -1,7 +1,6 @@
-import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
 import '../../data/data_source/remote/api_constants.dart';
@@ -32,15 +31,11 @@ class ForgotPasswordControllerImp extends ForgotPasswordController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       data: {"email": email},
     ).then((v) {
-      print(v.data['message']);
       resetToken = v.data['data']['token'];
-      print(resetToken);
       update();
       // after finish go to verify code screen
       Get.offNamed(AppRoutes.verifyCodeRoute, arguments: {'email': email});
-    }).catchError((error) {
-      log(error.toString());
-    });
+    }).catchError((error) {});
   }
 
   @override

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../core/utils/app_colors.dart';
-import '../myDivider.dart';
+import '../my_divider.dart';
 
 class CategoryLoadingWidget extends StatelessWidget {
   const CategoryLoadingWidget({

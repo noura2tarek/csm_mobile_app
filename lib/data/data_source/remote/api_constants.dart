@@ -1,6 +1,5 @@
 class ApiConstants {
   static const String baseUrl = 'https://csm-api.aitbeg.com:5000/api/v1';
-
   // Auth
   static const String loginPath = '$baseUrl/auth/login';
   static const String getCustomerInfoPath = "$baseUrl/user/me";

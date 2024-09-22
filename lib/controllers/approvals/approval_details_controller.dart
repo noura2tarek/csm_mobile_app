@@ -81,7 +81,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         snackPosition: SnackPosition.BOTTOM,
         messageText: Text(
           "${value.data['message']}",
-          style: AppStyles.MediumStyle18.copyWith(
+          style: AppStyles.mediumStyle18.copyWith(
               fontSize: 17.0, color: AppColors.black2),
         ),
         titleText: Container(),
@@ -115,7 +115,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         snackPosition: SnackPosition.BOTTOM,
         messageText: Text(
           "${value.data['message']}",
-          style: AppStyles.MediumStyle18.copyWith(
+          style: AppStyles.mediumStyle18.copyWith(
               fontSize: 17.0, color: AppColors.black2),
         ),
         titleText: Container(),

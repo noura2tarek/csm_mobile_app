@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
-import 'package:csm_app/view/widgets/custom_appBar.dart';
+import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:csm_app/view/widgets/ticket_details/cancel_tickt_button.dart';
 import 'package:csm_app/view/widgets/ticket_details/escalate_button.dart';
 import 'package:csm_app/view/widgets/ticket_details/reopen_button.dart';
@@ -13,7 +13,7 @@ import '../../../../core/utils/app_images.dart';
 import '../../../../data/models/notes_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/default_dialog.dart';
-import '../../../widgets/myDivider.dart';
+import '../../../widgets/my_divider.dart';
 import '../../../widgets/reactive_file_row.dart';
 import '../../../widgets/ticket_details/details_custom_row.dart';
 

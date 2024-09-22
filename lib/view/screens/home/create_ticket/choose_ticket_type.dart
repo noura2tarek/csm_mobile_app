@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../widgets/choose_ticket_type/continue_button.dart';
 import '../../../widgets/choose_ticket_type/choose_ticket_container.dart';
-import '../../../widgets/custom_appBar.dart';
+import '../../../widgets/custom_appbar.dart';
 
 class ChooseTicketTypeScreen extends StatelessWidget {
   const ChooseTicketTypeScreen({super.key});

@@ -46,7 +46,7 @@ class DioHelper {
                   titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
-                    style: AppStyles.MediumStyle18.copyWith(
+                    style: AppStyles.mediumStyle18.copyWith(
                         fontSize: 15.0, color: AppColors.black),
                   ),
                 );
@@ -62,7 +62,7 @@ class DioHelper {
                   titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
-                    style: AppStyles.MediumStyle18.copyWith(
+                    style: AppStyles.mediumStyle18.copyWith(
                         fontSize: 15.0, color: AppColors.black),
                   ),
                 );
@@ -78,7 +78,7 @@ class DioHelper {
                   titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
-                    style: AppStyles.MediumStyle18.copyWith(
+                    style: AppStyles.mediumStyle18.copyWith(
                         fontSize: 15.0, color: AppColors.black),
                   ),
                 );
@@ -94,7 +94,7 @@ class DioHelper {
                   titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
-                    style: AppStyles.MediumStyle18.copyWith(
+                    style: AppStyles.mediumStyle18.copyWith(
                         fontSize: 15.0, color: AppColors.black2),
                   ),
                 );
@@ -131,7 +131,7 @@ class DioHelper {
               ),
               messageText: Text(
                 e.response?.data['message'],
-                style: AppStyles.MediumStyle18.copyWith(
+                style: AppStyles.mediumStyle18.copyWith(
                     fontSize: 15.0, color: AppColors.black2),
               ),
             );

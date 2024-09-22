@@ -67,9 +67,7 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
           downloading = false;
           fileExists = true;
         });
-        print("File Downloaded to path : $filePath");
       } catch (e) {
-        print(e);
         setState(() {
           downloading = false;
         });
@@ -77,13 +75,14 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
     }
   }
 
-   //-- Cancel download --//
-  cancelDownload(){
+  //-- Cancel download --//
+  cancelDownload() {
     cancelToken.cancel();
     setState(() {
       downloading = false;
     });
   }
+
   //-- Check if file exists method --//
   checkFileExist() async {
     var storePath = await getPath();
@@ -154,11 +153,14 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
                           value: progress,
                           strokeWidth: 2.4,
                           backgroundColor: Colors.grey,
-                          valueColor:
-                              const AlwaysStoppedAnimation<Color>(AppColors.primaryColor),
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                              AppColors.primaryColor),
                         ),
                         IconButton(
-                          icon: const Icon(CupertinoIcons.clear, size: 16.0,),
+                          icon: const Icon(
+                            CupertinoIcons.clear,
+                            size: 16.0,
+                          ),
                           onPressed: cancelDownload,
                         )
                       ],

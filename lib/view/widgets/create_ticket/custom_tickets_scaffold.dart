@@ -1,6 +1,6 @@
 import 'package:csm_app/view/widgets/create_ticket/tickets_custom_list.dart';
 import 'package:flutter/material.dart';
-import '../custom_appBar.dart';
+import '../custom_appbar.dart';
 
 class CustomTicketsScaffold extends StatelessWidget {
   const CustomTicketsScaffold({

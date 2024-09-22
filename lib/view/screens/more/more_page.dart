@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/auth/login_controller.dart';
 import '../../../core/utils/app_routes.dart';
-import '../../widgets/myDivider.dart';
+import '../../widgets/my_divider.dart';
 import '../../widgets/select_category/custom_list_tile.dart';
 
 class MoreScreen extends StatelessWidget {
