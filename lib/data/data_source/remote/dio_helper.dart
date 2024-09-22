@@ -46,8 +46,8 @@ class DioHelper {
                   titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
-                    style: AppStyles.mediumStyle18.copyWith(
-                        fontSize: 15.0, color: AppColors.black),
+                    style: AppStyles.mediumStyle18
+                        .copyWith(fontSize: 15.0, color: AppColors.black),
                   ),
                 );
                 break;
@@ -62,8 +62,8 @@ class DioHelper {
                   titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
-                    style: AppStyles.mediumStyle18.copyWith(
-                        fontSize: 15.0, color: AppColors.black),
+                    style: AppStyles.mediumStyle18
+                        .copyWith(fontSize: 15.0, color: AppColors.black),
                   ),
                 );
                 break;
@@ -78,8 +78,8 @@ class DioHelper {
                   titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
-                    style: AppStyles.mediumStyle18.copyWith(
-                        fontSize: 15.0, color: AppColors.black),
+                    style: AppStyles.mediumStyle18
+                        .copyWith(fontSize: 15.0, color: AppColors.black),
                   ),
                 );
                 break;
@@ -94,8 +94,8 @@ class DioHelper {
                   titleText: Container(),
                   messageText: Text(
                     e.response?.data['message'],
-                    style: AppStyles.mediumStyle18.copyWith(
-                        fontSize: 15.0, color: AppColors.black2),
+                    style: AppStyles.mediumStyle18
+                        .copyWith(fontSize: 15.0, color: AppColors.black2),
                   ),
                 );
                 break;
@@ -120,7 +120,7 @@ class DioHelper {
             log('error: Please check your internet connection.');
             getOb.Get.snackbar(
               "Error",
-              e.response?.data['message'],
+              'Please check your internet connection.',
               duration: const Duration(milliseconds: 70),
               colorText: AppColors.black2,
               backgroundColor: chooseToastColor(ToastStates.WARNING),
@@ -130,9 +130,9 @@ class DioHelper {
                 style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
               ),
               messageText: Text(
-                e.response?.data['message'],
-                style: AppStyles.mediumStyle18.copyWith(
-                    fontSize: 15.0, color: AppColors.black2),
+                'Please check your internet connection.',
+                style: AppStyles.mediumStyle18
+                    .copyWith(fontSize: 15.0, color: AppColors.black2),
               ),
             );
           }
@@ -170,7 +170,6 @@ class DioHelper {
     Map<String, dynamic>? data,
     String lang = 'en',
     String? token,
-
   }) async {
     _dio.options.headers = {
       'Content-Type': 'application/json',
@@ -182,8 +181,8 @@ class DioHelper {
         onReceiveProgress: onReceiveProgress,
         cancelToken: cancelToken,
         options: Options(
-            responseType: ResponseType.bytes,
-            followRedirects: false,
+          responseType: ResponseType.bytes,
+          followRedirects: false,
         ));
   }
 
