@@ -95,7 +95,7 @@ class SelectCategoryScreen extends StatelessWidget {
               } else {
                 return Center(
                   child: Text(
-                    'No Categories Found',
+                    '145'.tr,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 );

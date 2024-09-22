@@ -24,7 +24,7 @@ class HomeLayout extends StatelessWidget {
                 '9'.tr,
               ),
               Text(controller.customerInfoModel?.data?.firstName ??
-                  "name loading"),
+                  "name"),
             ],
           ),
         ),

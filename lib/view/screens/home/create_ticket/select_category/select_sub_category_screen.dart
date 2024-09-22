@@ -45,8 +45,6 @@ class SelectSubCategoryScreen extends StatelessWidget {
                     itemTitle: subCategoriesNames[index] ?? "sub category Name",
                     onTab: () {
                       // get sub category items or issues
-                      // subController.sDigitalSubCategoryId = subCategoriesList[index].id ?? "";
-                      //subController.sDigitalSubCategoryName = subCategoriesList[index].subCategoryName ?? "";
                       subController.getDataOfSubCat(
                         subCatId: subCategoriesList[index].id ?? "",
                         subCatName:
@@ -63,7 +61,12 @@ class SelectSubCategoryScreen extends StatelessWidget {
               ),
             ),
             fallback: (BuildContext context) {
-              return const Center(child: CircularProgressIndicator());
+              return Center(
+                child: Text(
+                  '145'.tr,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              );
             },
           );
         },

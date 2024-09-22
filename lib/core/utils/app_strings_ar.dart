@@ -44,6 +44,7 @@ class AppStringsAr {
 
   //
   static const String home = "الرئيسية";
+
   // الاعلانات
   static const String announcements = "التصريحات";
   static const String announcement = "تصريح:  ";
@@ -194,7 +195,8 @@ class AppStringsAr {
   // Otp
   static const String invalidOtpCode = 'كود تحقق خاطئ';
   static const String noResultsFound = 'لم يتم العثور علي نتائج!';
- //
-  static const String ticketInfo = 'معلومات البطاقة';
 
+  //
+  static const String ticketInfo = 'معلومات البطاقة';
+  static const String noCategoriesFound = 'لم يتم العثور على فئات';
 }

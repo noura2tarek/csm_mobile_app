@@ -1,6 +1,5 @@
 # csm
-
-A new Flutter project.
+# Customer services management application
 
 ## Getting Started
 

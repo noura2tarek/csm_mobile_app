@@ -139,6 +139,7 @@ class MyTranslations extends Translations {
           '142': AppStringsEn.invalidOtpCode,
           '143': AppStringsEn.noResultsFound,
           '144': AppStringsEn.ticketInfo,
+          '145': AppStringsEn.noCategoriesFound,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -274,6 +275,7 @@ class MyTranslations extends Translations {
           '142': AppStringsAr.invalidOtpCode,
           '143': AppStringsAr.noResultsFound,
           '144': AppStringsAr.ticketInfo,
+          '145': AppStringsAr.noCategoriesFound,
         },
       };
 }

@@ -136,7 +136,6 @@ class DioHelper {
               ),
             );
           }
-          //log('Error occurred with Data: ${e.response?.data}');
           return handler.next(e); // continue with the error
         },
       ),

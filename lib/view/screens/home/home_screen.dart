@@ -73,14 +73,13 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: GetBuilder<OpenTicketsControllerImp>(
-              builder: (controller) =>
-                  CustomRow(
-                    title: '14'.tr,
-                    onPressed: () {
-                      hController.goToMyOpenTickets();
-                    },
-                    listLength: controller.ticketsList.length,
-                  ),
+              builder: (controller) => CustomRow(
+                title: '14'.tr,
+                onPressed: () {
+                  hController.goToMyOpenTickets();
+                },
+                listLength: controller.ticketsList.length,
+              ),
             ),
           ),
           const SizedBox(height: 10.0),
@@ -99,22 +98,20 @@ class HomeScreen extends StatelessWidget {
                     // Check it user is manager or not , if not the list will be vertical
                     return ConditionalBuilder(
                       condition: isManager,
-                      builder: (context) =>
-                          SizedBox(
-                            height: Get.height * 0.19, //140
-                            child: TicketsListFilled(
-                              ticketsList: ticketsList,
-                              controller: controller,
-                              scrollDirection: Axis.horizontal,
-                            ),
-                          ),
-                      fallback: (context) =>
-                          TicketsListFilled(
-                            physics: const NeverScrollableScrollPhysics(),
-                            ticketsList: ticketsList,
-                            controller: controller,
-                            scrollDirection: Axis.vertical,
-                          ),
+                      builder: (context) => SizedBox(
+                        height: Get.height * 0.19, //140
+                        child: TicketsListFilled(
+                          ticketsList: ticketsList,
+                          controller: controller,
+                          scrollDirection: Axis.horizontal,
+                        ),
+                      ),
+                      fallback: (context) => TicketsListFilled(
+                        physics: const NeverScrollableScrollPhysics(),
+                        ticketsList: ticketsList,
+                        controller: controller,
+                        scrollDirection: Axis.vertical,
+                      ),
                     );
                   },
                   fallback: (context) {
@@ -141,96 +138,86 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 25.0),
           /* ------------ My Approvals & view all Texts ----------- */
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) =>
-                Visibility(
-                  visible: isManager,
-                  child: Padding(
-                    padding:
+            builder: (controller) => Visibility(
+              visible: isManager,
+              child: Padding(
+                padding:
                     const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-                    child: GetBuilder<ApprovalsControllerImp>(
-                      builder: (controller) =>
-                          CustomRow(
-                            listLength: controller.approvalsList.length,
-                            title: '18'.tr,
-                            onPressed: () => hController.goToMyApprovals(),
-                          ),
-                    ),
+                child: GetBuilder<ApprovalsControllerImp>(
+                  builder: (controller) => CustomRow(
+                    listLength: controller.approvalsList.length,
+                    title: '18'.tr,
+                    onPressed: () => hController.goToMyApprovals(),
                   ),
                 ),
+              ),
+            ),
           ),
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) =>
-                Visibility(
-                  visible: isManager,
-                  child: const SizedBox(height: 10.0),
-                ),
+            builder: (controller) => Visibility(
+              visible: isManager,
+              child: const SizedBox(height: 10.0),
+            ),
           ),
           /* ----------- List horizontal of my Approvals ---------- */
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) =>
-                Visibility(
-                  visible: isManager,
-                  child: Padding(
-                    padding:
+            builder: (controller) => Visibility(
+              visible: isManager,
+              child: Padding(
+                padding:
                     const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-                    child: GetBuilder<ApprovalsControllerImp>(
-                      builder: (controller) {
-                        List<TicketData> approvalsList = [];
-                        if (controller.approvalsList.isNotEmpty) {
-                          approvalsList = controller.approvalsList;
-                        }
-                        return ConditionalBuilder(
-                          condition: approvalsList.isNotEmpty,
-                          builder: (context) =>
-                              SizedBox(
-                                height: Get.height * 0.19, //180- 140
-                                child: ListView.separated(
-                                  scrollDirection: Axis.horizontal,
-                                  shrinkWrap: true,
-                                  itemCount: approvalsList.length,
-                                  itemBuilder: (context, index) {
-                                    return TicketContainer(
-                                      digitalItemName:
-                                      approvalsList[index].digitalCatalogItem,
-                                      ticketType: approvalsList[index]
-                                          .ticketType,
-                                      createdFrom: approvalsList[index]
-                                          .createdFrom,
-                                      status: approvalsList[index].status,
-                                      description: approvalsList[index]
-                                          .description,
-                                      openedDate: approvalsList[index]
-                                          .openedDate,
-                                      guiId: approvalsList[index].guiId,
-                                      beforeDate: '17'.tr,
-                                      onTab: () {
-                                        controller.goToApprovalDetails(
-                                          id: approvalsList[index].id ?? "",
-                                          guiId: approvalsList[index].guiId ??
-                                              "",
-                                        );
-                                      },
-                                    );
-                                  },
-                                  separatorBuilder: (context, index) {
-                                    return const SizedBox(
-                                      width: 7.0,
-                                    );
-                                  },
-                                ),
-                              ),
-                          fallback: (context) {
-                            if (controller.approvalsLoading) {
-                              return const TicketsLoadingHorizontalWidget();
-                            } else {
-                              return const EmptyApprovals();
-                            }
+                child: GetBuilder<ApprovalsControllerImp>(
+                  builder: (controller) {
+                    List<TicketData> approvalsList = [];
+                    if (controller.approvalsList.isNotEmpty) {
+                      approvalsList = controller.approvalsList;
+                    }
+                    return ConditionalBuilder(
+                      condition: approvalsList.isNotEmpty,
+                      builder: (context) => SizedBox(
+                        height: Get.height * 0.19, //180- 140
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: approvalsList.length,
+                          itemBuilder: (context, index) {
+                            return TicketContainer(
+                              digitalItemName:
+                                  approvalsList[index].digitalCatalogItem,
+                              ticketType: approvalsList[index].ticketType,
+                              createdFrom: approvalsList[index].createdFrom,
+                              status: approvalsList[index].status,
+                              description: approvalsList[index].description,
+                              openedDate: approvalsList[index].openedDate,
+                              guiId: approvalsList[index].guiId,
+                              beforeDate: '17'.tr,
+                              onTab: () {
+                                controller.goToApprovalDetails(
+                                  id: approvalsList[index].id ?? "",
+                                  guiId: approvalsList[index].guiId ?? "",
+                                );
+                              },
+                            );
                           },
-                        );
+                          separatorBuilder: (context, index) {
+                            return const SizedBox(
+                              width: 7.0,
+                            );
+                          },
+                        ),
+                      ),
+                      fallback: (context) {
+                        if (controller.approvalsLoading) {
+                          return const TicketsLoadingHorizontalWidget();
+                        } else {
+                          return const EmptyApprovals();
+                        }
                       },
-                    ),
-                  ),
+                    );
+                  },
                 ),
+              ),
+            ),
           ),
           const SizedBox(
             height: 20.0,
@@ -278,8 +265,8 @@ class TicketsListFilled extends StatelessWidget {
           width = 7.0;
         }
         return SizedBox(
-        height: height,
-        width: width,
+          height: height,
+          width: width,
         );
       },
       itemCount: (ticketsList.length >= 4)
