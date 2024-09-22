@@ -1,7 +1,4 @@
 import 'dart:developer';
-//import 'dart:io';
-//import 'dart:html';
-//import 'dart:typed_data';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/utils/app_strings_en.dart';
@@ -20,10 +17,13 @@ import '../view/widgets/default_snack_bar.dart';
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
+
   //pick file
   addAttachment();
+
   // remove file
   removeFileAttachment({required int index});
+
   // add incident method
   addIncident({required String description});
 
@@ -55,12 +55,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     sDigitalSubCategoryName = Get.arguments['sDigitalSubCategoryName'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
     sDigitalItemName = Get.arguments['sDigitalItemName'];
-    print('sDigitalCategoryId is $sDigitalCategoryId');
-    print('sDigitalCategoryName is $sDigitalCategoryName');
-    print('sDigitalSubCategoryId is $sDigitalSubCategoryId');
-    print('sDigitalSubCategoryName is $sDigitalSubCategoryName');
-    print('sDigitalItemId is $sDigitalItemId');
-    print('sDigitalItemName is $sDigitalItemName');
     descriptionController = TextEditingController();
     openTicketsController = Get.find();
     localeController = Get.find();
@@ -184,10 +178,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
 
     pickFile().then((file) async {
       if (file != null) {
-        print(file.name);
         String formattedSize = getFileSizeString(bytes: file.size);
-        log(formattedSize);
-        print(file.extension);
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
         attachEnabled = false;

@@ -1,10 +1,5 @@
 class ApiConstants {
-  //127.0.0.1
-  //static const String baseUrl = 'http://51.21.2.127:5000/api/v1';
-  //10.0.2.2
-  //192.168.1.9 -- my network ip
-  static const String baseUrl = 'http://192.168.1.4:5000/api/v1'; // real & virtual device
-  //static const String baseUrl = 'http://localhost:5000/api/v1'; // remote database in post man and web
+  static const String baseUrl = 'https://csm-api.aitbeg.com:5000/api/v1';
 
   // Auth
   static const String loginPath = '$baseUrl/auth/login';
@@ -124,11 +119,11 @@ class ApiConstants {
 
   // download request note - Get
   static String downloadRequestNotePath(
-      {required String requestId, required String noteAttachment}) =>
+          {required String requestId, required String noteAttachment}) =>
       "$baseUrl/request/download/$requestId/$noteAttachment";
 
   // download incident note - Get
   static String downloadIncidentNotePath(
-      {required String incidentId, required String noteAttachment}) =>
+          {required String incidentId, required String noteAttachment}) =>
       "$baseUrl/incident/download/$incidentId/$noteAttachment";
 }

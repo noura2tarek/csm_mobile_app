@@ -9,10 +9,6 @@ abstract class ChooseTicketTypeController extends GetxController {
 class ChooseTicketTypeControllerImp extends ChooseTicketTypeController {
   bool request = true;
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   @override
   goToSelectCategory() {

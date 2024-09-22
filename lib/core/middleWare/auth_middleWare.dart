@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,11 +16,9 @@ class AuthMiddleWare extends GetMiddleware {
   RouteSettings? redirect(String? route) {
     String? token = CacheHelper.getData(key: 'token') as String?;
     if (token != null) {
-      log("token is $token");
       pToken = token;
       return const RouteSettings(name: AppRoutes.homeLayoutRoute);
     } else {
-      log("token is null");
       return null;
     }
   }

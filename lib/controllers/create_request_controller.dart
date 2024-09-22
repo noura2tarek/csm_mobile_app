@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -32,9 +31,6 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
-    print("digital category id is $sDigitalCategoryId");
-    print("digital sub category id is $sDigitalSubCategoryId");
-    print("digital item id is $sDigitalItemId");
     controllersList = [];
     openTicketsController = Get.find();
     localeController = Get.find();
@@ -73,13 +69,10 @@ class CreateRequestControllerImp extends CreateRequestController {
       // then nav back to home
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
     }).catchError((error) {
-      log("Error exception is ${error.toString()}");
       update();
     });
   }
 
-  // questions text
-  // List<String> questions = [];
   List<QuestionModel> questionsDataModel = [];
 
   @override

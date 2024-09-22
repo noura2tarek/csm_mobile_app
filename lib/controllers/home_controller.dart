@@ -31,11 +31,6 @@ class HomeControllerImp extends HomeController {
     super.onInit();
   }
 
-  @override
-  void onReady() {
-    print("ready");
-    super.onReady();
-  }
 
   @override
   goToChooseTicketType() {

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -18,6 +17,7 @@ abstract class ApprovalsController extends GetxController {
 
   // On refresh
   Future<void> onRefresh();
+
   Future<void> onLoading();
 }
 
@@ -31,9 +31,7 @@ class ApprovalsControllerImp extends ApprovalsController {
   void onInit() async {
     localeController = Get.find();
     if (isManager) {
-      await getApprovals()?.then((value) {
-        log('approvals finished');
-      });
+      await getApprovals()?.then((value) {});
     }
     super.onInit();
   }
@@ -43,8 +41,6 @@ class ApprovalsControllerImp extends ApprovalsController {
   //--- Get Approvals method ---//
   late TicketsModel approvalsModel;
 
-  //final _dataStream = Rx<List<TicketData>>([]);
-  // List<TicketData> get approvalsList => _dataStream.value;
   List<TicketData> approvalsList = [];
 
   @override
@@ -56,11 +52,7 @@ class ApprovalsControllerImp extends ApprovalsController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       approvalsLoading = false;
-      // print(value.data);
       approvalsModel = TicketsModel.fromJson(value.data);
-      // length of approvals list
-      log("length of approvals list is: ${approvalsModel.data!.length}");
-      // _dataStream.value = approvalsModel.data!;
       approvalsList = approvalsModel.data!;
       update();
     }).catchError((error) {

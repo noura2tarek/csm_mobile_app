@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
@@ -48,8 +47,6 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
 
   //-- Get Approval details method --//
   TicketDetailsModel? approvalDetailsModel;
-  //final _approvalDataStream = Rx<TicketDetailsData>(TicketDetailsData());
-  // TicketDetailsData? get approvalDetailsData => _approvalDataStream.value;
   TicketDetailsData? approvalDetailsData;
   @override
   getApprovalDetails() {
@@ -59,10 +56,8 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     ).then((value) {
       approvalDetailsModel = TicketDetailsModel.fromJson(value.data);
       approvalDetailsData = approvalDetailsModel!.data!.first;
-      //_approvalDataStream.value = approvalDetailsModel!.data!.first;
       update();
     }).catchError((error) {
-      log(error.toString());
     });
   }
 
@@ -74,7 +69,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      // back to previuos route
+      // back to previous route
       Get.back();
       // Show snack bar
       // Request Approved Successfully
@@ -91,13 +86,10 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         ),
         titleText: Container(),
       );
-      // call get approval details again
-      //getApprovalDetails(id: guiId);
       // call get approvals again
       approvalsController.getApprovals();
       update();
     }).catchError((error) {
-      log(error.toString());
     });
   }
 
@@ -128,13 +120,10 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         ),
         titleText: Container(),
       );
-      // call get approval details again
-      //getApprovalDetails(id: guiId);
       // call get approvals again
       approvalsController.getApprovals();
       update();
     }).catchError((error) {
-      log(error.toString());
     });
   }
 

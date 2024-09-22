@@ -38,10 +38,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     super.onInit();
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-  }
 
   @override
   goToChatPage() {
@@ -63,12 +59,9 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       token: token,
     ).then((value) {
       customerInfoModel = CustomerInfoModel.fromJson(value.data);
-      print("the user name is ${customerInfoModel?.data?.firstName}");
       if (customerInfoModel?.data?.manager == 0) {
-        print(" user is not manager");
         isManager = false;
       } else {
-        print(" user is  manager");
         isManager = true;
       }
       // get from model:
@@ -108,7 +101,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       for (var element in itemsOfUserCom) {
         stringItems.add(element.itemName!);
       }
-      print("String items is $stringItems");
       update();
     }).catchError((error) {
       log(error.toString());
