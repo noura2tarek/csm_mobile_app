@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'dart:math';
+import 'dart:math' as math;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -12,8 +12,8 @@ import 'package:basic_utils/basic_utils.dart';
 /*  ------- Get file size method -------- */
 String getFileSizeString({required int bytes, int decimals = 0}) {
   const suffixes = ["B", "KB", "MB", "GB", "TB"];
-  var i = (log(bytes) / log(1024)).floor();
-  return ((bytes / pow(1024, i)).toStringAsFixed(decimals)) + suffixes[i];
+  var i = (math.log(bytes) / math.log(1024)).floor();
+  return ((bytes / math.pow(1024, i)).toStringAsFixed(decimals)) + suffixes[i];
 }
 
 /*  ------- Pick file  -------- */
@@ -99,11 +99,12 @@ Future<String?>? getPath() async {
       return directory.path;
     } else {
       directory = await getExternalStorageDirectory();
-
       return directory?.path;
     }
-  // ignore: empty_catches
-  } catch (e) {}
+    // ignore: empty_catches
+  } catch (e) {
+    //log(e.toString());
+  }
   return null;
 }
 
@@ -124,7 +125,7 @@ Future<String?> getDownloadPath() async {
             await getApplicationDocumentsDirectory(); //getExternalStorageDirectory
       }
     }
-  // ignore: empty_catches
+    // ignore: empty_catches
   } catch (err) {}
   return directory?.path; //  directory?.path;
 }

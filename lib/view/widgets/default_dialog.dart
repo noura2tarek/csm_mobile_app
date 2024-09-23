@@ -25,6 +25,7 @@ Future<dynamic> buildDefaultDialog({
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // title
           Text(
             (ticketType == 'incident') ? titleForIncident : titleForRequest,
             style: Theme.of(context)
@@ -35,6 +36,7 @@ Future<dynamic> buildDefaultDialog({
           const SizedBox(
             height: 35.0,
           ),
+          // body text 1
           Text(
             bodyText,
             style: Theme.of(context)
@@ -43,6 +45,7 @@ Future<dynamic> buildDefaultDialog({
                 .copyWith(color: AppColors.black),
           ),
           const SizedBox(height: 10.0),
+          //second text
           Text(
             (ticketType == 'incident') ? sureForIncident : sureForRequest,
             style: Theme.of(context)
@@ -56,27 +59,30 @@ Future<dynamic> buildDefaultDialog({
     contentPadding: const EdgeInsetsDirectional.all(16.0),
     actions: [
       Row(
-        mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          CustomButton(
-            width: 90.0,
-            height: 40.0,
-            textColor: AppColors.black,
-            bgColor: AppColors.grey300!.withOpacity(0.6),
-            buttonText: '43'.tr,
-            onPressed: () => Get.back(),
+          Expanded(
+            child: CustomButton(
+              height: 40.0,
+              textColor: AppColors.black,
+              bgColor: AppColors.grey300!.withOpacity(0.6),
+              buttonText: '43'.tr,
+              onPressed: () => Get.back(),
+            ),
           ),
           const SizedBox(width: 15.0),
-          MaterialButton(
-            onPressed: onPressed,
-            height: 40.0,
-            color: buttonColor,
-            child: Text(
-              buttonText,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium!
-                  .copyWith(color: AppColors.white),
+          Expanded(
+            child: MaterialButton(
+              padding: const EdgeInsetsDirectional.all(8.0),
+              onPressed: onPressed,
+              height: 40.0,
+              color: buttonColor,
+              child: Text(
+                buttonText,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium!
+                    .copyWith(color: AppColors.white),
+              ),
             ),
           ),
         ],

@@ -72,6 +72,41 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
           downloading = false;
         });
       }
+    } else {
+      setState(() {
+        downloading = false;
+      });
+      await Permission.storage.request();
+      if (await Permission.storage.request().isGranted) {
+        try {
+          setState(() {
+            downloading = true;
+            progress = 0;
+          });
+          await DioHelper.downloadFile(
+              url: ticketType == "request"
+                  ? ApiConstants.downloadRequestNotePath(
+                      requestId: id, noteAttachment: widget.fileName)
+                  : ApiConstants.downloadIncidentNotePath(
+                      incidentId: id, noteAttachment: widget.fileName),
+              token: pToken,
+              savePath: filePath,
+              onReceiveProgress: (count, total) {
+                setState(() {
+                  progress = (count / total);
+                });
+              },
+              cancelToken: cancelToken);
+          setState(() {
+            downloading = false;
+            fileExists = true;
+          });
+        } catch (e) {
+          setState(() {
+            downloading = false;
+          });
+        }
+      }
     }
   }
 

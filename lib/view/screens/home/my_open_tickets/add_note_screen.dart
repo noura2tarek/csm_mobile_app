@@ -29,7 +29,8 @@ class AddNoteScreen extends StatelessWidget {
             },
             icon: const Icon(
               Icons.check_circle_outline,
-              color: AppColors.white,
+              color: AppColors.orange,
+              size: 30.0,
             ),
           ),
           /*---------------  Attach Icon Button  ----------------*/
@@ -41,11 +42,17 @@ class AddNoteScreen extends StatelessWidget {
                   // pick file from phone
                   controller.pickFileAttachment();
                 },
-                icon: const Icon(Icons.attach_file_outlined),
+                icon: const Icon(
+                  Icons.attach_file_outlined,
+                  size: 27.0,
+                ),
               ),
               fallback: (context) => const Padding(
                 padding: EdgeInsetsDirectional.only(end: 10.0),
-                child: Icon(Icons.attach_file_outlined),
+                child: Icon(
+                  Icons.attach_file_outlined,
+                  size: 27.0,
+                ),
               ),
             ),
           ),
