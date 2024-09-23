@@ -34,7 +34,7 @@ class CreateRequestScreen extends StatelessWidget {
           itemQuestionsList = controller.itemQuestionsList;
           for (var element in itemQuestionsList) {
             controllersList.add(TextEditingController());
-            questions.add(element.question ?? "Question text");
+            questions.add(element.question ?? "NA");
             questionsIds.add(element.id);
           }
 

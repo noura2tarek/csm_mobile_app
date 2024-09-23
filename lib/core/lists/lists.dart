@@ -24,7 +24,6 @@ import 'package:csm_app/view/screens/auth/forgot_password/reset_password_screen.
 import 'package:csm_app/view/screens/auth/forgot_password/success_reset_password.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/verify_code_screen.dart';
 import 'package:csm_app/view/screens/auth/login_screen.dart';
-import 'package:csm_app/view/screens/auth/not_authorized_screen.dart';
 import 'package:csm_app/view/screens/chat/chat_form_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_incident/create_incident_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_request/create_request_screen.dart';
@@ -95,10 +94,10 @@ List<GetPage<dynamic>>? getPages = [
     page: () => SuccessResetPasswordScreen(),
     binding: SuccessResetBindings(),
   ),
-  GetPage(
-    name: AppRoutes.notAuthorizedRoute,
-    page: () => NotAuthorizedScreen(),
-  ),
+  // GetPage(
+  //   name: AppRoutes.notAuthorizedRoute,
+  //   page: () => NotAuthorizedScreen(),
+  // ),
   // Home
   GetPage(
     name: AppRoutes.homeLayoutRoute,
@@ -108,7 +107,7 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.homeRoute,
     page: () => HomeScreen(),
-   // binding: HomeBindings(),
+    // binding: HomeBindings(),
   ),
   // Ticket
   GetPage(

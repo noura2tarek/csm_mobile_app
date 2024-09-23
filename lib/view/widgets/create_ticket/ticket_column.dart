@@ -38,7 +38,7 @@ class TicketColumn extends StatelessWidget {
           children: [
             //-- Request guiId --//
             Text(
-              guiId ?? "id loading",
+              guiId ?? "N_A",
               style: Theme.of(context)
                   .textTheme
                   .bodySmall!
@@ -54,7 +54,7 @@ class TicketColumn extends StatelessWidget {
                 borderRadius: const BorderRadius.all(Radius.circular(2.0)),
               ),
               child: Text(
-                status != null ? capitalize(status!) : "Status",
+                status != null ? capitalize(status!) : "N_A",
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall!
@@ -93,7 +93,7 @@ class TicketColumn extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               Text(
-                openedDate != null ? formatDate(openedDate!) : "opened date..",
+                openedDate != null ? formatDate(openedDate!) : "N_A",
                 textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
@@ -118,7 +118,7 @@ class TicketColumn extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               Text(
-                createdFrom ?? "created date..",
+                createdFrom ?? "N_A",
                 textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.bodySmall,
               ),

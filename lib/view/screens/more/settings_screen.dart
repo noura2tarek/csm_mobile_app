@@ -1,5 +1,6 @@
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/utils/app_colors.dart';
+import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:csm_app/view/widgets/settings/custom_options_column.dart';
 import 'package:flutter/material.dart';
@@ -55,7 +56,7 @@ class SettingsScreen extends StatelessWidget {
               height: 5.0,
             ),
             Text(
-              "CSM App (Customer Service Management)",
+              AppStringsEn.csmAppDetails,
               style: Theme.of(context)
                   .textTheme
                   .bodySmall!

@@ -41,7 +41,6 @@ class SelectCategoryItemScreen extends StatelessWidget {
                     /*-------- Category item card  -------*/
                     (index) => CustomItemCard(
                       onTab: () {
-                        //   categoryItemController.sDigitalItemId = items[index].id;
                         categoryItemController.getItemQuestions(
                           itemId: items[index].id,
                         );
@@ -58,7 +57,7 @@ class SelectCategoryItemScreen extends StatelessWidget {
               } else {
                 return Center(
                     child: Text(
-                  'No Items Found',
+                  '146'.tr,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ));
               }

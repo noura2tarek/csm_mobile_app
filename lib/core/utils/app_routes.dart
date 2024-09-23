@@ -5,7 +5,7 @@ class AppRoutes {
   static const String verifyCodeRoute = "/verifyCode";
   static const String resetPasswordRoute = "/resetPassword";
   static const String successResetPasswordRoute = "/successReset";
-  static const String notAuthorizedRoute = "/notAuthorized";
+  //static const String notAuthorizedRoute = "/notAuthorized";
 
   // static const String checkEmailRoute = "/checkemail";
 

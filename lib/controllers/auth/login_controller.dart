@@ -67,22 +67,21 @@ class LoginControllerImp extends LoginController {
       },
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      // successful API Call
+      // Successful API Call
       loginModel = LoginModel.fromJson(value.data);
       pToken = loginModel.data!.token;
       // After login success , save key to shared pref
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
       isLoading(false);
-      if (decodedToken["userType"] == "customer") {
-        pUserId = decodedToken['id'];
-        CacheHelper.savaData(key: 'token', value: pToken).then((value) {
-          CacheHelper.savaData(key: 'userId', value: pUserId).then((value) {
-            return Get.offAllNamed(AppRoutes.homeLayoutRoute);
-          });
+      pUserId = decodedToken['id'];
+      CacheHelper.savaData(key: 'token', value: pToken).then((value) {
+        CacheHelper.savaData(key: 'userId', value: pUserId).then((value) {
+          return Get.offAllNamed(AppRoutes.homeLayoutRoute);
         });
-      } else {
-        Get.offNamed(AppRoutes.notAuthorizedRoute);
-      }
+      });
+      // } else {
+      //   Get.offNamed(AppRoutes.notAuthorizedRoute);
+      // }
     }).catchError((error) {
       isLoading(false);
     });

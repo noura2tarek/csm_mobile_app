@@ -68,11 +68,10 @@ class TicketDetailsScreen extends StatelessWidget {
                     text2: '45'.tr,
                     text3: '46'.tr,
                     text4: '47'.tr,
-                    text5: ticketModel?.statusReason ?? "Status reason..",
-                    text6: ticketModel?.ticketType ?? "type",
-                    text7: ticketModel?.priority ?? "priority..",
-                    text8: ticketModel?.expectedResolution ??
-                        "Expected resolution..",
+                    text5: ticketModel?.statusReason ?? "NA",
+                    text6: ticketModel?.ticketType ?? "NA",
+                    text7: ticketModel?.priority ?? "NA",
+                    text8: ticketModel?.expectedResolution ?? "NA",
                   ),
                 ),
                 const MyDivider(),
@@ -84,10 +83,10 @@ class TicketDetailsScreen extends StatelessWidget {
                     text2: '51'.tr,
                     text3: '52'.tr,
                     text4: '53'.tr,
-                    text5: ticketModel?.assignedGroup ?? "assignee group..",
-                    text6: ticketModel?.assignee ?? "Assignee name..",
-                    text7: ticketModel?.assigneeMobileNumber ?? 'phone..',
-                    text8: ticketModel?.assigneeEmail ?? "email..",
+                    text5: ticketModel?.assignedGroup ?? "NA",
+                    text6: ticketModel?.assignee ?? "NA",
+                    text7: ticketModel?.assigneeMobileNumber ?? "NA",
+                    text8: ticketModel?.assigneeEmail ?? "NA",
                   ),
                 ),
                 SizedBox(
@@ -308,7 +307,7 @@ class TicketDetailsScreen extends StatelessWidget {
                                       ticketNotes[index]
                                               .createdAt
                                               ?.substring(0, 15) ??
-                                          " date..",
+                                          " date.",
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodySmall!

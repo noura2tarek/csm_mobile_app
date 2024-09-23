@@ -199,4 +199,6 @@ class AppStringsAr {
   //
   static const String ticketInfo = 'معلومات البطاقة';
   static const String noCategoriesFound = 'لم يتم العثور على فئات';
+  static const String noItemsFound = 'لم يتم العثور على عناصر';
+  static const String noIssuesFound = 'لم يتم العثور على مشكلات';
 }

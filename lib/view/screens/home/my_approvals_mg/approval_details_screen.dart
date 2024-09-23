@@ -75,11 +75,9 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       // first column -- details
                       // arabic same as english
                       ColumnDetails(
-                        text1:
-                            customerInfoModel.data!.fullName ?? "User name..",
-                        text2: customerInfoModel.data!.mobileNumber ??
-                            "User name..",
-                        text3: customerInfoModel.data!.email ?? "User name..",
+                        text1: customerInfoModel.data!.fullName ?? "NA",
+                        text2: customerInfoModel.data!.mobileNumber ?? "NA",
+                        text3: customerInfoModel.data!.email ?? "NA",
                       ),
                     ],
                   ),
@@ -97,6 +95,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 // const InfoCustomText(
                 //   text: AppStringsEn.storage,
                 // ),
+                //?
                 const Padding(
                   padding: EdgeInsetsDirectional.only(bottom: 15.0),
                   child: InfoCustomText(
@@ -109,14 +108,14 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 CustomText(text: '46'.tr),
                 /*----------- Priority details ----------*/
                 CustomBodyText(
-                  text: approvalDetailsData?.priority ?? "priority..",
+                  text: approvalDetailsData?.priority ?? "NA",
                 ),
                 const MyDivider(),
                 /*----------- Category text ----------*/
                 CustomText(text: '59'.tr),
                 /*----------- Category details ----------*/
                 CustomBodyText(
-                  text: approvalDetailsData?.category ?? "Category..",
+                  text: approvalDetailsData?.category ?? "NA",
                 ),
                 const MyDivider(),
                 /*----------- Assignee details row ----------*/
@@ -128,13 +127,10 @@ class ApprovalDetailsScreen extends StatelessWidget {
                     text2: '51'.tr,
                     text3: '52'.tr,
                     text4: '53'.tr,
-                    text5: approvalDetailsData?.assignedGroup ??
-                        "Assigned Group..",
-                    text6: approvalDetailsData?.assignee ?? "Assignee.",
-                    text7: approvalDetailsData?.assigneeMobileNumber ??
-                        "Assignee phone..",
-                    text8:
-                        approvalDetailsData?.assigneeEmail ?? "Assignee email.",
+                    text5: approvalDetailsData?.assignedGroup ?? "NA",
+                    text6: approvalDetailsData?.assignee ?? "NA",
+                    text7: approvalDetailsData?.assigneeMobileNumber ?? "NA",
+                    text8: approvalDetailsData?.assigneeEmail ?? "NA",
                   ),
                 ),
                 const SizedBox(
@@ -156,7 +152,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       /*------------ Reject button ----------*/
                       RejectButton(
                         onPressed: () {
-                          // show alert dialog
+                          // show alert dialog to enter reject reason
                           Get.defaultDialog(
                             radius: BorderSide.strokeAlignOutside,
                             backgroundColor: AppColors.white,

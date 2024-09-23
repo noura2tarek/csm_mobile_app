@@ -140,6 +140,8 @@ class MyTranslations extends Translations {
           '143': AppStringsEn.noResultsFound,
           '144': AppStringsEn.ticketInfo,
           '145': AppStringsEn.noCategoriesFound,
+          '146': AppStringsEn.noItemsFound,
+          '147': AppStringsEn.noIssuesFound,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -276,6 +278,8 @@ class MyTranslations extends Translations {
           '143': AppStringsAr.noResultsFound,
           '144': AppStringsAr.ticketInfo,
           '145': AppStringsAr.noCategoriesFound,
+          '146': AppStringsAr.noItemsFound,
+          '147': AppStringsAr.noIssuesFound,
         },
       };
 }

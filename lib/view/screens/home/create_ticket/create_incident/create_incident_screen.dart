@@ -83,10 +83,6 @@ class CreateIncidentScreen extends StatelessWidget {
                               pickedFiles[index].extension == 'svg')
                           ? Assets.imagesPhotoIcon
                           : Assets.imagesFileIcon,
-                      //   controller.pickedFiles[index].type.split('/').first ==
-                      //                                 'image'
-                      //                             ? Assets.imagesPhotoIcon
-                      //                             : Assets.imagesFileIcon,
                     );
                   },
                 );

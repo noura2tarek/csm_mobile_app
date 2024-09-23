@@ -42,7 +42,7 @@ class SelectSubCategoryScreen extends StatelessWidget {
                 scrollDirection: Axis.vertical,
                 itemBuilder: (context, index) {
                   return CustomListTile(
-                    itemTitle: subCategoriesNames[index] ?? "sub category Name",
+                    itemTitle: subCategoriesNames[index] ?? "NA",
                     onTab: () {
                       // get sub category items or issues
                       subController.getDataOfSubCat(

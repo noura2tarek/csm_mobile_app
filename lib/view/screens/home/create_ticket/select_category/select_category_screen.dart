@@ -43,7 +43,7 @@ class SelectCategoryScreen extends StatelessWidget {
                   scrollDirection: Axis.vertical,
                   itemBuilder: (context, index) {
                     return CustomListTile(
-                      itemTitle: categoriesNames[index] ?? "category Name",
+                      itemTitle: categoriesNames[index] ?? "NA",
                       leadingIcon: (categoriesList[index].categoryIcon !=
                                   null &&
                               categoriesList[index].categoryIcon!.isNotEmpty)

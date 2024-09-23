@@ -38,7 +38,7 @@ class SelectIncidentIssue extends StatelessWidget {
                 return CustomListTile(
                   leadingIcon: null,
                   isTrailing: false,
-                  itemTitle: issuesList[index].catalogItemName ?? "Issue Name",
+                  itemTitle: issuesList[index].catalogItemName ?? "NA",
                   onTab: () {
                     issueController.continueMethod(
                         issueId: issuesList[index].id,
@@ -58,10 +58,11 @@ class SelectIncidentIssue extends StatelessWidget {
               return const IssueLoadingWidget();
             } else {
               return Center(
-                  child: Text(
-                'No Issues Found',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ));
+                child: Text(
+                  '147'.tr,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              );
             }
           },
         );
