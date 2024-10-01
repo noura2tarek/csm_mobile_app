@@ -103,24 +103,45 @@ class TicketDetailsScreen extends StatelessWidget {
                     children: [
                       /*------------ Reopen button ----------*/
                       Expanded(
-                        child: ReopenButton(
-                          onPressed: () {
-                            // show alert dialog
-                            buildDefaultDialog(
-                              ticketType: ticketType,
-                              context: context,
-                              titleForIncident: '113'.tr,
-                              titleForRequest: '114'.tr,
-                              bodyText: '115'.tr,
-                              sureForIncident: '116'.tr,
-                              sureForRequest: '117'.tr,
-                              buttonColor:
-                                  AppColors.primaryColor.withOpacity(0.8),
-                              buttonText: '100'.tr,
-                              // re open method
-                              onPressed: () => controller.reopenTicket(),
-                            );
-                          },
+                        child: ConditionalBuilder(
+                          condition: ticketModel?.status == "resolved",
+                          builder: (context) => ReopenButton(
+                            onPressed: () {
+                              // show alert dialog
+                              buildDefaultDialog(
+                                ticketType: ticketType,
+                                context: context,
+                                titleForIncident: '113'.tr,
+                                titleForRequest: '114'.tr,
+                                bodyText: '115'.tr,
+                                sureForIncident: '116'.tr,
+                                sureForRequest: '117'.tr,
+                                buttonColor:
+                                    AppColors.primaryColor.withOpacity(0.8),
+                                buttonText: '100'.tr,
+                                // re open method
+                                onPressed: () => controller.reopenTicket(),
+                              );
+                            },
+                          ),
+                          fallback: (context) => Container(
+                            alignment: AlignmentDirectional.center,
+                            height: 41.0,
+                            decoration: BoxDecoration(
+                              color: AppColors.lightGrey,
+                              borderRadius: BorderRadius.circular(4.0),
+                            ),
+                            child: Text(
+                              '100'.tr,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium!
+                                  .copyWith(
+                                    color: AppColors.white,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 10.0),
@@ -328,7 +349,9 @@ class TicketDetailsScreen extends StatelessWidget {
                           ),
                           if (ticketNotes[index].noteTxt != null)
                             ConditionalBuilder(
-                              condition: ticketNotes[index].noteTxt?.isNotEmpty ?? false,
+                              condition:
+                                  ticketNotes[index].noteTxt?.isNotEmpty ??
+                                      false,
                               builder: (context) => const SizedBox(
                                 height: 15.0,
                               ),
@@ -338,7 +361,8 @@ class TicketDetailsScreen extends StatelessWidget {
                             ),
                           if (ticketNotes[index].noteTxt != null)
                             Visibility(
-                              visible: ticketNotes[index].noteTxt?.isNotEmpty ?? false,
+                              visible: ticketNotes[index].noteTxt?.isNotEmpty ??
+                                  false,
                               child: Text(
                                 ticketNotes[index].noteTxt ?? "Note Text",
                                 style: Theme.of(context)
@@ -349,7 +373,8 @@ class TicketDetailsScreen extends StatelessWidget {
                             ),
                           if (ticketNotes[index].noteTxt != null)
                             Visibility(
-                              visible: ticketNotes[index].noteTxt?.isNotEmpty ?? false,
+                              visible: ticketNotes[index].noteTxt?.isNotEmpty ??
+                                  false,
                               child: const SizedBox(
                                 height: 15.0,
                               ),

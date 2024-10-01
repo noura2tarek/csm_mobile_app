@@ -31,7 +31,7 @@ class ApprovalsControllerImp extends ApprovalsController {
   void onInit() async {
     localeController = Get.find();
     if (isManager) {
-      await getApprovals()?.then((value) {});
+      await getApprovals();
     }
     super.onInit();
   }

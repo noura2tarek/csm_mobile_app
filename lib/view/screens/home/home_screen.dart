@@ -167,6 +167,7 @@ class HomeScreen extends StatelessWidget {
                 padding:
                     const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
                 child: GetBuilder<ApprovalsControllerImp>(
+                  init: ApprovalsControllerImp(),
                   builder: (controller) {
                     List<TicketData> approvalsList = [];
                     if (controller.approvalsList.isNotEmpty) {

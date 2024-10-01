@@ -46,9 +46,10 @@ class AppStringsAr {
   static const String home = "الرئيسية";
 
   // الاعلانات
-  static const String announcements = "التصريحات";
-  static const String announcement = "تصريح:  ";
-  static const String outages = "التنبيهات";
+  static const String announcements = "الاعلانات";
+  static const String announcement = "اعلان:  ";
+  // التنبيهات
+  static const String outages = "الانقطاعات";
   static const String notification = "الاشعارات";
   static const String more = "المزيد";
   static const String description = "الوصف";

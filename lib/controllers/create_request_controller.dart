@@ -55,8 +55,6 @@ class CreateRequestControllerImp extends CreateRequestController {
       token: pToken,
     ).then((value) {
       // if success
-      // call open tickets again
-      openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       defaultSnackBar(
           message: "${value.data['message']}",

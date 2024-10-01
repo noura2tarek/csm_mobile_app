@@ -51,12 +51,18 @@ class AddNoteControllerImp extends AddNoteController {
     // add attachment method in web
     // pick file from phone
     pickFile().then((file) async {
-      if (file != null) {
+      if (file != null ) {
+        /// todoo: delete print//
+        print(file.size);
         String formattedSize = getFileSizeString(bytes: file.size);
+        print(formattedSize);
+        if(formattedSize.compareTo('0B') == 0) {
+
+        }
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
         filesA.add(File(file.path!));
-        attachEnabled = false;
+        //attachEnabled = false;
         update();
       }
     });

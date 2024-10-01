@@ -1,5 +1,4 @@
 import 'package:csm_app/controllers/approvals/approval_details_controller.dart';
-import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/view/widgets/approvals/reject_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -25,7 +24,6 @@ class ApprovalDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<ApprovalDetailsControllerImp>(
       builder: (controller) {
-        CustomerInfoModel customerInfoModel = controller.customerInfoModel;
         TicketDetailsData? approvalDetailsData = controller.approvalDetailsData;
         String description = approvalDetailsData?.description ?? "";
         return Scaffold(
@@ -73,11 +71,10 @@ class ApprovalDetailsScreen extends StatelessWidget {
                         text3: '58'.tr,
                       ),
                       // first column -- details
-                      // arabic same as english
                       ColumnDetails(
-                        text1: customerInfoModel.data!.fullName ?? "NA",
-                        text2: customerInfoModel.data!.mobileNumber ?? "NA",
-                        text3: customerInfoModel.data!.email ?? "NA",
+                        text1: approvalDetailsData?.customer ?? "NA",
+                        text2: approvalDetailsData?.userMobileNumber?? "NA",
+                        text3: approvalDetailsData?.userEmail ?? "NA",
                       ),
                     ],
                   ),
@@ -86,23 +83,13 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 /*----------- Description text ----------*/
                 CustomText(text: '34'.tr),
                 /*----------- Description details ----------*/
-                // const InfoCustomText(
-                //   text: AppStringsEn.laptopVersion,
-                // ),
-                // const InfoCustomText(
-                //   text: AppStringsEn.processor,
-                // ),
-                // const InfoCustomText(
-                //   text: AppStringsEn.storage,
-                // ),
                 //?
-                const Padding(
-                  padding: EdgeInsetsDirectional.only(bottom: 15.0),
+                 Padding(
+                  padding: const EdgeInsetsDirectional.only(bottom: 15.0),
                   child: InfoCustomText(
-                    text: "AppStringsEn.touch",
+                    text: approvalDetailsData?.summary ?? "NA",
                   ),
                 ),
-
                 const MyDivider(),
                 /*----------- Priority text ----------*/
                 CustomText(text: '46'.tr),
@@ -164,7 +151,10 @@ class ApprovalDetailsScreen extends StatelessWidget {
                                 child: TextFormField(
                                   controller: controller.rejectReasonController,
                                   validator: (value) {
-                                    return '125'.tr;
+                                    if (value!.trim().isEmpty) {
+                                      return '125'.tr;
+                                    }
+                                    return null;
                                   },
                                   // use controller from approval dt controller
                                   decoration: const InputDecoration(

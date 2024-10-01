@@ -8,6 +8,7 @@ import '../core/services/services.dart';
 import '../core/utils/app_routes.dart';
 import '../data/data_source/remote/api_constants.dart';
 import '../data/data_source/remote/dio_helper.dart';
+import 'approvals/approvals_controller.dart';
 
 abstract class HomeLayoutController extends GetxController {
   // abstract methods here
@@ -24,7 +25,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   MyServices services = Get.find();
   CustomerInfoModel? customerInfoModel;
   String? token = pToken;
-
+  ApprovalsControllerImp approvalsController = Get.put(ApprovalsControllerImp(), permanent: false);
   @override
   void onInit() {
     getCustomerInfo();
@@ -37,7 +38,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     }
     super.onInit();
   }
-
 
   @override
   goToChatPage() {
@@ -63,6 +63,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
         isManager = false;
       } else {
         isManager = true;
+        approvalsController.getApprovals();
       }
       // get from model:
       // get image

@@ -9,7 +9,6 @@ import '../../core/functions/functions.dart';
 import '../../core/utils/app_colors.dart';
 import '../../core/utils/app_styles.dart';
 import '../../data/data_source/remote/dio_helper.dart';
-import '../../data/models/customer_info_model.dart';
 import '../../data/models/ticket_details_model.dart';
 
 abstract class ApprovalDetailsController extends GetxController {
@@ -26,7 +25,6 @@ abstract class ApprovalDetailsController extends GetxController {
 class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   late HomeLayoutControllerImp homeLayoutController;
   late TextEditingController rejectReasonController;
-  late CustomerInfoModel customerInfoModel;
   late ApprovalsControllerImp approvalsController;
   late LocaleController localeController;
   String requestId = '';
@@ -38,7 +36,6 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     guiId = Get.arguments['guiId'];
     getApprovalDetails();
     homeLayoutController = Get.find();
-    customerInfoModel = homeLayoutController.customerInfoModel!;
     approvalsController = Get.find();
     localeController = Get.find();
     rejectReasonController = TextEditingController();

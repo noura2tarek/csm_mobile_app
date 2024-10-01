@@ -9,9 +9,13 @@ import '../core/utils/app_routes.dart';
 abstract class HomeController extends GetxController {
   // abstract methods here
   goToChooseTicketType();
+
   goToQuickTicket();
+
   goToKnowledgeBase();
+
   goToMyOpenTickets();
+
   goToMyApprovals();
 
   // on refresh
@@ -25,9 +29,7 @@ class HomeControllerImp extends HomeController {
   @override
   void onInit() {
     openTicketsController = Get.find();
-    if (isManager == true) {
-      approvalsController = Get.find();
-    }
+    approvalsController = Get.find();
     super.onInit();
   }
 

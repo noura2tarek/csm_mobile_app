@@ -94,8 +94,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       // if success
-      // call get open tickets again from open tickets controller
-      openTicketsController.getOpenTickets();
       // show  Snack Bar submitted successfully
       defaultSnackBar(
           message: "${value.data['message']}",
@@ -123,7 +121,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
         String formattedSize = getFileSizeString(bytes: file.size);
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
-        attachEnabled = false;
+       // attachEnabled = false;
         update();
       }
     });

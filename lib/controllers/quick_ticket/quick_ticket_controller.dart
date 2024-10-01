@@ -122,7 +122,7 @@ class QuickTicketControllerImp extends QuickTicketController {
         pickedFiles.add(file);
         filesSizes.add(formattedSize);
         filesA.add(File(file.path!));
-        attachEnabled = false;
+        //attachEnabled = false;
         update();
       }
     });
