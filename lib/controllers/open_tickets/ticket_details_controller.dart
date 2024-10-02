@@ -85,7 +85,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ).then((value) {
       notesModel = NotesModel.fromJson(value.data);
       ticketNotes = notesModel!.data!;
-
       update();
     }).catchError((error) {});
   }

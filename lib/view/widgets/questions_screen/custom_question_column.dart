@@ -2,6 +2,7 @@ import 'package:csm_app/data/models/question_model.dart';
 import 'package:csm_app/view/widgets/auth/custom_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../create_request/custom_date_selector.dart';
 
 class CustomQuestionColumn extends StatelessWidget {
   const CustomQuestionColumn({
@@ -19,12 +20,14 @@ class CustomQuestionColumn extends StatelessWidget {
   final TextEditingController answerController;
 
   final void Function(String)? onFieldSubmitted;
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // change if response language changed
+        // Question text
         Padding(
           padding: EdgeInsetsDirectional.only(start: startPadding, top: 20.0),
           child: Text(
@@ -35,21 +38,27 @@ class CustomQuestionColumn extends StatelessWidget {
         const SizedBox(
           height: 10.0,
         ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 18.0, start: 18.0),
-          child: CustomFormField(
-            onFieldSubmitted: onFieldSubmitted,
-            controller: answerController,
-            keyboardType: TextInputType.text,
-            hintText: '103'.tr,
-            validatorMethod: (String? v) {
-              if (v!.trim().isEmpty) {
-                return '104'.tr;
-              }
-              return null;
-            },
-          ),
-        ),
+        // Answer text form field
+        (questionText.contains('date'))
+            ? CustomDatePicker(
+                controller: answerController,
+              )
+            : Padding(
+                padding:
+                    const EdgeInsetsDirectional.only(end: 18.0, start: 18.0),
+                child: CustomFormField(
+                  onFieldSubmitted: onFieldSubmitted,
+                  controller: answerController,
+                  keyboardType: TextInputType.text,
+                  hintText: '103'.tr,
+                  validatorMethod: (String? v) {
+                    if (v!.trim().isEmpty) {
+                      return '104'.tr;
+                    }
+                    return null;
+                  },
+                ),
+              ),
       ],
     );
   }

@@ -5,76 +5,61 @@ import '../../../core/utils/app_colors.dart';
 
 DateFormat dateFormat = DateFormat().add_yMd();
 
-class CustomDatePicker extends StatefulWidget {
-  const CustomDatePicker({
+class CustomDatePicker extends StatelessWidget {
+  CustomDatePicker({
     super.key,
     required this.controller,
-    required this.questionText,
   });
 
-  final String questionText;
   final TextEditingController controller;
 
-  @override
-  State<CustomDatePicker> createState() => _CustomDatePickerState();
-}
+  final now = DateTime.now();
 
-class _CustomDatePickerState extends State<CustomDatePicker> {
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.only(start: 18.0, top: 20.0),
-          child: Text(
-            widget.questionText,
-            style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0),
-          ),
-        ),
-        const SizedBox(
-          height: 10.0,
-        ),
-        Padding(
-          padding: const EdgeInsetsDirectional.symmetric(horizontal: 18.0),
-          child: SizedBox(
-            width: 162.0,
-            child: TextFormField(
-              controller: widget.controller,
-              keyboardType: TextInputType.none,
-              decoration: InputDecoration(
-                hintText: '72'.tr,
-                border: const OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(4.0)),
-                  borderSide: BorderSide(color: AppColors.grey),
-                ),
-                enabledBorder: const OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(4.0)),
-                  borderSide: BorderSide(color: AppColors.grey),
-                ),
-                focusedBorder: const OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(4.0)),
-                  borderSide: BorderSide(color: AppColors.grey),
-                ),
-                suffixIcon: const Icon(
-                  Icons.date_range_outlined,
-                ),
-              ),
-              onTap: () {
-                showDatePicker(
-                        context: context,
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime(2026, 8, 30))
-                    .then((value) {
-                  if (value != null) {
-                    widget.controller.text = dateFormat.format(value);
-                  }
-                });
-              },
+    return Padding(
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 18.0),
+      child: SizedBox(
+        width: double.infinity,
+        child: TextFormField(
+          controller: controller,
+          keyboardType: TextInputType.none,
+          decoration: InputDecoration(
+            hintText: '72'.tr,
+            hintStyle: Theme.of(context)
+                .textTheme
+                .bodySmall!
+                .copyWith(fontSize: 14.0, color: AppColors.grey2),
+            border: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(4.0)),
+              borderSide: BorderSide(color: AppColors.grey),
+            ),
+            enabledBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(4.0)),
+              borderSide: BorderSide(color: AppColors.grey),
+            ),
+            focusedBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(4.0)),
+              borderSide: BorderSide(color: AppColors.grey),
+            ),
+            suffixIcon: const Icon(
+              Icons.date_range_outlined,
             ),
           ),
+          onTap: () {
+            showDatePicker(
+                    context: context,
+                    initialDate: now,
+                    firstDate: now,
+                    lastDate: DateTime(now.year + 1, now.month, now.day))
+                .then((value) {
+              if (value != null) {
+                controller.text = dateFormat.format(value);
+              }
+            });
+          },
         ),
-      ],
+      ),
     );
   }
 }

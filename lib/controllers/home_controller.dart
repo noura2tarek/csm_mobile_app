@@ -9,13 +9,9 @@ import '../core/utils/app_routes.dart';
 abstract class HomeController extends GetxController {
   // abstract methods here
   goToChooseTicketType();
-
   goToQuickTicket();
-
   goToKnowledgeBase();
-
   goToMyOpenTickets();
-
   goToMyApprovals();
 
   // on refresh
