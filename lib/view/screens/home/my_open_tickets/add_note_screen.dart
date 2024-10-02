@@ -40,7 +40,7 @@ class AddNoteScreen extends StatelessWidget {
               builder: (context) => IconButton(
                 onPressed: () {
                   // pick file from phone
-                  controller.pickFileAttachment();
+                  controller.addFileAttachment();
                 },
                 icon: const Icon(
                   Icons.attach_file_outlined,

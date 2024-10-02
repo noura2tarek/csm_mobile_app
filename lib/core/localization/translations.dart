@@ -90,7 +90,7 @@ class MyTranslations extends Translations {
           '93': AppStringsEn.chooseQuestion,
           '94': AppStringsEn.startChat,
           '95': AppStringsEn.backToLogin,
-          '96': AppStringsEn.typeYourComments,
+          '96': AppStringsEn.typeYourNotes,
           '97': AppStringsEn.pleaseConfirm,
           '98': AppStringsEn.createdFromText,
           '99': AppStringsEn.escalateText,
@@ -142,6 +142,7 @@ class MyTranslations extends Translations {
           '145': AppStringsEn.noCategoriesFound,
           '146': AppStringsEn.noItemsFound,
           '147': AppStringsEn.noIssuesFound,
+          '148': AppStringsEn.theFileSizeNotExceed,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -228,7 +229,7 @@ class MyTranslations extends Translations {
           '93': AppStringsAr.chooseQuestion,
           '94': AppStringsAr.startChat,
           '95': AppStringsAr.backToLogin,
-          '96': AppStringsAr.typeYourComments,
+          '96': AppStringsAr.typeYourNotes,
           '97': AppStringsAr.pleaseConfirm,
           '98': AppStringsAr.createdFromText,
           '99': AppStringsAr.escalateText,
@@ -280,6 +281,7 @@ class MyTranslations extends Translations {
           '145': AppStringsAr.noCategoriesFound,
           '146': AppStringsAr.noItemsFound,
           '147': AppStringsAr.noIssuesFound,
+          '148': AppStringsAr.theFileSizeNotExceed,
         },
       };
 }

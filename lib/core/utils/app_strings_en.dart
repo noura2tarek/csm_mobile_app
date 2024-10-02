@@ -139,7 +139,7 @@ class AppStringsEn {
   static const String backToLogin = "Back to Login";
 
   // note
-  static const String typeYourComments = "Type your comments here..";
+  static const String typeYourNotes = "Type your notes here..";
 
   // created from
   static const String createdFromText = 'Created from: ';
@@ -208,4 +208,5 @@ class AppStringsEn {
   static const String noCategoriesFound = 'No Categories Found';
   static const String noItemsFound = 'No Items Found';
   static const String noIssuesFound = 'No Issues Found';
+  static const String theFileSizeNotExceed = 'The size of the attachment file must not exceed 5 MB.';
 }

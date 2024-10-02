@@ -12,9 +12,12 @@ import '../../data/data_source/remote/dio_helper.dart';
 import '../../view/widgets/default_snack_bar.dart';
 
 abstract class AddNoteController extends GetxController {
-  pickFileAttachment();
+  addFileAttachment();
+
   addNoteToTicket({required String noteTxt});
+
   postNote({required diop.FormData formData});
+
   removeFileAttachment({required int index});
 }
 
@@ -47,25 +50,14 @@ class AddNoteControllerImp extends AddNoteController {
 
   //  Pick file //
   @override
-  pickFileAttachment() {
+  addFileAttachment() {
     // add attachment method in web
     // pick file from phone
-    pickFile().then((file) async {
-      if (file != null ) {
-        /// todoo: delete print//
-        print(file.size);
-        String formattedSize = getFileSizeString(bytes: file.size);
-        print(formattedSize);
-        if(formattedSize.compareTo('0B') == 0) {
-
-        }
-        pickedFiles.add(file);
-        filesSizes.add(formattedSize);
-        filesA.add(File(file.path!));
-        //attachEnabled = false;
-        update();
-      }
-    });
+    pickFileAttachment(
+        pickedFiles: pickedFiles,
+        attachEnabled: attachEnabled,
+        filesSizes: filesSizes);
+    update();
   }
 
   @override

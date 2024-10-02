@@ -3,7 +3,9 @@ import 'dart:math' as math;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
+import '../../view/widgets/default_snack_bar.dart';
 import '../utils/app_colors.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:basic_utils/basic_utils.dart';
@@ -16,11 +18,11 @@ String getFileSizeString({required int bytes, int decimals = 0}) {
   return ((bytes / math.pow(1024, i)).toStringAsFixed(decimals)) + suffixes[i];
 }
 
-/*  ------- Pick file  -------- */
+/*  ------- Pick file -------- */
 Future<PlatformFile?> pickFile() async {
   FilePickerResult? result = await FilePicker.platform.pickFiles(
     allowMultiple: false,
-   //allowedExtensions: ,
+    //allowedExtensions: ,
     //['jpg', 'png', 'pdf', 'doc']
     type: FileType.any,
   );
@@ -32,6 +34,30 @@ Future<PlatformFile?> pickFile() async {
     //user canceled the picker
     return null;
   }
+}
+
+/*  ------- Pick file Attachment -------- */
+pickFileAttachment(
+    {required RxList<PlatformFile> pickedFiles,
+    required RxList<String> filesSizes,
+    required bool attachEnabled}) {
+  pickFile().then((file) async {
+    if (file != null) {
+      if (!(file.size >= 5000000)) {
+        String formattedSize = getFileSizeString(bytes: file.size);
+        pickedFiles.add(file);
+        filesSizes.add(formattedSize);
+        //-- To make the user pick maximum 3 files at a time --//
+        // if(pickedFiles.length == 3) {
+        //   attachEnabled = false;
+        // }
+      } else {
+        // show snack bar to notify the user
+        defaultSnackBar(
+            message: '148'.tr, color: chooseToastColor(ToastStates.ERROR));
+      }
+    }
+  });
 }
 
 /*  ------- Remove File attachment -------- */
@@ -57,6 +83,7 @@ void showToast({
 
 enum ToastStates { SUCCESS, WARNING, ERROR, NOTIFY }
 
+/* --------- Choose Toast Color -------- */
 Color chooseToastColor(ToastStates state) {
   late Color color;
   switch (state) {

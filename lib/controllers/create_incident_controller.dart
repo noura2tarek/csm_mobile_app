@@ -16,16 +16,12 @@ import '../view/widgets/default_snack_bar.dart';
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
-
   //pick file
   addAttachment();
-
   // remove file
   removeFileAttachment({required int index});
-
   // add incident method
   addIncident({required String description});
-
   postIncident({required diop.FormData formData});
 }
 
@@ -116,15 +112,11 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   //-- Add attachment method --//
   @override
   addAttachment() {
-    pickFile().then((file) async {
-      if (file != null) {
-        String formattedSize = getFileSizeString(bytes: file.size);
-        pickedFiles.add(file);
-        filesSizes.add(formattedSize);
-       // attachEnabled = false;
-        update();
-      }
-    });
+    pickFileAttachment(
+        pickedFiles: pickedFiles,
+        attachEnabled: attachEnabled,
+        filesSizes: filesSizes);
+    update();
   }
 
   @override

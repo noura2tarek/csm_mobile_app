@@ -15,14 +15,16 @@ import '../open_tickets/open_tickets_controller.dart';
 
 abstract class QuickTicketController extends GetxController {
   onChangedUrgency({required String? value});
-
   onChangedTicketType({required String? value});
   //-- Add quick ticket -- //
   submitQuickTicket({required String description});
+
   //-- Post quick ticket -- //
   postQuickTicket({required diop.FormData formData});
+
   //-- Add attachment -- //
   addAttachment();
+
   // -- Remove attachment -- //
   removeFileAttachment({required int index});
 }
@@ -116,16 +118,11 @@ class QuickTicketControllerImp extends QuickTicketController {
   @override
   addAttachment() {
     // Attach file in user phone
-    pickFile().then((file) async {
-      if (file != null) {
-        String formattedSize = getFileSizeString(bytes: file.size);
-        pickedFiles.add(file);
-        filesSizes.add(formattedSize);
-        filesA.add(File(file.path!));
-        //attachEnabled = false;
-        update();
-      }
-    });
+    pickFileAttachment(
+        pickedFiles: pickedFiles,
+        attachEnabled: attachEnabled,
+        filesSizes: filesSizes);
+    update();
   }
 
   @override

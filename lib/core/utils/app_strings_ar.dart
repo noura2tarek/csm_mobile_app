@@ -48,6 +48,7 @@ class AppStringsAr {
   // الاعلانات
   static const String announcements = "الاعلانات";
   static const String announcement = "اعلان:  ";
+
   // التنبيهات
   static const String outages = "الانقطاعات";
   static const String notification = "الاشعارات";
@@ -122,7 +123,7 @@ class AppStringsAr {
   static const String backToLogin = "العودة الي تسجيل الدخول";
 
   // note
-  static const String typeYourComments = "اكتب تعليقاتك هنا..";
+  static const String typeYourNotes = "اكتب ملاحظاتك هنا..";
 
   // created from
   static const String createdFromText = 'تم الانشاء من: ';
@@ -202,4 +203,6 @@ class AppStringsAr {
   static const String noCategoriesFound = 'لم يتم العثور على فئات';
   static const String noItemsFound = 'لم يتم العثور على عناصر';
   static const String noIssuesFound = 'لم يتم العثور على مشكلات';
+  static const String theFileSizeNotExceed =
+      'يجب ألا يتجاوز حجم الملف المرفق 5 ميجابايت.';
 }
