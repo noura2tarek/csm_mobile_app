@@ -143,6 +143,7 @@ class MyTranslations extends Translations {
           '146': AppStringsEn.noItemsFound,
           '147': AppStringsEn.noIssuesFound,
           '148': AppStringsEn.theFileSizeNotExceed,
+          '149': AppStringsEn.attachOnly3Files,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -282,6 +283,7 @@ class MyTranslations extends Translations {
           '146': AppStringsAr.noItemsFound,
           '147': AppStringsAr.noIssuesFound,
           '148': AppStringsAr.theFileSizeNotExceed,
+          '149': AppStringsAr.attachOnly3Files,
         },
       };
 }

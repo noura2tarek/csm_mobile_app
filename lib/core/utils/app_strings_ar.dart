@@ -86,6 +86,7 @@ class AppStringsAr {
   // select category
   static const String selectCategory = "اختر الفئة";
   static const String selectCategoryItem = "اختر عنصر الفئة";
+  // incident translation ?
   static const String createIncident = "إنشاء حدث";
   static const String createRequest = "انشاء طلب";
   static const String pleaseAnswer = "يرجى الاجابة علي الاسئلة التالية:";
@@ -205,4 +206,6 @@ class AppStringsAr {
   static const String noIssuesFound = 'لم يتم العثور على مشكلات';
   static const String theFileSizeNotExceed =
       'يجب ألا يتجاوز حجم الملف المرفق 5 ميجابايت.';
+  static const String attachOnly3Files = 'يمكنك إرفاق 3 ملفات فقط.';
+
 }

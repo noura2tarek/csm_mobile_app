@@ -1,11 +1,11 @@
 import 'dart:io';
 import 'dart:math' as math;
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
-import '../../view/widgets/default_snack_bar.dart';
 import '../utils/app_colors.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:basic_utils/basic_utils.dart';
@@ -19,42 +19,75 @@ String getFileSizeString({required int bytes, int decimals = 0}) {
 }
 
 /*  ------- Pick file -------- */
-Future<PlatformFile?> pickFile() async {
+Future<List<PlatformFile>?> pickFile() async {
   FilePickerResult? result = await FilePicker.platform.pickFiles(
-    allowMultiple: false,
-    //allowedExtensions: ,
-    //['jpg', 'png', 'pdf', 'doc']
-    type: FileType.any,
+    allowMultiple: true,
+    // Images and pdf files allowed only
+    allowedExtensions: ['jpg', 'png', 'pdf'],
+    type: FileType.custom,
   );
 
   if (result != null) {
-    PlatformFile file = result.files.first;
-    return file;
+    List<PlatformFile> files = result.files;
+    return files;
   } else {
     //user canceled the picker
     return null;
   }
 }
 
-/*  ------- Pick file Attachment -------- */
+/*  ------- Pick file Attachment Method -------- */
 pickFileAttachment(
     {required RxList<PlatformFile> pickedFiles,
     required RxList<String> filesSizes,
-    required bool attachEnabled}) {
-  pickFile().then((file) async {
-    if (file != null) {
-      if (!(file.size >= 5000000)) {
-        String formattedSize = getFileSizeString(bytes: file.size);
-        pickedFiles.add(file);
-        filesSizes.add(formattedSize);
-        //-- To make the user pick maximum 3 files at a time --//
-        // if(pickedFiles.length == 3) {
-        //   attachEnabled = false;
-        // }
-      } else {
-        // show snack bar to notify the user
-        defaultSnackBar(
-            message: '148'.tr, color: chooseToastColor(ToastStates.ERROR));
+    required BuildContext context}) {
+  if (pickedFiles.length == 3) {
+    // attachEnabled(false);
+    // Attach only 3 files warning
+    AwesomeDialog(
+      context: context,
+      dialogType: DialogType.warning,
+      animType: AnimType.rightSlide,
+      title: 'Warning',
+      desc: '149'.tr,
+      btnOkOnPress: () {},
+    ).show();
+    return;
+  }
+  pickFile().then((List<PlatformFile>? files) async {
+    if (files != null) {
+      for (var file in files) {
+        //the file's size must not exceed 5 MB
+        if (!(file.size >= 5000000)) {
+          //-- To make the user pick maximum 3 files for each note --//
+          if (pickedFiles.length < 3) {
+            String formattedSize = getFileSizeString(bytes: file.size);
+            pickedFiles.add(file);
+            filesSizes.add(formattedSize);
+          } else if (pickedFiles.length == 3) {
+            // Attach only 3 files warning
+            AwesomeDialog(
+              context: context,
+              dialogType: DialogType.warning,
+              animType: AnimType.rightSlide,
+              title: 'Warning',
+              desc: '149'.tr,
+              btnOkOnPress: () {},
+            ).show();
+          }
+        } else {
+          // show snack bar or dialog to notify the user that the size of the file must not exceed 5 MB
+          // defaultSnackBar(
+          //     message: '148'.tr, color: chooseToastColor(ToastStates.ERROR));
+          AwesomeDialog(
+            context: context,
+            dialogType: DialogType.warning,
+            animType: AnimType.rightSlide,
+            title: 'Warning',
+            desc: '148'.tr,
+            btnOkOnPress: () {},
+          ).show();
+        }
       }
     }
   });

@@ -208,5 +208,6 @@ class AppStringsEn {
   static const String noCategoriesFound = 'No Categories Found';
   static const String noItemsFound = 'No Items Found';
   static const String noIssuesFound = 'No Issues Found';
-  static const String theFileSizeNotExceed = 'The size of the attachment file must not exceed 5 MB.';
+  static const String theFileSizeNotExceed = 'The size of the attached file must not exceed 5 MB.';
+  static const String attachOnly3Files = 'You can attach only 3 files.';
 }
