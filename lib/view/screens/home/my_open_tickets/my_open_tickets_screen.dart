@@ -67,6 +67,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
                         createdFrom: ticketsList[index].createdFrom,
                         status: ticketsList[index].status,
                         description: ticketsList[index].description,
+                        summary: ticketsList[index].summary,
                         guiId: ticketsList[index].guiId,
                         openedDate: ticketsList[index].openedDate,
                         beforeDate: '17'.tr,

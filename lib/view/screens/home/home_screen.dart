@@ -118,7 +118,7 @@ class HomeScreen extends StatelessWidget {
                     if (controller.openTicketsLoading) {
                       if (isManager) {
                         return const TicketsLoadingHorizontalWidget();
-                      } else if (!isManager) {
+                      } else {
                         return const TicketsLoadingVerticalWidget();
                       }
                     }
@@ -189,6 +189,7 @@ class HomeScreen extends StatelessWidget {
                               createdFrom: approvalsList[index].createdFrom,
                               status: approvalsList[index].status,
                               description: approvalsList[index].description,
+                              summary: approvalsList[index].summary,
                               openedDate: approvalsList[index].openedDate,
                               guiId: approvalsList[index].guiId,
                               beforeDate: '17'.tr,
@@ -297,6 +298,7 @@ class TicketContainerFilled extends StatelessWidget {
       createdFrom: ticketsList[index].createdFrom,
       status: ticketsList[index].status,
       description: ticketsList[index].description,
+      summary: ticketsList[index].summary,
       guiId: ticketsList[index].guiId,
       openedDate: ticketsList[index].openedDate,
       beforeDate: '17'.tr,

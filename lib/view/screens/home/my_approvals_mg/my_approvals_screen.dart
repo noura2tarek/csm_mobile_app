@@ -68,6 +68,7 @@ class MyApprovalsScreen extends StatelessWidget {
                               createdFrom: approvalsList?[index].createdFrom,
                               status: approvalsList?[index].status,
                               description: approvalsList?[index].description,
+                              summary: approvalsList?[index].summary,
                               guiId: approvalsList?[index].guiId,
                               openedDate: approvalsList?[index].openedDate,
                               beforeDate: '17'.tr,
