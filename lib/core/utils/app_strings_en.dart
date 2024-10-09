@@ -210,4 +210,5 @@ class AppStringsEn {
   static const String noIssuesFound = 'No Issues Found';
   static const String theFileSizeNotExceed = 'The size of the attached file must not exceed 5 MB.';
   static const String attachOnly3Files = 'You can attach only 3 files.';
+  static const String itemQAndA = 'Item Q&A';
 }

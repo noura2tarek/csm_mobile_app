@@ -16,6 +16,7 @@ class CustomTicketsScaffold extends StatelessWidget {
     this.createdFrom,
     this.digitalItemName,
     required this.ticketType,
+    required this.summary,
   });
 
   final String pageTitle;
@@ -25,6 +26,7 @@ class CustomTicketsScaffold extends StatelessWidget {
   final String? guiId;
   final String? status;
   final String? description;
+  final String? summary;
   final String? openedDate;
   final String? createdFrom;
   final String? digitalItemName;
@@ -43,6 +45,7 @@ class CustomTicketsScaffold extends StatelessWidget {
         openedDate: openedDate,
         status: status,
         description: description,
+        summary: summary,
         guiId: guiId,
         itemCount: itemCount,
         beforeDate: beforeDate,

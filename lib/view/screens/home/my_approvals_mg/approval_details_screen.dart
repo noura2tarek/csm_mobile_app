@@ -3,12 +3,14 @@ import 'package:csm_app/view/widgets/approvals/reject_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
+import '../../../../data/models/questions_and_answers_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/create_ticket/ticket_column.dart';
 import '../../../widgets/custom_appbar.dart';
 import '../../../widgets/custom_button.dart';
 import '../../../widgets/my_divider.dart';
 import '../../../widgets/approvals/approve_button.dart';
+import '../../../widgets/questions_screen/custom_question_column.dart';
 import '../../../widgets/ticket_details/column_details.dart';
 import '../../../widgets/ticket_details/custom_body_text.dart';
 import '../../../widgets/ticket_details/custom_text.dart';
@@ -26,6 +28,20 @@ class ApprovalDetailsScreen extends StatelessWidget {
       builder: (controller) {
         TicketDetailsData? approvalDetailsData = controller.approvalDetailsData;
         String description = approvalDetailsData?.description ?? "";
+        String summary = approvalDetailsData?.summary ?? "";
+        List<QuestionDetailsData> questionsAndAnswersList = [];
+        // questions text list
+        List<String> questions = [];
+        //answers controllers
+        List<TextEditingController> controllersList =
+            controller.controllersList;
+
+        questionsAndAnswersList = controller.questionsAndAnswersList ?? [];
+        for (var element in questionsAndAnswersList) {
+          controllersList.add(TextEditingController());
+          questions.add(element.question ?? "NA");
+        }
+
         return Scaffold(
           appBar: CustomAppBar(
             title: '144'.tr,
@@ -47,6 +63,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       guiId: approvalDetailsData?.guiId,
                       openedDate: approvalDetailsData?.openedDate,
                       description: description,
+                      summary: summary,
                       status: approvalDetailsData?.status,
                       beforeDate: '17'.tr,
                     ),
@@ -73,7 +90,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       // first column -- details
                       ColumnDetails(
                         text1: approvalDetailsData?.customer ?? "NA",
-                        text2: approvalDetailsData?.userMobileNumber?? "NA",
+                        text2: approvalDetailsData?.userMobileNumber ?? "NA",
                         text3: approvalDetailsData?.userEmail ?? "NA",
                       ),
                     ],
@@ -81,16 +98,44 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 ),
                 const MyDivider(),
                 /*----------- Description text ----------*/
-                CustomText(text: '34'.tr),
+                if (description.isNotEmpty) CustomText(text: '34'.tr),
                 /*----------- Description details ----------*/
-                //?
-                 Padding(
+                if (description.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(bottom: 15.0),
+                    child: InfoCustomText(
+                      text: description,
+                    ),
+                  ),
+                if (questionsAndAnswersList.isNotEmpty)
+                  CustomText(
+                    bottomPadding: 0.0,
+                    text: '150'.tr,
+                  ),
+                // Questions and answers of the request
+                ////////////////////////////////////////////
+                Padding(
                   padding: const EdgeInsetsDirectional.only(bottom: 15.0),
-                  child: InfoCustomText(
-                    text: approvalDetailsData?.summary ?? "NA",
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    scrollDirection: Axis.vertical,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: questionsAndAnswersList.length,
+                    itemBuilder: (context, index) {
+                      controllersList[index].text =
+                          questionsAndAnswersList[index].answer ?? "";
+                      return CustomQuestionColumn(
+                        fontSize: 15.0,
+                        startPadding: 23.0,
+                        height: 45.0,
+                        enabled: false,
+                        questionText: questions[index],
+                        answerController: controllersList[index],
+                      );
+                    },
                   ),
                 ),
-                const MyDivider(),
+                if (questionsAndAnswersList.isNotEmpty) const MyDivider(),
                 /*----------- Priority text ----------*/
                 CustomText(text: '46'.tr),
                 /*----------- Priority details ----------*/

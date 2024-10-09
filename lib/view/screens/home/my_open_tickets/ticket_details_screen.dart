@@ -26,6 +26,7 @@ class TicketDetailsScreen extends StatelessWidget {
       builder: (controller) {
         TicketDetailsData? ticketModel = controller.ticketDetailsData;
         String description = ticketModel?.description ?? "";
+        String summary = ticketModel?.summary ?? "";
         List<NoteData> ticketNotes = controller.ticketNotes;
         String ticketType = controller.ticketType;
         String? userImage;
@@ -54,6 +55,7 @@ class TicketDetailsScreen extends StatelessWidget {
                       beforeDate: '17'.tr,
                       guiId: ticketModel?.guiId,
                       description: description,
+                      summary: summary,
                       status: ticketModel?.status,
                       openedDate: ticketModel?.openedDate,
                     ),

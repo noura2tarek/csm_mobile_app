@@ -25,17 +25,16 @@ class AppStringsAr {
   static const String chooseType = "اختر النوع";
   static const String chooseTicketType = 'اختر نوع التذكرة';
   static const String request = "طلب";
-  static const String incident = "حدث";
+  static const String incident = "مشكلة";
   static const String createTicket = "انشاء\nتذكرة";
   static const String quickTicket = "تذكرة\n سريعة";
   static const String quickTicketn = "تذكرة سريعة";
   static const String knowledgeBase = "قاعدة\nالمعرفة";
   static const String hello = "مرحبا، ";
   static const String search = "بحث...";
-  static const String myOpenTickets = "الطلبات المفتوحة";
+  static const String myOpenTickets = "طلباتي المفتوحة";
   static const String viewAll = "عرض الكل";
   static const String pending = "قيد الانتظار";
-  static const String pendingApproval = "في انتظار الموافقة";
   static const String opened = "فتحت في:  ";
 
   //
@@ -50,7 +49,7 @@ class AppStringsAr {
   static const String announcement = "اعلان:  ";
 
   // التنبيهات
-  static const String outages = "الانقطاعات";
+  static const String outages = "انقطاع الخدمات";
   static const String notification = "الاشعارات";
   static const String more = "المزيد";
   static const String description = "الوصف";
@@ -87,7 +86,7 @@ class AppStringsAr {
   static const String selectCategory = "اختر الفئة";
   static const String selectCategoryItem = "اختر عنصر الفئة";
   // incident translation ?
-  static const String createIncident = "إنشاء حدث";
+  static const String createIncident = "إنشاء مشكلة";
   static const String createRequest = "انشاء طلب";
   static const String pleaseAnswer = "يرجى الاجابة علي الاسئلة التالية:";
   static const String pleaseConfirm = 'يرجي تأكيد الطلب: ';
@@ -152,33 +151,33 @@ class AppStringsAr {
   static const String emailOnly = 'البريد الالكترونى';
 
   // cancel dialog
-  static String cancelThisIncident = 'إلغاء هذا الحدث؟';
+  static String cancelThisIncident = 'إلغاء هذه المشكلة؟';
   static String cancelThisRequest = 'إلغاء هذا الطلب؟';
   static String cancelingThisTicket =
       'سيؤدي إلغاء هذه التذكرة إلى تغيير حالتها إلى ملغاة.';
   static String areYouSureCancelIncident =
-      'هل أنت متأكد أنك تريد إلغاء هذا الحدث؟';
+      'هل أنت متأكد أنك تريد إلغاء هذه المشكلة؟';
   static String areYouSureCancelRequest =
       'هل أنت متأكد أنك تريد إلغاء هذا الطلب؟';
   static String yesCancelIt = 'نعم، قم بإلغائها';
 
   // re open dialog
-  static String reopenThisIncident = 'إعادة فتح هذا الحدث؟';
+  static String reopenThisIncident = 'إعادة فتح هذه المشكلة؟';
   static String reopenThisRequest = 'إعادة فتح هذا الطلب؟';
   static const String reOpeningThisTicket =
       'ستؤدي إعادة فتح هذه التذكرة إلى إعادة تعيينها في الحالة المخصصة لها';
   static String areYouSureReopenIncident =
-      'هل أنت متأكد أنك تريد إعادة فتح هذا الحدث؟';
+      'هل أنت متأكد أنك تريد إعادة فتح هذه المشكلة؟';
   static String areYouSureReopenRequest =
       'هل أنت متأكد أنك تريد إعادة فتح هذا الطلب؟';
 
   // Escalate dialog
-  static String escalateThisIncident = 'تصعيد هذا الحدث؟';
+  static String escalateThisIncident = 'تصعيد هذه المشكلة؟';
   static String escalateThisRequest = 'تصعيد هذا الطلب؟';
   static String yourEscalationBody =
       'سيتم إرسال التصعيد الخاص بك إلى فريق التصعيد الذي سيصل إليك قريبًا.';
   static String areYouSureEscalateIncident =
-      'هل أنت متأكد أنك تريد تصعيد هذا الحدث؟';
+      'هل أنت متأكد أنك تريد تصعيد هذه المشكلة؟';
   static String areYouSureEscalateRequest =
       'هل أنت متأكد أنك تريد تصعيد هذا الطلب؟';
   static String yesEscalateIt = 'نعم، تصعيده';
@@ -207,5 +206,7 @@ class AppStringsAr {
   static const String theFileSizeNotExceed =
       'يجب ألا يتجاوز حجم الملف المرفق 5 ميجابايت.';
   static const String attachOnly3Files = 'يمكنك إرفاق 3 ملفات فقط.';
+  static const String itemQAndA = 'الأسئلة والاجابات';
+
 
 }

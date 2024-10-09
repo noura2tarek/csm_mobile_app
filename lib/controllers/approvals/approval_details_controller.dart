@@ -9,6 +9,7 @@ import '../../core/functions/functions.dart';
 import '../../core/utils/app_colors.dart';
 import '../../core/utils/app_styles.dart';
 import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/models/questions_and_answers_model.dart';
 import '../../data/models/ticket_details_model.dart';
 
 abstract class ApprovalDetailsController extends GetxController {
@@ -17,7 +18,9 @@ abstract class ApprovalDetailsController extends GetxController {
 
   // Approve & reject methods
   approve();
+
   reject({required String rejectReason});
+
   // on refresh
   Future<void> onRefresh();
 }
@@ -27,6 +30,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   late TextEditingController rejectReasonController;
   late ApprovalsControllerImp approvalsController;
   late LocaleController localeController;
+  late List<TextEditingController> controllersList;
   String requestId = '';
   String guiId = '';
 
@@ -34,6 +38,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   void onInit() {
     requestId = Get.arguments['requestId'];
     guiId = Get.arguments['guiId'];
+    controllersList = [];
     getApprovalDetails();
     homeLayoutController = Get.find();
     approvalsController = Get.find();
@@ -45,6 +50,8 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   //-- Get Approval details method --//
   TicketDetailsModel? approvalDetailsModel;
   TicketDetailsData? approvalDetailsData;
+
+  // request details //
   @override
   getApprovalDetails() {
     DioHelper.getData(
@@ -52,10 +59,30 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       token: pToken,
     ).then((value) {
       approvalDetailsModel = TicketDetailsModel.fromJson(value.data);
-      approvalDetailsData = approvalDetailsModel!.data!.first;
+      approvalDetailsData = approvalDetailsModel?.data?.first;
+      getQuestionsAndAnswersOfRequest();
       update();
-    }).catchError((error) {
-    });
+    }).catchError((error) {});
+  }
+
+  //-- Get questions and answers of item request method --//
+
+  late QuestionsAndAnswersModel questionsAndAnswersModel;
+  List<QuestionDetailsData>? questionsAndAnswersList;
+
+  getQuestionsAndAnswersOfRequest() {
+    var itemId = approvalDetailsData!.digitalItemId ?? '';
+    if (itemId.isNotEmpty) {
+      DioHelper.getData(
+        url: ApiConstants.getItemQuestionsAndAnswersPath(itemId: itemId),
+        token: pToken,
+      ).then((value) {
+        questionsAndAnswersModel =
+            QuestionsAndAnswersModel.fromJson(value.data);
+        questionsAndAnswersList = questionsAndAnswersModel.data ?? [];
+        update();
+      }).catchError((error) {});
+    }
   }
 
   //-- Approve method --//
@@ -78,16 +105,15 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         snackPosition: SnackPosition.BOTTOM,
         messageText: Text(
           "${value.data['message']}",
-          style: AppStyles.mediumStyle18.copyWith(
-              fontSize: 17.0, color: AppColors.black2),
+          style: AppStyles.mediumStyle18
+              .copyWith(fontSize: 17.0, color: AppColors.black2),
         ),
         titleText: Container(),
       );
       // call get approvals again
       approvalsController.getApprovals();
       update();
-    }).catchError((error) {
-    });
+    }).catchError((error) {});
   }
 
   //-- Reject method --//
@@ -112,16 +138,15 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         snackPosition: SnackPosition.BOTTOM,
         messageText: Text(
           "${value.data['message']}",
-          style: AppStyles.mediumStyle18.copyWith(
-              fontSize: 17.0, color: AppColors.black2),
+          style: AppStyles.mediumStyle18
+              .copyWith(fontSize: 17.0, color: AppColors.black2),
         ),
         titleText: Container(),
       );
       // call get approvals again
       approvalsController.getApprovals();
       update();
-    }).catchError((error) {
-    });
+    }).catchError((error) {});
   }
 
   @override

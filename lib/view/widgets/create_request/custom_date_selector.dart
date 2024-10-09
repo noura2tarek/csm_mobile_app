@@ -9,19 +9,26 @@ class CustomDatePicker extends StatelessWidget {
   CustomDatePicker({
     super.key,
     required this.controller,
+    required this.enabled,
+    this.height = 54.0,
+    this.horizontalPadding = 18.0,
   });
 
   final TextEditingController controller;
-
+  final bool? enabled;
+  final double height;
+  final double horizontalPadding;
   final now = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(horizontal: 18.0),
+      padding: EdgeInsetsDirectional.symmetric(horizontal: horizontalPadding),
       child: SizedBox(
         width: double.infinity,
+        height: height,
         child: TextFormField(
+          enabled: enabled,
           controller: controller,
           keyboardType: TextInputType.none,
           decoration: InputDecoration(

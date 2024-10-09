@@ -15,12 +15,14 @@ class TicketColumn extends StatelessWidget {
     this.createdFrom,
     this.isOpenedVisible = false,
     required this.ticketType,
+    required this.summary,
   });
 
   final String beforeDate;
   final String? guiId;
   final String? status;
   final String description;
+  final String summary;
   final String? openedDate;
   final String? digitalItemName;
   final String? createdFrom;
@@ -44,6 +46,7 @@ class TicketColumn extends StatelessWidget {
                   .bodySmall!
                   .copyWith(fontSize: 14.0, color: AppColors.grey3),
             ),
+            // -- Ticket Status --//
             Container(
               height: 24.0,
               alignment: Alignment.center,
@@ -66,13 +69,13 @@ class TicketColumn extends StatelessWidget {
         const SizedBox(
           height: 15.0,
         ),
-        //-- Ticket description or digital item name text --//
+        //-- Ticket summary or digital item name text --//
         Expanded(
           child: Text(
             capitalize(
-              (description.trim().isEmpty)
+              (summary.trim().isEmpty)
                   ? '${digitalItemName ?? "loading"} ${ticketType ?? ""}'
-                  : description,
+                  : summary,
             ),
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
@@ -92,6 +95,7 @@ class TicketColumn extends StatelessWidget {
                 beforeDate,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
+              // opened date
               Text(
                 openedDate != null ? formatDate(openedDate!) : "NA",
                 textDirection: TextDirection.ltr,

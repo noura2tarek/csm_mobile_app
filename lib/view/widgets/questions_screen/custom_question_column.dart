@@ -12,41 +12,55 @@ class CustomQuestionColumn extends StatelessWidget {
     required this.questionText,
     required this.answerController,
     this.onFieldSubmitted,
+    this.enabled,
+    this.height = 54.0,
+    this.fontSize = 16.0,
   });
 
   final double startPadding;
   final QuestionModel? questionModel;
   final String questionText;
+  final bool? enabled;
+  final double height;
+  final double fontSize;
   final TextEditingController answerController;
 
   final void Function(String)? onFieldSubmitted;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // change if response language changed
-        // Question text
-        Padding(
-          padding: EdgeInsetsDirectional.only(start: startPadding, top: 20.0),
-          child: Text(
-            questionText,
-            style: Theme.of(context).textTheme.headlineSmall,
+    return Padding(
+      padding:
+          EdgeInsetsDirectional.only(start: startPadding, end: startPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // change if response language changed
+          // Question text
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: 20.0),
+            child: Text(
+              questionText,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyLarge!
+                  .copyWith(fontSize: fontSize),
+            ),
           ),
-        ),
-        const SizedBox(
-          height: 10.0,
-        ),
-        // Answer text form field
-        (questionText.contains('date'))
-            ? CustomDatePicker(
-                controller: answerController,
-              )
-            : Padding(
-                padding:
-                    const EdgeInsetsDirectional.only(end: 18.0, start: 18.0),
-                child: CustomFormField(
+          const SizedBox(
+            height: 10.0,
+          ),
+          // Answer text form field
+          (questionText.contains('date'))
+              ? CustomDatePicker(
+                  horizontalPadding: 0.0,
+                  height: height,
+                  enabled: enabled,
+                  controller: answerController,
+                )
+              : CustomFormField(
+                  height: height,
+                  enabled: enabled,
                   onFieldSubmitted: onFieldSubmitted,
                   controller: answerController,
                   keyboardType: TextInputType.text,
@@ -58,8 +72,8 @@ class CustomQuestionColumn extends StatelessWidget {
                     return null;
                   },
                 ),
-              ),
-      ],
+        ],
+      ),
     );
   }
 }

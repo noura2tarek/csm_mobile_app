@@ -14,6 +14,7 @@ class TicketsCustomList extends StatelessWidget {
     this.createdFrom,
     required this.digitalItemName,
     required this.ticketType,
+    required this.summary,
   });
 
 
@@ -23,6 +24,7 @@ class TicketsCustomList extends StatelessWidget {
   final String? guiId;
   final String? status;
   final String? description;
+  final String? summary;
   final String? openedDate;
   final String? createdFrom;
   final String? digitalItemName;
@@ -46,6 +48,7 @@ class TicketsCustomList extends StatelessWidget {
             openedDate: openedDate,
             beforeDate: beforeDate,
             onTab: onTab,
+            summary: summary,
           );
         },
         // change the count according to the list of tickets

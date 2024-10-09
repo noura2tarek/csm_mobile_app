@@ -15,6 +15,7 @@ class TicketContainer extends StatelessWidget {
     this.createdFrom,
     this.digitalItemName,
     required this.ticketType,
+    required this.summary,
   });
 
   final String beforeDate;
@@ -22,6 +23,7 @@ class TicketContainer extends StatelessWidget {
   final String? guiId;
   final String? status;
   final String? description;
+  final String? summary;
   final String? openedDate;
   final String? createdFrom;
   final String? digitalItemName;
@@ -66,6 +68,7 @@ class TicketContainer extends StatelessWidget {
             status: status,
             openedDate: openedDate,
             description: description ?? "",
+            summary: summary ?? "",
           ),
         ),
       ),

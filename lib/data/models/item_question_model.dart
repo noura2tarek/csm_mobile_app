@@ -1,4 +1,5 @@
-// -- Item Question Model to handle item questions API --//
+// -- Item Question Model to handle item questions data API --//
+// questions only //
 class ItemQuestionModel {
   late String status;
   int? length;

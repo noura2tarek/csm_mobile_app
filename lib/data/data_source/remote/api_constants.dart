@@ -1,5 +1,6 @@
 class ApiConstants {
   static const String baseUrl = 'https://csm-api.aitbeg.com/api/v1';
+  static const String baseUrl2 = 'http://localhost:5000/api/v1';
   // Auth
   static const String loginPath = '$baseUrl/auth/login';
   static const String getCustomerInfoPath = "$baseUrl/user/me";
@@ -37,6 +38,11 @@ class ApiConstants {
   // need guiId in path & authorization
   static String getRequestDetailsPath({required String id}) =>
       "$baseUrl/request/$id";
+
+  // Get item questions and answers of certain request
+  // need item id in path & authorization
+  static String getItemQuestionsAndAnswersPath({required String itemId}) =>
+      "$baseUrl/catalogItem/$itemId/questions-answers";
 
   static String getIncidentDetailsPath({required String id}) =>
       "$baseUrl/incident/$id";
