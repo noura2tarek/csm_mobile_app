@@ -7,7 +7,7 @@ import '../../core/utils/app_routes.dart';
 import '../../data/models/item_model.dart';
 
 abstract class SubCategoryController extends GetxController {
-  // abstract methods here
+  // Abstract methods here
   getDataOfSubCat({
     required String subCatId,
     required String subCatName,

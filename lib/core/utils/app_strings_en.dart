@@ -50,7 +50,7 @@ class AppStringsEn {
   static const String viewAll = "View All";
   static const String pending = "Pending";
   static const String pendingApproval = "Pending Approval";
-  static const String opened = "Opened: ";
+  static const String opened = "Opened Date: ";
 
   //
   static const String myApprovals = "My Approvals";

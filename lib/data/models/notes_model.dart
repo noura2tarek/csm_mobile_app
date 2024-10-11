@@ -19,17 +19,17 @@ class NotesModel {
 }
 
 class NoteData {
-  String? requestId;
+  String? incidentId;
   String? noteTxt;
-  String? noteAttachement; // string //foramted date - file name + extension
+  List<String>? noteAttachement;
   String? authorName;
   String? authorImage;
   String? createdAt;
 
   NoteData.fromJson(Map<String, dynamic> json) {
-    requestId = json['requestId'];
+    incidentId = json['incidentId'];
     noteTxt = json['noteTxt'];
-    noteAttachement = json['noteAttachement'];
+    noteAttachement = json['noteAttachement'].cast<String>();
     authorName = json['authorName'];
     authorImage = json['authorImage'];
     createdAt = json['createdAt'];

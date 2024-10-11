@@ -17,11 +17,12 @@ abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
   //pick file
-  addAttachment();
+  addAttachment({required BuildContext context});
   // remove file
   removeFileAttachment({required int index});
   // add incident method
   addIncident({required String description});
+
   postIncident({required diop.FormData formData});
 }
 
@@ -35,7 +36,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   String urgencyValue = AppStringsEn.low;
   late TextEditingController descriptionController;
   late OpenTicketsControllerImp openTicketsController;
-  late bool attachEnabled;
   late LocaleController localeController;
 
   // picked file variables
@@ -55,20 +55,24 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     localeController = Get.find();
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
-    attachEnabled = true;
     super.onInit();
   }
 
   // -- Add incident method -- //
   @override
   addIncident({required String description}) async {
+    // Create a list of MultipartFile
+    List<diop.MultipartFile> fileList = [];
+
+    for (var file in pickedFiles) {
+      // String fileName = basename(file.path);  // Get the file name from the file path
+      fileList.add(diop.MultipartFile.fromFileSync(
+        file.path!,
+        filename: file.name,
+      ));
+    }
     diop.FormData formData = diop.FormData.fromMap({
-      "attachment": (pickedFiles.isNotEmpty)
-          ? diop.MultipartFile.fromFile(
-              pickedFiles[0].path!,
-              filename: pickedFiles[0].name,
-            )
-          : null,
+      "attachment": (fileList.isNotEmpty) ? fileList : null,
       "description": description,
       "urgency": urgencyValue,
       "categoryName": sDigitalCategoryName,
@@ -111,18 +115,15 @@ class CreateIncidentControllerImp extends CreateIncidentController {
 
   //-- Add attachment method --//
   @override
-  addAttachment() {
+  addAttachment({required BuildContext context}) {
     pickFileAttachment(
-        pickedFiles: pickedFiles,
-        attachEnabled: attachEnabled,
-        filesSizes: filesSizes);
+        context: context, pickedFiles: pickedFiles, filesSizes: filesSizes);
     update();
   }
 
   @override
   removeFileAttachment({required int index}) {
-    removeFile(pickedFiles: pickedFiles, index: index);
-    attachEnabled = true;
+    removeFile(pickedFiles: pickedFiles, filesSizes: filesSizes, index: index);
     update();
   }
 
@@ -135,7 +136,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
 
   @override
   void onClose() {
-    attachEnabled = true;
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
     sDigitalItemName = '';

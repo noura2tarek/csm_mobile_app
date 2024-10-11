@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import '../utils/app_colors.dart';
@@ -57,8 +56,9 @@ pickFileAttachment(
   pickFile().then((List<PlatformFile>? files) async {
     if (files != null) {
       for (var file in files) {
-        //the file's size must not exceed 5 MB
-        if (!(file.size >= 5000000)) {
+        //the file's size must not exceed 5
+        //5000000
+        if (!(file.size > 5000000)) {
           //-- To make the user pick maximum 3 files for each note --//
           if (pickedFiles.length < 3) {
             String formattedSize = getFileSizeString(bytes: file.size);
@@ -94,25 +94,29 @@ pickFileAttachment(
 }
 
 /*  ------- Remove File attachment -------- */
-removeFile({required List pickedFiles, required int index}) {
+removeFile(
+    {required List pickedFiles,
+    required List<String> filesSizes,
+    required int index}) {
   pickedFiles.remove(pickedFiles[index]);
+  filesSizes.removeAt(index);
 }
 
 /* --------- Toast -------- */
-void showToast({
-  required String message,
-  required ToastStates state,
-}) {
-  Fluttertoast.showToast(
-    msg: message,
-    toastLength: Toast.LENGTH_SHORT,
-    gravity: ToastGravity.BOTTOM,
-    timeInSecForIosWeb: 2,
-    backgroundColor: chooseToastColor(state),
-    textColor: AppColors.lightWhite,
-    fontSize: 17.0,
-  );
-}
+// void showToast({
+//   required String message,
+//   required ToastStates state,
+// }) {
+//   Fluttertoast.showToast(
+//     msg: message,
+//     toastLength: Toast.LENGTH_SHORT,
+//     gravity: ToastGravity.BOTTOM,
+//     timeInSecForIosWeb: 2,
+//     backgroundColor: chooseToastColor(state),
+//     textColor: AppColors.lightWhite,
+//     fontSize: 17.0,
+//   );
+// }
 
 enum ToastStates { SUCCESS, WARNING, ERROR, NOTIFY }
 

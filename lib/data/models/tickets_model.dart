@@ -47,10 +47,7 @@ class TicketData {
   String? affectedService;
   String? description;
   String? statusReason;
-  String? responseSlaStage;
-  String? resolutionSlaStage;
   String? additionalData;
-  String? slaStatus;
   String? createdFrom;
   String? category;
   String? digitalCategoryId;
@@ -88,15 +85,12 @@ class TicketData {
     affectedService = json['affectedService'];
     description = json['description'];
     statusReason = json['statusReason'];
-    responseSlaStage = json['responseSlaStage'];
     additionalData = json['additionalData'];
-    slaStatus = json['slaStatus'];
     createdFrom = json['createdFrom'];
     category = json['category'];
     digitalCategoryId = json['digitalCategoryId'];
     subCategoryOne = json['subCategoryOne'];
     subCategoryTwo = json['subCategoryTwo'];
-    resolutionSlaStage = json['resolutionSlaStage'];
     digitalCatalogItem = json['digital_catalog_item'];
   }
 }

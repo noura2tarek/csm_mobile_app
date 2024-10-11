@@ -74,13 +74,10 @@ class QuickTicketScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsetsDirectional.only(
                   start: 18.0, top: 5.0, bottom: 5.0),
-              child: GetBuilder<QuickTicketControllerImp>(
-                builder: (controller) => AddAttachmentButton(
-                  attachEnabled: controller.attachEnabled,
-                  onTab: () {
-                    controller.addAttachment();
-                  },
-                ),
+              child: AddAttachmentButton(
+                onTab: () {
+                  quickTicketController.addAttachment(context: context);
+                },
               ),
             ),
             const MyDivider(

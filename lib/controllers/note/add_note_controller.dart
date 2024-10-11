@@ -10,9 +10,10 @@ import '../../core/values/values.dart';
 import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../view/widgets/default_snack_bar.dart';
+//import 'dart:html' as html; // For web file handling
 
 abstract class AddNoteController extends GetxController {
-  addFileAttachment();
+  addFileAttachment({required BuildContext context});
 
   addNoteToTicket({required String noteTxt});
 
@@ -22,7 +23,6 @@ abstract class AddNoteController extends GetxController {
 }
 
 class AddNoteControllerImp extends AddNoteController {
-  late bool attachEnabled;
   late TextEditingController noteController;
   late LocaleController localeController;
   late TicketDetailsControllerImp ticketDetailsController;
@@ -32,7 +32,7 @@ class AddNoteControllerImp extends AddNoteController {
   // picked file variables
   late RxList<PlatformFile> pickedFiles;
   late RxList<String> filesSizes;
-  late List<File> filesA;
+  late RxList<File> filesA;
 
   @override
   void onInit() {
@@ -41,35 +41,91 @@ class AddNoteControllerImp extends AddNoteController {
     ticketDetailsController = Get.put(TicketDetailsControllerImp());
     ticketType = Get.arguments['ticketType'];
     id = Get.arguments['id'];
-    attachEnabled = true;
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
-    filesA = [];
+    filesA = <File>[].obs;
     super.onInit();
   }
 
   //  Pick file //
   @override
-  addFileAttachment() {
+  addFileAttachment({required BuildContext context}) {
     // add attachment method in web
+    // html.FileUploadInputElement uploadInput = html.FileUploadInputElement();
+    // uploadInput.multiple = true; // Allow multiple file selection
+    // uploadInput.accept =
+    //     'image/*'; // You can set accepted file types here, e.g., only images
+    //
+    // uploadInput.click(); // Open file picker dialog
+    //
+    // // Listen to when the files are selected
+    // uploadInput.onChange.listen((e) {
+    //   final files = uploadInput.files;
+    //   if (files != null) {
+    //     filesA.value = files;
+    //     //uploadMultipleFilesNote(files: files, noteTxt: '');
+    //   }
+    // });
     // pick file from phone
     pickFileAttachment(
-        pickedFiles: pickedFiles,
-        attachEnabled: attachEnabled,
-        filesSizes: filesSizes);
+      context: context,
+      pickedFiles: pickedFiles,
+      filesSizes: filesSizes,
+    );
     update();
   }
 
+  // add note multiple file in web
+  uploadMultipleFilesNote({required String noteTxt}) async {
+    diop.FormData formData = diop.FormData();
+    // Create a list of MultipartFile
+    List<diop.MultipartFile> fileList = [];
+
+    // for (html.File file in filesA) {
+    //   // Convert html.File to Blob and then to MultipartFile
+    //   final reader = html.FileReader();
+    //   reader.readAsArrayBuffer(file);
+    //   await reader.onLoad.first; // Wait for the file to load
+    //
+    //   final fileBytes = reader.result as List<int>;
+    //   diop.MultipartFile multipartFile = diop.MultipartFile.fromBytes(
+    //     fileBytes,
+    //     filename: file.name, // Use the original file name
+    //   );
+    //   fileList.add(multipartFile);
+    // }
+    formData = diop.FormData.fromMap({
+      'noteAttachement': (fileList.isNotEmpty) ? fileList : null,
+      "noteTxt": noteTxt,
+      "authorId": pUserId,
+      if (ticketType == 'request') 'requestId': id,
+      if (ticketType == 'incident') 'incidentId': id,
+    });
+    postNote(formData: formData);
+  }
+
   @override
-  addNoteToTicket({required String noteTxt}) {
+  addNoteToTicket({required String noteTxt}) async {
     // from phone
-    diop.FormData formData = diop.FormData.fromMap({
-      'noteAttachement': (pickedFiles.isNotEmpty)
-          ? diop.MultipartFile.fromFileSync(
-              pickedFiles[0].path!,
-              filename: pickedFiles[0].name,
-            )
-          : null,
+    diop.FormData formData = diop.FormData();
+    // Create a list of MultipartFile
+    List<diop.MultipartFile> fileList = [];
+
+    for (var file in pickedFiles) {
+      // String fileName = basename(file.path);  // Get the file name from the file path
+      fileList.add(diop.MultipartFile.fromFileSync(
+        file.path!,
+        filename: file.name,
+      ));
+    }
+    //  'noteAttachement': (pickedFiles.isNotEmpty)
+    //           ? diop.MultipartFile.fromFileSync(
+    //               pickedFiles[0].path!,
+    //               filename: pickedFiles[0].name,
+    //             )
+    //           : null,
+    formData = diop.FormData.fromMap({
+      'noteAttachement': (fileList.isNotEmpty) ? fileList : null,
       "noteTxt": noteTxt,
       "authorId": pUserId,
       if (ticketType == 'request') 'requestId': id,
@@ -89,46 +145,47 @@ class AddNoteControllerImp extends AddNoteController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       token: pToken,
     ).then((value) {
+      print('note added successfully');
       // if success
       // go back to previous route
       Get.back();
       // then show snack bar
       defaultSnackBar(
-          message: "${value.data['message']}",
-          color: chooseToastColor(ToastStates.SUCCESS));
+        message: "${value.data['message']}",
+        color: chooseToastColor(ToastStates.SUCCESS),
+      );
       // call get notes again //
       ticketDetailsController.getTicketNotes();
       pickedFiles = <PlatformFile>[].obs;
       filesSizes = <String>[].obs;
       noteController.text = '';
       update();
-    }).catchError((error) {});
+    }).catchError((error) {
+      print('error occurred is $error');
+    });
   }
 
 // -- Remove Attachment method --//
   @override
   removeFileAttachment({required int index}) {
-    removeFile(pickedFiles: pickedFiles, index: index);
-    attachEnabled = true;
+    removeFile(pickedFiles: pickedFiles, filesSizes: filesSizes, index: index);
     update();
   }
 
   @override
   void dispose() {
     noteController.dispose();
-    attachEnabled = true;
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
-    filesA = [];
+    filesA = <File>[].obs;
     super.dispose();
   }
 
   @override
   void onClose() {
-    attachEnabled = true;
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
-    filesA = [];
+    filesA = <File>[].obs;
     super.onClose();
   }
 }

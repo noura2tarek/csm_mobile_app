@@ -15,7 +15,9 @@ import '../open_tickets/open_tickets_controller.dart';
 
 abstract class QuickTicketController extends GetxController {
   onChangedUrgency({required String? value});
+
   onChangedTicketType({required String? value});
+
   //-- Add quick ticket -- //
   submitQuickTicket({required String description});
 
@@ -23,7 +25,7 @@ abstract class QuickTicketController extends GetxController {
   postQuickTicket({required diop.FormData formData});
 
   //-- Add attachment -- //
-  addAttachment();
+  addAttachment({required BuildContext context});
 
   // -- Remove attachment -- //
   removeFileAttachment({required int index});
@@ -34,7 +36,6 @@ class QuickTicketControllerImp extends QuickTicketController {
   String ticketTypeValue = AppStringsEn.request;
   late TextEditingController descriptionController;
   late OpenTicketsControllerImp openTicketsController;
-  late bool attachEnabled;
   late LocaleController localeController;
 
   // picked file variables
@@ -51,20 +52,26 @@ class QuickTicketControllerImp extends QuickTicketController {
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
     filesA = [];
-    attachEnabled = true;
   }
 
   // ------ Submit quick ticket ----- //
 
   @override
   submitQuickTicket({required String description}) {
+    // Create a list of MultipartFile
+    List<diop.MultipartFile> fileList = [];
+
+    for (var file in pickedFiles) {
+      // String fileName = basename(file.path);  // Get the file name from the file path
+      fileList.add(diop.MultipartFile.fromFileSync(
+        file.path!,
+        filename: file.name,
+      ));
+    }
+
     diop.FormData formData = diop.FormData.fromMap({
-      "attachment": (pickedFiles.isNotEmpty)
-          ? diop.MultipartFile.fromFileSync(
-              pickedFiles[0].path!,
-              filename: pickedFiles[0].name,
-            )
-          : "",
+      "attachment": (fileList.isNotEmpty) ? fileList : "",
+      //empty string or null.
       "description": description,
       "urgency": urgencyValue,
     });
@@ -116,19 +123,16 @@ class QuickTicketControllerImp extends QuickTicketController {
 
   //-- Add attachment method --//
   @override
-  addAttachment() {
+  addAttachment({required BuildContext context}) {
     // Attach file in user phone
     pickFileAttachment(
-        pickedFiles: pickedFiles,
-        attachEnabled: attachEnabled,
-        filesSizes: filesSizes);
+        context: context, pickedFiles: pickedFiles, filesSizes: filesSizes);
     update();
   }
 
   @override
   removeFileAttachment({required int index}) {
-    removeFile(pickedFiles: pickedFiles, index: index);
-    attachEnabled = true;
+    removeFile(pickedFiles: pickedFiles, filesSizes: filesSizes, index: index);
     update();
   }
 
@@ -136,5 +140,13 @@ class QuickTicketControllerImp extends QuickTicketController {
   dispose() {
     descriptionController.dispose();
     super.dispose();
+  }
+
+  @override
+  void onClose() {
+    pickedFiles = <PlatformFile>[].obs;
+    filesSizes = <String>[].obs;
+    filesA = [];
+    super.onClose();
   }
 }

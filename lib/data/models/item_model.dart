@@ -35,10 +35,7 @@ class ItemData {
   late String companyId;
   String? catalogCategory;
   String? catalogSubCategory;
-  String? createdBy;
-  String? lastModifiedBy;
   int? isActive;
-  int? isDeleted;
   String? createdAt;
   String? updatedAt;
   String? companyName;
@@ -58,10 +55,7 @@ class ItemData {
     companyId = json['companyId'];
     catalogCategory = json['catalogCategory'];
     catalogSubCategory = json['catalogSubCategory'];
-    createdBy = json['created_by'];
-    lastModifiedBy = json['last_modified_by'];
     isActive = json['is_active'];
-    isDeleted = json['is_deleted'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     companyName = json['companyName'];

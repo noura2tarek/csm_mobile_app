@@ -293,6 +293,7 @@ class TicketContainerFilled extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TicketContainer(
+
       digitalItemName: ticketsList[index].digitalCatalogItem,
       ticketType: ticketsList[index].ticketType,
       createdFrom: ticketsList[index].createdFrom,

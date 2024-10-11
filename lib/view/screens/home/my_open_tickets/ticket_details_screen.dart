@@ -337,7 +337,8 @@ class TicketDetailsScreen extends StatelessWidget {
                                           .copyWith(
                                             color: AppColors.grey2,
                                             fontSize: 10.0,
-                                          )),
+                                          ),
+                                  ),
                                 ],
                               ),
                             ],
@@ -384,28 +385,31 @@ class TicketDetailsScreen extends StatelessWidget {
                           //-- Note File --//
                           if (ticketNotes[index].noteAttachement != null &&
                               ticketNotes[index].noteAttachement!.isNotEmpty)
-                            ReactiveFileRow(
-                              fileName: ticketNotes[index].noteAttachement ??
-                                  "File..",
-                              fileImage: ticketNotes[index]
-                                              .noteAttachement!
-                                              .split('.')
-                                              .last ==
-                                          'png' ||
-                                      ticketNotes[index]
-                                              .noteAttachement!
-                                              .split('.')
-                                              .last ==
-                                          'jpg' ||
-                                      ticketNotes[index]
-                                              .noteAttachement!
-                                              .split('.')
-                                              .last ==
-                                          'svg'
-                                  ? Assets.imagesPhotoIcon
-                                  : Assets.imagesFileIcon,
-                              startPadding: 0.0,
-                            ),
+                            ...List.generate(ticketNotes[index].noteAttachement!.length, (attachmentIndex) {
+                              return ReactiveFileRow(
+                                fileName: ticketNotes[index]
+                                    .noteAttachement?[attachmentIndex] ??
+                                    "File..",
+                                fileImage: ticketNotes[index]
+                                    .noteAttachement?[attachmentIndex]
+                                    .split('.')
+                                    .last ==
+                                    'png' ||
+                                    ticketNotes[index]
+                                        .noteAttachement?[attachmentIndex]
+                                        .split('.')
+                                        .last ==
+                                        'jpg' ||
+                                    ticketNotes[index]
+                                        .noteAttachement?[attachmentIndex]
+                                        .split('.')
+                                        .last ==
+                                        'svg'
+                                    ? Assets.imagesPhotoIcon
+                                    : Assets.imagesFileIcon,
+                                startPadding: 0.0,
+                              );
+                            }),
                         ],
                       ),
                     ),

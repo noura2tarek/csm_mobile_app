@@ -14,6 +14,7 @@ class CustomItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String description = itemModel.description ?? "";
     return Directionality(
       textDirection: TextDirection.ltr,
       child: InkWell(
@@ -22,7 +23,6 @@ class CustomItemCard extends StatelessWidget {
           elevation: 0.0,
           child: Container(
             // equal to MediaQuery.size.width
-            // 183
             width: Get.width * 0.4,
             height: Get.height * 0.7,
             padding: const EdgeInsetsDirectional.symmetric(
@@ -68,13 +68,12 @@ class CustomItemCard extends StatelessWidget {
                           ),
                         )
                       : Image.asset(Assets.imagesGreyPhoto),
-                  //const SizedBox(height: 2.0,),
                   // --- Item name --- //
                   Padding(
                     padding:
                         const EdgeInsetsDirectional.symmetric(vertical: 3.0),
                     child: Text(
-                      itemModel.catalogItemName ?? "Item Name",
+                      itemModel.catalogItemName ?? "",
                       textDirection: TextDirection.ltr,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -84,18 +83,21 @@ class CustomItemCard extends StatelessWidget {
                           color: AppColors.black),
                     ),
                   ),
-                  Padding(
-                    padding:
-                        const EdgeInsetsDirectional.symmetric(vertical: 2.0),
-                    child: Text(
-                      itemModel.description ?? "Item Description",
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textDirection: TextDirection.ltr,
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall!
-                          .copyWith(color: AppColors.grey2),
+                  Visibility(
+                    visible: description.isNotEmpty,
+                    child: Padding(
+                      padding:
+                          const EdgeInsetsDirectional.symmetric(vertical: 2.0),
+                      child: Text(
+                        description,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textDirection: TextDirection.ltr,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall!
+                            .copyWith(color: AppColors.grey2),
+                      ),
                     ),
                   ),
                   Padding(

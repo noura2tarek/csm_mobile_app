@@ -1,7 +1,7 @@
 class Assets {
   Assets._();
 
-  /// Assets for imagesAitbLogo
+  /// Assets for images AITB Logo
   /// assets/images/aitb-logo.png
   static const String imagesAitbLogo = "assets/images/aitb-logo.png";
 
@@ -38,12 +38,8 @@ class Assets {
   /// assets/images/outage_icon.png
   static const String imagesOutageIcon = "assets/images/outage_icon.png";
 
-  /// Assets for imagesPdf
-  /// assets/images/pdf.png
-  static const String imagesPdf = "assets/images/pdf.png";
-
-  ///Assets for images file photo
-  static const String imagesFileIcon = "assets/images/file.png";
+  ///Assets for images file pdf photo
+  static const String imagesFileIcon = "assets/images/pdf_icon.png";
 
   /// Assets for imagesProfileIcon
   /// assets/images/profile_icon.png

@@ -16,7 +16,6 @@ abstract class CreateRequestController extends GetxController {
 }
 
 class CreateRequestControllerImp extends CreateRequestController {
-  // late TextEditingController dateController;
   String sDigitalCategoryId = '';
   String sDigitalSubCategoryId = '';
   String sDigitalItemId = '';
@@ -26,7 +25,6 @@ class CreateRequestControllerImp extends CreateRequestController {
 
   @override
   void onInit() {
-    // dateController = TextEditingController();
     super.onInit();
     sDigitalCategoryId = Get.arguments['sDigitalCategoryId'];
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];

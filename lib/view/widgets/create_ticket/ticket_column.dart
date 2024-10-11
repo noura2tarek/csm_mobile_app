@@ -74,7 +74,7 @@ class TicketColumn extends StatelessWidget {
           child: Text(
             capitalize(
               (summary.trim().isEmpty)
-                  ? '${digitalItemName ?? "loading"} ${ticketType ?? ""}'
+                  ? '${digitalItemName ?? ""} ${ticketType ?? ""}'
                   : summary,
             ),
             overflow: TextOverflow.ellipsis,
@@ -97,7 +97,7 @@ class TicketColumn extends StatelessWidget {
               ),
               // opened date
               Text(
-                openedDate != null ? formatDate(openedDate!) : "NA",
+                openedDate != null ? openedDate!.substring(0, 10) : "NA",
                 textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.bodySmall,
               ),

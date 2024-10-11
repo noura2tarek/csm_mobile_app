@@ -17,17 +17,12 @@ class UserData {
   String? middleName;
   String? fullName;
   String? image;
-  String? loginId;
   String? email;
   String? mobileNumber;
   String? hrId;
-  String? jobTitle;
-  int? supportUser;
+  int? supportUser; // bool is support (1) or not (0)
   int? alternativeApprover;
-  int? currentBalance;
-  String? facebook;
-  String? linkedIn;
-  int? manager; // bool is manager or not
+  int? manager; // bool is manager (1) or not (0)
   String? managerLoginId;
   String? companyName;
   late String companyId;
@@ -38,16 +33,11 @@ class UserData {
     middleName = json['middleName'];
     fullName = json['fullName'];
     image = json['image'];
-    loginId = json['loginId'];
     email = json['email'];
     mobileNumber = json['mobileNumber'];
     hrId = json['hrId'];
-    jobTitle = json['jobTitle'];
     supportUser = json['supportUser'];
     alternativeApprover = json['alternativeApprover'];
-    currentBalance = json['currentBalance'];
-    facebook = json['facebook'];
-    linkedIn = json['linkedIn'];
     manager = json['manager'];
     managerLoginId = json['managerLoginId'];
     companyName = json['companyName'];

@@ -112,7 +112,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                     bottomPadding: 0.0,
                     text: '150'.tr,
                   ),
-                // Questions and answers of the request
+                // Questions and answers of the item request //
                 ////////////////////////////////////////////
                 Padding(
                   padding: const EdgeInsetsDirectional.only(bottom: 15.0),

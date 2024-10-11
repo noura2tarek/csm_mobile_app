@@ -1,4 +1,3 @@
-import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/note/add_note_controller.dart';
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/view/widgets/custom_appbar.dart';
@@ -8,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
+//import 'dart:html' as html; // For web file handling
 
 DateFormat dateFormat = DateFormat().add_yMd();
 
@@ -34,26 +34,14 @@ class AddNoteScreen extends StatelessWidget {
             ),
           ),
           /*---------------  Attach Icon Button  ----------------*/
-          GetBuilder<AddNoteControllerImp>(
-            builder: (controller) => ConditionalBuilder(
-              condition: controller.attachEnabled,
-              builder: (context) => IconButton(
-                onPressed: () {
-                  // pick file from phone
-                  controller.addFileAttachment();
-                },
-                icon: const Icon(
-                  Icons.attach_file_outlined,
-                  size: 27.0,
-                ),
-              ),
-              fallback: (context) => const Padding(
-                padding: EdgeInsetsDirectional.only(end: 10.0),
-                child: Icon(
-                  Icons.attach_file_outlined,
-                  size: 27.0,
-                ),
-              ),
+          IconButton(
+            onPressed: () {
+              // pick file from phone
+              controller.addFileAttachment(context: context);
+            },
+            icon: const Icon(
+              Icons.attach_file_outlined,
+              size: 27.0,
             ),
           ),
         ],
@@ -91,25 +79,30 @@ class AddNoteScreen extends StatelessWidget {
             /*--------- List of attachment files --------*/
             GetX<AddNoteControllerImp>(
               builder: (controller) {
-                final List<PlatformFile> pickedFiles = controller.pickedFiles;
+                 final List<PlatformFile> pickedFiles = controller.pickedFiles;
+                //final List<html.File> pickedFiles = controller.filesA;
                 final List<String> filesSizes = controller.filesSizes;
                 return ListView.builder(
                   physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
                   itemCount: pickedFiles.length,
                   itemBuilder: (context, index) => FileRow(
-                    icon: Icons.cancel_outlined,
-                    onPressed: () {
-                      controller.removeFileAttachment(index: index);
-                    },
-                    fileName: pickedFiles[index].name,
-                    fileSize: filesSizes[index],
-                    fileImage: (pickedFiles[index].extension == 'jpg' ||
-                            pickedFiles[index].extension == 'png' ||
-                            pickedFiles[index].extension == 'svg')
-                        ? Assets.imagesPhotoIcon
-                        : Assets.imagesFileIcon,
-                  ),
+                      icon: Icons.cancel_outlined,
+                      onPressed: () {
+                        controller.removeFileAttachment(index: index);
+                      },
+                      fileName: pickedFiles[index].name,
+                      fileSize: filesSizes[index],
+                      // fileImage:
+                      //     pickedFiles[index].type.split('/').first == 'image'
+                      //         ? Assets.imagesPhotoIcon
+                      //         : Assets.imagesFileIcon,
+                      fileImage: (pickedFiles[index].extension == 'jpg' ||
+                              pickedFiles[index].extension == 'png' ||
+                              pickedFiles[index].extension == 'svg')
+                          ? Assets.imagesPhotoIcon
+                          : Assets.imagesFileIcon,
+                      ),
                 );
               },
             ),

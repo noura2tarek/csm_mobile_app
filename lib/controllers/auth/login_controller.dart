@@ -9,7 +9,6 @@ import '../../core/utils/app_routes.dart';
 import '../../core/values/values.dart';
 import '../../data/data_source/local/secure_storage.dart';
 import '../../data/data_source/remote/dio_helper.dart';
-import '../../data/models/login_model.dart';
 
 abstract class LoginController extends GetxController {
   // login method //
@@ -25,7 +24,6 @@ abstract class LoginController extends GetxController {
       {required String email, required String password});
 
   goToForgetPassword();
-
   // log out //
   logOut();
 }
@@ -37,8 +35,6 @@ class LoginControllerImp extends LoginController {
   IconData suffixIcon = Icons.visibility_outlined;
   bool obsecure = true;
   late bool checkValue;
-  String? loginToken;
-  late LoginModel loginModel;
   Rx<bool> isLoading = false.obs;
 
   @override
@@ -68,9 +64,8 @@ class LoginControllerImp extends LoginController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       // Successful API Call
-      loginModel = LoginModel.fromJson(value.data);
-      pToken = loginModel.data!.token;
-      // After login success , save key to shared pref
+      pToken = value.data['data']['token'];
+      // After login success , save token and user id to shared pref
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
       isLoading(false);
       pUserId = decodedToken['id'];
