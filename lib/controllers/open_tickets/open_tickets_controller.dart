@@ -10,7 +10,6 @@ import '../../data/data_source/remote/dio_helper.dart';
 
 abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
-
   // On refresh
   Future<void> onRefresh();
 

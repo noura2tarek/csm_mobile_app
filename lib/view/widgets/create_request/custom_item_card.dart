@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
@@ -37,7 +38,6 @@ class CustomItemCard extends StatelessWidget {
                 BoxShadow(
                   color: Colors.grey.withOpacity(0.2),
                   spreadRadius: 2,
-                  // Spread radius
                   blurRadius: 4,
                 ),
               ],
@@ -67,7 +67,7 @@ class CustomItemCard extends StatelessWidget {
                                 const Icon(Icons.error),
                           ),
                         )
-                      : Image.asset(Assets.imagesGreyPhoto),
+                      : SvgPicture.asset(Assets.imagesGreyPhoto),
                   // --- Item name --- //
                   Padding(
                     padding:

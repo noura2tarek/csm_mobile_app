@@ -24,7 +24,7 @@ class IssueControllerImp extends IssueController {
 
   @override
   continueMethod({required String issueId, required String issueName}) {
-    Get.toNamed(AppRoutes.createIncidentRoute, arguments: {
+    Get.offNamed(AppRoutes.createIncidentRoute, arguments: {
       'sDigitalCategoryId': sDigitalCategoryId,
       'sDigitalCategoryName': sDigitalCategoryName,
       "sDigitalSubCategoryId": sDigitalSubCategoryId,
@@ -41,5 +41,13 @@ class IssueControllerImp extends IssueController {
     sDigitalSubCategoryId = '';
     sDigitalSubCategoryName = '';
     super.onClose();
+  }
+  @override
+  void dispose() {
+    sDigitalCategoryId = '';
+    sDigitalCategoryName = '';
+    sDigitalSubCategoryId = '';
+    sDigitalSubCategoryName = '';
+    super.dispose();
   }
 }

@@ -14,7 +14,7 @@ import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
 import '../../widgets/open_tickets/empty_open_tickets.dart';
-import '../../widgets/loading_widgets/tikcet_loading_widget.dart';
+import '../../widgets/loading_widgets/tikcets_loading_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -293,7 +293,6 @@ class TicketContainerFilled extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TicketContainer(
-
       digitalItemName: ticketsList[index].digitalCatalogItem,
       ticketType: ticketsList[index].ticketType,
       createdFrom: ticketsList[index].createdFrom,

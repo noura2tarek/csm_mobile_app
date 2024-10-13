@@ -113,13 +113,14 @@ class CustomOpColumn extends StatelessWidget {
           visible: operationalVisibility,
           child: GestureDetector(
             onTap: () {
-              // nav to select category screen
-              Get.toNamed(AppRoutes.selectCategoryRoute);
+               //nav to select category screen
+                Get.offNamed(AppRoutes.selectCategoryRoute);
             },
             child: Container(
               margin: const EdgeInsetsDirectional.all(20.0),
               padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: 8.0, vertical: 10.0),
+                  horizontal: 8.0, vertical: 10.0,
+              ),
               height: 43.0,
               width: MediaQuery.of(context).size.width / 1.1,
               decoration: BoxDecoration(
@@ -127,14 +128,11 @@ class CustomOpColumn extends StatelessWidget {
                   borderRadius: BorderRadius.circular(4.0)),
               child: Row(
                 children: [
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      categoryName ?? "Category Name",
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
+                  Text(
+                    categoryName ?? "Category Name",
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const Padding(
                     padding: EdgeInsetsDirectional.symmetric(horizontal: 3.0),
@@ -150,6 +148,7 @@ class CustomOpColumn extends StatelessWidget {
                       subCategoryName ?? "Sub Category name",
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
+                      textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
@@ -162,7 +161,7 @@ class CustomOpColumn extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    flex: 1,
+                    flex: 2,
                     child: Text(
                       issueName ?? 'Issue Name',
                       overflow: TextOverflow.ellipsis,
@@ -170,11 +169,10 @@ class CustomOpColumn extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
-                  const Spacer(),
                   const Icon(
                     Icons.arrow_forward_ios,
                     color: AppColors.grey2,
-                    size: 20.0,
+                    size: 18.0,
                   ),
                 ],
               ),

@@ -5,6 +5,6 @@ class CategoryBindings implements Bindings {
   @override
   //Bindings are like a box with the dependencies we needed.
   void dependencies() {
-    Get.put(CategoryControllerImp(), permanent: true);
+    Get.put(CategoryControllerImp(), permanent: false); //edit true
   }
 }

@@ -5,7 +5,6 @@ import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:dio/dio.dart' as diop;
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
@@ -16,7 +15,7 @@ import '../view/widgets/default_snack_bar.dart';
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
-  //pick file
+  // pick file
   addAttachment({required BuildContext context});
   // remove file
   removeFileAttachment({required int index});

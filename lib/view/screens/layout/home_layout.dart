@@ -24,7 +24,7 @@ class HomeLayout extends StatelessWidget {
                 '9'.tr,
               ),
               Text(controller.customerInfoModel?.data?.firstName ??
-                  ""),
+                  "     "),
             ],
           ),
         ),
@@ -37,9 +37,9 @@ class HomeLayout extends StatelessWidget {
             },
             icon: Image.asset(
               Assets.imagesChat,
-              width: 21.0,
-              height: 21.0,
-              fit: BoxFit.cover,
+              width: 23.8,
+              height: 22.3,
+              //fit: BoxFit.cover,
             ),
           ),
         ),

@@ -3,6 +3,7 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:csm_app/controllers/category/category_controller.dart';
 import 'package:csm_app/data/models/category_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_images.dart';
@@ -59,7 +60,7 @@ class SelectCategoryScreen extends StatelessWidget {
                               imageUrl:
                                   categoriesList[index].categoryIcon ?? "",
                             )
-                          : Image.asset(Assets.imagesGreyPhoto),
+                          : SvgPicture.asset(Assets.imagesGreyPhoto),
                       onTab: () {
                         //get sub category of selected category
                         if (categoriesList[index].subCategories.isNotEmpty) {
@@ -72,7 +73,7 @@ class SelectCategoryScreen extends StatelessWidget {
                             categoriesList[index].categoryName ?? '';
                         controller.selectedCategoryId =
                             categoriesList[index].id ?? '';
-                        Get.toNamed(AppRoutes.selectSubCategoryRoute,
+                        Get.offNamed(AppRoutes.selectSubCategoryRoute,
                             arguments: {
                               'sDigitalCategoryId': categoriesList[index].id,
                               'sDigitalCategoryName':

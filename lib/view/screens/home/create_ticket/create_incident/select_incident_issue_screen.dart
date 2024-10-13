@@ -20,53 +20,54 @@ class SelectIncidentIssue extends StatelessWidget {
       appBar: CustomAppBar(
         title: '65'.tr,
       ),
-      body: GetBuilder<SubCategoryControllerImp>(builder: (controller) {
-        List<ItemData> issuesList = [];
-        if (controller.itemsList.isNotEmpty) {
-          issuesList = controller.itemsList;
-        }
-        return ConditionalBuilder(
-          condition: issuesList.isNotEmpty,
-          builder: (context) => Padding(
-            padding: const EdgeInsetsDirectional.only(top: 8.0),
-            /*----------- Issues list of sub category ----------*/
-            child: ListView.separated(
-              itemCount: issuesList.length,
-              scrollDirection: Axis.vertical,
-              itemBuilder: (context, index) {
-                /*-------- Issue card  -------*/
-                return CustomListTile(
-                  leadingIcon: null,
-                  isTrailing: false,
-                  itemTitle: issuesList[index].catalogItemName ?? "NA",
-                  onTab: () {
-                    issueController.continueMethod(
-                        issueId: issuesList[index].id,
-                        issueName: issuesList[index].catalogItemName ?? "");
-                  },
-                );
-              },
-              separatorBuilder: (context, index) {
-                return const MyDivider(
-                  horizontalPadding: 0.0,
-                );
-              },
-            ),
-          ),
-          fallback: (context) {
-            if (controller.isLoading) {
-              return const IssueLoadingWidget();
-            } else {
-              return Center(
-                child: Text(
-                  '147'.tr,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              );
+      body: GetBuilder<SubCategoryControllerImp>(
+          builder: (controller) {
+            List<ItemData> issuesList = [];
+            if (controller.itemsList.isNotEmpty) {
+              issuesList = controller.itemsList;
             }
-          },
-        );
-      }),
+            return ConditionalBuilder(
+              condition: issuesList.isNotEmpty,
+              builder: (context) => Padding(
+                padding: const EdgeInsetsDirectional.only(top: 8.0),
+                /*----------- Issues list of sub category ----------*/
+                child: ListView.separated(
+                  itemCount: issuesList.length,
+                  scrollDirection: Axis.vertical,
+                  itemBuilder: (context, index) {
+                    /*-------- Issue card  -------*/
+                    return CustomListTile(
+                      leadingIcon: null,
+                      isTrailing: false,
+                      itemTitle: issuesList[index].catalogItemName ?? "NA",
+                      onTab: () {
+                        issueController.continueMethod(
+                            issueId: issuesList[index].id,
+                            issueName: issuesList[index].catalogItemName ?? "");
+                      },
+                    );
+                  },
+                  separatorBuilder: (context, index) {
+                    return const MyDivider(
+                      horizontalPadding: 0.0,
+                    );
+                  },
+                ),
+              ),
+              fallback: (context) {
+                if (controller.isLoading) {
+                  return const IssueLoadingWidget();
+                } else {
+                  return Center(
+                    child: Text(
+                      '147'.tr,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  );
+                }
+              },
+            );
+          }),
     );
   }
 }

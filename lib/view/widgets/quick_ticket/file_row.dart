@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
 
@@ -43,7 +44,7 @@ class FileRow extends StatelessWidget {
                   .copyWith(color: AppColors.black45),
             )
           : null,
-      leading: Image.asset(
+      leading: SvgPicture.asset(
         fileImage,
         height: 35.0,
         width: 35.0,

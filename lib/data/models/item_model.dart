@@ -24,7 +24,6 @@ class ItemData {
   String? itemName;
   String? catalogItemName;
   String? itemType;
-  int? needApprove;
   String? itemIcon;
   int? price;
   String? priceUnit;
@@ -36,8 +35,6 @@ class ItemData {
   String? catalogCategory;
   String? catalogSubCategory;
   int? isActive;
-  String? createdAt;
-  String? updatedAt;
   String? companyName;
 
   ItemData.fromJson(Map<String, dynamic> json) {
@@ -56,9 +53,6 @@ class ItemData {
     catalogCategory = json['catalogCategory'];
     catalogSubCategory = json['catalogSubCategory'];
     isActive = json['is_active'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
     companyName = json['companyName'];
-    needApprove = json['needApprove'];
   }
 }

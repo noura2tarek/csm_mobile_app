@@ -3,6 +3,7 @@ import 'package:csm_app/controllers/open_tickets/ticket_details_controller.dart'
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:open_file/open_file.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -146,7 +147,7 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
                       .copyWith(color: AppColors.black45),
                 )
               : null,
-          leading: Image.asset(
+          leading: SvgPicture.asset(
             widget.fileImage,
             height: 35.0,
             width: 35.0,

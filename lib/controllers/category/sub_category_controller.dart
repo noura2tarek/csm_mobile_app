@@ -15,7 +15,7 @@ abstract class SubCategoryController extends GetxController {
 }
 
 class SubCategoryControllerImp extends SubCategoryController {
-  // to get the value of ticket type
+  // To get the value of ticket type
   late ChooseTicketTypeControllerImp chooseTicketController;
 
   String sDigitalCategoryId = "";
@@ -42,12 +42,12 @@ class SubCategoryControllerImp extends SubCategoryController {
   }) {
     isLoading = true;
     if (chooseTicketController.request) {
-      Get.toNamed(AppRoutes.selectCategoryItemRoute, arguments: {
+      Get.offNamed(AppRoutes.selectCategoryItemRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
         'sDigitalSubCategoryId': subCatId,
       });
     } else if (!chooseTicketController.request) {
-      Get.toNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
+      Get.offNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
         'sDigitalCategoryName': sDigitalCategoryName,
         'sDigitalSubCategoryId': subCatId,
@@ -76,5 +76,11 @@ class SubCategoryControllerImp extends SubCategoryController {
     sDigitalCategoryId = '';
     sDigitalCategoryName = '';
     super.onClose();
+  }
+  @override
+  void dispose() {
+    sDigitalCategoryId = '';
+    sDigitalCategoryName = '';
+    super.dispose();
   }
 }

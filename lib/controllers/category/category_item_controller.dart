@@ -40,7 +40,7 @@ class CategoryItemControllerImp extends CategoryItemController {
       itemQuestionsList = itemQuestionModel.data!;
       log("the length of item questions is ${itemQuestionsList.length}");
       update();
-      Get.toNamed(AppRoutes.createRequestRoute, arguments: {
+      Get.offNamed(AppRoutes.createRequestRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
         "sDigitalSubCategoryId": sDigitalSubCategoryId,
         "sDigitalItemId": itemId,

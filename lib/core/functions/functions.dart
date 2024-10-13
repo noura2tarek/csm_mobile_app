@@ -5,14 +5,13 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
-import '../utils/app_colors.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:basic_utils/basic_utils.dart';
 
 //Public methods
 /*  ------- Get file size method -------- */
 String getFileSizeString({required int bytes, int decimals = 0}) {
-  const suffixes = ["B", "KB", "MB", "GB", "TB"];
+  const suffixes = ["B", "KB", "MB", "GB"];
   var i = (math.log(bytes) / math.log(1024)).floor();
   return ((bytes / math.pow(1024, i)).toStringAsFixed(decimals)) + suffixes[i];
 }
@@ -156,6 +155,7 @@ String capitalize(String value) {
 }
 
 //--  get path --//
+// Use this //
 Future<String?>? getPath() async {
   Directory? directory;
   try {

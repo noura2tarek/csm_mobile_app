@@ -3,7 +3,7 @@ class Assets {
 
   /// Assets for images AITB Logo
   /// assets/images/aitb-logo.png
-  static const String imagesAitbLogo = "assets/images/aitb-logo.png";
+  static const String imagesAitbLogo = "assets/images/aitb-logo.svg";
 
   /// Assets for imagesAnnouncementIcon
   /// assets/images/announcement_icon.png
@@ -39,7 +39,7 @@ class Assets {
   static const String imagesOutageIcon = "assets/images/outage_icon.png";
 
   ///Assets for images file pdf photo
-  static const String imagesFileIcon = "assets/images/pdf_icon.png";
+  static const String imagesFileIcon = "assets/images/pdf_icon.svg";
 
   /// Assets for imagesProfileIcon
   /// assets/images/profile_icon.png
@@ -50,12 +50,11 @@ class Assets {
   static const String imagesRequestIcon = "assets/images/request_icon.png";
 
   ///Assets for images grey photo
-  static const String imagesGreyPhoto = "assets/images/grey_photo.jpg";
+  static const String imagesGreyPhoto = "assets/images/grey_photo.svg";
 
   ///Assets for images grey photo
-  static const String imagesPhotoIcon = "assets/images/image_icon.png";
+  static const String imagesPhotoIcon = "assets/images/image_icon.svg";
 
   ///Assets for images empty list photo
   static const String imagesEmptyList = "assets/images/empty-list.jpg";
-  static const String imagesCheckSuccess = "assets/images/check photo.png";
 }

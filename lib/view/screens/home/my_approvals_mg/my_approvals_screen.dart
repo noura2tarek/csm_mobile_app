@@ -8,7 +8,7 @@ import '../../../../data/models/tickets_model.dart';
 import '../../../widgets/approvals/empty_approvals.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
 import '../../../widgets/custom_appbar.dart';
-import '../../../widgets/loading_widgets/tikcet_loading_widget.dart';
+import '../../../widgets/loading_widgets/tikcets_loading_widget.dart';
 
 class MyApprovalsScreen extends StatelessWidget {
   const MyApprovalsScreen({super.key});

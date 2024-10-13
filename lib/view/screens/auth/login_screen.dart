@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../controllers/auth/login_controller.dart';
 import '../../../core/utils/app_colors.dart';
@@ -34,10 +35,10 @@ class LoginScreen extends StatelessWidget {
                       top: 30.0,
                       bottom: 25.0,
                     ),
-                    child: Image.asset(
+                    child: SvgPicture.asset(
                       Assets.imagesAitbLogo,
-                      height: 100.0,
-                      width: 100.0,
+                      height: 50.0,
+                      width: 60.0,
                     ),
                   ),
                   /* ------------- Strings ------------- */

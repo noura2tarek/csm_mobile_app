@@ -72,11 +72,9 @@ class TicketColumn extends StatelessWidget {
         //-- Ticket summary or digital item name text --//
         Expanded(
           child: Text(
-            capitalize(
-              (summary.trim().isEmpty)
-                  ? '${digitalItemName ?? ""} ${ticketType ?? ""}'
-                  : summary,
-            ),
+            (summary.isEmpty && digitalItemName != null)
+                ? capitalize('${digitalItemName ?? ""} ${ticketType ?? ""}')
+                : capitalize(summary),
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
             style: Theme.of(context)

@@ -51,6 +51,7 @@ dependencies:
   substring_highlight: ^1.0.33
   url_launcher: ^6.3.0
   awesome_dialog: ^3.2.1
+  flutter_svg: ^2.0.10+1
 
 dev_dependencies:
   flutter_lints: ^3.0.0
