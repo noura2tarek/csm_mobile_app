@@ -25,6 +25,7 @@ abstract class TicketDetailsController extends GetxController {
   reopenTicket();
   // cancel ticket
   cancelTicket();
+
   // On Refresh
   Future<void> onRefresh();
 }
@@ -57,14 +58,18 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   TicketDetailsModel? ticketDetailsModel;
   TicketDetailsData? ticketDetailsData;
 
+  bool isLoading = false;
+
   @override
   getTicketDetails() {
+    isLoading = true;
     DioHelper.getData(
       url: ticketType == "request"
           ? ApiConstants.getRequestDetailsPath(id: guiId)
           : ApiConstants.getIncidentDetailsPath(id: guiId),
       token: pToken,
     ).then((value) {
+      isLoading = false;
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
       ticketDetailsData = ticketDetailsModel!.data!.first;
       update();

@@ -13,6 +13,7 @@ import '../../../../core/utils/app_images.dart';
 import '../../../../data/models/notes_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/default_dialog.dart';
+import '../../../widgets/loading_widgets/ticket_details_loading.dart';
 import '../../../widgets/my_divider.dart';
 import '../../../widgets/reactive_file_row.dart';
 import '../../../widgets/ticket_details/details_custom_row.dart';
@@ -48,16 +49,20 @@ class TicketDetailsScreen extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.all(23.0),
                   child: SizedBox(
                     height: Get.height * 0.12,
-                    child: TicketColumn(
-                      ticketType: ticketModel?.ticketType,
-                      digitalItemName: ticketModel?.digitalItemName,
-                      isOpenedVisible: true,
-                      beforeDate: '17'.tr,
-                      guiId: ticketModel?.guiId,
-                      description: description,
-                      summary: summary,
-                      status: ticketModel?.status,
-                      openedDate: ticketModel?.openedDate,
+                    child: ConditionalBuilder(
+                      condition: !controller.isLoading,
+                      builder: (context) => TicketColumn(
+                        ticketType: ticketModel?.ticketType,
+                        digitalItemName: ticketModel?.digitalItemName,
+                        isOpenedVisible: true,
+                        beforeDate: '17'.tr,
+                        guiId: ticketModel?.guiId,
+                        description: description,
+                        summary: summary,
+                        status: ticketModel?.status,
+                        openedDate: ticketModel?.openedDate,
+                      ),
+                      fallback: (context) => const TicketLoadingWidget(),
                     ),
                   ),
                 ),
@@ -310,7 +315,7 @@ class TicketDetailsScreen extends StatelessWidget {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  // user name
+                                  //-- user name --//
                                   Text(
                                     ticketNotes[index].authorName ??
                                         "User Name",
@@ -325,19 +330,46 @@ class TicketDetailsScreen extends StatelessWidget {
                                   const SizedBox(
                                     height: 5.0,
                                   ),
-                                  // note date
-                                  Text(
-                                      ticketNotes[index]
-                                              .createdAt
-                                              ?.substring(0, 15) ??
-                                          " date.",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall!
-                                          .copyWith(
-                                            color: AppColors.grey2,
-                                            fontSize: 10.0,
-                                          ),
+                                  //-- note date --//
+                                  Row(
+                                    children: [
+                                      Text(
+                                        ticketNotes[index]
+                                                .createdAt
+                                                ?.substring(0, 15) ??
+                                            " date.",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall!
+                                            .copyWith(
+                                              color: AppColors.grey2,
+                                              fontSize: 10.0,
+                                            ),
+                                      ),
+                                      Text(
+                                        ",",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall!
+                                            .copyWith(
+                                              color: AppColors.grey2,
+                                              fontSize: 10.0,
+                                            ),
+                                      ),
+                                      Text(
+                                        ticketNotes[index]
+                                                .createdAt
+                                                ?.substring(15, 21) ??
+                                            " date.",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall!
+                                            .copyWith(
+                                              color: AppColors.grey2,
+                                              fontSize: 10.0,
+                                            ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
@@ -385,26 +417,31 @@ class TicketDetailsScreen extends StatelessWidget {
                           //-- Note File --//
                           if (ticketNotes[index].noteAttachement != null &&
                               ticketNotes[index].noteAttachement!.isNotEmpty)
-                            ...List.generate(ticketNotes[index].noteAttachement!.length, (attachmentIndex) {
+                            ...List.generate(
+                                ticketNotes[index].noteAttachement!.length,
+                                (attachmentIndex) {
                               return ReactiveFileRow(
                                 fileName: ticketNotes[index]
-                                    .noteAttachement?[attachmentIndex] ??
+                                        .noteAttachement?[attachmentIndex] ??
                                     "File..",
                                 fileImage: ticketNotes[index]
-                                    .noteAttachement?[attachmentIndex]
-                                    .split('.')
-                                    .last ==
-                                    'png' ||
-                                    ticketNotes[index]
-                                        .noteAttachement?[attachmentIndex]
-                                        .split('.')
-                                        .last ==
-                                        'jpg' ||
-                                    ticketNotes[index]
-                                        .noteAttachement?[attachmentIndex]
-                                        .split('.')
-                                        .last ==
-                                        'svg'
+                                                .noteAttachement?[
+                                                    attachmentIndex]
+                                                .split('.')
+                                                .last ==
+                                            'png' ||
+                                        ticketNotes[index]
+                                                .noteAttachement?[
+                                                    attachmentIndex]
+                                                .split('.')
+                                                .last ==
+                                            'jpg' ||
+                                        ticketNotes[index]
+                                                .noteAttachement?[
+                                                    attachmentIndex]
+                                                .split('.')
+                                                .last ==
+                                            'svg'
                                     ? Assets.imagesPhotoIcon
                                     : Assets.imagesFileIcon,
                                 startPadding: 0.0,
