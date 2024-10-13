@@ -32,9 +32,6 @@ class ItemData {
   int? expectedTime;
   String? description;
   late String companyId;
-  String? catalogCategory;
-  String? catalogSubCategory;
-  int? isActive;
   String? companyName;
 
   ItemData.fromJson(Map<String, dynamic> json) {
@@ -50,9 +47,6 @@ class ItemData {
     expectedTime = json['expectedTime'];
     description = json['description'];
     companyId = json['companyId'];
-    catalogCategory = json['catalogCategory'];
-    catalogSubCategory = json['catalogSubCategory'];
-    isActive = json['is_active'];
     companyName = json['companyName'];
   }
 }

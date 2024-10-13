@@ -26,33 +26,20 @@ class TicketData {
   String? customerId;
   String? status;
   String? customer;
-  String? productCategory;
-  String? operationalCategory;
-  String? resolutionCategory;
   String? assignedGroup;
-  String? assignedGroupId;
-  String? assigneeUserId;
   String? assignee;
   String? urgency;
   String? impact;
   String? ticketType;
   String? openedDate;
   String? expectedResolution;
-  String? userMobileNumber;
   String? userEmail;
-  String? userContactType;
   String? companyName;
-  String? department;
-  String? organization;
-  String? affectedService;
   String? description;
   String? statusReason;
-  String? additionalData;
   String? createdFrom;
   String? category;
   String? digitalCategoryId;
-  String? subCategoryOne;
-  String? subCategoryTwo;
   String? digitalCatalogItem;
 
   TicketData.fromJson(Map<String, dynamic> json) {
@@ -64,33 +51,20 @@ class TicketData {
     customerId = json['customerId'];
     status = json['status'];
     customer = json['customer'];
-    productCategory = json['productCategory'];
-    operationalCategory = json['operationalCategory'];
-    resolutionCategory = json['resolutionCategory'];
     assignedGroup = json['assignedGroup'];
-    assignedGroupId = json['assignedGroupId'];
     assignee = json['assignee'];
-    assigneeUserId = json['assigneeUserId'];
     urgency = json['urgency'];
     impact = json['impact'];
     ticketType = json['incidentType'];
     openedDate = json['openedDate'];
     expectedResolution = json['expectedResolution'];
-    userMobileNumber = json['userMobileNumber'];
     userEmail = json['userEmail'];
-    userContactType = json['userContactType'];
     companyName = json['companyName'];
-    department = json['department'];
-    organization = json['organization'];
-    affectedService = json['affectedService'];
     description = json['description'];
     statusReason = json['statusReason'];
-    additionalData = json['additionalData'];
     createdFrom = json['createdFrom'];
     category = json['category'];
     digitalCategoryId = json['digitalCategoryId'];
-    subCategoryOne = json['subCategoryOne'];
-    subCategoryTwo = json['subCategoryTwo'];
     digitalCatalogItem = json['digital_catalog_item'];
   }
 }

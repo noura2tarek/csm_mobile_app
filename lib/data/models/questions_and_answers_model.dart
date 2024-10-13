@@ -7,8 +7,6 @@ class QuestionsAndAnswersModel {
   String? message;
   List<QuestionDetailsData>? data;
 
-  QuestionsAndAnswersModel({this.status, this.length, this.message, this.data});
-
   QuestionsAndAnswersModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     length = json['length'];
@@ -26,8 +24,6 @@ class QuestionDetailsData {
   String? id;
   String? question;
   String? answer;
-
-  QuestionDetailsData({this.id, this.question, this.answer});
 
   QuestionDetailsData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
