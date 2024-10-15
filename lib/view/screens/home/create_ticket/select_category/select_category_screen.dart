@@ -49,55 +49,10 @@ class SelectCategoryScreen extends StatelessWidget {
             builder: (context) {
               return Padding(
                 padding: const EdgeInsetsDirectional.only(top: 8.0),
-                child: ListView.separated(
-                  itemCount: categoriesList.length,
-                  // length of categories
-                  scrollDirection: Axis.vertical,
-                  itemBuilder: (context, index) {
-                    return CustomListTile(
-                      itemTitle: categoriesNames[index] ?? "NA",
-                      leadingIcon: (categoriesList[index].categoryIcon !=
-                                  null &&
-                              categoriesList[index].categoryIcon!.isNotEmpty)
-                          ? CachedNetworkImage(
-                              height: 33.0,
-                              width: 33.0,
-                              //fit: BoxFit.cover,
-                              placeholder: (context, url) => Container(
-                                height: 33.0,
-                                width: 33.0,
-                                color: AppColors.grey,
-                              ),
-                              imageUrl:
-                                  categoriesList[index].categoryIcon ?? "",
-                            )
-                          : SvgPicture.asset(Assets.imagesGreyPhoto),
-                      onTab: () {
-                        //get sub category of selected category
-                        if (categoriesList[index].subCategories.isNotEmpty) {
-                          controller.subCategoriesList =
-                              categoriesList[index].subCategories;
-                        } else {
-                          controller.subCategoriesList = [];
-                        }
-                        controller.selectedCategoryName =
-                            categoriesList[index].categoryName ?? '';
-                        controller.selectedCategoryId =
-                            categoriesList[index].id ?? '';
-                        Get.offNamed(AppRoutes.selectSubCategoryRoute,
-                            arguments: {
-                              'sDigitalCategoryId': categoriesList[index].id,
-                              'sDigitalCategoryName':
-                                  categoriesList[index].categoryName,
-                            });
-                      },
-                    );
-                  },
-                  separatorBuilder: (context, index) {
-                    return const MyDivider(
-                      horizontalPadding: 0.0,
-                    );
-                  },
+                child: CategoriesListWidget(
+                  categoriesList: categoriesList,
+                  categoriesNames: categoriesNames,
+                  controller: controller,
                 ),
               );
             },
@@ -116,6 +71,68 @@ class SelectCategoryScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+/*--------- Categories List Widget ---------*/
+class CategoriesListWidget extends StatelessWidget {
+  const CategoriesListWidget({
+    super.key,
+    required this.categoriesList,
+    required this.categoriesNames,
+    required this.controller,
+  });
+
+  final List<CategoryData> categoriesList;
+  final List<String?> categoriesNames;
+  final CategoryControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      itemCount: categoriesList.length,
+      // length of categories
+      scrollDirection: Axis.vertical,
+      itemBuilder: (context, index) {
+        return CustomListTile(
+          itemTitle: categoriesNames[index] ?? "NA",
+          leadingIcon: (categoriesList[index].categoryIcon != null &&
+                  categoriesList[index].categoryIcon!.isNotEmpty)
+              ? CachedNetworkImage(
+                  height: 33.0,
+                  width: 33.0,
+                  //fit: BoxFit.cover,
+                  placeholder: (context, url) => Container(
+                    height: 33.0,
+                    width: 33.0,
+                    color: AppColors.grey,
+                  ),
+                  imageUrl: categoriesList[index].categoryIcon ?? "",
+                )
+              : SvgPicture.asset(Assets.imagesGreyPhoto),
+          onTab: () {
+            //get sub category of selected category
+            if (categoriesList[index].subCategories.isNotEmpty) {
+              controller.subCategoriesList =
+                  categoriesList[index].subCategories;
+            } else {
+              controller.subCategoriesList = [];
+            }
+            controller.selectedCategoryName =
+                categoriesList[index].categoryName ?? '';
+            controller.selectedCategoryId = categoriesList[index].id ?? '';
+            Get.offNamed(AppRoutes.selectSubCategoryRoute, arguments: {
+              'sDigitalCategoryId': categoriesList[index].id,
+              'sDigitalCategoryName': categoriesList[index].categoryName,
+            });
+          },
+        );
+      },
+      separatorBuilder: (context, index) {
+        return const MyDivider(
+          horizontalPadding: 0.0,
+        );
+      },
     );
   }
 }

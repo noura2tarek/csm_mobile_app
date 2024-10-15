@@ -211,7 +211,7 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-//------  Filled widgets  -----//
+/*---------  Filled widgets  ---------*/
 
 class ApprovalsList extends StatelessWidget {
   const ApprovalsList({
