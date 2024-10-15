@@ -8,13 +8,14 @@ import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:csm_app/view/widgets/approvals/empty_approvals.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
+import '../../../core/lists/lists.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
 import '../../widgets/open_tickets/empty_open_tickets.dart';
-import '../../widgets/loading_widgets/tikcets_loading_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -93,35 +94,39 @@ class HomeScreen extends StatelessWidget {
                   ticketsList = controller.ticketsList;
                 }
                 return ConditionalBuilder(
-                  condition: ticketsList.isNotEmpty,
+                  condition:
+                      ticketsList.isNotEmpty || controller.openTicketsLoading,
                   builder: (context) {
                     // Check it user is manager or not , if not the list will be vertical
                     return ConditionalBuilder(
                       condition: isManager,
-                      builder: (context) => SizedBox(
-                        height: Get.height * 0.19, //140
-                        child: TicketsListFilled(
-                          ticketsList: ticketsList,
-                          controller: controller,
-                          scrollDirection: Axis.horizontal,
+                      builder: (context) => Skeletonizer(
+                        enabled: controller.openTicketsLoading,
+                        child: SizedBox(
+                          height: Get.height * 0.19, //140
+                          child: TicketsListFilled(
+                            ticketsList: controller.openTicketsLoading
+                                ? dummyData
+                                : ticketsList,
+                            controller: controller,
+                            scrollDirection: Axis.horizontal,
+                          ),
                         ),
                       ),
-                      fallback: (context) => TicketsListFilled(
-                        physics: const NeverScrollableScrollPhysics(),
-                        ticketsList: ticketsList,
-                        controller: controller,
-                        scrollDirection: Axis.vertical,
+                      fallback: (context) => Skeletonizer(
+                        enabled: controller.openTicketsLoading,
+                        child: TicketsListFilled(
+                          physics: const NeverScrollableScrollPhysics(),
+                          ticketsList: controller.openTicketsLoading
+                              ? dummyData
+                              : ticketsList,
+                          controller: controller,
+                          scrollDirection: Axis.vertical,
+                        ),
                       ),
                     );
                   },
                   fallback: (context) {
-                    if (controller.openTicketsLoading) {
-                      if (isManager) {
-                        return const TicketsLoadingHorizontalWidget();
-                      } else {
-                        return const TicketsLoadingVerticalWidget();
-                      }
-                    }
                     return const EmptyOpenTickets();
                   },
                 );
@@ -174,46 +179,22 @@ class HomeScreen extends StatelessWidget {
                       approvalsList = controller.approvalsList;
                     }
                     return ConditionalBuilder(
-                      condition: approvalsList.isNotEmpty,
+                      condition: approvalsList.isNotEmpty ||
+                          controller.approvalsLoading,
                       builder: (context) => SizedBox(
-                        height: Get.height * 0.19, //180- 140
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          shrinkWrap: true,
-                          itemCount: approvalsList.length,
-                          itemBuilder: (context, index) {
-                            return TicketContainer(
-                              digitalItemName:
-                                  approvalsList[index].digitalCatalogItem,
-                              ticketType: approvalsList[index].ticketType,
-                              createdFrom: approvalsList[index].createdFrom,
-                              status: approvalsList[index].status,
-                              description: approvalsList[index].description,
-                              summary: approvalsList[index].summary,
-                              openedDate: approvalsList[index].openedDate,
-                              guiId: approvalsList[index].guiId,
-                              beforeDate: '17'.tr,
-                              onTab: () {
-                                controller.goToApprovalDetails(
-                                  id: approvalsList[index].id ?? "",
-                                  guiId: approvalsList[index].guiId ?? "",
-                                );
-                              },
-                            );
-                          },
-                          separatorBuilder: (context, index) {
-                            return const SizedBox(
-                              width: 7.0,
-                            );
-                          },
+                        height: Get.height * 0.19,
+                        child: Skeletonizer(
+                          enabled: controller.approvalsLoading,
+                          child: ApprovalsList(
+                            approvalsList: controller.approvalsLoading
+                                ? dummyData
+                                : approvalsList,
+                            controller: controller,
+                          ),
                         ),
                       ),
                       fallback: (context) {
-                        if (controller.approvalsLoading) {
-                          return const TicketsLoadingHorizontalWidget();
-                        } else {
-                          return const EmptyApprovals();
-                        }
+                        return const EmptyApprovals();
                       },
                     );
                   },
@@ -231,6 +212,51 @@ class HomeScreen extends StatelessWidget {
 }
 
 //------  Filled widgets  -----//
+
+class ApprovalsList extends StatelessWidget {
+  const ApprovalsList({
+    super.key,
+    required this.approvalsList,
+    required this.controller,
+  });
+
+  final List<TicketData> approvalsList;
+  final ApprovalsControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      scrollDirection: Axis.horizontal,
+      shrinkWrap: true,
+      itemCount: approvalsList.length,
+      itemBuilder: (context, index) {
+        return TicketContainer(
+          digitalItemName: approvalsList[index].digitalCatalogItem,
+          ticketType: approvalsList[index].ticketType,
+          createdFrom: approvalsList[index].createdFrom,
+          status: approvalsList[index].status,
+          description: approvalsList[index].description,
+          summary: approvalsList[index].summary,
+          openedDate: approvalsList[index].openedDate,
+          guiId: approvalsList[index].guiId,
+          beforeDate: '17'.tr,
+          onTab: () {
+            controller.goToApprovalDetails(
+              id: approvalsList[index].id ?? "",
+              guiId: approvalsList[index].guiId ?? "",
+            );
+          },
+        );
+      },
+      separatorBuilder: (context, index) {
+        return const SizedBox(
+          width: 7.0,
+        );
+      },
+    );
+  }
+}
+
 class TicketsListFilled extends StatelessWidget {
   const TicketsListFilled({
     super.key,

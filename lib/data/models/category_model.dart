@@ -23,6 +23,8 @@ class CategoryData {
   String? categoryIcon;
   late List<SubCategories> subCategories;
 
+  CategoryData({this.categoryName, this.categoryIcon});
+
   CategoryData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     categoryName = json['categoryName'];

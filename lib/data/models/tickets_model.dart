@@ -29,18 +29,24 @@ class TicketData {
   String? assignedGroup;
   String? assignee;
   String? urgency;
-  String? impact;
   String? ticketType;
   String? openedDate;
-  String? expectedResolution;
   String? userEmail;
-  String? companyName;
   String? description;
   String? statusReason;
   String? createdFrom;
   String? category;
-  String? digitalCategoryId;
   String? digitalCatalogItem;
+
+  TicketData(
+      {this.guiId,
+      this.summary,
+      this.status,
+      this.ticketType,
+      this.openedDate,
+      this.description,
+      this.createdFrom,
+      this.digitalCatalogItem});
 
   TicketData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -54,17 +60,13 @@ class TicketData {
     assignedGroup = json['assignedGroup'];
     assignee = json['assignee'];
     urgency = json['urgency'];
-    impact = json['impact'];
     ticketType = json['incidentType'];
     openedDate = json['openedDate'];
-    expectedResolution = json['expectedResolution'];
     userEmail = json['userEmail'];
-    companyName = json['companyName'];
     description = json['description'];
     statusReason = json['statusReason'];
     createdFrom = json['createdFrom'];
     category = json['category'];
-    digitalCategoryId = json['digitalCategoryId'];
     digitalCatalogItem = json['digital_catalog_item'];
   }
 }

@@ -43,6 +43,8 @@ import 'package:csm_app/view/screens/outages/outages.dart';
 import 'package:csm_app/view/screens/search/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
+import '../../data/models/item_model.dart';
+import '../../data/models/tickets_model.dart';
 import '../../view/screens/home/create_ticket/choose_ticket_type.dart';
 import '../../view/screens/home/create_ticket/create_incident/select_incident_issue_screen.dart';
 import '../../view/screens/home/my_open_tickets/ticket_details_screen.dart';
@@ -64,6 +66,55 @@ List<Widget> screens = [
   OutagesScreen(),
   NotificationsScreen(),
   MoreScreen(),
+];
+
+// Dummy tickets //
+List<TicketData> dummyData = [
+  TicketData(
+    ticketType: 'request',
+    createdFrom: ' 1 hour ago',
+    description: 'testttttt',
+    summary: 'testttttt',
+    openedDate: '10/10/2022/',
+    status: 'test',
+    digitalCatalogItem: 'testtttt',
+    guiId: 'testtttttttttttss',
+  ),
+  TicketData(
+    ticketType: 'request',
+    createdFrom: ' 1 hour ago',
+    description: 'testttttt',
+    summary: 'testttttt',
+    openedDate: '10/10/2022/',
+    status: 'test',
+    digitalCatalogItem: 'testtttt',
+    guiId: 'testtttttttttttss',
+  ),
+];
+
+// Dummy issues //
+final List<ItemData> dummyIssues = [
+  ItemData(
+      id: '1',
+      catalogItemName: 'Item reqyyyyyyyuujjuu',
+      description: 'thtyhhhhhh',
+      itemIcon: null,
+      price: 200,
+      priceUnit: 'USD'),
+  ItemData(
+      id: '2',
+      catalogItemName: 'Item reqyyyyyyyuujjuu',
+      description: 'thtyhhhhhh',
+      itemIcon: null,
+      price: 200,
+      priceUnit: 'USD'),
+  ItemData(
+      id: '2',
+      catalogItemName: 'Item reqyyyyyyyuujjuu',
+      description: 'thtyhhhhhh',
+      itemIcon: null,
+      price: 200,
+      priceUnit: 'USD'),
 ];
 
 // get pages routes list

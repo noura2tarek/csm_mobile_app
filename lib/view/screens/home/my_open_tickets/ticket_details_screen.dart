@@ -7,13 +7,13 @@ import 'package:csm_app/view/widgets/ticket_details/escalate_button.dart';
 import 'package:csm_app/view/widgets/ticket_details/reopen_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../controllers/open_tickets/ticket_details_controller.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../../data/models/notes_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/default_dialog.dart';
-import '../../../widgets/loading_widgets/ticket_details_loading.dart';
 import '../../../widgets/my_divider.dart';
 import '../../../widgets/reactive_file_row.dart';
 import '../../../widgets/ticket_details/details_custom_row.dart';
@@ -49,20 +49,19 @@ class TicketDetailsScreen extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.all(23.0),
                   child: SizedBox(
                     height: Get.height * 0.12,
-                    child: ConditionalBuilder(
-                      condition: !controller.isLoading,
-                      builder: (context) => TicketColumn(
-                        ticketType: ticketModel?.ticketType,
-                        digitalItemName: ticketModel?.digitalItemName,
+                    child: Skeletonizer(
+                      enabled: controller.isLoading,
+                      child:  TicketColumn(
+                        ticketType: controller.isLoading? 'request' : ticketModel?.ticketType,
+                        digitalItemName: controller.isLoading? 'testtttttt': ticketModel?.digitalItemName,
                         isOpenedVisible: true,
                         beforeDate: '17'.tr,
-                        guiId: ticketModel?.guiId,
-                        description: description,
-                        summary: summary,
-                        status: ticketModel?.status,
-                        openedDate: ticketModel?.openedDate,
+                        guiId:  controller.isLoading? 'testtttttttttttss' :ticketModel?.guiId,
+                        description: controller.isLoading? 'testttttt': description,
+                        summary:  controller.isLoading? 'testttttt': summary,
+                        status: controller.isLoading? 'test': ticketModel?.status,
+                        openedDate:  controller.isLoading? '10/10/2022/': ticketModel?.openedDate,
                       ),
-                      fallback: (context) => const TicketLoadingWidget(),
                     ),
                   ),
                 ),

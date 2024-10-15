@@ -4,11 +4,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
+import 'package:skeletonizer/skeletonizer.dart';
+import '../../../../core/lists/lists.dart';
 import '../../../../data/models/tickets_model.dart';
 import '../../../widgets/approvals/empty_approvals.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
 import '../../../widgets/custom_appbar.dart';
-import '../../../widgets/loading_widgets/tikcets_loading_widget.dart';
 
 class MyApprovalsScreen extends StatelessWidget {
   const MyApprovalsScreen({super.key});
@@ -54,46 +55,67 @@ class MyApprovalsScreen extends StatelessWidget {
               List<TicketData>? approvalsList;
               approvalsList = controller.approvalsList;
               return ConditionalBuilder(
-                  condition: approvalsList.isNotEmpty,
+                  condition:
+                      approvalsList.isNotEmpty || controller.approvalsLoading,
                   builder: (context) => RefreshIndicator(
                         onRefresh: controller.onRefresh,
-                        child: ListView.builder(
-                          scrollDirection: Axis.vertical,
-                          itemBuilder: (context, index) {
-                            return TicketContainer(
-                              ticketType: approvalsList?[index].ticketType,
-                              digitalItemName:
-                                  approvalsList?[index].digitalCatalogItem,
-                              // pending approval
-                              createdFrom: approvalsList?[index].createdFrom,
-                              status: approvalsList?[index].status,
-                              description: approvalsList?[index].description,
-                              summary: approvalsList?[index].summary,
-                              guiId: approvalsList?[index].guiId,
-                              openedDate: approvalsList?[index].openedDate,
-                              beforeDate: '17'.tr,
-                              onTab: () {
-                                // go to Approval details
-                                controller.goToApprovalDetails(
-                                    guiId: approvalsList![index].guiId!,
-                                    id: approvalsList[index].id!);
-                              },
-                            );
-                          },
-                          itemCount: approvalsList?.length,
+                        child: Skeletonizer(
+                          enabled: controller.approvalsLoading,
+                          child: ApprovalsListD(
+                            approvalsList: controller.approvalsLoading
+                                ? dummyData
+                                : approvalsList,
+                            controller: controller,
+                          ),
                         ),
                       ),
                   fallback: (context) {
-                    if (controller.approvalsLoading) {
-                      return const TicketsLoadingVerticalWidget();
-                    } else {
-                      return const EmptyApprovals();
-                    }
+                    return const EmptyApprovals();
                   });
             },
           ),
         ),
       ),
+    );
+  }
+}
+
+/*---------- Approvals list widget ----------*/
+class ApprovalsListD extends StatelessWidget {
+  const ApprovalsListD({
+    super.key,
+    required this.approvalsList,
+    required this.controller,
+  });
+
+  final List<TicketData>? approvalsList;
+  final ApprovalsControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      scrollDirection: Axis.vertical,
+      itemBuilder: (context, index) {
+        return TicketContainer(
+          ticketType: approvalsList?[index].ticketType,
+          digitalItemName: approvalsList?[index].digitalCatalogItem,
+          // pending approval
+          createdFrom: approvalsList?[index].createdFrom,
+          status: approvalsList?[index].status,
+          description: approvalsList?[index].description,
+          summary: approvalsList?[index].summary,
+          guiId: approvalsList?[index].guiId,
+          openedDate: approvalsList?[index].openedDate,
+          beforeDate: '17'.tr,
+          onTab: () {
+            // go to Approval details
+            controller.goToApprovalDetails(
+                guiId: approvalsList![index].guiId!,
+                id: approvalsList![index].id!);
+          },
+        );
+      },
+      itemCount: approvalsList?.length,
     );
   }
 }

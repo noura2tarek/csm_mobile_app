@@ -145,6 +145,7 @@ class MyTranslations extends Translations {
           '148': AppStringsEn.theFileSizeNotExceed,
           '149': AppStringsEn.attachOnly3Files,
           '150': AppStringsEn.itemQAndA,
+          '151': AppStringsEn.summary,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -286,6 +287,7 @@ class MyTranslations extends Translations {
           '148': AppStringsAr.theFileSizeNotExceed,
           '149': AppStringsAr.attachOnly3Files,
           '150': AppStringsAr.itemQAndA,
+          '151': AppStringsAr.summary,
         },
       };
 }

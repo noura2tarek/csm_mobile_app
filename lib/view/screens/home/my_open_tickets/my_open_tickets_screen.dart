@@ -4,11 +4,12 @@ import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import '../../../../core/lists/lists.dart';
 import '../../../widgets/create_ticket/ticket_container.dart';
 import '../../../widgets/custom_appbar.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
 import '../../../widgets/open_tickets/empty_open_tickets.dart';
-import '../../../widgets/loading_widgets/tikcets_loading_widget.dart';
 
 class MyOpenTicketsScreen extends StatelessWidget {
   const MyOpenTicketsScreen({super.key});
@@ -16,6 +17,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     OpenTicketsControllerImp openTicketsController = Get.find();
+
     return Scaffold(
       appBar: CustomAppBar(
         title: '14'.tr,
@@ -55,46 +57,68 @@ class MyOpenTicketsScreen extends StatelessWidget {
               List<TicketData> ticketsList = [];
               ticketsList = controller.ticketsList;
               return ConditionalBuilder(
-                condition: ticketsList.isNotEmpty,
+                condition:
+                    ticketsList.isNotEmpty || controller.openTicketsLoading,
                 builder: (context) => RefreshIndicator(
                   onRefresh: controller.onRefresh,
-                  child: ListView.builder(
-                    scrollDirection: Axis.vertical,
-                    itemBuilder: (context, index) {
-                      return TicketContainer(
-                        ticketType: ticketsList[index].ticketType,
-                        digitalItemName: ticketsList[index].digitalCatalogItem,
-                        createdFrom: ticketsList[index].createdFrom,
-                        status: ticketsList[index].status,
-                        description: ticketsList[index].description,
-                        summary: ticketsList[index].summary,
-                        guiId: ticketsList[index].guiId,
-                        openedDate: ticketsList[index].openedDate,
-                        beforeDate: '17'.tr,
-                        onTab: () {
-                          controller.goToTicketDetails(
-                            guiId: ticketsList[index].guiId,
-                            id: ticketsList[index].id,
-                            ticketType: ticketsList[index].ticketType,
-                          );
-                        },
-                      );
-                    },
-                    itemCount: ticketsList.length,
+                  child: Skeletonizer(
+                    enabled: controller.openTicketsLoading,
+                    child: OpenTicketsList(
+                      ticketsList: controller.openTicketsLoading
+                          ? dummyData
+                          : ticketsList,
+                      controller: controller,
+                    ),
                   ),
                 ),
                 fallback: (context) {
-                  if (controller.openTicketsLoading) {
-                    return const TicketsLoadingVerticalWidget();
-                  } else {
-                    return const EmptyOpenTickets();
-                  }
+                  return const EmptyOpenTickets();
                 },
               );
             },
           ),
         ),
       ),
+    );
+  }
+}
+
+/*---------- Open tickets list widget ----------*/
+class OpenTicketsList extends StatelessWidget {
+  const OpenTicketsList({
+    super.key,
+    required this.ticketsList,
+    required this.controller,
+  });
+
+  final List<TicketData> ticketsList;
+  final OpenTicketsControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      scrollDirection: Axis.vertical,
+      itemBuilder: (context, index) {
+        return TicketContainer(
+          ticketType: ticketsList[index].ticketType,
+          digitalItemName: ticketsList[index].digitalCatalogItem,
+          createdFrom: ticketsList[index].createdFrom,
+          status: ticketsList[index].status,
+          description: ticketsList[index].description,
+          summary: ticketsList[index].summary,
+          guiId: ticketsList[index].guiId,
+          openedDate: ticketsList[index].openedDate,
+          beforeDate: '17'.tr,
+          onTab: () {
+            controller.goToTicketDetails(
+              guiId: ticketsList[index].guiId,
+              id: ticketsList[index].id,
+              ticketType: ticketsList[index].ticketType,
+            );
+          },
+        );
+      },
+      itemCount: ticketsList.length,
     );
   }
 }

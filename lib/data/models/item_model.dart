@@ -29,10 +29,15 @@ class ItemData {
   String? priceUnit;
   String? urgency;
   String? status;
-  int? expectedTime;
   String? description;
   late String companyId;
-  String? companyName;
+  ItemData(
+      {required this.id,
+      this.catalogItemName,
+      this.itemIcon,
+      this.price,
+      this.priceUnit,
+      this.description});
 
   ItemData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -44,9 +49,7 @@ class ItemData {
     priceUnit = json['priceUnit'];
     urgency = json['urgency'];
     status = json['status'];
-    expectedTime = json['expectedTime'];
     description = json['description'];
     companyId = json['companyId'];
-    companyName = json['companyName'];
   }
 }

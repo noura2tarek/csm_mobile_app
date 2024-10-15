@@ -207,6 +207,7 @@ class AppStringsAr {
       'يجب ألا يتجاوز حجم الملف المرفق 5 ميجابايت.';
   static const String attachOnly3Files = 'يمكنك إرفاق 3 ملفات فقط.';
   static const String itemQAndA = 'الأسئلة والاجابات';
+  static const String summary = 'الملخص';
 
 
 }

@@ -27,27 +27,20 @@ class SelectCategoryItemScreen extends StatelessWidget {
           }
           return ConditionalBuilder(
             condition: items.isNotEmpty,
-            builder: (context) => SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsetsDirectional.all(7.0),
-                /*----------- Categories items list  ----------*/
-                child: GridView.count(
-                  scrollDirection: Axis.vertical,
-                  physics: const NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
+            builder: (context) => Padding(
+              padding: const EdgeInsetsDirectional.all(7.0),
+              child: GridView.builder(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  children: List.generate(
-                    items.length,
-                    /*-------- Category item card  -------*/
-                    (index) => CustomItemCard(
-                      onTab: () {
-                        categoryItemController.getItemQuestions(
-                          itemId: items[index].id,
-                        );
-                      },
-                      itemModel: items[index],
-                    ),
-                  ),
+                ),
+                itemCount: items.length,
+                itemBuilder: (context, index) => CustomItemCard(
+                  onTab: () {
+                    categoryItemController.getItemQuestions(
+                      itemId: items[index].id,
+                    );
+                  },
+                  itemModel: items[index],
                 ),
               ),
             ),
@@ -56,10 +49,11 @@ class SelectCategoryItemScreen extends StatelessWidget {
                 return const ItemLoadingWidget();
               } else {
                 return Center(
-                    child: Text(
-                  '146'.tr,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ));
+                  child: Text(
+                    '146'.tr,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                );
               }
             },
           );

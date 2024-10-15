@@ -51,13 +51,16 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   TicketDetailsModel? approvalDetailsModel;
   TicketDetailsData? approvalDetailsData;
 
+  bool isLoading = false;
   // request details //
   @override
   getApprovalDetails() {
+    isLoading = true;
     DioHelper.getData(
       url: ApiConstants.getRequestDetailsPath(id: guiId),
       token: pToken,
     ).then((value) {
+      isLoading = false;
       approvalDetailsModel = TicketDetailsModel.fromJson(value.data);
       approvalDetailsData = approvalDetailsModel?.data?.first;
       getQuestionsAndAnswersOfRequest();

@@ -2,6 +2,7 @@ import 'package:csm_app/controllers/approvals/approval_details_controller.dart';
 import 'package:csm_app/view/widgets/approvals/reject_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../data/models/questions_and_answers_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
@@ -56,16 +57,30 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       start: 23.0, top: 23.0, end: 23.0, bottom: 15.0),
                   child: SizedBox(
                     height: Get.height * 0.12,
-                    child: TicketColumn(
-                      ticketType: approvalDetailsData?.ticketType,
-                      digitalItemName: approvalDetailsData?.digitalItemName,
-                      isOpenedVisible: true,
-                      guiId: approvalDetailsData?.guiId,
-                      openedDate: approvalDetailsData?.openedDate,
-                      description: description,
-                      summary: summary,
-                      status: approvalDetailsData?.status,
-                      beforeDate: '17'.tr,
+                    child: Skeletonizer(
+                      enabled: controller.isLoading,
+                      child: TicketColumn(
+                        ticketType: controller.isLoading
+                            ? 'request'
+                            : approvalDetailsData?.ticketType,
+                        digitalItemName: controller.isLoading
+                            ? 'testtttttt'
+                            : approvalDetailsData?.digitalItemName,
+                        isOpenedVisible: true,
+                        beforeDate: '17'.tr,
+                        guiId: controller.isLoading
+                            ? 'testtttttttttttss'
+                            : approvalDetailsData?.guiId,
+                        description:
+                            controller.isLoading ? 'testttttt' : description,
+                        summary: controller.isLoading ? 'testttttt' : summary,
+                        status: controller.isLoading
+                            ? 'test'
+                            : approvalDetailsData?.status,
+                        openedDate: controller.isLoading
+                            ? '10/10/2022/'
+                            : approvalDetailsData?.openedDate,
+                      ),
                     ),
                   ),
                 ),
@@ -97,14 +112,14 @@ class ApprovalDetailsScreen extends StatelessWidget {
                   ),
                 ),
                 const MyDivider(),
-                /*----------- Description text ----------*/
-                if (description.isNotEmpty) CustomText(text: '34'.tr),
-                /*----------- Description details ----------*/
-                if (description.isNotEmpty)
+                /*----------- D - Summary text ----------*/
+                if (summary.isNotEmpty) CustomText(text: '151'.tr),
+                /*----------- Summary details ----------*/
+                if (summary.isNotEmpty)
                   Padding(
                     padding: const EdgeInsetsDirectional.only(bottom: 15.0),
                     child: InfoCustomText(
-                      text: description,
+                      text: summary,
                     ),
                   ),
                 if (questionsAndAnswersList.isNotEmpty)
