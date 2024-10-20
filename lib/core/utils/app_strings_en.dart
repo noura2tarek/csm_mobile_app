@@ -2,7 +2,7 @@ class AppStringsEn {
   static const String appTitle = 'CSM App';
   static const String welcomeTo = "Welcome to";
   static const String csm = "Customer Services Management";
-  static const String csmAppDetails =  "CSM App (Customer Service Management)";
+  static const String csmAppDetails =  "CSM App (Customer Services Management)";
   static const String loginToRequest = "Login to request services or get help";
   static const String enterYourEmail = 'Enter your email..';
   static const String name = "Name: ";

@@ -28,6 +28,7 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Change language option //
             CustomOptionColumn(
               dropDownFunction: (value) {
                 controller.changeLang(value);
@@ -40,6 +41,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(
               height: 20.0,
             ),
+            // About text //
             Text(
               '80'.tr,
               style: Theme.of(context).textTheme.headlineSmall,
@@ -47,6 +49,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(
               height: 10.0,
             ),
+            // App Name text //
             Text('81'.tr,
                 style: Theme.of(context)
                     .textTheme
@@ -55,6 +58,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(
               height: 5.0,
             ),
+            // App Name Value //
             Text(
               AppStringsEn.csmAppDetails,
               style: Theme.of(context)
@@ -65,6 +69,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(
               height: 10.0,
             ),
+            // Version text //
             Text('82'.tr,
                 style: Theme.of(context)
                     .textTheme
@@ -73,6 +78,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(
               height: 5.0,
             ),
+            // Version value //
             Text(
               "1.0.0",
               style: Theme.of(context)

@@ -117,6 +117,18 @@ final List<ItemData> dummyIssues = [
       priceUnit: 'USD'),
 ];
 
+// List<CategoryData> dummyCategories = [
+//   CategoryData(
+//     categoryName: 'Category 1',
+//     categoryIcon: '',
+//   ),
+//   CategoryData(
+//     categoryName: 'Category 2',
+//     categoryIcon: '',
+//   ),
+// ];
+// List<String?> dummyNames = ['Category 1', 'Category 2'];
+
 // get pages routes list
 List<GetPage<dynamic>>? getPages = [
   // auth

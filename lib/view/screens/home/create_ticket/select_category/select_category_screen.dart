@@ -18,17 +18,6 @@ class SelectCategoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // List<CategoryData> dummyCategories = [
-    //   CategoryData(
-    //     categoryName: 'Category 1',
-    //     categoryIcon: '',
-    //   ),
-    //   CategoryData(
-    //     categoryName: 'Category 2',
-    //     categoryIcon: '',
-    //   ),
-    // ];
-    // List<String?> dummyNames = ['Category 1', 'Category 2'];
     List<String?> categoriesNames = [];
     return Scaffold(
       appBar: CustomAppBar(

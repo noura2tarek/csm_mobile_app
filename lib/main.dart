@@ -6,7 +6,6 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'core/lists/lists.dart';
 import 'core/localization/locale_controller.dart';
 import 'core/services/services.dart';
-import 'core/utils/app_routes.dart';
 import 'core/utils/app_strings_en.dart';
 
 void main() async {
@@ -50,7 +49,7 @@ class CSM extends StatelessWidget {
         // theme default in the beginning
         theme: controller.appTheme,
         //home: Test(),
-        initialRoute: AppRoutes.loginRoute,
+        //initialRoute: AppRoutes.loginRoute,
         //  or need to put initialRoute when use "/"
         getPages: getPages,
       ),

@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
 import '../../core/values/values.dart';
@@ -38,7 +37,7 @@ class CategoryItemControllerImp extends CategoryItemController {
     ).then((value) {
       itemQuestionModel = ItemQuestionModel.fromJson(value.data);
       itemQuestionsList = itemQuestionModel.data!;
-      log("the length of item questions is ${itemQuestionsList.length}");
+      //log("the length of item questions is ${itemQuestionsList.length}");
       update();
       Get.offNamed(AppRoutes.createRequestRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
