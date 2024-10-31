@@ -54,7 +54,8 @@ class SearchControllerImp extends SearchController {
             ),
             // get token from public variables
             token: pToken,
-            lang: (localeController.languageValue == 'English') ? 'en' : 'ar')
+            lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
+    )
         .then((value) {
       ticketsModel = TicketsModel.fromJson(value.data);
       ticketsList.value = ticketsModel.data!;

@@ -26,14 +26,13 @@ class ForgotPasswordControllerImp extends ForgotPasswordController {
   checkMail({required String email}) {
     DioHelper.postData(
       url: ApiConstants.forgetPasswordApi,
-      // get token from public variables
-      token: pToken,
+      //token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       data: {"email": email},
     ).then((v) {
       resetToken = v.data['data']['token'];
       update();
-      // after finish go to verify code screen
+      // After finish go to verify code screen
       Get.offNamed(AppRoutes.verifyCodeRoute, arguments: {'email': email});
     }).catchError((error) {});
   }

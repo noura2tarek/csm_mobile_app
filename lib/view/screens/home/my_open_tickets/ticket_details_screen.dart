@@ -51,16 +51,26 @@ class TicketDetailsScreen extends StatelessWidget {
                     height: Get.height * 0.12,
                     child: Skeletonizer(
                       enabled: controller.isLoading,
-                      child:  TicketColumn(
-                        ticketType: controller.isLoading? 'request' : ticketModel?.ticketType,
-                        digitalItemName: controller.isLoading? 'testtttttt': ticketModel?.digitalItemName,
+                      child: TicketColumn(
+                        ticketType: controller.isLoading
+                            ? 'request'
+                            : ticketModel?.ticketType,
+                        digitalItemName: controller.isLoading
+                            ? 'testtttttt'
+                            : ticketModel?.digitalItemName,
                         isOpenedVisible: true,
                         beforeDate: '17'.tr,
-                        guiId:  controller.isLoading? 'testtttttttttttss' :ticketModel?.guiId,
-                        description: controller.isLoading? 'testttttt': description,
-                        summary:  controller.isLoading? 'testttttt': summary,
-                        status: controller.isLoading? 'test': ticketModel?.status,
-                        openedDate:  controller.isLoading? '10/10/2022/': ticketModel?.openedDate,
+                        guiId: controller.isLoading
+                            ? 'testtttttttttttss'
+                            : ticketModel?.guiId,
+                        description:
+                            controller.isLoading ? 'testttttt' : description,
+                        summary: controller.isLoading ? 'testttttt' : summary,
+                        status:
+                            controller.isLoading ? 'test' : ticketModel?.status,
+                        openedDate: controller.isLoading
+                            ? '10/10/2022/'
+                            : ticketModel?.openedDate,
                       ),
                     ),
                   ),
@@ -126,7 +136,8 @@ class TicketDetailsScreen extends StatelessWidget {
                                     AppColors.primaryColor.withOpacity(0.8),
                                 buttonText: '100'.tr,
                                 // re open method
-                                onPressed: () => controller.reopenTicket(),
+                                confirmPressed: () =>
+                                    controller.reopenTicket(context: context),
                               );
                             },
                           ),
@@ -166,7 +177,9 @@ class TicketDetailsScreen extends StatelessWidget {
                               sureForRequest: '122'.tr,
                               buttonColor: AppColors.redColor.withOpacity(0.8),
                               buttonText: '99'.tr,
-                              onPressed: () => controller.escalateTicket(),
+                              // escalate method
+                              confirmPressed: () =>
+                                  controller.escalateTicket(context: context),
                             );
                           },
                         ),
@@ -187,8 +200,9 @@ class TicketDetailsScreen extends StatelessWidget {
                               buttonColor:
                                   AppColors.primaryColor.withOpacity(0.8),
                               buttonText: '112'.tr,
-                              // re open method
-                              onPressed: () => controller.cancelTicket(),
+                              // cancel method
+                              confirmPressed: () =>
+                                  controller.cancelTicket(context: context),
                             );
                           },
                         ),

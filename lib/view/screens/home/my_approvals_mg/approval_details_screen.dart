@@ -204,26 +204,23 @@ class ApprovalDetailsScreen extends StatelessWidget {
                             radius: BorderSide.strokeAlignOutside,
                             backgroundColor: AppColors.white,
                             title: '124'.tr,
-                            content: Form(
-                              key: formKey,
-                              child: SizedBox(
-                                height: 70.0,
-                                child: TextFormField(
-                                  controller: controller.rejectReasonController,
-                                  validator: (value) {
-                                    if (value!.trim().isEmpty) {
-                                      return '125'.tr;
-                                    }
-                                    return null;
-                                  },
-                                  // use controller from approval dt controller
-                                  decoration: const InputDecoration(
-                                    enabledBorder: UnderlineInputBorder(),
-                                    border: UnderlineInputBorder(),
-                                    focusedBorder: UnderlineInputBorder(),
-                                  ),
-                                  keyboardType: TextInputType.text,
+                            content: SizedBox(
+                              height: 70.0,
+                              child: TextFormField(
+                                controller: controller.rejectReasonController,
+                                validator: (value) {
+                                  if (value!.trim().isEmpty) {
+                                    return '125'.tr;
+                                  }
+                                  return null;
+                                },
+                                // use controller from approval dt controller
+                                decoration: const InputDecoration(
+                                  enabledBorder: UnderlineInputBorder(),
+                                  border: UnderlineInputBorder(),
+                                  focusedBorder: UnderlineInputBorder(),
                                 ),
+                                keyboardType: TextInputType.text,
                               ),
                             ),
                             titleStyle: Theme.of(context)
@@ -253,13 +250,12 @@ class ApprovalDetailsScreen extends StatelessWidget {
                                     height: 40.0,
                                     buttonText: '62'.tr,
                                     onPressed: () {
-                                      if (formKey.currentState!.validate()) {
-                                        //reject
-                                        controller.reject(
-                                          rejectReason: controller
-                                              .rejectReasonController.text,
-                                        );
-                                      }
+                                      // the user can enter reject reason or not
+                                      //reject
+                                      controller.reject(
+                                        rejectReason: controller
+                                            .rejectReasonController.text,
+                                      );
                                     },
                                     bgColor:
                                         AppColors.primaryColor.withOpacity(0.8),

@@ -13,7 +13,7 @@ Future<dynamic> buildDefaultDialog({
   required String sureForRequest,
   required String buttonText,
   required Color buttonColor,
-  void Function()? onPressed,
+  void Function()? confirmPressed,
 }) {
   return Get.defaultDialog(
     backgroundColor: AppColors.white,
@@ -34,7 +34,7 @@ Future<dynamic> buildDefaultDialog({
                 ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(
-            height: 35.0,
+            height: 20.0,
           ),
           // body text 1
           Text(
@@ -57,36 +57,51 @@ Future<dynamic> buildDefaultDialog({
       ),
     ),
     contentPadding: const EdgeInsetsDirectional.all(16.0),
-    actions: [
-      Row(
-        children: [
-          Expanded(
-            child: CustomButton(
-              height: 40.0,
-              textColor: AppColors.black,
-              bgColor: AppColors.grey300!.withOpacity(0.6),
-              buttonText: '43'.tr,
-              onPressed: () => Get.back(),
-            ),
-          ),
-          const SizedBox(width: 15.0),
-          Expanded(
-            child: MaterialButton(
-              padding: const EdgeInsetsDirectional.all(8.0),
-              onPressed: onPressed,
-              height: 40.0,
-              color: buttonColor,
-              child: Text(
-                buttonText,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium!
-                    .copyWith(color: AppColors.white),
-              ),
-            ),
-          ),
-        ],
-      ),
-    ],
+    cancel: CustomButton(
+      width: null,
+      height: 40.0,
+      textColor: AppColors.black,
+      bgColor: AppColors.grey300!.withOpacity(0.6),
+      buttonText: '43'.tr,
+      onPressed: () => Get.back(),
+    ),
+    confirm: CustomButton(
+      width: null,
+      height: 40.0,
+      buttonText: buttonText,
+      onPressed: confirmPressed,
+      bgColor: buttonColor,
+    ),
+    // actions: [
+    //   Row(
+    //     children: [
+    //       Expanded(
+    //         child: CustomButton(
+    //           height: 40.0,
+    //           textColor: AppColors.black,
+    //           bgColor: AppColors.grey300!.withOpacity(0.6),
+    //           buttonText: '43'.tr,
+    //           onPressed: () => Get.back(),
+    //         ),
+    //       ),
+    //       const SizedBox(width: 15.0),
+    //       Expanded(
+    //         child: MaterialButton(
+    //           padding: const EdgeInsetsDirectional.all(8.0),
+    //           onPressed: onPressed,
+    //           height: 40.0,
+    //           color: buttonColor,
+    //           child: Text(
+    //             buttonText,
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .bodyMedium!
+    //                 .copyWith(color: AppColors.white),
+    //           ),
+    //         ),
+    //       ),
+    //     ],
+    //   ),
+    // ],
   );
 }

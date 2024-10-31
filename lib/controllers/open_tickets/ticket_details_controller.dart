@@ -4,6 +4,7 @@ import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/notes_model.dart';
 import 'package:csm_app/data/models/ticket_details_model.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import '../../core/functions/functions.dart';
 import '../../core/utils/app_routes.dart';
@@ -20,11 +21,11 @@ abstract class TicketDetailsController extends GetxController {
   // get ticket notes
   getTicketNotes();
   // escalate  ticket
-  escalateTicket();
+  escalateTicket({required BuildContext context});
   // re open ticket
-  reopenTicket();
+  reopenTicket({required BuildContext context});
   // cancel ticket
-  cancelTicket();
+  cancelTicket({required BuildContext context});
 
   // On Refresh
   Future<void> onRefresh();
@@ -105,9 +106,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 
   //-- Cancel ticket method --//
   @override
-  cancelTicket() {
+  cancelTicket({required BuildContext context}) {
     // close the dialog
-    Get.back();
+    Navigator.pop(context);
+    //Get.back();
     DioHelper.patchData(
       url: ticketType == "request"
           ? ApiConstants.cancelRequestPath(id: id)
@@ -116,7 +118,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       // go back to previous route
-      Get.back();
+      //Get.back();
+      Navigator.pop(context);
       // Show snack bar
       // Request Canceled Successfully
       defaultSnackBar(
@@ -129,9 +132,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 
   //-- Escalate ticket method --//
   @override
-  escalateTicket() {
+  escalateTicket({required BuildContext context}) {
     // close the dialog
-    Get.back();
+    //Get.back();
+    Navigator.pop(context);
     DioHelper.patchData(
       url: ticketType == "request"
           ? ApiConstants.escalateRequestPath(id: id)
@@ -152,9 +156,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 
   //-- Reopen ticket method --//
   @override
-  reopenTicket() {
+  reopenTicket({required BuildContext context}) {
     // close the dialog
-    Get.back();
+    //Get.back();
+    Navigator.pop(context);
     DioHelper.patchData(
       url: ticketType == "request"
           ? ApiConstants.reopenRequestPath(id: id)

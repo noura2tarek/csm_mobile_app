@@ -9,13 +9,14 @@ class ApiConstants {
   // type: post - take email in data , verify it and send token to it.
   static const String forgetPasswordApi = '$baseUrl/auth/forgot-password';
 
-  // type: patch - reset p
+  // type: patch - reset p.
+   // - need password, confirm password amd email in body and reset token in path
   static String resetPasswordApi({required String code}) =>
       '$baseUrl/auth/reset-password/$code';
-
+  //-- Digital catalog categories API --//
   // categories using company id
   static String getDigitalCategories({required String id}) =>
-      '${ApiConstants.baseUrl}/digital-catalog/$id/company-id';
+      '$baseUrl/digital-catalog/$id/company-id';
 
   // Items or issues of sub category (id)
   static String getItemsOfSubCategory({required String id}) =>
@@ -45,6 +46,8 @@ class ApiConstants {
   static String getItemQuestionsAndAnswersPath({required String itemId}) =>
       "$baseUrl/catalogItem/$itemId/questions-answers";
 
+   // Get incident details
+   // need guiId in path & authorization
   static String getIncidentDetailsPath({required String id}) =>
       "$baseUrl/incident/$id";
 
@@ -59,8 +62,8 @@ class ApiConstants {
   // Add incident note
   static const String addIncidentNotePath = "$baseUrl/incident/addIncidentNote";
 
-  // Get request notes
-  // need requestId in path & token in authorization
+  // Get incident notes
+  // need incidentId in path & token in authorization
   static String getIncidentNotesPath({required String id}) =>
       "$baseUrl/incident/incidentNotes/$id";
 
@@ -114,7 +117,7 @@ class ApiConstants {
   static String searchTicketPath({required String itemName}) =>
       "$baseUrl/ticket/$itemName/search";
 
-  // all items in system
+  // All items in system API
   static const String allItemsPath = '$baseUrl/catalogItem/all';
 
   // Quick Request API
@@ -123,12 +126,12 @@ class ApiConstants {
   // Quick Incident API
   static const String quickIncidentPath = '$baseUrl/incident/quick';
 
-  // download request note - Get
+  // Download request note - Get
   static String downloadRequestNotePath(
           {required String requestId, required String noteAttachment}) =>
       "$baseUrl/request/download/$requestId/$noteAttachment";
 
-  // download incident note - Get
+  // Download incident note - Get
   static String downloadIncidentNotePath(
           {required String incidentId, required String noteAttachment}) =>
       "$baseUrl/incident/download/$incidentId/$noteAttachment";

@@ -10,7 +10,6 @@ import '../../data/data_source/remote/dio_helper.dart';
 abstract class ResetPasswordController extends GetxController {
   // reset method //
   resetPassword({String? password, String? confirmPassword});
-
   changePassword1Visibility();
   changePassword2Visibility();
 }
@@ -38,8 +37,7 @@ class ResetPasswordControllerImp extends ResetPasswordController {
   resetPassword({String? password, String? confirmPassword}) {
     DioHelper.patchData(
         url: ApiConstants.resetPasswordApi(code: resetToken ?? "0000"),
-        // get token from public variables
-        token: pToken,
+        //token: pToken,
         lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
         data: {
           "password": password,
@@ -48,7 +46,7 @@ class ResetPasswordControllerImp extends ResetPasswordController {
         }).then((value) {
       resetToken = null;
       update();
-      // after finish go to success reset password screen
+      // After finish go to success reset password screen
       Get.offNamed(AppRoutes.successResetPasswordRoute);
     }).catchError((error) {
       log(error.toString());
