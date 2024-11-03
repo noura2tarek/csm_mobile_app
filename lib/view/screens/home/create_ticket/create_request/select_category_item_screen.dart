@@ -25,13 +25,16 @@ class SelectCategoryItemScreen extends StatelessWidget {
           if (controller.itemsList.isNotEmpty) {
             items = controller.itemsList;
           }
+          // Items Grid view list
           return ConditionalBuilder(
             condition: items.isNotEmpty,
             builder: (context) => Padding(
-              padding: const EdgeInsetsDirectional.all(7.0),
+              padding: const EdgeInsetsDirectional.all(9.0),
               child: GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
+                  mainAxisSpacing: 9.0,
+                  crossAxisSpacing: 9.0,
                 ),
                 itemCount: items.length,
                 itemBuilder: (context, index) => CustomItemCard(

@@ -3,12 +3,14 @@ import '../../core/utils/app_routes.dart';
 
 abstract class ChooseTicketTypeController extends GetxController {
   goToSelectCategory();
-  onContainerTab();
+
+  onContainerTab({required String identifier});
+
+  void onPopInvoked(bool pop, Object? ob);
 }
 
 class ChooseTicketTypeControllerImp extends ChooseTicketTypeController {
-  bool request = true;
-
+  bool? request;
 
   @override
   goToSelectCategory() {
@@ -18,8 +20,21 @@ class ChooseTicketTypeControllerImp extends ChooseTicketTypeController {
   }
 
   @override
-  onContainerTab() {
-    request = !request;
+  onContainerTab({required String identifier}) {
+    // delete toggle option
+    if (identifier == 'request') {
+      request = true;
+    } else {
+      request = false;
+    }
+    update();
+  }
+
+  @override
+  void onPopInvoked(bool pop, Object? ob) {
+    if (request != null) {
+      request == null;
+    }
     update();
   }
 }

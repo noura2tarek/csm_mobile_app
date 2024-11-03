@@ -90,6 +90,16 @@ List<TicketData> dummyData = [
     digitalCatalogItem: 'testtttt',
     guiId: 'testtttttttttttss',
   ),
+  TicketData(
+    ticketType: 'request',
+    createdFrom: ' 1 hour ago',
+    description: 'testttttt',
+    summary: 'testttttt',
+    openedDate: '10/10/2022/',
+    status: 'test',
+    digitalCatalogItem: 'testtttt',
+    guiId: 'testtttttttttttss',
+  ),
 ];
 
 // Dummy issues //

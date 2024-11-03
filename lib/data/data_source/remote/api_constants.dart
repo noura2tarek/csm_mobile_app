@@ -1,5 +1,6 @@
 class ApiConstants {
-   static const String baseUrl = 'https://csm-api.aitbeg.com/api/v1';
+  static const String baseUrl = 'https://csm-api.aitbeg.com/api/v1';
+
   // static const String baseUrl = 'http://192.168.1.5:5000/api/v1';
 
   // Auth
@@ -10,9 +11,10 @@ class ApiConstants {
   static const String forgetPasswordApi = '$baseUrl/auth/forgot-password';
 
   // type: patch - reset p.
-   // - need password, confirm password amd email in body and reset token in path
+  // - need password, confirm password amd email in body and reset token in path
   static String resetPasswordApi({required String code}) =>
       '$baseUrl/auth/reset-password/$code';
+
   //-- Digital catalog categories API --//
   // categories using company id
   static String getDigitalCategories({required String id}) =>
@@ -46,8 +48,8 @@ class ApiConstants {
   static String getItemQuestionsAndAnswersPath({required String itemId}) =>
       "$baseUrl/catalogItem/$itemId/questions-answers";
 
-   // Get incident details
-   // need guiId in path & authorization
+  // Get incident details
+  // need guiId in path & authorization
   static String getIncidentDetailsPath({required String id}) =>
       "$baseUrl/incident/$id";
 

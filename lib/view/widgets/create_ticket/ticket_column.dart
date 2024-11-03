@@ -41,10 +41,10 @@ class TicketColumn extends StatelessWidget {
             //-- Request guiId --//
             Text(
               guiId ?? "NA",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall!
-                  .copyWith(fontSize: 14.0, color: AppColors.grey3),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontSize: 14.0,
+                    color: AppColors.grey3,
+                  ),
             ),
             // -- Ticket Status --//
             Container(

@@ -109,8 +109,9 @@ class CreateRequestScreen extends StatelessWidget {
                   ),
                   /*----------- Cancel Button ----------*/
                   // cancel goes back to home
+                  // bottom padding 5
                   const Padding(
-                    padding: EdgeInsetsDirectional.only(bottom: 5.0),
+                    padding: EdgeInsetsDirectional.only(bottom: 0.0),
                     child: CancelButton(),
                   ),
                 ],

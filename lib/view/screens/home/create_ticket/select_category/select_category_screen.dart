@@ -63,6 +63,7 @@ class SelectCategoryScreen extends StatelessWidget {
     );
   }
 }
+
 /*--------- Categories List Widget ---------*/
 class CategoriesListWidget extends StatelessWidget {
   const CategoriesListWidget({
@@ -89,8 +90,10 @@ class CategoriesListWidget extends StatelessWidget {
                   categoriesList[index].categoryIcon!.isNotEmpty)
               ? CachedNetworkImage(
                   height: 33.0,
+                  //33
                   width: 33.0,
-                  //fit: BoxFit.cover,
+                  //33
+                  fit: BoxFit.cover,
                   placeholder: (context, url) => Container(
                     height: 33.0,
                     width: 33.0,
