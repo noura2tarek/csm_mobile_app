@@ -63,7 +63,7 @@ class MyApprovalsScreen extends StatelessWidget {
                           enabled: controller.approvalsLoading,
                           child: ApprovalsListD(
                             approvalsList: controller.approvalsLoading
-                                ? dummyData
+                                ? dummyTicketData
                                 : approvalsList,
                             controller: controller,
                           ),

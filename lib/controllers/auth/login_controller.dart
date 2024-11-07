@@ -19,7 +19,6 @@ abstract class LoginController extends GetxController {
 
   // change password visibility //
   changePasswordVisibility();
-
   rememberMeMethod(bool? value,
       {required String email, required String password});
 
@@ -62,18 +61,23 @@ class LoginControllerImp extends LoginController {
         "password": password,
       },
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
-    ).then((value) {
+    ).then((value) async {
       // Successful API Call
       pToken = value.data['data']['token'];
       // After login success , save token and user id to shared pref
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
       isLoading(false);
       pUserId = decodedToken['id'];
-      CacheHelper.savaData(key: 'token', value: pToken).then((value) {
-        CacheHelper.savaData(key: 'userId', value: pUserId).then((value) {
-          return Get.offAllNamed(AppRoutes.homeLayoutRoute);
-        });
+      await CacheHelper.savaData(key: 'token', value: pToken);
+      CacheHelper.savaData(key: 'userId', value: pUserId).then((value) {
+        return Get.offAllNamed(AppRoutes.homeLayoutRoute);
       });
+      // await SecureStorage.write(key: 'token', value: pToken);
+      // SecureStorage.write(key: 'userId', value: pUserId).then(
+      //   (value) {
+      //     return Get.offAllNamed(AppRoutes.homeLayoutRoute);
+      //   },
+      // );
       // } else {
       //   Get.offNamed(AppRoutes.notAuthorizedRoute);
       // }
@@ -86,7 +90,7 @@ class LoginControllerImp extends LoginController {
   changePasswordVisibility() {
     obsecure = !obsecure;
     suffixIcon =
-        obsecure ? Icons.visibility_outlined : Icons.visibility_off_outlined;
+    obsecure ? Icons.visibility_outlined : Icons.visibility_off_outlined;
     update();
   }
 
@@ -101,26 +105,23 @@ class LoginControllerImp extends LoginController {
       {required String email, required String password}) async {
     if (value != null) checkValue = value;
     if (value == true) {
-      await SecureStorage.storage
-          .write(key: "rememberMe", value: value.toString());
-      SecureStorage.storage.write(key: "userEmail", value: email);
-      SecureStorage.storage.write(key: "userPassword", value: password).then(
-            (value) {},
-          );
+      await SecureStorage.write(key: "rememberMe", value: value.toString());
+      SecureStorage.write(key: "userEmail", value: email);
+      await SecureStorage.write(key: "userPassword", value: password);
     }
     update();
   }
 
   //--- Log out method ---//
   @override
-  logOut() {
-    CacheHelper.removeData(key: "token").then((value) {
-      CacheHelper.removeData(key: "currentIndex").then((value) {
-        currentIndex = 0;
-        HomeLayoutControllerImp().dispose();
-        Get.offAllNamed(AppRoutes.loginRoute);
-      });
-    }).catchError((error) {});
+  logOut() async {
+    await SecureStorage.deleteData(key: 'token');
+    SecureStorage.deleteData(key: 'userId');
+    CacheHelper.removeData(key: 'currentIndex').then((_) {
+      currentIndex = 0;
+      HomeLayoutControllerImp().dispose();
+      Get.offAllNamed(AppRoutes.loginRoute);
+    });
   }
 
   @override

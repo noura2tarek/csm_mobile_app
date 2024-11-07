@@ -34,7 +34,6 @@ class AppStringsEn {
   //
   static const String enterValidEmail = 'Please enter valid email';
   static const String passwordCantBeEmpt = 'password can\'t be empty';
-  static const String validData = 'valid data';
   static const String chooseType = "Choose Type";
   static const String chooseTicketType = 'Choose Ticket Type';
   static const String chooseTicketTypesm = 'Choose ticket type';

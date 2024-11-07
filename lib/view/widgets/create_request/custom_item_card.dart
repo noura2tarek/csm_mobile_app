@@ -12,9 +12,10 @@ class CustomItemCard extends StatelessWidget {
   final ItemData itemModel;
   final void Function()? onTab;
 
+  // Make dimensions according to screen size to achieve responsiveness
   // equal to MediaQuery.size.width
   final double width = Get.width * 0.4;
-  final double height = Get.height * 0.7;
+  final double height = Get.height * 0.6;
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +37,8 @@ class CustomItemCard extends StatelessWidget {
             color: AppColors.white,
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.2),
-                spreadRadius: 3,
+                color: Colors.grey.withOpacity(0.3),
+                spreadRadius: 2,
                 blurRadius: 4,
               ),
             ],
@@ -46,45 +47,47 @@ class CustomItemCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              // --- Item Icon --- //
               (itemModel.itemIcon != null && itemModel.itemIcon!.isNotEmpty)
                   ? Padding(
                       padding: const EdgeInsetsDirectional.only(top: 5.0),
                       child: CachedNetworkImage(
                         imageUrl: itemModel.itemIcon ?? "",
                         // modify dimensions
-                        width: width * 0.6,
-                        //62
-                        height: height * 0.1,
-                        //57
+                        width: width * 0.41,
+                        height: height * 0.12,
+                        fit: BoxFit.fill,
                         alignment: Alignment.topLeft,
-                        placeholder: (context, url) => Container(
-                          width: width * 0.6, //62
-                          height: height * 0.11,
-                          color: AppColors.grey,
+                        placeholder: (context, url) => SvgPicture.asset(
+                          Assets.loadingPhoto,
+                          width: width * 0.41,
+                          height: height * 0.12,
                         ),
                         errorWidget: (context, url, error) =>
                             const Icon(Icons.error),
                       ),
                     )
                   : SvgPicture.asset(
-                      Assets.imagesGreyPhoto,
-                      width: width * 0.6, //62
-                      height: height * 0.11,
+                      Assets.noImageFound,
+                      width: width * 0.41, //62
+                      height: height * 0.15, //57.0
+                      fit: BoxFit.cover,
                     ),
               // --- Item name --- //
               Padding(
                 padding: const EdgeInsetsDirectional.symmetric(vertical: 3.0),
                 child: Text(
                   itemModel.catalogItemName ?? "",
-                  textDirection: TextDirection.ltr,
-                  maxLines: 2,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 15.0,
-                      color: AppColors.black),
+                        fontWeight: FontWeight.w500,
+                        fontSize: 15.0,
+                        color: AppColors.black,
+                      ),
                 ),
               ),
+              // --- Item description --- //
               Visibility(
                 visible: description.isNotEmpty,
                 child: Padding(
@@ -93,7 +96,6 @@ class CustomItemCard extends StatelessWidget {
                     description,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    textDirection: TextDirection.ltr,
                     style: Theme.of(context)
                         .textTheme
                         .bodySmall!
@@ -101,6 +103,7 @@ class CustomItemCard extends StatelessWidget {
                   ),
                 ),
               ),
+              // --- Item Price row --- //
               Padding(
                 padding: const EdgeInsetsDirectional.only(top: 2.0),
                 child: Row(
@@ -116,7 +119,6 @@ class CustomItemCard extends StatelessWidget {
                     Text(
                       itemModel.priceUnit?.toUpperCase() ?? "",
                       style: Theme.of(context).textTheme.displaySmall,
-                      textDirection: TextDirection.ltr,
                     ),
                   ],
                 ),

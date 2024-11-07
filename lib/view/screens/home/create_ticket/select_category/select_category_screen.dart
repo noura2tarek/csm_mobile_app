@@ -5,11 +5,11 @@ import 'package:csm_app/data/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import '../../../../../core/utils/app_colors.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import '../../../../../core/lists/lists.dart';
 import '../../../../../core/utils/app_images.dart';
 import '../../../../../core/utils/app_routes.dart';
 import '../../../../widgets/custom_appbar.dart';
-import '../../../../widgets/loading_widgets/category_loading_widget.dart';
 import '../../../../widgets/my_divider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';
 
@@ -34,28 +34,29 @@ class SelectCategoryScreen extends StatelessWidget {
             }
           }
           return ConditionalBuilder(
-            condition: categoriesList.isNotEmpty,
+            condition: categoriesList.isNotEmpty || controller.isLoading,
             builder: (context) {
               return Padding(
                 padding: const EdgeInsetsDirectional.only(top: 8.0),
-                child: CategoriesListWidget(
-                  categoriesList: categoriesList,
-                  categoriesNames: categoriesNames,
-                  controller: controller,
+                child: Skeletonizer(
+                  enabled: controller.isLoading,
+                  child: CategoriesListWidget(
+                    categoriesList:
+                        controller.isLoading ? dummyCategories : categoriesList,
+                    categoriesNames:
+                        controller.isLoading ? dummyNames : categoriesNames,
+                    controller: controller,
+                  ),
                 ),
               );
             },
             fallback: (BuildContext context) {
-              if (controller.isLoading) {
-                return const CategoryLoadingWidget();
-              } else {
-                return Center(
-                  child: Text(
-                    '145'.tr,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                );
-              }
+              return Center(
+                child: Text(
+                  '145'.tr,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              );
             },
           );
         },
@@ -90,18 +91,20 @@ class CategoriesListWidget extends StatelessWidget {
                   categoriesList[index].categoryIcon!.isNotEmpty)
               ? CachedNetworkImage(
                   height: 33.0,
-                  //33
                   width: 33.0,
-                  //33
                   fit: BoxFit.cover,
-                  placeholder: (context, url) => Container(
+                  placeholder: (context, url) => SvgPicture.asset(
+                    Assets.loadingPhoto,
                     height: 33.0,
                     width: 33.0,
-                    color: AppColors.grey,
                   ),
                   imageUrl: categoriesList[index].categoryIcon ?? "",
                 )
-              : SvgPicture.asset(Assets.imagesGreyPhoto),
+              : SvgPicture.asset(
+                  Assets.noImageFound,
+                  height: 33.0,
+                  width: 33.0,
+                ),
           onTab: () {
             //get sub category of selected category
             if (categoriesList[index].subCategories.isNotEmpty) {

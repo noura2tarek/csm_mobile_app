@@ -43,6 +43,7 @@ import 'package:csm_app/view/screens/outages/outages.dart';
 import 'package:csm_app/view/screens/search/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
+import '../../data/models/category_model.dart';
 import '../../data/models/item_model.dart';
 import '../../data/models/tickets_model.dart';
 import '../../view/screens/home/create_ticket/choose_ticket_type.dart';
@@ -69,7 +70,17 @@ List<Widget> screens = [
 ];
 
 // Dummy tickets //
-List<TicketData> dummyData = [
+List<TicketData> dummyTicketData = [
+  TicketData(
+    ticketType: 'request',
+    createdFrom: ' 1 hour ago',
+    description: 'testttttt',
+    summary: 'testttttt',
+    openedDate: '10/10/2022/',
+    status: 'test',
+    digitalCatalogItem: 'testtttt',
+    guiId: 'testtttttttttttss',
+  ),
   TicketData(
     ticketType: 'request',
     createdFrom: ' 1 hour ago',
@@ -102,44 +113,75 @@ List<TicketData> dummyData = [
   ),
 ];
 
-// Dummy issues //
-final List<ItemData> dummyIssues = [
+// Dummy issues and items //
+final List<ItemData> dummyItems = [
   ItemData(
       id: '1',
       catalogItemName: 'Item reqyyyyyyyuujjuu',
       description: 'thtyhhhhhh',
-      itemIcon: null,
+      itemIcon:
+          'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
       price: 200,
       priceUnit: 'USD'),
   ItemData(
       id: '2',
       catalogItemName: 'Item reqyyyyyyyuujjuu',
       description: 'thtyhhhhhh',
-      itemIcon: null,
+      itemIcon:
+          'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
       price: 200,
       priceUnit: 'USD'),
   ItemData(
       id: '2',
       catalogItemName: 'Item reqyyyyyyyuujjuu',
       description: 'thtyhhhhhh',
-      itemIcon: null,
+      itemIcon:
+          'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
       price: 200,
       priceUnit: 'USD'),
+  ItemData(
+    id: '2',
+    catalogItemName: 'Item reqyyyyyyyuujjuu',
+    description: 'thtyhhhhhh',
+    itemIcon:
+        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
+    price: 200,
+    priceUnit: 'USD',
+  ),
 ];
 
-// List<CategoryData> dummyCategories = [
-//   CategoryData(
-//     categoryName: 'Category 1',
-//     categoryIcon: '',
-//   ),
-//   CategoryData(
-//     categoryName: 'Category 2',
-//     categoryIcon: '',
-//   ),
-// ];
-// List<String?> dummyNames = ['Category 1', 'Category 2'];
+// Dummy Categories //
+List<CategoryData> dummyCategories = [
+  CategoryData(
+    categoryName: 'Category 1',
+    categoryIcon:
+        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
+  ),
+  CategoryData(
+    categoryName: 'Category 2',
+    categoryIcon:
+        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
+  ),
+  CategoryData(
+    categoryName: 'Category 3',
+    categoryIcon:
+        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
+  ),
+  CategoryData(
+    categoryName: 'Category 4',
+    categoryIcon:
+        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
+  ),
+];
 
-// get pages routes list
+List<String?> dummyNames = const [
+  'Category 1',
+  'Category 2',
+  'Category 3',
+  'Category 4'
+];
+
+// Get pages routes list //
 List<GetPage<dynamic>>? getPages = [
   // auth
   GetPage(

@@ -5,12 +5,10 @@ abstract class ChooseTicketTypeController extends GetxController {
   goToSelectCategory();
 
   onContainerTab({required String identifier});
-
-  void onPopInvoked(bool pop, Object? ob);
 }
 
 class ChooseTicketTypeControllerImp extends ChooseTicketTypeController {
-  bool? request;
+  bool request = true;
 
   @override
   goToSelectCategory() {
@@ -26,14 +24,6 @@ class ChooseTicketTypeControllerImp extends ChooseTicketTypeController {
       request = true;
     } else {
       request = false;
-    }
-    update();
-  }
-
-  @override
-  void onPopInvoked(bool pop, Object? ob) {
-    if (request != null) {
-      request == null;
     }
     update();
   }

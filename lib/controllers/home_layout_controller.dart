@@ -1,11 +1,11 @@
 import 'dart:developer';
 import 'package:csm_app/core/values/values.dart';
-import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/data/models/item_model.dart';
 import 'package:get/get.dart';
 import '../core/services/services.dart';
 import '../core/utils/app_routes.dart';
+import '../data/data_source/local/cache_helper.dart';
 import '../data/data_source/remote/api_constants.dart';
 import '../data/data_source/remote/dio_helper.dart';
 import 'approvals/approvals_controller.dart';
@@ -16,6 +16,7 @@ abstract class HomeLayoutController extends GetxController {
 
   // get customer info in page initialization
   getCustomerInfo();
+
   goToChatPage();
   changeBottomIndex(int index);
   getAllItems();
@@ -25,7 +26,9 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   MyServices services = Get.find();
   CustomerInfoModel? customerInfoModel;
   String? token = pToken;
-  ApprovalsControllerImp approvalsController = Get.put(ApprovalsControllerImp(), permanent: false);
+  ApprovalsControllerImp approvalsController =
+      Get.put(ApprovalsControllerImp(), permanent: false);
+
   @override
   void onInit() {
     getCustomerInfo();
@@ -83,6 +86,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   }
 
   //--- Get all items method ----//
+  // To filter items on search and highlight text
   List<String> stringItems = [];
   ItemModel? itemsModel;
 

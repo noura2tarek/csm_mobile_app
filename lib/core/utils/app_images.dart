@@ -50,7 +50,11 @@ class Assets {
   static const String imagesRequestIcon = "assets/images/request_icon.png";
 
   ///Assets for images grey photo
-  static const String imagesGreyPhoto = "assets/images/grey_photo.svg";
+  static const String greyPhoto = "assets/images/grey.svg";
+
+  ///Assets for loading photo icon
+  static const String loadingPhoto = 'assets/images/loading_photo.svg';
+  static const String noImageFound = 'assets/images/no_image_found.svg';
 
   ///Assets for images grey photo
   static const String imagesPhotoIcon = "assets/images/image_icon.svg";

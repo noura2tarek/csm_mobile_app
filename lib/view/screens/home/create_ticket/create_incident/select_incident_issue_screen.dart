@@ -34,7 +34,7 @@ class SelectIncidentIssue extends StatelessWidget {
             child: Skeletonizer(
               enabled: controller.isLoading,
               child: IssuesList(
-                issuesList: controller.isLoading ? dummyIssues : issuesList,
+                issuesList: controller.isLoading ? dummyItems : issuesList,
                 issueController: issueController,
               ),
             ),

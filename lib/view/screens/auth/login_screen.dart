@@ -1,11 +1,9 @@
-import 'dart:developer';
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../controllers/auth/login_controller.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_strings_en.dart';
 import '../../widgets/auth/custom_form_field.dart';
 import '../../widgets/auth/loading_button.dart';
 import '../../widgets/custom_button.dart';
@@ -160,7 +158,6 @@ class LoginScreen extends StatelessWidget {
                           return CustomButton(
                             onPressed: () {
                               if (formKey.currentState!.validate()) {
-                                log(AppStringsEn.validData);
                                 //----- login method ----//
                                 controller.login(
                                   email: controller.emailController.text,

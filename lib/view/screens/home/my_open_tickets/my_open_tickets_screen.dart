@@ -65,7 +65,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
                     enabled: controller.openTicketsLoading,
                     child: OpenTicketsList(
                       ticketsList: controller.openTicketsLoading
-                          ? dummyData
+                          ? dummyTicketData
                           : ticketsList,
                       controller: controller,
                     ),

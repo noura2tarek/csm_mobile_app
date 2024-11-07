@@ -106,7 +106,7 @@ class HomeScreen extends StatelessWidget {
                           height: Get.height * 0.19, //140
                           child: TicketsListFilled(
                             ticketsList: controller.openTicketsLoading
-                                ? dummyData
+                                ? dummyTicketData
                                 : ticketsList,
                             controller: controller,
                             scrollDirection: Axis.horizontal,
@@ -118,7 +118,7 @@ class HomeScreen extends StatelessWidget {
                         child: TicketsListFilled(
                           physics: const NeverScrollableScrollPhysics(),
                           ticketsList: controller.openTicketsLoading
-                              ? dummyData
+                              ? dummyTicketData
                               : ticketsList,
                           controller: controller,
                           scrollDirection: Axis.vertical,
@@ -187,7 +187,7 @@ class HomeScreen extends StatelessWidget {
                           enabled: controller.approvalsLoading,
                           child: ApprovalsList(
                             approvalsList: controller.approvalsLoading
-                                ? dummyData
+                                ? dummyTicketData
                                 : approvalsList,
                             controller: controller,
                           ),

@@ -41,12 +41,12 @@ class SubCategoryControllerImp extends SubCategoryController {
     required String subCatName,
   }) {
     isLoading = true;
-    if (chooseTicketController.request!) {
+    if (chooseTicketController.request) {
       Get.offNamed(AppRoutes.selectCategoryItemRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
         'sDigitalSubCategoryId': subCatId,
       });
-    } else if (!chooseTicketController.request!) {
+    } else if (!chooseTicketController.request) {
       Get.offNamed(AppRoutes.selectIncidentIssueRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
         'sDigitalCategoryName': sDigitalCategoryName,
@@ -57,7 +57,7 @@ class SubCategoryControllerImp extends SubCategoryController {
     DioHelper.getData(
       url: ApiConstants.getItemsOfSubCategory(id: subCatId),
       query: {
-        "moduleType": chooseTicketController.request! ? "request" : "incident",
+        "moduleType": chooseTicketController.request ? "request" : "incident",
       },
       token: pToken,
     ).then((value) {

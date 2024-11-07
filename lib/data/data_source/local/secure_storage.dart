@@ -1,23 +1,37 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SecureStorage {
-  //-- flutter secure storage --//
-  static const storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(
-      encryptedSharedPreferences: true,
-    ),
-    iOptions: IOSOptions(
-      accountName: AppleOptions.defaultAccountName,
-    ),
-  );
+  //-- flutter secure _storage --//
+  static late FlutterSecureStorage _storage;
+  SecureStorage._();
 
+  // initialize method
+  static init() async {
+    _storage = const FlutterSecureStorage(
+      aOptions: AndroidOptions(),
+      iOptions: IOSOptions(
+        accountName: AppleOptions.defaultAccountName,
+      ),
+    );
+  }
   // read method //
   static Future<String?> read({required String key}) async {
-    return await storage.read(key: key);
+    return await _storage.read(key: key);
   }
- // write method -- store in local storage //
+
+  // write method -- store in local _storage //
   static Future<void> write(
       {required String key, required String value}) async {
-    return await storage.write(key: key, value: value);
+    return await _storage.write(key: key, value: value);
+  }
+
+  // Check if the secure local storage contains a certain value(key) or not
+  static Future<bool> checkData({required String key}) async {
+    return await _storage.containsKey(key: key);
+  }
+
+  // Delete a certain key secure local storage
+  static Future<void> deleteData({required String key}) async {
+    return await _storage.delete(key: key);
   }
 }
