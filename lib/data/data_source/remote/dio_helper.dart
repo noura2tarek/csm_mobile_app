@@ -1,10 +1,8 @@
 import 'dart:developer';
 import 'package:csm_app/core/utils/app_colors.dart';
-import 'package:csm_app/core/utils/app_styles.dart';
+import 'package:csm_app/view/widgets/default_snack_bar.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart' as getOb;
-import 'package:get/get_navigation/src/snackbar/snackbar.dart';
 import '../../../core/functions/functions.dart';
 
 class DioHelper {
@@ -37,66 +35,31 @@ class DioHelper {
             switch (e.response!.statusCode) {
               case 400:
                 log('error: 400 - Bad Request.');
-                getOb.Get.snackbar(
-                  "",
-                  e.response?.data['message'],
-                  colorText: AppColors.black,
-                  backgroundColor: chooseToastColor(ToastStates.ERROR),
-                  snackPosition: SnackPosition.BOTTOM,
-                  titleText: Container(),
-                  messageText: Text(
-                    e.response?.data['message'],
-                    style: AppStyles.mediumStyle18
-                        .copyWith(fontSize: 15.0, color: AppColors.black),
-                  ),
+                defaultSnackBar(
+                  message: e.response?.data['message'],
+                  color: chooseToastColor(ToastStates.ERROR),
                 );
+
                 break;
               case 401:
                 log('error: 401 - Unauthorized.');
-                getOb.Get.snackbar(
-                  "",
-                  e.response?.data['message'],
-                  colorText: AppColors.black,
-                  backgroundColor: chooseToastColor(ToastStates.ERROR),
-                  snackPosition: SnackPosition.BOTTOM,
-                  titleText: Container(),
-                  messageText: Text(
-                    e.response?.data['message'],
-                    style: AppStyles.mediumStyle18
-                        .copyWith(fontSize: 15.0, color: AppColors.black),
-                  ),
+                defaultSnackBar(
+                  message: e.response?.data['message'],
+                  color: chooseToastColor(ToastStates.ERROR),
                 );
                 break;
               case 404:
                 log('error: 404 - Not found');
-                getOb.Get.snackbar(
-                  "",
-                  e.response?.data['message'],
-                  colorText: AppColors.black,
-                  backgroundColor: chooseToastColor(ToastStates.ERROR),
-                  snackPosition: SnackPosition.BOTTOM,
-                  titleText: Container(),
-                  messageText: Text(
-                    e.response?.data['message'],
-                    style: AppStyles.mediumStyle18
-                        .copyWith(fontSize: 15.0, color: AppColors.black),
-                  ),
+                defaultSnackBar(
+                  message: e.response?.data['message'],
+                  color: chooseToastColor(ToastStates.ERROR),
                 );
                 break;
               case 409:
                 log('error: 409 - Conflict with other request.');
-                getOb.Get.snackbar(
-                  "",
-                  e.response?.data['message'],
-                  colorText: AppColors.black2,
-                  backgroundColor: chooseToastColor(ToastStates.WARNING),
-                  snackPosition: SnackPosition.BOTTOM,
-                  titleText: Container(),
-                  messageText: Text(
-                    e.response?.data['message'],
-                    style: AppStyles.mediumStyle18
-                        .copyWith(fontSize: 15.0, color: AppColors.black2),
-                  ),
+                defaultSnackBar(
+                  message: e.response?.data['message'],
+                  color: chooseToastColor(ToastStates.WARNING),
                 );
                 break;
               case 500:
@@ -118,22 +81,11 @@ class DioHelper {
             }
           } else if (e.type == DioExceptionType.connectionError) {
             log('error: Please check your internet connection.');
-            getOb.Get.snackbar(
-              "Error",
-              'Please check your internet connection.',
-              duration: const Duration(milliseconds: 70),
-              colorText: AppColors.black2,
-              backgroundColor: chooseToastColor(ToastStates.WARNING),
-              snackPosition: SnackPosition.BOTTOM,
-              titleText: Text(
-                "Error",
-                style: AppStyles.boldStyle.copyWith(color: AppColors.black2),
-              ),
-              messageText: Text(
-                'Please check your internet connection.',
-                style: AppStyles.mediumStyle18
-                    .copyWith(fontSize: 15.0, color: AppColors.black2),
-              ),
+            getOb.Get.closeAllSnackbars();
+            defaultSnackBar(
+              message: '152'.tr,
+              textColor: AppColors.white,
+              color: chooseToastColor(ToastStates.NOTIFY),
             );
           }
           return handler.next(e); // continue with the error
@@ -142,7 +94,7 @@ class DioHelper {
     );
   }
 
-  // Method to get data from api
+  //-- Method to get data from api --//
   static Future<Response> getData({
     required String url,
     Map<String, dynamic>? query,

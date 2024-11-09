@@ -1,8 +1,6 @@
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/core/values/values.dart';
-import 'package:csm_app/view/widgets/open_tickets/empty_open_tickets.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../core/utils/app_routes.dart';
 
@@ -44,6 +42,7 @@ class HomeControllerImp extends HomeController {
   @override
   goToKnowledgeBase() {
     // nav to knowledge base
+    Get.toNamed(AppRoutes.knowledgeBaseRoute);
   }
 
   @override
@@ -58,19 +57,7 @@ class HomeControllerImp extends HomeController {
     Get.toNamed(AppRoutes.myApprovalsRoute);
   }
 
-// fallback
-  Widget fallbackOfEmptyTickets() {
-    Widget content = const SizedBox(
-      height: 20.0,
-      width: 20.0,
-    );
-    Future.delayed(const Duration(milliseconds: 1600), () {
-      content = const EmptyOpenTickets();
-      update();
-    });
-    return content;
-  }
-
+  // on refresh
   @override
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));

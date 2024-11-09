@@ -211,4 +211,6 @@ class AppStringsEn {
   static const String attachOnly3Files = 'You can attach only 3 files.';
   static const String itemQAndA = 'Item Q&A';
   static const String summary = 'Summary';
+  // check internet
+  static const String checkInternet = 'No Internet Connection, check internet and try again.';
 }

@@ -34,7 +34,9 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   @override
   void onInit() async {
     localeController = Get.find();
-    await getOpenTickets().then((value) {});
+    if (gConnection == true) {
+      await getOpenTickets();
+    }
     super.onInit();
   }
 

@@ -208,6 +208,9 @@ class AppStringsAr {
   static const String attachOnly3Files = 'يمكنك إرفاق 3 ملفات فقط.';
   static const String itemQAndA = 'الأسئلة والاجابات';
   static const String summary = 'الملخص';
+  // check internet
+  static const String checkInternet = 'لا يوجد اتصال بالإنترنت، تحقق من الإنترنت وحاول مرة أخرى.';
+
 
 
 }

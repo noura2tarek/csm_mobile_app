@@ -27,14 +27,17 @@ class CategoryControllerImp extends CategoryController {
       categoryModel = null;
     }
     homeLayoutController = Get.find();
-    getDCategoriesOfCompany(
-      companyId: homeLayoutController.customerInfoModel!.data!.companyId,
-      token: pToken,
-    );
+    if (homeLayoutController.customerInfoModel != null) {
+      getDCategoriesOfCompany(
+        companyId: homeLayoutController.customerInfoModel!.data!.companyId,
+        token: pToken,
+      );
+    }
     super.onInit();
   }
 
   bool isLoading = false;
+
   //-- Get Categories of user company --//
   @override
   getDCategoriesOfCompany({required String companyId, required String token}) {

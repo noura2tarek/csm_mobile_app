@@ -146,6 +146,7 @@ class MyTranslations extends Translations {
           '149': AppStringsEn.attachOnly3Files,
           '150': AppStringsEn.itemQAndA,
           '151': AppStringsEn.summary,
+          '152': AppStringsEn.checkInternet,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -288,6 +289,7 @@ class MyTranslations extends Translations {
           '149': AppStringsAr.attachOnly3Files,
           '150': AppStringsAr.itemQAndA,
           '151': AppStringsAr.summary,
+          '152': AppStringsAr.checkInternet,
         },
       };
 }
