@@ -15,7 +15,7 @@ import '../../../widgets/questions_screen/custom_question_column.dart';
 import '../../../widgets/ticket_details/column_details.dart';
 import '../../../widgets/ticket_details/custom_body_text.dart';
 import '../../../widgets/ticket_details/custom_text.dart';
-import '../../../widgets/ticket_details/details_custom_row.dart';
+import '../../../widgets/ticket_details/details_info_row.dart';
 import '../../../widgets/ticket_details/info_custom_text.dart';
 
 class ApprovalDetailsScreen extends StatelessWidget {
@@ -25,29 +25,29 @@ class ApprovalDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ApprovalDetailsControllerImp>(
-      builder: (controller) {
-        TicketDetailsData? approvalDetailsData = controller.approvalDetailsData;
-        String description = approvalDetailsData?.description ?? "";
-        String summary = approvalDetailsData?.summary ?? "";
-        List<QuestionDetailsData> questionsAndAnswersList = [];
-        // questions text list
-        List<String> questions = [];
-        //answers controllers
-        List<TextEditingController> controllersList =
-            controller.controllersList;
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: '144'.tr,
+      ),
+      body: GetBuilder<ApprovalDetailsControllerImp>(
+        builder: (controller) {
+          TicketDetailsData? approvalDetailsData =
+              controller.approvalDetailsData;
+          String description = approvalDetailsData?.description ?? "";
+          String summary = approvalDetailsData?.summary ?? "";
+          List<QuestionDetailsData> questionsAndAnswersList = [];
+          // questions text list
+          List<String> questions = [];
+          //answers controllers
+          List<TextEditingController> controllersList =
+              controller.controllersList;
 
-        questionsAndAnswersList = controller.questionsAndAnswersList ?? [];
-        for (var element in questionsAndAnswersList) {
-          controllersList.add(TextEditingController());
-          questions.add(element.question ?? "NA");
-        }
-
-        return Scaffold(
-          appBar: CustomAppBar(
-            title: '144'.tr,
-          ),
-          body: RefreshIndicator(
+          questionsAndAnswersList = controller.questionsAndAnswersList ?? [];
+          for (var element in questionsAndAnswersList) {
+            controllersList.add(TextEditingController());
+            questions.add(element.question ?? "NA");
+          }
+          return RefreshIndicator(
             onRefresh: controller.onRefresh,
             child: ListView(
               children: [
@@ -122,12 +122,12 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       text: summary,
                     ),
                   ),
+                // Questions and answers of the item request //
                 if (questionsAndAnswersList.isNotEmpty)
                   CustomText(
                     bottomPadding: 0.0,
                     text: '150'.tr,
                   ),
-                // Questions and answers of the item request //
                 ////////////////////////////////////////////
                 Padding(
                   padding: const EdgeInsetsDirectional.only(bottom: 15.0),
@@ -169,7 +169,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsetsDirectional.only(
                       start: 17.0, end: 17.0, top: 10.0),
-                  child: DetailsCustomRow(
+                  child: DetailsInfoRow(
                     text1: '50'.tr,
                     text2: '51'.tr,
                     text3: '52'.tr,
@@ -271,9 +271,9 @@ class ApprovalDetailsScreen extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

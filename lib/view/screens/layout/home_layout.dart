@@ -23,8 +23,7 @@ class HomeLayout extends StatelessWidget {
               Text(
                 '9'.tr,
               ),
-              Text(controller.customerInfoModel?.data?.firstName ??
-                  "      "),
+              Text(controller.customerInfoModel?.data?.firstName ?? "      "),
             ],
           ),
         ),
@@ -87,7 +86,9 @@ class HomeLayout extends StatelessWidget {
             color: AppColors.primaryColor,
             alignment: Alignment.center,
             padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: 14.0, vertical: 14.0),
+              horizontal: 14.0,
+              vertical: 14.0,
+            ),
             child: GestureDetector(
               onTap: () {
                 hController.goToSearchPage();

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'details_custom_text.dart';
 
-class DetailsCustomRow extends StatelessWidget {
-  const DetailsCustomRow(
+class DetailsInfoRow extends StatelessWidget {
+  const DetailsInfoRow(
       {super.key,
       required this.text1,
       required this.text2,

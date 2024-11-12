@@ -61,4 +61,6 @@ class Assets {
 
   ///Assets for images empty list photo
   static const String imagesEmptyList = "assets/images/empty-list.jpg";
+
+  static const String openBookIcon = "assets/images/open-book.png";
 }

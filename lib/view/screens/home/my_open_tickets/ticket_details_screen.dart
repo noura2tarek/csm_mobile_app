@@ -3,6 +3,7 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:csm_app/view/widgets/ticket_details/cancel_tickt_button.dart';
+import 'package:csm_app/view/widgets/ticket_details/details_info_row.dart';
 import 'package:csm_app/view/widgets/ticket_details/escalate_button.dart';
 import 'package:csm_app/view/widgets/ticket_details/reopen_button.dart';
 import 'package:flutter/material.dart';
@@ -16,31 +17,30 @@ import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/default_dialog.dart';
 import '../../../widgets/my_divider.dart';
 import '../../../widgets/reactive_file_row.dart';
-import '../../../widgets/ticket_details/details_custom_row.dart';
+import '../../../widgets/ticket_details/custom_text.dart';
 
 class TicketDetailsScreen extends StatelessWidget {
   const TicketDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<TicketDetailsControllerImp>(
-      builder: (controller) {
-        TicketDetailsData? ticketModel = controller.ticketDetailsData;
-        String description = ticketModel?.description ?? "";
-        String summary = ticketModel?.summary ?? "";
-        List<NoteData> ticketNotes = controller.ticketNotes;
-        String ticketType = controller.ticketType;
-        String? userImage;
-        if (controller.customerInfoModel?.data!.image != null) {
-          userImage = controller.customerInfoModel?.data!.image;
-        }
-
-        return Scaffold(
-          /*----------- App Bar ------------*/
-          appBar: CustomAppBar(
-            title: '144'.tr,
-          ),
-          body: RefreshIndicator(
+    return Scaffold(
+      /*----------- App Bar ------------*/
+      appBar: CustomAppBar(
+        title: '144'.tr,
+      ),
+      body: GetBuilder<TicketDetailsControllerImp>(
+        builder: (controller) {
+          TicketDetailsData? ticketModel = controller.ticketDetailsData;
+          String description = ticketModel?.description ?? "";
+          String summary = ticketModel?.summary ?? "";
+          List<NoteData> ticketNotes = controller.ticketNotes;
+          String ticketType = controller.ticketType;
+          String? userImage;
+          if (controller.customerInfoModel?.data!.image != null) {
+            userImage = controller.customerInfoModel?.data!.image;
+          }
+          return RefreshIndicator(
             onRefresh: controller.onRefresh,
             child: ListView(
               children: [
@@ -79,7 +79,7 @@ class TicketDetailsScreen extends StatelessWidget {
                 /*----------- First Row details ----------*/
                 Padding(
                   padding: const EdgeInsetsDirectional.all(23.0),
-                  child: DetailsCustomRow(
+                  child: DetailsInfoRow(
                     text1: '44'.tr,
                     text2: '45'.tr,
                     text3: '46'.tr,
@@ -94,7 +94,7 @@ class TicketDetailsScreen extends StatelessWidget {
                 /*----------- Second Row (Assignee) details ----------*/
                 Padding(
                   padding: const EdgeInsetsDirectional.all(23.0),
-                  child: DetailsCustomRow(
+                  child: DetailsInfoRow(
                     text1: '50'.tr,
                     text2: '51'.tr,
                     text3: '52'.tr,
@@ -254,13 +254,13 @@ class TicketDetailsScreen extends StatelessWidget {
                           const SizedBox(
                             width: 15.0,
                           ),
-                          Text(
-                            '69'.tr,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium!
-                                .copyWith(
-                                    fontSize: 16.0, color: AppColors.grey3),
+                          // Add note text //
+                          CustomText(
+                            text: '69'.tr,
+                            fontSize: 16.0,
+                            startPadding: 0.0,
+                            bottomPadding: 0.0,
+                            topPadding: 0.0,
                           ),
                           const Spacer(),
                           Image.asset(Assets.imagesAttachment),
@@ -472,9 +472,9 @@ class TicketDetailsScreen extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

@@ -1,5 +1,5 @@
-import 'package:csm_app/controllers/search/search_controller.dart';
 import 'package:get/get.dart';
+import '../../../controllers/search/search_ticket_controller.dart';
 
 class SearchBindings implements Bindings {
   @override

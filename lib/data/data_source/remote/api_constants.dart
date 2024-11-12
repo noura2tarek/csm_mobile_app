@@ -1,7 +1,6 @@
 class ApiConstants {
-  static const String baseUrl = 'https://csm-api.aitbeg.com/api/v1';
-
-  // static const String baseUrl = 'http://192.168.1.5:5000/api/v1';
+  //static const String baseUrl = 'https://csm-api.aitbeg.com/api/v1';
+   static const String baseUrl = 'http://192.168.1.5:5000/api/v1';
 
   // Auth
   static const String loginPath = '$baseUrl/auth/login';
@@ -137,4 +136,12 @@ class ApiConstants {
   static String downloadIncidentNotePath(
           {required String incidentId, required String noteAttachment}) =>
       "$baseUrl/incident/download/$incidentId/$noteAttachment";
+
+  //-- Get all knowledge base --//
+  static const String knowledgeBasePath = '$baseUrl/knowledge/all';
+
+  // Get Knowledge details
+  // need guiId in path & authorization
+  static String getKnowledgeDetailsPath({required String guiId}) =>
+      "$baseUrl/knowledge/$guiId";
 }

@@ -8,6 +8,7 @@ import 'package:csm_app/core/utils/bindings/contact_bindings.dart';
 import 'package:csm_app/core/utils/bindings/create_incident_bindings.dart';
 import 'package:csm_app/core/utils/bindings/create_request_bindings.dart';
 import 'package:csm_app/core/utils/bindings/home_layout_bindings.dart';
+import 'package:csm_app/core/utils/bindings/knowledge_details_bindings.dart';
 import 'package:csm_app/core/utils/bindings/login_bindings.dart';
 import 'package:csm_app/core/utils/bindings/open_tickets_bindings.dart';
 import 'package:csm_app/core/utils/bindings/privacy_bindings.dart';
@@ -34,6 +35,8 @@ import 'package:csm_app/view/screens/home/my_open_tickets/add_note_screen.dart';
 import 'package:csm_app/view/screens/home/home_screen.dart';
 import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets_screen.dart';
 import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart';
+import 'package:csm_app/view/screens/knowledge_base/knowledge_base_screen.dart';
+import 'package:csm_app/view/screens/knowledge_base/knowledge_details_screen.dart';
 import 'package:csm_app/view/screens/layout/home_layout.dart';
 import 'package:csm_app/view/screens/more/more_page.dart';
 import 'package:csm_app/view/screens/more/privacy_policy_screen.dart';
@@ -45,6 +48,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import '../../data/models/category_model.dart';
 import '../../data/models/item_model.dart';
+import '../../data/models/knowledge_model.dart';
 import '../../data/models/tickets_model.dart';
 import '../../view/screens/home/create_ticket/choose_ticket_type.dart';
 import '../../view/screens/home/create_ticket/create_incident/select_incident_issue_screen.dart';
@@ -55,6 +59,7 @@ import '../../view/screens/more/contact_screen.dart';
 import '../../view/screens/more/settings_screen.dart';
 import '../utils/bindings/add_note_bindings.dart';
 import '../utils/bindings/forget_password_bindings.dart';
+import '../utils/bindings/knowledge_bindings.dart';
 import '../utils/bindings/quick_ticket_bindings.dart';
 import '../utils/bindings/reset_password_bindings.dart';
 import '../utils/bindings/verify_code_bindings.dart';
@@ -67,6 +72,35 @@ List<Widget> screens = [
   OutagesScreen(),
   NotificationsScreen(),
   MoreScreen(),
+];
+// knowledge categories
+final List<String> knowledgeCategories = [
+  'How To',
+  'Problem & Resolution',
+  'Known Error'
+];
+//-- Dummy Knowledge --//
+KnowledgeData dummyKnowledge = KnowledgeData(
+  guiId: 'KB0000000003',
+  createdFrom: '52 minutes ago',
+  knowledgeType: 'how-to',
+  question: 'How To Install Microsoft Office ?',
+  answer: 'Step1 : Open microsoft-office.exe ',
+  problem: null,
+  resolution: null,
+  error: null,
+  rootCause: null,
+  attachment: [
+    Attachment(attachment: 'Sun Nov 10 2024itsolutions.ico'),
+    Attachment(attachment: 'Sun Nov 10 2024itsolutions.ico'),
+  ],
+);
+
+List<KnowledgeData> dummyKnowledgeData = [
+  dummyKnowledge,
+  dummyKnowledge,
+  dummyKnowledge,
+  dummyKnowledge,
 ];
 
 // Dummy tickets //
@@ -332,10 +366,21 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.chatFormRoute,
     page: () => ChatFormScreen(),
   ),
-  // Chat
+  // Search
   GetPage(
     name: AppRoutes.searchRoute,
     page: () => SearchScreen(),
     binding: SearchBindings(),
+  ),
+  // Knowledge base
+  GetPage(
+    name: AppRoutes.knowledgeBaseRoute,
+    page: () => KnowledgeBaseScreen(),
+    binding: KnowledgeBindings(),
+  ),
+  GetPage(
+    name: AppRoutes.knowledgeDetailsRoute,
+    page: () => KnowledgeDetailsScreen(),
+    binding: KnowledgeDetailsBindings(),
   ),
 ];

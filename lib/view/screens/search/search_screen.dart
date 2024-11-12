@@ -1,9 +1,9 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:csm_app/controllers/search/search_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:substring_highlight/substring_highlight.dart';
+import '../../../controllers/search/search_ticket_controller.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../data/models/tickets_model.dart';
 import '../../widgets/create_ticket/ticket_container.dart';

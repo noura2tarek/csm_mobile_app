@@ -194,3 +194,23 @@ Future<String?> getDownloadPath() async {
   } catch (err) {}
   return directory?.path; //  directory?.path;
 }
+
+//-- knowledge type mapping --//
+String mapping(String type) {
+  String result = '';
+  switch (type) {
+    case 'how-to':
+      result = 'How To';
+      break;
+    case 'problem-and-resolution':
+      result = 'Problem & Resolution';
+      break;
+    case 'known-error':
+      result = 'Known Error';
+      break;
+    default:
+      result = '';
+      break;
+  }
+  return result;
+}

@@ -19,6 +19,7 @@ abstract class HomeLayoutController extends GetxController {
   // get customer info  & all items in page initialization
   getCustomerInfo();
   getAllItems();
+
   goToSearchPage();
   goToChatPage();
   changeBottomIndex(int index);
@@ -29,13 +30,18 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   MyServices services = Get.find();
   CustomerInfoModel? customerInfoModel;
   String? token = pToken;
-  ApprovalsControllerImp approvalsController =
-      Get.put(ApprovalsControllerImp(), permanent: false);
+  late ApprovalsControllerImp approvalsController;
+
+  //// knowledge base delete from here
+  //late KnowledgeBaseControllerImp knowledgeBaseControllerImp;
 
   @override
   void onInit() {
-   checkInternet();
+    checkInternet();
     int? index = services.currentIndex;
+    approvalsController = Get.put(ApprovalsControllerImp(), permanent: false);
+    // knowledgeBaseControllerImp =
+    //     Get.put(KnowledgeBaseControllerImp(), permanent: true);
     if (index == null) {
       currentIndex = 0;
     } else {
@@ -53,6 +59,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     if (gConnection == true) {
       getCustomerInfo();
       getAllItems();
+     // knowledgeBaseControllerImp.getKnowledgeBase();
     } else {
       Get.closeAllSnackbars();
       defaultSnackBar(

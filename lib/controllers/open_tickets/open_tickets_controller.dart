@@ -10,6 +10,7 @@ import '../../data/data_source/remote/dio_helper.dart';
 
 abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
+
   // On refresh
   Future<void> onRefresh();
 
@@ -43,7 +44,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   bool openTicketsLoading = false;
 
   @override
-  Future<List<TicketData>> getOpenTickets() async {
+  getOpenTickets() async {
     openTicketsLoading = true;
     await DioHelper.getData(
       url: ApiConstants.myOpenTicketsPath,
@@ -59,7 +60,6 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       openTicketsLoading = false;
       update();
     });
-    return ticketsList;
   }
 
   @override

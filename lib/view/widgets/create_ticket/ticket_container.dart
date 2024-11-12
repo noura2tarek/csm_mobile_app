@@ -37,7 +37,6 @@ class TicketContainer extends StatelessWidget {
         elevation: 0.0,
         child: AnimatedContainer(
           curve: Curves.easeInOut,
-          // make it takes the height of its components.
           height: Get.height * 0.19,
           //156
           padding: const EdgeInsetsDirectional.symmetric(

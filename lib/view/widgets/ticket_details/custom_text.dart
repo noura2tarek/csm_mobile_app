@@ -2,22 +2,32 @@ import 'package:flutter/material.dart';
 import '../../../core/utils/app_colors.dart';
 
 class CustomText extends StatelessWidget {
-  const CustomText({super.key, required this.text, this.bottomPadding = 15.0});
+  const CustomText({
+    super.key,
+    required this.text,
+    this.bottomPadding = 15.0,
+    this.startPadding = 23.0,
+    this.topPadding = 10.0,
+    this.fontSize = 15.0,
+  });
 
   final String text;
+  final double? fontSize;
   final double bottomPadding;
+  final double startPadding;
+  final double topPadding;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsetsDirectional.only(
-          start: 23.0, bottom: bottomPadding, top: 10.0),
+          start: startPadding, bottom: bottomPadding, top: topPadding),
       child: Text(
         text,
-        style: Theme.of(context)
-            .textTheme
-            .bodyMedium!
-            .copyWith(color: AppColors.grey3),
+        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              color: AppColors.grey3,
+              fontSize: fontSize,
+            ),
       ),
     );
   }

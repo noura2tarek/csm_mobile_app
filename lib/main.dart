@@ -13,7 +13,7 @@ void main() async {
   await initialServices();
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
-  ]).then((_) => runApp(CSM()));
+  ]).then((_) => runApp(const CSM()));
 }
 
 class CSM extends StatelessWidget {
@@ -49,6 +49,7 @@ class CSM extends StatelessWidget {
         // theme default in the beginning
         theme: controller.appTheme,
         // initialRoute: AppRoutes.loginRoute,
+       // home: KnowledgeBaseScreen(),
         //  or need to put initialRoute when use "/"
         getPages: getPages,
       ),

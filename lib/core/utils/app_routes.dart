@@ -49,7 +49,12 @@ class AppRoutes {
 
   //Chat
   static const String chatFormRoute = "/chatForm";
+
   // Search
   static const String searchRoute = "/search";
+
+  // knowledge base
+  static const String knowledgeBaseRoute = "/knowledgeBase";
+  static const String knowledgeDetailsRoute = "/knowledgeDetails";
 
 }
