@@ -19,7 +19,7 @@ class KnowledgeBaseScreen extends StatelessWidget {
         // categories
         List<String> categories = knowledgeCategories;
         List<String> knowledgeCategories1 = [categories[0], categories[1]];
-        // -- all knowledge list
+        // -- All knowledge list
         List<KnowledgeData> knowledgeList = controller.knowledgeList;
         // selected knowledge list
         List<String> selectedKnowledgeCategories =

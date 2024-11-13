@@ -29,7 +29,7 @@ class KnowledgeCard extends StatelessWidget {
             width: 1.0,
           ),
         ),
-        margin:  EdgeInsetsDirectional.only(
+        margin: EdgeInsetsDirectional.only(
           start: 10.0,
           end: 10.0,
           bottom: 10.0,

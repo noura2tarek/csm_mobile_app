@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/app_images.dart';
 import '../../../data/models/knowledge_model.dart';
+import 'knowledge_text.dart';
 
 class KnowledgeColumn extends StatelessWidget {
   const KnowledgeColumn({
@@ -53,27 +54,15 @@ class KnowledgeColumn extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: Text(
-                  title ?? "",
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        fontSize: 14.0,
-                        fontWeight: FontWeight.w500,
-                      ),
+                child: KnowledgeText(
+                  text: title,
                 ),
               ),
             ],
           ),
         if (!imageVisibility)
-          Text(
-            title ?? "",
-            overflow: TextOverflow.ellipsis,
-            maxLines: 2,
-            style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                  fontSize: 14.0,
-                  fontWeight: FontWeight.w500,
-                ),
+          KnowledgeText(
+            text: title,
           ),
         const SizedBox(
           height: 10.0,
