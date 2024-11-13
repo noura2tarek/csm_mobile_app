@@ -1,9 +1,9 @@
 import 'dart:developer';
-import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/models/terms&p_model.dart';
 import 'package:get/get.dart';
 import '../data/data_source/remote/api_constants.dart';
 import '../data/data_source/remote/dio_helper.dart';
+import '../data/data_source/static/values/values.dart';
 
 abstract class TermsAndConditionsController extends GetxController {
   getTermsCond();

@@ -1,7 +1,5 @@
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
-import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
-import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,8 +7,10 @@ import '../../core/functions/functions.dart';
 import '../../core/utils/app_colors.dart';
 import '../../core/utils/app_styles.dart';
 import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
 import '../../data/models/questions_and_answers_model.dart';
 import '../../data/models/ticket_details_model.dart';
+import '../home/home_layout_controller.dart';
 
 abstract class ApprovalDetailsController extends GetxController {
   // Approval details method

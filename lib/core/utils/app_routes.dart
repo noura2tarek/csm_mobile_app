@@ -56,5 +56,6 @@ class AppRoutes {
   // knowledge base
   static const String knowledgeBaseRoute = "/knowledgeBase";
   static const String knowledgeDetailsRoute = "/knowledgeDetails";
+  static const String searchKnowledgeRoute = "/searchKnowledge";
 
 }

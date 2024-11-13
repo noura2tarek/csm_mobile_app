@@ -29,7 +29,6 @@ class AppStringsAr {
   static const String createTicket = "انشاء\nتذكرة";
   static const String quickTicket = "تذكرة\n سريعة";
   static const String quickTicketn = "تذكرة سريعة";
-  static const String knowledgeBase = "قاعدة\nالمعرفة";
   static const String hello = "مرحبا، ";
   static const String search = "بحث...";
   static const String myOpenTickets = "طلباتي المفتوحة";
@@ -85,6 +84,7 @@ class AppStringsAr {
   // select category
   static const String selectCategory = "اختر الفئة";
   static const String selectCategoryItem = "اختر عنصر الفئة";
+
   // incident translation ?
   static const String createIncident = "إنشاء مشكلة";
   static const String createRequest = "انشاء طلب";
@@ -208,9 +208,27 @@ class AppStringsAr {
   static const String attachOnly3Files = 'يمكنك إرفاق 3 ملفات فقط.';
   static const String itemQAndA = 'الأسئلة والاجابات';
   static const String summary = 'الملخص';
+
   // check internet
-  static const String checkInternet = 'لا يوجد اتصال بالإنترنت، تحقق من الإنترنت وحاول مرة أخرى.';
+  static const String checkInternet =
+      'لا يوجد اتصال بالإنترنت، تحقق من الإنترنت وحاول مرة أخرى.';
 
-
+  // Knowledge base
+  // answer and resolution
+  static const String knowledgeBase = "قاعدة\nالمعرفة";
+  static const String knowledgeBaseA = "قاعدة المعرفة";
+  static const String questionA = 'السؤال';
+  static const String solution = 'الحل';
+  static const String technicalIssues = 'المشكلات الفنية';
+  static const String problem = 'المشكلة';
+  static const String cause = 'السبب';
+  static const String error = 'الخطأ';
+  static const String rootCause = 'السبب الرئيسى';
+  static const String technicalNotes = 'الملاحظات الفنية';
+  static const String workAroundFix = 'العمل حول الاصلاح';
+  static const String keywords = 'الكلمات الرئيسية';
+  static const String attachments = 'المرفقات';
+  static const String knowledgeInfo = 'معلومات المعرفة';
+  static const String questionsAndAnswers = 'الاسئلة والاجابات';
 
 }

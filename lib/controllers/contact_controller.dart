@@ -1,10 +1,10 @@
 import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
-import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/models/contact_model.dart';
 import 'package:get/get.dart';
 import '../data/data_source/remote/api_constants.dart';
 import '../data/data_source/remote/dio_helper.dart';
+import '../data/data_source/static/values/values.dart';
 
 abstract class ContactController extends GetxController {
   getContactData();

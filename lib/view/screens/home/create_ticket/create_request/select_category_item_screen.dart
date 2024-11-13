@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../controllers/category/category_item_controller.dart';
 import '../../../../../controllers/category/sub_category_controller.dart';
-import '../../../../../core/lists/lists.dart';
+import '../../../../../data/data_source/static/lists/lists.dart';
 import '../../../../widgets/create_request/custom_item_card.dart';
 
 class SelectCategoryItemScreen extends StatelessWidget {

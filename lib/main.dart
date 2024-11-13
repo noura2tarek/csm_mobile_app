@@ -3,13 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'core/lists/lists.dart';
+import 'core/error_handler_ui/error_handler.dart';
 import 'core/localization/locale_controller.dart';
 import 'core/services/services.dart';
 import 'core/utils/app_strings_en.dart';
+import 'data/data_source/static/lists/lists.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  FlutterError.onError = ErrorHandler.handleFlutterError;
   await initialServices();
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -49,7 +51,7 @@ class CSM extends StatelessWidget {
         // theme default in the beginning
         theme: controller.appTheme,
         // initialRoute: AppRoutes.loginRoute,
-       // home: KnowledgeBaseScreen(),
+        //home: TestHomeScreen(),
         //  or need to put initialRoute when use "/"
         getPages: getPages,
       ),

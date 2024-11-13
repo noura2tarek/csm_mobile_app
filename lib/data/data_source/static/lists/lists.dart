@@ -13,6 +13,7 @@ import 'package:csm_app/core/utils/bindings/login_bindings.dart';
 import 'package:csm_app/core/utils/bindings/open_tickets_bindings.dart';
 import 'package:csm_app/core/utils/bindings/privacy_bindings.dart';
 import 'package:csm_app/core/utils/bindings/search_bindings.dart';
+import 'package:csm_app/core/utils/bindings/search_kn_bindings.dart';
 import 'package:csm_app/core/utils/bindings/select_issue_bindings.dart';
 import 'package:csm_app/core/utils/bindings/sub_category_bindings.dart';
 import 'package:csm_app/core/utils/bindings/success_reset_bindings.dart';
@@ -37,6 +38,7 @@ import 'package:csm_app/view/screens/home/my_open_tickets/my_open_tickets_screen
 import 'package:csm_app/view/screens/home/quick_ticket/quick_ticket_screen.dart';
 import 'package:csm_app/view/screens/knowledge_base/knowledge_base_screen.dart';
 import 'package:csm_app/view/screens/knowledge_base/knowledge_details_screen.dart';
+import 'package:csm_app/view/screens/knowledge_base/search_knowldge_screen.dart';
 import 'package:csm_app/view/screens/layout/home_layout.dart';
 import 'package:csm_app/view/screens/more/more_page.dart';
 import 'package:csm_app/view/screens/more/privacy_policy_screen.dart';
@@ -46,23 +48,23 @@ import 'package:csm_app/view/screens/outages/outages.dart';
 import 'package:csm_app/view/screens/search/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
-import '../../data/models/category_model.dart';
-import '../../data/models/item_model.dart';
-import '../../data/models/knowledge_model.dart';
-import '../../data/models/tickets_model.dart';
-import '../../view/screens/home/create_ticket/choose_ticket_type.dart';
-import '../../view/screens/home/create_ticket/create_incident/select_incident_issue_screen.dart';
-import '../../view/screens/home/my_open_tickets/ticket_details_screen.dart';
-import '../../view/screens/home/create_ticket/select_category/select_sub_category_screen.dart';
-import '../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
-import '../../view/screens/more/contact_screen.dart';
-import '../../view/screens/more/settings_screen.dart';
-import '../utils/bindings/add_note_bindings.dart';
-import '../utils/bindings/forget_password_bindings.dart';
-import '../utils/bindings/knowledge_bindings.dart';
-import '../utils/bindings/quick_ticket_bindings.dart';
-import '../utils/bindings/reset_password_bindings.dart';
-import '../utils/bindings/verify_code_bindings.dart';
+import '../../../../core/utils/bindings/add_note_bindings.dart';
+import '../../../../core/utils/bindings/forget_password_bindings.dart';
+import '../../../../core/utils/bindings/knowledge_bindings.dart';
+import '../../../../core/utils/bindings/quick_ticket_bindings.dart';
+import '../../../../core/utils/bindings/reset_password_bindings.dart';
+import '../../../../core/utils/bindings/verify_code_bindings.dart';
+import '../../../../view/screens/home/create_ticket/choose_ticket_type.dart';
+import '../../../../view/screens/home/create_ticket/create_incident/select_incident_issue_screen.dart';
+import '../../../../view/screens/home/create_ticket/select_category/select_sub_category_screen.dart';
+import '../../../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
+import '../../../../view/screens/home/my_open_tickets/ticket_details_screen.dart';
+import '../../../../view/screens/more/contact_screen.dart';
+import '../../../../view/screens/more/settings_screen.dart';
+import '../../../models/category_model.dart';
+import '../../../models/item_model.dart';
+import '../../../models/knowledge_model.dart';
+import '../../../models/tickets_model.dart';
 
 // list of screens of bottom nav bar
 // public list
@@ -81,6 +83,7 @@ final List<String> knowledgeCategories = [
 ];
 //-- Dummy Knowledge --//
 KnowledgeData dummyKnowledge = KnowledgeData(
+  id: '9c60f1c0-212c-48b5-891e-e7a84dd10033',
   guiId: 'KB0000000003',
   createdFrom: '52 minutes ago',
   knowledgeType: 'how-to',
@@ -382,5 +385,10 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.knowledgeDetailsRoute,
     page: () => KnowledgeDetailsScreen(),
     binding: KnowledgeDetailsBindings(),
+  ),
+  GetPage(
+    name: AppRoutes.searchKnowledgeRoute,
+    page: () => SearchKnowledgeScreen(),
+    binding: SearchKnBindings(),
   ),
 ];

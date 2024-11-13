@@ -6,9 +6,9 @@ import 'package:get/get.dart';
 import 'package:dio/dio.dart' as diop;
 import '../../core/functions/functions.dart';
 import '../../core/localization/locale_controller.dart';
-import '../../core/values/values.dart';
 import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
 import '../../view/widgets/default_snack_bar.dart';
 //import 'dart:html' as html; // For web file handling
 

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../core/functions/functions.dart';
-import '../../../core/lists/lists.dart';
 import '../../../core/utils/app_colors.dart';
+import '../../../data/data_source/static/lists/lists.dart';
 import '../../../data/models/knowledge_model.dart';
 import '../../widgets/knowledge_Base/knowledge_card.dart';
 
@@ -32,8 +32,8 @@ class KnowledgeBaseScreen extends StatelessWidget {
           },
         ).toList();
         return Scaffold(
-          appBar: const CustomAppBar(
-            title: 'KNOWLEDGE BASE',
+          appBar: CustomAppBar(
+            title: '166'.tr,
           ),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,7 +46,7 @@ class KnowledgeBaseScreen extends StatelessWidget {
                 ),
                 child: GestureDetector(
                   onTap: () {
-                    // hController.goToSearchPage();
+                    controller.goToSearchKnPage();
                   },
                   child: Container(
                     height: 50.0,
@@ -81,7 +81,7 @@ class KnowledgeBaseScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              // -- Filters Row --//
+              // ---- Filters Row ----//
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: knowledgeCategories1.map(
@@ -126,7 +126,7 @@ class KnowledgeBaseScreen extends StatelessWidget {
                   start: 10.0,
                 ),
                 child: Text(
-                  'Questions and answers',
+                  '167'.tr,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                         fontSize: 17.0,
                       ),

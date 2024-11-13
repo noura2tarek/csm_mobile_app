@@ -1,8 +1,8 @@
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
-import 'package:csm_app/core/values/values.dart';
 import 'package:get/get.dart';
-import '../core/utils/app_routes.dart';
+import '../../core/utils/app_routes.dart';
+import '../../data/data_source/static/values/values.dart';
 
 abstract class HomeController extends GetxController {
   // abstract methods here

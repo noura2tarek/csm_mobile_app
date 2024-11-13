@@ -1,4 +1,3 @@
-import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -6,9 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import '../../core/utils/app_routes.dart';
-import '../../core/values/values.dart';
 import '../../data/data_source/local/secure_storage.dart';
 import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
+import '../home/home_layout_controller.dart';
 
 abstract class LoginController extends GetxController {
   // login method //

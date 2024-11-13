@@ -1,9 +1,9 @@
 import 'package:csm_app/controllers/choose_ticket_type_controller.dart';
-import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
+import '../../data/data_source/static/values/values.dart';
 import '../../data/models/item_model.dart';
 
 abstract class SubCategoryController extends GetxController {

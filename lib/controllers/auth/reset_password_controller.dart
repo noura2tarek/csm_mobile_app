@@ -1,11 +1,11 @@
 import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
-import 'package:csm_app/core/values/values.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
 import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
 
 abstract class ResetPasswordController extends GetxController {
   // reset method //

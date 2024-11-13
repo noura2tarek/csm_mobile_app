@@ -3,9 +3,9 @@ import 'package:get/get.dart';
 import '../../core/functions/functions.dart';
 import '../../core/localization/locale_controller.dart';
 import '../../core/utils/app_routes.dart';
-import '../../core/values/values.dart';
 import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
 import '../../view/widgets/default_snack_bar.dart';
 
 abstract class VerifyCodeController extends GetxController {

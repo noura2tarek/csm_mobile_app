@@ -39,7 +39,6 @@ class DioHelper {
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
                 );
-
                 break;
               case 401:
                 log('error: 401 - Unauthorized.');

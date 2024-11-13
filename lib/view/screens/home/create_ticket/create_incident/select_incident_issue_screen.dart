@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../controllers/category/sub_category_controller.dart';
-import '../../../../../core/lists/lists.dart';
+import '../../../../../data/data_source/static/lists/lists.dart';
 import '../../../../../data/models/item_model.dart';
 import '../../../../widgets/custom_appbar.dart';
 import '../../../../widgets/my_divider.dart';

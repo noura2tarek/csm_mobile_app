@@ -1,11 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../controllers/home_layout_controller.dart';
-import '../../../core/lists/lists.dart';
+import '../../../controllers/home/home_layout_controller.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
-import '../../../core/values/values.dart';
+import '../../../data/data_source/static/lists/lists.dart';
+import '../../../data/data_source/static/values/values.dart';
 
 class HomeLayout extends StatelessWidget {
   const HomeLayout({super.key});

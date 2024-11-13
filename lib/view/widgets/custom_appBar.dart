@@ -7,26 +7,31 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.title,
     this.actions,
     this.bottom,
+    this.leadingVisibility = true,
   });
 
   final String title;
   final List<Widget>? actions;
+  final bool leadingVisibility;
   final PreferredSizeWidget? bottom;
+
   @override
   Widget build(BuildContext context) {
     return AppBar(
       title: Text(
         title,
       ),
-      leading: IconButton(
-        icon: const Icon(
-          Icons.arrow_back_ios,
-          size: 18.0,
-        ),
-        onPressed: () {
-          Get.back();
-        },
-      ),
+      leading: leadingVisibility
+          ? IconButton(
+              icon: const Icon(
+                Icons.arrow_back_ios,
+                size: 18.0,
+              ),
+              onPressed: () {
+                Get.back();
+              },
+            )
+          : null,
       actions: actions,
       bottom: bottom,
     );

@@ -1,18 +1,21 @@
+import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../core/functions/functions.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
 import '../my_divider.dart';
-import '../reactive_file_row.dart';
+import '../reactive_file_widget.dart';
 import '../ticket_details/custom_text.dart';
-import '../ticket_details/info_custom_text.dart';
+import 'kn_details_headline.dart';
+import 'kn_info_text.dart';
 
 class KnDetailsBody extends StatelessWidget {
   KnDetailsBody({super.key, required this.knowledgeData});
 
   final KnowledgeData? knowledgeData;
-  List<Attachment>? attachments;
+  List<Attachment>? attachments = [];
   String type = '';
   String firstTitle = '';
   String firstValue = '';
@@ -32,25 +35,25 @@ class KnDetailsBody extends StatelessWidget {
 
     switch (type) {
       case 'How To':
-        firstTitle = 'Question';
-        secondTitle = 'Answer';
-        thirdTitle = 'Technical Issues';
+        firstTitle = '153'.tr;
+        secondTitle = '154'.tr;
+        thirdTitle = '155'.tr;
         firstValue = knowledgeData?.question ?? '';
         secondValue = knowledgeData?.answer ?? '';
         thirdValue = knowledgeData?.technicalIssues ?? '';
         break;
       case 'Problem & Resolution':
-        firstTitle = 'Problem';
-        secondTitle = 'Resolution';
-        thirdTitle = 'Cause';
+        firstTitle = '156'.tr;
+        secondTitle = '157'.tr;
+        thirdTitle = '158'.tr;
         firstValue = knowledgeData?.problem ?? '';
         secondValue = knowledgeData?.resolution ?? '';
         thirdValue = knowledgeData?.cause ?? '';
         break;
       case 'Known Error':
-        firstTitle = 'Error';
-        secondTitle = 'Root Cause';
-        thirdTitle = 'Technical Notes';
+        firstTitle = '159'.tr;
+        secondTitle = '160'.tr;
+        thirdTitle = '161'.tr;
         firstValue = knowledgeData?.error ?? '';
         secondValue = knowledgeData?.rootCause ?? '';
         thirdValue = knowledgeData?.technicalNotes ?? '';
@@ -64,22 +67,10 @@ class KnDetailsBody extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                '${knowledgeData?.guiId}',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: AppColors.black,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16.0,
-                    ),
-              ),
+              KnDetailsHeadline(text: '${knowledgeData?.guiId}'),
               const Text(' - '),
-              Text(
-                mapping(knowledgeData?.knowledgeType ?? ""),
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: AppColors.black,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16.0,
-                    ),
+              KnDetailsHeadline(
+                text: mapping(knowledgeData?.knowledgeType ?? ""),
               ),
             ],
           ),
@@ -95,76 +86,59 @@ class KnDetailsBody extends StatelessWidget {
           text: firstTitle,
           fontSize: 17.0,
         ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(bottom: 15.0),
-          child: InfoCustomText(
-            text: '$firstValue.',
-          ),
-        ),
+        KnInfoText(text: firstValue),
         const MyDivider(),
         CustomText(
           text: secondTitle,
           fontSize: 17.0,
         ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(bottom: 15.0),
-          child: InfoCustomText(
-            text: '$secondValue.',
-          ),
-        ),
+        KnInfoText(text: secondValue),
         const MyDivider(),
         CustomText(
           text: thirdTitle,
           fontSize: 17.0,
         ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(bottom: 15.0),
-          child: InfoCustomText(
-            text: '$thirdValue.',
-          ),
-        ),
+        KnInfoText(text: thirdValue),
         const MyDivider(),
         Visibility(
           visible: type == 'Known Error',
-          child: const CustomText(
-            text: 'Work Around Fix',
+          child: CustomText(
+            text: '162'.tr,
             fontSize: 17.0,
           ),
         ),
         Visibility(
           visible: type == 'Known Error',
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(bottom: 15.0),
-            child: InfoCustomText(
-              text: '${knowledgeData?.workAroundFix}.',
-            ),
-          ),
+          child: KnInfoText(text: '${knowledgeData?.workAroundFix}'),
         ),
         Visibility(visible: type == 'Known Error', child: const MyDivider()),
-        const CustomText(
-          text: 'Keywords',
+        CustomText(
+          text: '163'.tr,
           fontSize: 17.0,
         ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(bottom: 15.0),
-          child: InfoCustomText(
-            text: '${knowledgeData?.rootCause}.',
-          ),
-        ),
+        KnInfoText(text: '${knowledgeData?.workAroundFix}'),
         SizedBox(
           height: 8.0,
           child: Container(
             color: AppColors.lightWhite,
           ),
         ),
-        const CustomText(
-          text: 'Attachments',
-          fontSize: 16.0,
+        // Attachments text //
+        Visibility(
+          visible: attachments?.isNotEmpty ?? false,
+          child: CustomText(
+            text: '164'.tr,
+            fontSize: 16.0,
+          ),
         ),
-        SizedBox(
-          height: 8.0,
-          child: Container(
-            color: AppColors.lightWhite,
+        // White container //
+        Visibility(
+          visible: attachments?.isNotEmpty ?? false,
+          child: SizedBox(
+            height: 8.0,
+            child: Container(
+              color: AppColors.lightWhite,
+            ),
           ),
         ),
         const SizedBox(height: 15),
@@ -172,7 +146,7 @@ class KnDetailsBody extends StatelessWidget {
         ...List.generate(
           attachments?.length ?? 0,
           (index) {
-            String attachment = 'f';
+            String attachment = '';
             if (attachments?[index].attachment != null) {
               attachment = attachments?[index].attachment ?? " ";
             }
@@ -182,7 +156,12 @@ class KnDetailsBody extends StatelessWidget {
                 start: 23.0,
                 end: 23.0,
               ),
-              child: ReactiveFileRow(
+              child: ReactiveFileWidget(
+                // knowledge API download path
+                url: ApiConstants.downloadKnowledgeAttachmentPath(
+                  attachment: attachment,
+                  knowledgeId: knowledgeData?.id ?? "",
+                ),
                 fileName: attachment,
                 fileImage: attachment.split('.').last == 'png' ||
                         attachment.split('.').last == 'jpg' ||

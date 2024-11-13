@@ -1,9 +1,9 @@
-import 'package:csm_app/controllers/home_layout_controller.dart';
-import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
+import '../../data/data_source/static/values/values.dart';
 import '../../data/models/category_model.dart';
+import '../home/home_layout_controller.dart';
 
 abstract class CategoryController extends GetxController {
   // abstract methods here

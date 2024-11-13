@@ -213,4 +213,25 @@ class AppStringsEn {
   static const String summary = 'Summary';
   // check internet
   static const String checkInternet = 'No Internet Connection, check internet and try again.';
+  // Error handler UI
+  static const String errorWidget = "Error Widget";
+  static const String errorOccurred = 'Error Occurred';
+  static const String somethingWentWrong = 'Something went wrong!';
+  static const String pleaseWaitUntilError = 'please wait until the error is fixed and try again later.';
+  // Knowledge base
+  static const String knowledgeBaseA = "Knowledge Base";
+  static const String questionA = 'Question';
+  static const String answer = 'Answer';
+  static const String technicalIssues = 'Technical Issues';
+  static const String problem = 'Problem';
+  static const String resolution = 'Resolution';
+  static const String cause = 'Cause';
+  static const String error = 'Error';
+  static const String rootCause = 'Root Cause';
+  static const String technicalNotes = 'Technical Notes';
+  static const String workAroundFix = 'Work Around Fix';
+  static const String keywords = 'Keywords';
+  static const String attachments = 'Attachments';
+  static const String knowledgeInfo = 'Knowledge Info';
+  static const String questionsAndAnswers = 'Questions and answers';
 }

@@ -1,12 +1,15 @@
 import 'dart:io';
 import 'dart:math' as math;
 import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:basic_utils/basic_utils.dart';
+
 
 //Public methods
 /*  ------- Get file size method -------- */
@@ -213,4 +216,24 @@ String mapping(String type) {
       break;
   }
   return result;
+}
+
+//-- Cancel download --//
+cancelDownloadF(
+    {required CancelToken cancelToken, required bool isDownloading}) {
+  cancelToken.cancel();
+  isDownloading = false;
+}
+
+//-- Check if file exists method --//
+Future<bool> checkFileExist({required String fileName}) async {
+  var storePath = await getPath();
+  var filePath = '$storePath/$fileName}';
+  bool fileExistCheck = await File(filePath).exists();
+  return fileExistCheck;
+}
+
+//-- Open file method --//
+openFile(String filePath) {
+  OpenFile.open(filePath);
 }

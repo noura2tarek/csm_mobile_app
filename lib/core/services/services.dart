@@ -2,7 +2,7 @@ import 'package:csm_app/data/data_source/remote/dio_helper.dart';
 import 'package:get/get.dart';
 import '../../data/data_source/local/cache_helper.dart';
 import '../../data/data_source/local/secure_storage.dart';
-import '../values/values.dart';
+import '../../data/data_source/static/values/values.dart';
 
 class MyServices extends GetxService {
   int? currentIndex = 0;

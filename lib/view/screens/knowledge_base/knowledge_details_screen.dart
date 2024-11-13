@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../controllers/knowledge_base/knowledge_details_controller.dart';
-import '../../../core/lists/lists.dart';
+import '../../../data/data_source/static/lists/lists.dart';
 import '../../../data/models/knowledge_model.dart';
 import '../../widgets/knowledge_Base/kn_details_body.dart';
 
@@ -13,7 +13,7 @@ class KnowledgeDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBar(title: 'Knowledge Info'),
+      appBar: CustomAppBar(title: '165'.tr),
       body: GetBuilder<KnowledgeDetailsControllerImp>(
         builder: (controller) {
           KnowledgeData? knowledgeDetailsData;

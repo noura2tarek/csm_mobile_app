@@ -1,13 +1,13 @@
 import 'dart:developer';
-import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
-import '../../core/values/values.dart';
 import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
 import '../../data/models/tickets_model.dart';
+import '../home/home_layout_controller.dart';
 
 abstract class SearchController extends GetxController {
   // Search method

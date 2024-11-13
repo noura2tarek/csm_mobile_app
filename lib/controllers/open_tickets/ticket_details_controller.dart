@@ -1,4 +1,3 @@
-import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -8,10 +7,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import '../../core/functions/functions.dart';
 import '../../core/utils/app_routes.dart';
-import '../../core/values/values.dart';
 import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
 import '../../data/models/customer_info_model.dart';
 import '../../view/widgets/default_snack_bar.dart';
+import '../home/home_layout_controller.dart';
 
 abstract class TicketDetailsController extends GetxController {
   //get ticket details

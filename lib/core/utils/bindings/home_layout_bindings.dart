@@ -1,7 +1,7 @@
-import 'package:csm_app/controllers/home_layout_controller.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:get/get.dart';
 import '../../../controllers/approvals/approvals_controller.dart';
+import '../../../controllers/home/home_layout_controller.dart';
 
 class LayoutBindings implements Bindings {
   @override

@@ -10,9 +10,9 @@ import 'package:permission_handler/permission_handler.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
 import '../../core/functions/functions.dart';
-import '../../core/values/values.dart';
 import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
 
 class ReactiveFileRow extends StatefulWidget {
   const ReactiveFileRow({
@@ -123,64 +123,65 @@ class _ReactiveFileRowState extends State<ReactiveFileRow> {
 
   @override
   Widget build(BuildContext context) {
-    return  ListTile(
-      onTap: () {
-        if (fileExists) {
-          openFile();
-        }
-      },
-      contentPadding:
-      EdgeInsetsDirectional.only(start: widget.startPadding, end: 10.0),
-      title: Text(
-        widget.fileName.substring(15),
-        style:
-        Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13),
-      ),
-      subtitle: widget.fileSize != null
-          ? Text(
-        widget.fileSize!,
-        style: Theme.of(context)
-            .textTheme
-            .bodySmall!
-            .copyWith(color: AppColors.black45),
-      )
-          : null,
-      leading: SvgPicture.asset(
-        widget.fileImage,
-        height: 35.0,
-        width: 35.0,
-        fit: BoxFit.cover,
-      ),
-      trailing: Visibility(
-        visible: !fileExists,
-        child: IconButton(
-          onPressed: () {
-            // startDownload(
-            //     ticketType: ticketType, id: controller.id);
-          },
-          icon: downloading
-              ? Stack(
-            alignment: Alignment.center,
-            children: [
-              CircularProgressIndicator(
-                value: progress,
-                strokeWidth: 2.4,
-                backgroundColor: Colors.grey,
-                valueColor: const AlwaysStoppedAnimation<Color>(
-                    AppColors.primaryColor),
-              ),
-              IconButton(
-                icon: const Icon(
-                  CupertinoIcons.clear,
-                  size: 16.0,
-                ),
-                onPressed: cancelDownload,
+    return GetBuilder<TicketDetailsControllerImp>(
+      builder: (controller) => ListTile(
+        onTap: () {
+          if (fileExists) {
+            openFile();
+          }
+        },
+        contentPadding:
+            EdgeInsetsDirectional.only(start: widget.startPadding, end: 10.0),
+        title: Text(
+          widget.fileName.substring(15),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13),
+        ),
+        subtitle: widget.fileSize != null
+            ? Text(
+                widget.fileSize!,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall!
+                    .copyWith(color: AppColors.black45),
               )
-            ],
-          )
-              : const Icon(
-            Icons.download_outlined,
-            color: AppColors.grey3,
+            : null,
+        leading: SvgPicture.asset(
+          widget.fileImage,
+          height: 35.0,
+          width: 35.0,
+          fit: BoxFit.cover,
+        ),
+        trailing: Visibility(
+          visible: !fileExists,
+          child: IconButton(
+            onPressed: () {
+              startDownload(
+                  ticketType: controller.ticketType, id: controller.id);
+            },
+            icon: downloading
+                ? Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      CircularProgressIndicator(
+                        value: progress,
+                        strokeWidth: 2.4,
+                        backgroundColor: Colors.grey,
+                        valueColor: const AlwaysStoppedAnimation<Color>(
+                            AppColors.primaryColor),
+                      ),
+                      IconButton(
+                        icon: const Icon(
+                          CupertinoIcons.clear,
+                          size: 16.0,
+                        ),
+                        onPressed: cancelDownload,
+                      )
+                    ],
+                  )
+                : const Icon(
+                    Icons.download_outlined,
+                    color: AppColors.grey3,
+                  ),
           ),
         ),
       ),

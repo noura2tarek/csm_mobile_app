@@ -1,18 +1,18 @@
 import 'dart:developer';
 import 'package:csm_app/core/utils/app_colors.dart';
-import 'package:csm_app/core/values/values.dart';
 import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/data/models/item_model.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import '../core/functions/functions.dart';
-import '../core/services/services.dart';
-import '../core/utils/app_routes.dart';
-import '../data/data_source/local/cache_helper.dart';
-import '../data/data_source/remote/api_constants.dart';
-import '../data/data_source/remote/dio_helper.dart';
-import '../view/widgets/default_snack_bar.dart';
-import 'approvals/approvals_controller.dart';
+import '../../core/functions/functions.dart';
+import '../../core/services/services.dart';
+import '../../core/utils/app_routes.dart';
+import '../../data/data_source/local/cache_helper.dart';
+import '../../data/data_source/remote/api_constants.dart';
+import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
+import '../../view/widgets/default_snack_bar.dart';
+import '../approvals/approvals_controller.dart';
 
 abstract class HomeLayoutController extends GetxController {
   // abstract methods here
@@ -40,8 +40,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     checkInternet();
     int? index = services.currentIndex;
     approvalsController = Get.put(ApprovalsControllerImp(), permanent: false);
-    // knowledgeBaseControllerImp =
-    //     Get.put(KnowledgeBaseControllerImp(), permanent: true);
     if (index == null) {
       currentIndex = 0;
     } else {
@@ -59,7 +57,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     if (gConnection == true) {
       getCustomerInfo();
       getAllItems();
-     // knowledgeBaseControllerImp.getKnowledgeBase();
+      // knowledgeBaseControllerImp.getKnowledgeBase();
     } else {
       Get.closeAllSnackbars();
       defaultSnackBar(

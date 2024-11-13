@@ -42,6 +42,7 @@ class KnowledgeData {
   String? workAroundFix;
 
   KnowledgeData({
+    this.id,
     this.guiId,
     this.createdFrom,
     this.problem,
