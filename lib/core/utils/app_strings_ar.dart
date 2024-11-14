@@ -230,5 +230,7 @@ class AppStringsAr {
   static const String attachments = 'المرفقات';
   static const String knowledgeInfo = 'معلومات المعرفة';
   static const String questionsAndAnswers = 'الاسئلة والاجابات';
+  static const String article = 'المقال';
+
 
 }

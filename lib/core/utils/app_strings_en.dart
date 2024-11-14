@@ -234,4 +234,6 @@ class AppStringsEn {
   static const String attachments = 'Attachments';
   static const String knowledgeInfo = 'Knowledge Info';
   static const String questionsAndAnswers = 'Questions and answers';
+  static const String article = 'Article';
+  static const String published = 'Published';
 }

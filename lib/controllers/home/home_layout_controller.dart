@@ -19,10 +19,10 @@ abstract class HomeLayoutController extends GetxController {
   // get customer info  & all items in page initialization
   getCustomerInfo();
   getAllItems();
-
   goToSearchPage();
   goToChatPage();
   changeBottomIndex(int index);
+
   Future<void> checkInternet();
 }
 

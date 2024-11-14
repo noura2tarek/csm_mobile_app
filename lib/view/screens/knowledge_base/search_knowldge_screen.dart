@@ -3,7 +3,7 @@ import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/knowledge_base/search_kn_controller.dart';
-import '../../../core/utils/app_colors.dart';
+import '../../widgets/auto_complete_field.dart';
 import '../../widgets/knowledge_Base/knowledge_card.dart';
 
 class SearchKnowledgeScreen extends StatelessWidget {
@@ -14,6 +14,7 @@ class SearchKnowledgeScreen extends StatelessWidget {
     TextEditingController textEditingController = TextEditingController();
     SearchKnControllerImp searchController = Get.find();
     textEditingController = searchController.searchController;
+    List<String> knowledgeStrings = searchController.knowledgeStrings;
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
@@ -26,44 +27,60 @@ class SearchKnowledgeScreen extends StatelessWidget {
             Get.back();
           },
         ),
-        title: TextField(
-          keyboardType: TextInputType.text,
-          controller: searchController.searchController,
-          onEditingComplete: () {},
-          cursorColor: AppColors.white.withOpacity(0.7),
-          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                color: AppColors.white,
-                fontSize: 16.0,
-              ),
-          onSubmitted: (value) {
-            searchController.search(searchKey: value.trim());
+        title: AutoCompleteField(
+          items: knowledgeStrings,
+          cancelIconVisibility: searchController.cancelView,
+          onChangedF: (value) {
+            searchController.refreshCancel(
+                controller: textEditingController);
           },
-          onChanged: (value) {
-            searchController.refreshCancel(controller: textEditingController);
+          onSelectedF: (value) {
+            searchController.search(searchKey: value.toString().trim());
           },
-          decoration: InputDecoration(
-            border: InputBorder.none,
-            hintText: '10'.tr,
-            hintStyle: Theme.of(context).textTheme.bodySmall!.copyWith(
-                fontSize: 16.0, color: AppColors.white.withOpacity(0.7)),
-            suffixIcon: GetBuilder<SearchKnControllerImp>(
-              builder: (controller) {
-                return Visibility(
-                  visible: controller.cancelView,
-                  child: IconButton(
-                      onPressed: () {
-                        controller.searchController.clear();
-                      },
-                      icon: const Icon(
-                        Icons.cancel_outlined,
-                        color: AppColors.white,
-                        size: 22.0,
-                      )),
-                );
-              },
-            ),
-          ),
+          onSubmittedF: (value) {
+            searchController.search(searchKey: value.toString().trim());
+          },
+          languageValue: searchController.localeController.languageValue,
+          sTextEditingController: textEditingController,
         ),
+        // TextField(
+        //   keyboardType: TextInputType.text,
+        //   controller: searchController.searchController,
+        //   onEditingComplete: () {},
+        //   cursorColor: AppColors.white.withOpacity(0.7),
+        //   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+        //         color: AppColors.white,
+        //         fontSize: 16.0,
+        //       ),
+        //   onSubmitted: (value) {
+        //     searchController.search(searchKey: value.trim());
+        //   },
+        //   onChanged: (value) {
+        //     searchController.refreshCancel(controller: textEditingController);
+        //   },
+        //   decoration: InputDecoration(
+        //     border: InputBorder.none,
+        //     hintText: '10'.tr,
+        //     hintStyle: Theme.of(context).textTheme.bodySmall!.copyWith(
+        //         fontSize: 16.0, color: AppColors.white.withOpacity(0.7)),
+        //     suffixIcon: GetBuilder<SearchKnControllerImp>(
+        //       builder: (controller) {
+        //         return Visibility(
+        //           visible: controller.cancelView,
+        //           child: IconButton(
+        //               onPressed: () {
+        //                 controller.searchController.clear();
+        //               },
+        //               icon: const Icon(
+        //                 Icons.cancel_outlined,
+        //                 color: AppColors.white,
+        //                 size: 22.0,
+        //               )),
+        //         );
+        //       },
+        //     ),
+        //   ),
+        // ),
       ),
       body: GetX<SearchKnControllerImp>(
         builder: (controller) {

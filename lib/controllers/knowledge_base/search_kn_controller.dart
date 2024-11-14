@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:csm_app/controllers/knowledge_base/knowledge_base_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
@@ -29,20 +29,19 @@ class SearchKnControllerImp extends SearchKnController {
   late LocaleController localeController;
   late Rx<String> noResults;
   late KnowledgeBaseControllerImp knowledgeBaseControllerImp;
+  List<String> knowledgeStrings = [];
 
-  // List<String> stringItems = [];
-  // String  language = 'English';
   @override
   void onInit() {
     searchController = TextEditingController();
     localeController = Get.find();
     knowledgeBaseControllerImp = Get.find();
+    knowledgeStrings = knowledgeBaseControllerImp.knowledgeStrings;
     knowledgeList = <KnowledgeData>[].obs;
     noResults = ''.obs;
     // language = localeController.languageValue;
     super.onInit();
   }
-
 
   //-- Search method --//
   @override
@@ -65,7 +64,7 @@ class SearchKnControllerImp extends SearchKnController {
     });
   }
 
-  //-- Go to ticket details --//
+  //-- Go to knowledge details --//
   @override
   goToKnowledgeDetails({required String? guiId, required String? id}) {
     // nav to knowledge details

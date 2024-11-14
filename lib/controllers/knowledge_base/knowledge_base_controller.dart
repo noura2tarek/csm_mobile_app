@@ -20,7 +20,7 @@ abstract class KnowledgeBaseController extends GetxController {
     required String? id,
   });
 
-  // go to search page
+  // go to search knowledge page
   goToSearchKnPage();
 
   // On refresh
@@ -34,20 +34,21 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
   late KnowledgeModel knowledgeDataModel;
   late LocaleController localeController;
   List<KnowledgeData> knowledgeList = [];
-  late Timer timer;
+  late bool knowledgeLoading;
   RefreshController refreshController =
       RefreshController(initialRefresh: false);
 
   @override
   void onInit() async {
     localeController = Get.find();
+    knowledgeLoading = false;
     if (gConnection == true) {
       await getKnowledgeBase();
     }
     super.onInit();
   }
 
-  bool knowledgeLoading = false;
+  List<String> knowledgeStrings = [];
 
   @override
   getKnowledgeBase() async {
@@ -60,7 +61,14 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
       knowledgeLoading = false;
       knowledgeDataModel = KnowledgeModel.fromJson(value.data);
       knowledgeList = knowledgeDataModel.data!;
-      //print(knowledgeList);
+      // Add strings items of each knowledge
+      for (var element in knowledgeList) {
+        if (element.keywords != null) {
+          for (String word in element.keywords!) {
+            knowledgeStrings.add(word);
+          }
+        }
+      }
       update();
     }).catchError((error) {
       knowledgeLoading = false;
@@ -77,7 +85,7 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
     });
   }
 
-  /////////
+  //-- onKnowledgeSelected method --//
   final List<String> selectedKnowledgeCategories = [];
 
   @override
@@ -89,6 +97,11 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
       selectedKnowledgeCategories.remove(knowledgeCategory);
     }
     update();
+  }
+
+  @override
+  goToSearchKnPage() {
+    Get.toNamed(AppRoutes.searchKnowledgeRoute);
   }
 
   @override
@@ -108,10 +121,5 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
     getKnowledgeBase();
     update();
     refreshController.loadComplete();
-  }
-
-  @override
-  goToSearchKnPage() {
-    Get.toNamed(AppRoutes.searchKnowledgeRoute);
   }
 }

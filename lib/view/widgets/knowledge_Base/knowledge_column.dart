@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../core/utils/app_images.dart';
 import '../../../data/models/knowledge_model.dart';
 import 'knowledge_text.dart';
@@ -82,7 +83,7 @@ class KnowledgeColumn extends StatelessWidget {
         //--  created from text --//
         //if (createdFrom != null && createdFrom!.isNotEmpty)
         Text(
-          'Article: ${knowledge.guiId} • Published: ${knowledge.createdFrom}',
+          '${'168'.tr}: ${knowledge.guiId} • ${'169'.tr}: ${knowledge.createdFrom}',
           style: Theme.of(context)
               .textTheme
               .bodySmall

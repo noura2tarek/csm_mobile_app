@@ -162,6 +162,8 @@ class MyTranslations extends Translations {
           '165': AppStringsEn.knowledgeInfo,
           '166': AppStringsEn.knowledgeBaseA,
           '167': AppStringsEn.questionsAndAnswers,
+          '168': AppStringsEn.article,
+          '169': AppStringsEn.published,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -320,6 +322,8 @@ class MyTranslations extends Translations {
           '165': AppStringsAr.knowledgeInfo,
           '166': AppStringsAr.knowledgeBaseA,
           '167': AppStringsAr.questionsAndAnswers,
+          '168': AppStringsAr.article,
+          '169': AppStringsAr.createdFromText,
         },
       };
 }

@@ -93,6 +93,7 @@ KnowledgeData dummyKnowledge = KnowledgeData(
   resolution: null,
   error: null,
   rootCause: null,
+  keywords: ["office", "microsoft"],
   attachment: [
     Attachment(attachment: 'Sun Nov 10 2024itsolutions.ico'),
     Attachment(attachment: 'Sun Nov 10 2024itsolutions.ico'),

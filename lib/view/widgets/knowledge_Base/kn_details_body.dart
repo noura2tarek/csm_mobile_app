@@ -163,11 +163,13 @@ class KnDetailsBody extends StatelessWidget {
                   knowledgeId: knowledgeData?.id ?? "",
                 ),
                 fileName: attachment,
-                fileImage: attachment.split('.').last == 'png' ||
-                        attachment.split('.').last == 'jpg' ||
-                        attachment.split('.').last == 'svg' ||
-                        attachment.split('.').last == 'ico'
-                    ? Assets.imagesPhotoIcon
+                fileImage: (attachment.isNotEmpty)
+                    ? attachment.split('.').last == 'png' ||
+                            attachment.split('.').last == 'jpg' ||
+                            attachment.split('.').last == 'svg' ||
+                            attachment.split('.').last == 'ico'
+                        ? Assets.imagesPhotoIcon
+                        : Assets.imagesFileIcon
                     : Assets.imagesFileIcon,
                 startPadding: 0.0,
               ),

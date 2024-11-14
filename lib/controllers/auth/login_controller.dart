@@ -69,7 +69,7 @@ class LoginControllerImp extends LoginController {
       isLoading(false);
       pUserId = decodedToken['id'];
       await CacheHelper.savaData(key: 'token', value: pToken);
-      CacheHelper.savaData(key: 'userId', value: pUserId).then((value) {
+      SecureStorage.write(key: 'userId', value: pUserId).then((value) {
         return Get.offAllNamed(AppRoutes.homeLayoutRoute);
       });
       // await SecureStorage.write(key: 'token', value: pToken);
@@ -115,7 +115,7 @@ class LoginControllerImp extends LoginController {
   //--- Log out method ---//
   @override
   logOut() async {
-    await SecureStorage.deleteData(key: 'token');
+    await CacheHelper.removeData(key: 'token');
     SecureStorage.deleteData(key: 'userId');
     CacheHelper.removeData(key: 'currentIndex').then((_) {
       currentIndex = 0;

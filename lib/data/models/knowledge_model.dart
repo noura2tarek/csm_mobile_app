@@ -5,7 +5,7 @@ class KnowledgeModel {
   String? message;
   List<KnowledgeData>? data;
 
-  KnowledgeModel({this.status, this.length, this.message, this.data});
+  KnowledgeModel({status, length, message, data});
 
   KnowledgeModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
@@ -23,19 +23,16 @@ class KnowledgeModel {
 class KnowledgeData {
   String? id;
   String? guiId;
-  String? companyName;
-  String? author;
-  String? serviceName;
-  String? createdBy;
   String? createdFrom;
   List<Attachment>? attachment;
-  String? problem;
-  String? resolution;
-  String? cause;
-  String? knowledgeType;
+  List<String>? keywords;
   String? question;
   String? answer;
   String? technicalIssues;
+  String? knowledgeType;
+  String? problem;
+  String? resolution;
+  String? cause;
   String? error;
   String? rootCause;
   String? technicalNotes;
@@ -44,38 +41,36 @@ class KnowledgeData {
   KnowledgeData({
     this.id,
     this.guiId,
+    this.knowledgeType,
     this.createdFrom,
     this.problem,
     this.resolution,
-    this.knowledgeType,
     this.question,
     this.answer,
     this.error,
     this.rootCause,
     this.attachment,
+    this.keywords,
   });
 
   KnowledgeData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     guiId = json['gui_id'];
-    companyName = json['company_name'];
-    author = json['author'];
-    serviceName = json['service_name'];
-    createdBy = json['created_by'];
     createdFrom = json['createdFrom'];
     if (json['attachment'] != null) {
       attachment = <Attachment>[];
       json['attachment'].forEach((v) {
-        attachment!.add(Attachment.fromJson(v));
+        attachment!.add(new Attachment.fromJson(v));
       });
     }
-    problem = json['problem'];
-    resolution = json['resolution'];
-    cause = json['cause'];
-    knowledgeType = json['knowledgeType'];
+    keywords = json['keywords'].cast<String>();
     question = json['question'];
     answer = json['answer'];
     technicalIssues = json['technical_issues'];
+    knowledgeType = json['knowledgeType'];
+    problem = json['problem'];
+    resolution = json['resolution'];
+    cause = json['cause'];
     error = json['error'];
     rootCause = json['root_cause'];
     technicalNotes = json['technical_notes'];
