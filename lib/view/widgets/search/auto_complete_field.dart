@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:substring_highlight/substring_highlight.dart';
-import '../../core/utils/app_colors.dart';
-import 'my_divider.dart';
+import '../../../core/utils/app_colors.dart';
+import '../my_divider.dart';
 
 class AutoCompleteField extends StatelessWidget {
   AutoCompleteField(

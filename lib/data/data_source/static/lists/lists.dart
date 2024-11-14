@@ -20,6 +20,7 @@ import 'package:csm_app/core/utils/bindings/success_reset_bindings.dart';
 import 'package:csm_app/core/utils/bindings/terms_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_details_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_type_bindings.dart';
+import 'package:csm_app/data/models/ticket_details_model.dart';
 import 'package:csm_app/view/screens/announcements/announcements.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/forget_password_screen.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/reset_password_screen.dart';
@@ -107,48 +108,43 @@ List<KnowledgeData> dummyKnowledgeData = [
   dummyKnowledge,
 ];
 
-// Dummy tickets //
+// Dummy ticket details data //
+TicketDetailsData dummyTicketDetails = TicketDetailsData(
+  ticketType: 'request',
+  description: 'testttttt',
+  summary: 'testttttt',
+  openedDate: "2024/11/3 0:56:37",
+  digitalItemName: 'Laptop',
+  status: 'resolved',
+  statusReason: 'approved',
+  guiId: "REQ0000000032",
+  id: 'ca97aa89-7d86-4d7f-8db4-d77a1fa4b1b8',
+  assignedGroup: "Services Desk",
+  assignee: "Saif Elden Mahmoud",
+  assigneeEmail: "seifeldin.mosamed@aitbeg.com",
+  assigneeMobileNumber: "01061447456",
+  priority: 'Medium',
+  expectedResolution: null,
+);
+
+// Dummy ticket Data //
+TicketData dummyTicket = TicketData(
+  ticketType: 'request',
+  createdFrom: ' 1 hour ago',
+  description: 'testttttt',
+  summary: 'testttttt',
+  openedDate: '10/10/2022/',
+  status: 'test',
+  digitalCatalogItem: 'testtttt',
+  guiId: 'testtttttttttttss',
+);
+
+//--  Dummy tickets  --//
 List<TicketData> dummyTicketData = [
-  TicketData(
-    ticketType: 'request',
-    createdFrom: ' 1 hour ago',
-    description: 'testttttt',
-    summary: 'testttttt',
-    openedDate: '10/10/2022/',
-    status: 'test',
-    digitalCatalogItem: 'testtttt',
-    guiId: 'testtttttttttttss',
-  ),
-  TicketData(
-    ticketType: 'request',
-    createdFrom: ' 1 hour ago',
-    description: 'testttttt',
-    summary: 'testttttt',
-    openedDate: '10/10/2022/',
-    status: 'test',
-    digitalCatalogItem: 'testtttt',
-    guiId: 'testtttttttttttss',
-  ),
-  TicketData(
-    ticketType: 'request',
-    createdFrom: ' 1 hour ago',
-    description: 'testttttt',
-    summary: 'testttttt',
-    openedDate: '10/10/2022/',
-    status: 'test',
-    digitalCatalogItem: 'testtttt',
-    guiId: 'testtttttttttttss',
-  ),
-  TicketData(
-    ticketType: 'request',
-    createdFrom: ' 1 hour ago',
-    description: 'testttttt',
-    summary: 'testttttt',
-    openedDate: '10/10/2022/',
-    status: 'test',
-    digitalCatalogItem: 'testtttt',
-    guiId: 'testtttttttttttss',
-  ),
+  dummyTicket,
+  dummyTicket,
+  dummyTicket,
+  dummyTicket,
 ];
 
 // Dummy issues and items //

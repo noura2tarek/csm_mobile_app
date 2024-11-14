@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/search/search_ticket_controller.dart';
 import '../../../data/models/tickets_model.dart';
-import '../../widgets/auto_complete_field.dart';
+import '../../widgets/search/auto_complete_field.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 
 class SearchScreen extends StatelessWidget {

@@ -3,7 +3,7 @@ import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/knowledge_base/search_kn_controller.dart';
-import '../../widgets/auto_complete_field.dart';
+import '../../widgets/search/auto_complete_field.dart';
 import '../../widgets/knowledge_Base/knowledge_card.dart';
 
 class SearchKnowledgeScreen extends StatelessWidget {

@@ -12,11 +12,13 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../controllers/open_tickets/ticket_details_controller.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_images.dart';
+import '../../../../data/data_source/remote/api_constants.dart';
+import '../../../../data/data_source/static/lists/lists.dart';
 import '../../../../data/models/notes_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
 import '../../../widgets/default_dialog.dart';
 import '../../../widgets/my_divider.dart';
-import '../../../widgets/reactive_file_row.dart';
+import '../../../widgets/reactive_file_widget.dart';
 import '../../../widgets/ticket_details/custom_text.dart';
 
 class TicketDetailsScreen extends StatelessWidget {
@@ -31,7 +33,12 @@ class TicketDetailsScreen extends StatelessWidget {
       ),
       body: GetBuilder<TicketDetailsControllerImp>(
         builder: (controller) {
-          TicketDetailsData? ticketModel = controller.ticketDetailsData;
+          TicketDetailsData? ticketModel;
+          if (controller.ticketDetailsData != null) {
+            ticketModel = controller.ticketDetailsData;
+          } else {
+            ticketModel = dummyTicketDetails;
+          }
           String description = ticketModel?.description ?? "";
           String summary = ticketModel?.summary ?? "";
           List<NoteData> ticketNotes = controller.ticketNotes;
@@ -44,65 +51,59 @@ class TicketDetailsScreen extends StatelessWidget {
             onRefresh: controller.onRefresh,
             child: ListView(
               children: [
-                /*----------- Ticket Details column ----------*/
-                Padding(
-                  padding: const EdgeInsetsDirectional.all(23.0),
-                  child: SizedBox(
-                    height: Get.height * 0.12,
-                    child: Skeletonizer(
-                      enabled: controller.isLoading,
-                      child: TicketColumn(
-                        ticketType: controller.isLoading
-                            ? 'request'
-                            : ticketModel?.ticketType,
-                        digitalItemName: controller.isLoading
-                            ? 'testtttttt'
-                            : ticketModel?.digitalItemName,
-                        isOpenedVisible: true,
-                        beforeDate: '17'.tr,
-                        guiId: controller.isLoading
-                            ? 'testtttttttttttss'
-                            : ticketModel?.guiId,
-                        description:
-                            controller.isLoading ? 'testttttt' : description,
-                        summary: controller.isLoading ? 'testttttt' : summary,
-                        status:
-                            controller.isLoading ? 'test' : ticketModel?.status,
-                        openedDate: controller.isLoading
-                            ? '10/10/2022/'
-                            : ticketModel?.openedDate,
+                Skeletonizer(
+                  enabled: controller.isLoading,
+                  child: Column(
+                    children: [
+                      /*----------- Ticket Details column ----------*/
+                      Padding(
+                        padding: const EdgeInsetsDirectional.all(23.0),
+                        child: SizedBox(
+                          height: Get.height * 0.12,
+                          child: TicketColumn(
+                            ticketType: ticketModel?.ticketType,
+                            digitalItemName: ticketModel?.digitalItemName,
+                            isOpenedVisible: true,
+                            beforeDate: '17'.tr,
+                            guiId: ticketModel?.guiId,
+                            description: description,
+                            summary: summary,
+                            status: ticketModel?.status,
+                            openedDate: ticketModel?.openedDate,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ),
-                const MyDivider(),
-                /*----------- First Row details ----------*/
-                Padding(
-                  padding: const EdgeInsetsDirectional.all(23.0),
-                  child: DetailsInfoRow(
-                    text1: '44'.tr,
-                    text2: '45'.tr,
-                    text3: '46'.tr,
-                    text4: '47'.tr,
-                    text5: ticketModel?.statusReason ?? "NA",
-                    text6: ticketModel?.ticketType ?? "NA",
-                    text7: ticketModel?.priority ?? "NA",
-                    text8: ticketModel?.expectedResolution ?? "NA",
-                  ),
-                ),
-                const MyDivider(),
-                /*----------- Second Row (Assignee) details ----------*/
-                Padding(
-                  padding: const EdgeInsetsDirectional.all(23.0),
-                  child: DetailsInfoRow(
-                    text1: '50'.tr,
-                    text2: '51'.tr,
-                    text3: '52'.tr,
-                    text4: '53'.tr,
-                    text5: ticketModel?.assignedGroup ?? "NA",
-                    text6: ticketModel?.assignee ?? "NA",
-                    text7: ticketModel?.assigneeMobileNumber ?? "NA",
-                    text8: ticketModel?.assigneeEmail ?? "NA",
+                      const MyDivider(),
+                      /*----------- First Row details ----------*/
+                      Padding(
+                        padding: const EdgeInsetsDirectional.all(23.0),
+                        child: DetailsInfoRow(
+                          text1: '44'.tr,
+                          text2: '45'.tr,
+                          text3: '46'.tr,
+                          text4: '47'.tr,
+                          text5: ticketModel?.statusReason ?? "NA",
+                          text6: ticketModel?.ticketType ?? "NA",
+                          text7: ticketModel?.priority ?? "NA",
+                          text8: ticketModel?.expectedResolution ?? "NA",
+                        ),
+                      ),
+                      const MyDivider(),
+                      /*----------- Second Row (Assignee) details ----------*/
+                      Padding(
+                        padding: const EdgeInsetsDirectional.all(23.0),
+                        child: DetailsInfoRow(
+                          text1: '50'.tr,
+                          text2: '51'.tr,
+                          text3: '52'.tr,
+                          text4: '53'.tr,
+                          text5: ticketModel?.assignedGroup ?? "NA",
+                          text6: ticketModel?.assignee ?? "NA",
+                          text7: ticketModel?.assigneeMobileNumber ?? "NA",
+                          text8: ticketModel?.assigneeEmail ?? "NA",
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 SizedBox(
@@ -433,7 +434,22 @@ class TicketDetailsScreen extends StatelessWidget {
                             ...List.generate(
                                 ticketNotes[index].noteAttachement!.length,
                                 (attachmentIndex) {
-                              return ReactiveFileRow(
+                              return ReactiveFileWidget(
+                                url: ticketType == "request"
+                                    ? ApiConstants.downloadRequestNotePath(
+                                        requestId: ticketModel?.id ?? "",
+                                        noteAttachment:
+                                            ticketNotes[index].noteAttachement?[
+                                                    attachmentIndex] ??
+                                                "File..",
+                                      )
+                                    : ApiConstants.downloadIncidentNotePath(
+                                        incidentId: ticketModel?.id ?? "",
+                                        noteAttachment:
+                                            ticketNotes[index].noteAttachement?[
+                                                    attachmentIndex] ??
+                                                "File..",
+                                      ),
                                 fileName: ticketNotes[index]
                                         .noteAttachement?[attachmentIndex] ??
                                     "File..",

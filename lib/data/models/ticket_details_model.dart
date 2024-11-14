@@ -25,7 +25,6 @@ class TicketDetailsData {
   String? summary;
   String? status;
   String? customer;
-  //  String? customerId;
   String? category;
   String? assignedGroup;
   String? assignee;
@@ -41,6 +40,24 @@ class TicketDetailsData {
   String? statusReason;
   String? digitalItemId;
   String? digitalItemName;
+
+  TicketDetailsData({
+    this.id,
+    this.guiId,
+    this.priority,
+    this.summary,
+    this.status,
+    this.assignedGroup,
+    this.assignee,
+    this.assigneeEmail,
+    this.assigneeMobileNumber,
+    this.ticketType,
+    this.openedDate,
+    this.expectedResolution,
+    this.description,
+    this.statusReason,
+    this.digitalItemName,
+  });
 
   TicketDetailsData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
