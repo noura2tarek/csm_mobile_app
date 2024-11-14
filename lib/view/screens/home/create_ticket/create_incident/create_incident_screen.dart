@@ -1,10 +1,10 @@
-import 'package:csm_app/controllers/create_incident_controller.dart';
-import 'package:csm_app/core/utils/app_strings_en.dart';
+import 'package:csm_app/controllers/create_incident/create_incident_controller.dart';
 import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../core/utils/app_images.dart';
+import '../../../../../data/data_source/static/lists/lists.dart';
 import '../../../../widgets/create_ticket/cancel_button.dart';
 import '../../../../widgets/create_ticket/submit_button.dart';
 import '../../../../widgets/my_divider.dart';
@@ -13,13 +13,7 @@ import '../../../../widgets/quick_ticket/custom_op_column.dart';
 import '../../../../widgets/quick_ticket/file_row.dart';
 
 class CreateIncidentScreen extends StatelessWidget {
-  CreateIncidentScreen({super.key});
-
-  final List<String> urgencyOptions = [
-    AppStringsEn.low,
-    AppStringsEn.medium,
-    AppStringsEn.high
-  ];
+  const CreateIncidentScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

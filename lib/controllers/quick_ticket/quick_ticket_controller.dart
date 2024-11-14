@@ -15,18 +15,13 @@ import '../open_tickets/open_tickets_controller.dart';
 
 abstract class QuickTicketController extends GetxController {
   onChangedUrgency({required String? value});
-
   onChangedTicketType({required String? value});
-
   //-- Add quick ticket -- //
   submitQuickTicket({required String description});
-
   //-- Post quick ticket -- //
   postQuickTicket({required diop.FormData formData});
-
   //-- Add attachment -- //
   addAttachment({required BuildContext context});
-
   // -- Remove attachment -- //
   removeFileAttachment({required int index});
 }
@@ -62,7 +57,6 @@ class QuickTicketControllerImp extends QuickTicketController {
     List<diop.MultipartFile> fileList = [];
 
     for (var file in pickedFiles) {
-      // String fileName = basename(file.path);  // Get the file name from the file path
       fileList.add(diop.MultipartFile.fromFileSync(
         file.path!,
         filename: file.name,
@@ -70,8 +64,8 @@ class QuickTicketControllerImp extends QuickTicketController {
     }
 
     diop.FormData formData = diop.FormData.fromMap({
-      "attachment": (fileList.isNotEmpty) ? fileList : "",
       //empty string or null.
+      "attachment": (fileList.isNotEmpty) ? fileList : "",
       "description": description,
       "urgency": urgencyValue,
     });
@@ -126,13 +120,20 @@ class QuickTicketControllerImp extends QuickTicketController {
   addAttachment({required BuildContext context}) {
     // Attach file in user phone
     pickFileAttachment(
-        context: context, pickedFiles: pickedFiles, filesSizes: filesSizes);
+      context: context,
+      pickedFiles: pickedFiles,
+      filesSizes: filesSizes,
+    );
     update();
   }
 
   @override
   removeFileAttachment({required int index}) {
-    removeFile(pickedFiles: pickedFiles, filesSizes: filesSizes, index: index);
+    removeFile(
+      pickedFiles: pickedFiles,
+      filesSizes: filesSizes,
+      index: index,
+    );
     update();
   }
 

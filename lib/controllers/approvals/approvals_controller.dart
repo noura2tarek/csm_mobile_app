@@ -11,19 +11,15 @@ import '../../data/data_source/static/values/values.dart';
 abstract class ApprovalsController extends GetxController {
   // Get Approvals
   getApprovals();
-
   // Go to Approval details method
   goToApprovalDetails({required String id, required String guiId});
-
   // On refresh
   Future<void> onRefresh();
-
   Future<void> onLoading();
 }
 
 class ApprovalsControllerImp extends ApprovalsController {
   late LocaleController localeController;
-  late Timer timer;
   RefreshController refreshController =
       RefreshController(initialRefresh: false);
 
@@ -84,9 +80,7 @@ class ApprovalsControllerImp extends ApprovalsController {
   // on loading
   @override
   Future<void> onLoading() async {
-    // monitor network fetch
     await Future.delayed(const Duration(milliseconds: 1000));
-    // if failed,use loadFailed(),if no data return,use LoadNodata()
     getApprovals();
     update();
     refreshController.loadComplete();

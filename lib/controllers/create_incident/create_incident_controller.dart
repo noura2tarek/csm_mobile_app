@@ -6,22 +6,21 @@ import 'package:dio/dio.dart' as diop;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../core/utils/app_routes.dart';
-import '../core/functions/functions.dart';
-import '../data/data_source/remote/dio_helper.dart';
-import '../data/data_source/static/values/values.dart';
-import '../view/widgets/default_snack_bar.dart';
+import '../../../core/utils/app_routes.dart';
+import '../../core/functions/functions.dart';
+import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
+import '../../view/widgets/default_snack_bar.dart';
 
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
-  // pick file
+  // Pick file
   addAttachment({required BuildContext context});
-  // remove file
+  // Remove file
   removeFileAttachment({required int index});
-  // add incident method
+  // Add incident method
   addIncident({required String description});
-
   postIncident({required diop.FormData formData});
 }
 
@@ -64,7 +63,8 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     List<diop.MultipartFile> fileList = [];
 
     for (var file in pickedFiles) {
-      // String fileName = basename(file.path);  // Get the file name from the file path
+      // String fileName = basename(file.path);
+      // Get the file name from the file path
       fileList.add(diop.MultipartFile.fromFileSync(
         file.path!,
         filename: file.name,
@@ -116,13 +116,20 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   @override
   addAttachment({required BuildContext context}) {
     pickFileAttachment(
-        context: context, pickedFiles: pickedFiles, filesSizes: filesSizes);
+      context: context,
+      pickedFiles: pickedFiles,
+      filesSizes: filesSizes,
+    );
     update();
   }
 
   @override
   removeFileAttachment({required int index}) {
-    removeFile(pickedFiles: pickedFiles, filesSizes: filesSizes, index: index);
+    removeFile(
+      pickedFiles: pickedFiles,
+      filesSizes: filesSizes,
+      index: index,
+    );
     update();
   }
 

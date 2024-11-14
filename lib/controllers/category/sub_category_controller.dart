@@ -29,7 +29,6 @@ class SubCategoryControllerImp extends SubCategoryController {
     chooseTicketController = Get.find();
     itemsList = [];
     super.onInit();
-    update();
   }
 
   bool isLoading = false;

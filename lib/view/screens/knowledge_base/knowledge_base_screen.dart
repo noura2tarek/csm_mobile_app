@@ -88,7 +88,8 @@ class KnowledgeBaseScreen extends StatelessWidget {
                   (category) {
                     return Padding(
                       padding: const EdgeInsetsDirectional.symmetric(
-                          horizontal: 5.0),
+                          horizontal: 5.0,
+                      ),
                       child: FilterChip(
                         label: Text(category),
                         selected: controller.selectedKnowledgeCategories

@@ -21,11 +21,10 @@ class CategoryItemControllerImp extends CategoryItemController {
     super.onInit();
   }
 
-  ////------------ Get Item Questions -------------/////
+  //-------------- Get Item Questions ---------------//
   late ItemQuestionModel itemQuestionModel;
   late List<QuestionData> itemQuestionsList;
 
-  // or issueQuestionsList from the same method and API
   @override
   getItemQuestions({
     required String itemId,
@@ -37,14 +36,13 @@ class CategoryItemControllerImp extends CategoryItemController {
     ).then((value) {
       itemQuestionModel = ItemQuestionModel.fromJson(value.data);
       itemQuestionsList = itemQuestionModel.data!;
-      //log("the length of item questions is ${itemQuestionsList.length}");
       update();
+      // nav to questions -- create request screen
       Get.offNamed(AppRoutes.createRequestRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
         "sDigitalSubCategoryId": sDigitalSubCategoryId,
         "sDigitalItemId": itemId,
       });
-      // nav to questions -- create request details screen
       //  else if (!chooseTicketController.request) {
       //   Get.toNamed(AppRoutes.issueQuestionsRoute, arguments: {
       //     'sDigitalCategoryId': sDigitalCategoryId,

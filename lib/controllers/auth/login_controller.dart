@@ -72,12 +72,8 @@ class LoginControllerImp extends LoginController {
       SecureStorage.write(key: 'userId', value: pUserId).then((value) {
         return Get.offAllNamed(AppRoutes.homeLayoutRoute);
       });
-      // await SecureStorage.write(key: 'token', value: pToken);
-      // SecureStorage.write(key: 'userId', value: pUserId).then(
-      //   (value) {
-      //     return Get.offAllNamed(AppRoutes.homeLayoutRoute);
-      //   },
-      // );
+      // if (decodedToken['userType'] == 'customer') {
+      //   Get.offAllNamed(AppRoutes.homeLayoutRoute);
       // } else {
       //   Get.offNamed(AppRoutes.notAuthorizedRoute);
       // }
@@ -90,7 +86,7 @@ class LoginControllerImp extends LoginController {
   changePasswordVisibility() {
     obsecure = !obsecure;
     suffixIcon =
-    obsecure ? Icons.visibility_outlined : Icons.visibility_off_outlined;
+        obsecure ? Icons.visibility_outlined : Icons.visibility_off_outlined;
     update();
   }
 

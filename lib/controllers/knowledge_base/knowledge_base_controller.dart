@@ -1,9 +1,7 @@
-import 'dart:async';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import '../../core/utils/app_routes.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
@@ -11,10 +9,11 @@ import '../../data/data_source/static/values/values.dart';
 abstract class KnowledgeBaseController extends GetxController {
   // Get all knowledge
   getKnowledgeBase();
-
-  onKnowledgeSelected(
-      {required bool selected,
-      required String knowledgeCategory}); // get knowledge details
+  onKnowledgeSelected({
+    required bool selected,
+    required String knowledgeCategory,
+  });
+  // get knowledge details
   goToKnowledgeDetails({
     required String guiId,
     required String? id,
@@ -22,12 +21,6 @@ abstract class KnowledgeBaseController extends GetxController {
 
   // go to search knowledge page
   goToSearchKnPage();
-
-  // On refresh
-  Future<void> onRefresh();
-
-  // on loading
-  Future<void> onLoading();
 }
 
 class KnowledgeBaseControllerImp extends KnowledgeBaseController {
@@ -35,14 +28,12 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
   late LocaleController localeController;
   List<KnowledgeData> knowledgeList = [];
   late bool knowledgeLoading;
-  RefreshController refreshController =
-      RefreshController(initialRefresh: false);
 
   @override
   void onInit() async {
     localeController = Get.find();
     knowledgeLoading = false;
-    if (gConnection == true) {
+    if (networkConnection == true) {
       await getKnowledgeBase();
     }
     super.onInit();
@@ -50,6 +41,7 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
 
   List<String> knowledgeStrings = [];
 
+  //-- Get all knowledge method --//
   @override
   getKnowledgeBase() async {
     knowledgeLoading = true;
@@ -85,7 +77,7 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
     });
   }
 
-  //-- onKnowledgeSelected method --//
+  //-- OnKnowledgeSelected method --//
   final List<String> selectedKnowledgeCategories = [];
 
   @override
@@ -102,24 +94,5 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
   @override
   goToSearchKnPage() {
     Get.toNamed(AppRoutes.searchKnowledgeRoute);
-  }
-
-  @override
-  Future<void> onRefresh() async {
-    await Future.delayed(const Duration(milliseconds: 1000));
-    // if failed,use refreshFailed()
-    getKnowledgeBase();
-    update();
-    refreshController.refreshCompleted();
-  }
-
-  @override
-  Future<void> onLoading() async {
-    // monitor network fetch
-    await Future.delayed(const Duration(milliseconds: 1000));
-    // if failed,use loadFailed(),if no data return,use LoadNodata()
-    getKnowledgeBase();
-    update();
-    refreshController.loadComplete();
   }
 }

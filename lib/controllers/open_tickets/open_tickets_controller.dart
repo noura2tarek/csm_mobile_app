@@ -10,10 +10,8 @@ import '../../data/data_source/static/values/values.dart';
 
 abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
-
   // On refresh
   Future<void> onRefresh();
-
   // on loading
   Future<void> onLoading();
 
@@ -28,14 +26,13 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   late TicketsModel openTicketsModel;
   late LocaleController localeController;
   List<TicketData> ticketsList = [];
-  late Timer timer;
   RefreshController refreshController =
       RefreshController(initialRefresh: false);
 
   @override
   void onInit() async {
     localeController = Get.find();
-    if (gConnection == true) {
+    if (networkConnection == true) {
       await getOpenTickets();
     }
     super.onInit();
@@ -55,7 +52,6 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       openTicketsModel = TicketsModel.fromJson(value.data);
       ticketsList = openTicketsModel.data!;
       update();
-      // _dataStream.value = openTicketsModel.data!;
     }).catchError((error) {
       openTicketsLoading = false;
       update();
@@ -67,7 +63,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       {required String? guiId,
       required String? ticketType,
       required String? id}) {
-    // nav to request details
+    // nav to ticket details screen
     Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
       'guiId': guiId,
       'id': id,
@@ -78,7 +74,6 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   @override
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
-    // if failed,use refreshFailed()
     getOpenTickets();
     update();
     refreshController.refreshCompleted();
@@ -86,9 +81,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
 
   @override
   Future<void> onLoading() async {
-    // monitor network fetch
     await Future.delayed(const Duration(milliseconds: 1000));
-    // if failed,use loadFailed(),if no data return,use LoadNodata()
     getOpenTickets();
     update();
     refreshController.loadComplete();

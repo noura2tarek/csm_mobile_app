@@ -236,4 +236,9 @@ class AppStringsEn {
   static const String questionsAndAnswers = 'Questions and answers';
   static const String article = 'Article';
   static const String published = 'Published';
+  // smart refresh indicator
+  static const String pullUpLoad = 'pull up load';
+  static const String loadFailed = "Load Failed!Click retry!";
+  static const String releaseToLoadMore = "release to load more";
+  static const String noMoreData = "No more Data";
 }

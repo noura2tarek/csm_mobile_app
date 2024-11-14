@@ -49,6 +49,7 @@ import 'package:csm_app/view/screens/outages/outages.dart';
 import 'package:csm_app/view/screens/search/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
+import '../../../../core/utils/app_strings_en.dart';
 import '../../../../core/utils/bindings/add_note_bindings.dart';
 import '../../../../core/utils/bindings/forget_password_bindings.dart';
 import '../../../../core/utils/bindings/knowledge_bindings.dart';
@@ -76,12 +77,25 @@ List<Widget> screens = [
   NotificationsScreen(),
   MoreScreen(),
 ];
+// Ticket Options //
+final List<String> ticketOptions = [
+  AppStringsEn.request,
+  AppStringsEn.incident
+];
+// Urgency options //
+final List<String> urgencyOptions = [
+  AppStringsEn.low,
+  AppStringsEn.medium,
+  AppStringsEn.high
+];
+
 // knowledge categories
 final List<String> knowledgeCategories = [
   'How To',
   'Problem & Resolution',
   'Known Error'
 ];
+
 //-- Dummy Knowledge --//
 KnowledgeData dummyKnowledge = KnowledgeData(
   id: '9c60f1c0-212c-48b5-891e-e7a84dd10033',
@@ -146,66 +160,36 @@ List<TicketData> dummyTicketData = [
   dummyTicket,
   dummyTicket,
 ];
+//-- Dummy Item --//
+ItemData dummyItem = ItemData(
+  id: '1344-hgh',
+  catalogItemName: 'Item reqyyyyyyyuujjuu',
+  description: 'thtyhhhhhh',
+  itemIcon: 'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
+  price: 200,
+  priceUnit: 'USD',
+);
 
 // Dummy issues and items //
 final List<ItemData> dummyItems = [
-  ItemData(
-      id: '1',
-      catalogItemName: 'Item reqyyyyyyyuujjuu',
-      description: 'thtyhhhhhh',
-      itemIcon:
-          'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
-      price: 200,
-      priceUnit: 'USD'),
-  ItemData(
-      id: '2',
-      catalogItemName: 'Item reqyyyyyyyuujjuu',
-      description: 'thtyhhhhhh',
-      itemIcon:
-          'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
-      price: 200,
-      priceUnit: 'USD'),
-  ItemData(
-      id: '2',
-      catalogItemName: 'Item reqyyyyyyyuujjuu',
-      description: 'thtyhhhhhh',
-      itemIcon:
-          'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
-      price: 200,
-      priceUnit: 'USD'),
-  ItemData(
-    id: '2',
-    catalogItemName: 'Item reqyyyyyyyuujjuu',
-    description: 'thtyhhhhhh',
-    itemIcon:
-        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
-    price: 200,
-    priceUnit: 'USD',
-  ),
+  dummyItem,
+  dummyItem,
+  dummyItem,
+  dummyItem,
 ];
 
+// Dummy Category //
+CategoryData dummyCategory = CategoryData(
+  categoryName: 'Category 1',
+  categoryIcon:
+      'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
+);
 // Dummy Categories //
 List<CategoryData> dummyCategories = [
-  CategoryData(
-    categoryName: 'Category 1',
-    categoryIcon:
-        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
-  ),
-  CategoryData(
-    categoryName: 'Category 2',
-    categoryIcon:
-        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
-  ),
-  CategoryData(
-    categoryName: 'Category 3',
-    categoryIcon:
-        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
-  ),
-  CategoryData(
-    categoryName: 'Category 4',
-    categoryIcon:
-        'https://img.icons8.com/?size=100&id=59145&format=png&color=000000',
-  ),
+  dummyCategory,
+  dummyCategory,
+  dummyCategory,
+  dummyCategory,
 ];
 
 List<String?> dummyNames = const [

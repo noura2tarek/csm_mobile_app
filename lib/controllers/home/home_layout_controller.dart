@@ -53,8 +53,8 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   Future<void> checkInternet() async {
     //check internet
     bool connection = await InternetConnectionChecker().hasConnection;
-    gConnection = connection;
-    if (gConnection == true) {
+    networkConnection = connection;
+    if (networkConnection == true) {
       getCustomerInfo();
       getAllItems();
       // knowledgeBaseControllerImp.getKnowledgeBase();

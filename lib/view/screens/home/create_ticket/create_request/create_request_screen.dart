@@ -6,7 +6,7 @@ import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../controllers/category/category_item_controller.dart';
-import '../../../../../controllers/create_request_controller.dart';
+import '../../../../../controllers/create_request/create_request_controller.dart';
 import '../../../../../data/models/item_question_model.dart';
 import '../../../../widgets/questions_screen/custom_question_column.dart';
 import '../../../../widgets/questions_screen/please_answer_text.dart';
@@ -109,7 +109,6 @@ class CreateRequestScreen extends StatelessWidget {
                   ),
                   /*----------- Cancel Button ----------*/
                   // cancel goes back to home
-                  // bottom padding 5
                   const Padding(
                     padding: EdgeInsetsDirectional.only(bottom: 0.0),
                     child: CancelButton(),

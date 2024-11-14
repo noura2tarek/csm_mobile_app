@@ -1,5 +1,6 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
+import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -29,15 +30,15 @@ class MyOpenTicketsScreen extends StatelessWidget {
           builder: (BuildContext context, refresh.LoadStatus? mode) {
             Widget body;
             if (mode == refresh.LoadStatus.idle) {
-              body = const Text("pull up load");
+              body = const Text(AppStringsEn.pullUpLoad);
             } else if (mode == refresh.LoadStatus.loading) {
               body = const CupertinoActivityIndicator();
             } else if (mode == refresh.LoadStatus.failed) {
-              body = const Text("Load Failed!Click retry!");
+              body = const Text(AppStringsEn.loadFailed);
             } else if (mode == refresh.LoadStatus.canLoading) {
-              body = const Text("release to load more");
+              body = const Text(AppStringsEn.releaseToLoadMore);
             } else {
-              body = const Text("No more Data");
+              body = const Text(AppStringsEn.noMoreData);
             }
             return SizedBox(
               height: 55.0,
@@ -50,7 +51,9 @@ class MyOpenTicketsScreen extends StatelessWidget {
         onLoading: openTicketsController.onLoading,
         child: Padding(
           padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: 10.0, vertical: 10.0),
+            horizontal: 10.0,
+            vertical: 10.0,
+          ),
           /*--------- List of open tickets --------*/
           child: GetBuilder<OpenTicketsControllerImp>(
             builder: (controller) {

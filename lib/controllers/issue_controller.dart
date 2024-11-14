@@ -1,13 +1,11 @@
 import 'package:get/get.dart';
 import '../core/utils/app_routes.dart';
-import 'category/sub_category_controller.dart';
 
 abstract class IssueController extends GetxController {
   continueMethod({required String issueId, required String issueName});
 }
 
 class IssueControllerImp extends IssueController {
-  SubCategoryControllerImp subCategoryController = Get.find();
   String sDigitalCategoryId = '';
   String sDigitalCategoryName = '';
   String sDigitalSubCategoryId = '';

@@ -1,4 +1,4 @@
-import 'package:csm_app/controllers/create_request_controller.dart';
+import 'package:csm_app/controllers/create_request/create_request_controller.dart';
 import 'package:get/get.dart';
 
 class RequestBindings implements Bindings {

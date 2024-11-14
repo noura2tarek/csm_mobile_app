@@ -3,7 +3,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_images.dart';
-import '../../../../core/utils/app_strings_en.dart';
+import '../../../../data/data_source/static/lists/lists.dart';
 import '../../../widgets/create_ticket/cancel_button.dart';
 import '../../../widgets/create_ticket/submit_button.dart';
 import '../../../widgets/custom_appbar.dart';
@@ -15,17 +15,7 @@ import '../../../widgets/quick_ticket/custom_rich_text.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
 
 class QuickTicketScreen extends StatelessWidget {
-  QuickTicketScreen({super.key});
-
-  final List<String> ticketOptions = [
-    AppStringsEn.request,
-    AppStringsEn.incident
-  ];
-  final List<String> urgencyOptions = [
-    AppStringsEn.low,
-    AppStringsEn.medium,
-    AppStringsEn.high,
-  ];
+  const QuickTicketScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +31,10 @@ class QuickTicketScreen extends StatelessWidget {
             /*-------- Rich text - Choose Ticket type  -------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(
-                  start: 18.0, top: 20.0, bottom: 10.0),
+                start: 18.0,
+                top: 20.0,
+                bottom: 10.0,
+              ),
               child: CustomRichText(
                 text: '33'.tr,
               ),
@@ -73,7 +66,10 @@ class QuickTicketScreen extends StatelessWidget {
             /*----------- Add Attachment button ----------*/
             Padding(
               padding: const EdgeInsetsDirectional.only(
-                  start: 18.0, top: 5.0, bottom: 5.0),
+                start: 18.0,
+                top: 5.0,
+                bottom: 5.0,
+              ),
               child: AddAttachmentButton(
                 onTab: () {
                   quickTicketController.addAttachment(context: context);

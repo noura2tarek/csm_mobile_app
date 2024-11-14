@@ -17,7 +17,7 @@ class CategoryControllerImp extends CategoryController {
   String selectedCategoryName = ' ';
   String selectedCategoryId = ' ';
 
-  // to get the user company id
+  // To get the user company id
   late HomeLayoutControllerImp homeLayoutController;
 
   @override
