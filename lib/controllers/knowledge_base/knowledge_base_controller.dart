@@ -2,6 +2,7 @@ import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:get/get.dart';
+import '../../core/functions/functions.dart';
 import '../../core/utils/app_routes.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
@@ -9,10 +10,12 @@ import '../../data/data_source/static/values/values.dart';
 abstract class KnowledgeBaseController extends GetxController {
   // Get all knowledge
   getKnowledgeBase();
+
   onKnowledgeSelected({
     required bool selected,
     required String knowledgeCategory,
   });
+
   // get knowledge details
   goToKnowledgeDetails({
     required String guiId,
@@ -33,6 +36,7 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
   void onInit() async {
     localeController = Get.find();
     knowledgeLoading = false;
+    bool networkConnection = await checkInternetC();
     if (networkConnection == true) {
       await getKnowledgeBase();
     }

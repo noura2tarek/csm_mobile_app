@@ -5,11 +5,11 @@ import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:basic_utils/basic_utils.dart';
-
 
 //Public methods
 /*  ------- Get file size method -------- */
@@ -196,6 +196,12 @@ Future<String?> getDownloadPath() async {
     // ignore: empty_catches
   } catch (err) {}
   return directory?.path; //  directory?.path;
+}
+
+//-- check internet method --//
+Future<bool> checkInternetC() async {
+  bool connection = await InternetConnectionChecker().hasConnection;
+  return connection;
 }
 
 //-- knowledge type mapping --//

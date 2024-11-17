@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
@@ -10,8 +11,10 @@ import '../../data/data_source/static/values/values.dart';
 
 abstract class OpenTicketsController extends GetxController {
   getOpenTickets();
+
   // On refresh
   Future<void> onRefresh();
+
   // on loading
   Future<void> onLoading();
 
@@ -32,6 +35,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   @override
   void onInit() async {
     localeController = Get.find();
+    bool networkConnection = await checkInternetC();
     if (networkConnection == true) {
       await getOpenTickets();
     }

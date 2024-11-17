@@ -3,7 +3,6 @@ import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/data/models/item_model.dart';
 import 'package:get/get.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import '../../core/functions/functions.dart';
 import '../../core/services/services.dart';
 import '../../core/utils/app_routes.dart';
@@ -32,9 +31,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   String? token = pToken;
   late ApprovalsControllerImp approvalsController;
 
-  //// knowledge base delete from here
-  //late KnowledgeBaseControllerImp knowledgeBaseControllerImp;
-
   @override
   void onInit() {
     checkInternet();
@@ -52,12 +48,11 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   @override
   Future<void> checkInternet() async {
     //check internet
-    bool connection = await InternetConnectionChecker().hasConnection;
+    bool connection = await checkInternetC();
     networkConnection = connection;
-    if (networkConnection == true) {
+    if (connection == true) {
       getCustomerInfo();
       getAllItems();
-      // knowledgeBaseControllerImp.getKnowledgeBase();
     } else {
       Get.closeAllSnackbars();
       defaultSnackBar(
