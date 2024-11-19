@@ -59,10 +59,26 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
       knowledgeList = knowledgeDataModel.data!;
       // Add strings items of each knowledge
       for (var element in knowledgeList) {
+        // keywords
         if (element.keywords != null) {
           for (String word in element.keywords!) {
             knowledgeStrings.add(word);
           }
+        }
+        if (element.knowledgeType == 'how-to' &&
+            element.knowledgeType != null) {
+          knowledgeStrings.add(element.question ?? "");
+          knowledgeStrings.add(element.answer ?? "");
+        }
+        if (element.knowledgeType == 'known-error' &&
+            element.knowledgeType != null) {
+          knowledgeStrings.add(element.error ?? "");
+          knowledgeStrings.add(element.rootCause ?? "");
+        }
+        if (element.knowledgeType == 'problem-and-resolution' &&
+            element.knowledgeType != null) {
+          knowledgeStrings.add(element.problem ?? "");
+          knowledgeStrings.add(element.resolution ?? "");
         }
       }
       update();
