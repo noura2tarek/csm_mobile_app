@@ -14,7 +14,6 @@ class AuthMiddleWare extends GetMiddleware {
   @override
   RouteSettings? redirect(String? route) {
     String? token = CacheHelper.getData(key: 'token') as String?;
-    //print('token is $token');
     if (token != null) {
       pToken = token;
       return const RouteSettings(name: AppRoutes.homeLayoutRoute);

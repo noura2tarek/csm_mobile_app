@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:csm_app/controllers/home/home_layout_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
@@ -27,7 +26,6 @@ class ApprovalsControllerImp extends ApprovalsController {
   late LocaleController localeController;
   RefreshController refreshController =
       RefreshController(initialRefresh: false);
-  late HomeLayoutControllerImp homeLayoutControllerImp;
 
   @override
   void onInit() async {

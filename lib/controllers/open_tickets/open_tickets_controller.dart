@@ -47,7 +47,8 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   @override
   getOpenTickets() async {
     openTicketsLoading = true;
-    await DioHelper.getData(
+    update();
+    DioHelper.getData(
       url: ApiConstants.myOpenTicketsPath,
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',

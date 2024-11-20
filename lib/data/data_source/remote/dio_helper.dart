@@ -38,6 +38,7 @@ class DioHelper {
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
+                  textColor: AppColors.white,
                 );
                 break;
               case 401:
@@ -45,6 +46,7 @@ class DioHelper {
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
+                  textColor: AppColors.white,
                 );
                 break;
               case 404:
@@ -52,6 +54,7 @@ class DioHelper {
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
+                  textColor: AppColors.white,
                 );
                 break;
               case 409:

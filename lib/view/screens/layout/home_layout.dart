@@ -23,16 +23,18 @@ class HomeLayout extends StatelessWidget {
               Text(
                 '9'.tr,
               ),
-              Text(controller.customerInfoModel?.data?.firstName ?? "      "),
+              Text(controller.customerInfoModel?.data?.firstName ?? "       "),
             ],
           ),
         ),
+        //-- Chat Icon --//
         leading: Padding(
           padding: const EdgeInsetsDirectional.only(start: 18.0, top: 3.0),
           child: IconButton(
             iconSize: 29.0,
+            tooltip: 'Coming soon',
             onPressed: () {
-              hController.goToChatPage();
+              //hController.goToChatPage();
             },
             icon: Image.asset(
               Assets.imagesChat,
@@ -160,14 +162,14 @@ class HomeLayout extends StatelessWidget {
                         : AppColors.grey2,
                   ),
                   label: '25'.tr),
-              BottomNavigationBarItem(
-                  icon: Image.asset(
-                    Assets.imagesNotifyIcon,
-                    color: currentIndex == 3
-                        ? AppColors.primaryColor
-                        : AppColors.grey2,
-                  ),
-                  label: '26'.tr),
+              // BottomNavigationBarItem(
+              //     icon: Image.asset(
+              //       Assets.imagesNotifyIcon,
+              //       color: currentIndex == 3
+              //           ? AppColors.primaryColor
+              //           : AppColors.grey2,
+              //     ),
+              //     label: '26'.tr),
               BottomNavigationBarItem(
                   icon: Icon(
                     Icons.menu,
