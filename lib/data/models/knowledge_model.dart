@@ -24,12 +24,12 @@ class KnowledgeData {
   String? id;
   String? guiId;
   String? createdFrom;
+  String? knowledgeType;
   List<Attachment>? attachment;
   List<String>? keywords;
   String? question;
   String? answer;
   String? technicalIssues;
-  String? knowledgeType;
   String? problem;
   String? resolution;
   String? cause;

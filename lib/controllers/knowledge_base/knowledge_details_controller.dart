@@ -1,5 +1,4 @@
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
-import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
@@ -17,20 +16,12 @@ abstract class KnowledgeDetailsController extends GetxController {
 class KnowledgeDetailsControllerImp extends KnowledgeDetailsController {
   late String guiId;
   late String id;
-  late String authorId;
-  late CancelToken cancelToken;
-  RxBool isDownloading = false.obs;
-  RxBool fileExists = false.obs;
-  RxDouble progress = 0.0.obs;
-  late String filePath;
 
   @override
   void onInit() {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['id'];
     getKnowledgeDetails();
-    cancelToken = CancelToken();
-
     super.onInit();
   }
 
@@ -43,6 +34,7 @@ class KnowledgeDetailsControllerImp extends KnowledgeDetailsController {
   @override
   getKnowledgeDetails() {
     isLoading = true;
+    update();
     DioHelper.getData(
       url: ApiConstants.getKnowledgeDetailsPath(guiId: guiId),
       token: pToken,
@@ -51,7 +43,10 @@ class KnowledgeDetailsControllerImp extends KnowledgeDetailsController {
       knowledgeDetailsModel = KnowledgeDetailsModel.fromJson(value.data);
       knowledgeDetailsData = knowledgeDetailsModel?.data!;
       update();
-    }).catchError((error) {});
+    }).catchError((error) {
+      isLoading = false;
+      update();
+    });
   }
 
   //-- On Refresh --//
@@ -59,7 +54,6 @@ class KnowledgeDetailsControllerImp extends KnowledgeDetailsController {
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getKnowledgeDetails();
-    update();
   }
 
   @override

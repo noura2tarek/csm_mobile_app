@@ -1,5 +1,7 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/knowledge_base/knowledge_base_controller.dart';
 import 'package:csm_app/view/widgets/custom_appbar.dart';
+import 'package:csm_app/view/widgets/empty_data_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -35,132 +37,142 @@ class KnowledgeBaseScreen extends StatelessWidget {
           appBar: CustomAppBar(
             title: '166'.tr,
           ),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              //-- Search Bar Container --//
-              Padding(
-                padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: 10.0,
-                  vertical: 10.0,
-                ),
-                child: GestureDetector(
-                  onTap: () {
-                    controller.goToSearchKnPage();
-                  },
-                  child: Container(
-                    height: 50.0,
-                    padding: const EdgeInsetsDirectional.only(
-                      start: 14.0,
-                      top: 14.0,
-                      bottom: 14.0,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10.0),
-                      color: AppColors.grey300,
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.search,
-                          color: AppColors.black,
-                        ),
-                        const SizedBox(
-                          width: 10.0,
-                        ),
-                        Text(
-                          '10'.tr,
-                          style:
-                              Theme.of(context).textTheme.bodySmall!.copyWith(
-                                    color: AppColors.black,
-                                    fontSize: 14.0,
-                                  ),
-                        ),
-                      ],
+          body: Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                //-- Search Bar Container --//
+                Padding(
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    vertical: 10.0,
+                  ),
+                  child: GestureDetector(
+                    onTap: () {
+                      controller.goToSearchKnPage();
+                    },
+                    child: Container(
+                      height: 50.0,
+                      padding: const EdgeInsetsDirectional.only(
+                        start: 14.0,
+                        top: 14.0,
+                        bottom: 14.0,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10.0),
+                        color: AppColors.grey300,
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.search,
+                            color: AppColors.black,
+                          ),
+                          const SizedBox(
+                            width: 10.0,
+                          ),
+                          Text(
+                            '10'.tr,
+                            style:
+                                Theme.of(context).textTheme.bodySmall!.copyWith(
+                                      color: AppColors.black,
+                                      fontSize: 14.0,
+                                    ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              // ---- Filters Row ----//
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: knowledgeCategories1.map(
-                  (category) {
-                    return Padding(
-                      padding: const EdgeInsetsDirectional.symmetric(
+                // ---- Filters Row ----//
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: knowledgeCategories1.map(
+                    (category) {
+                      return Padding(
+                        padding: const EdgeInsetsDirectional.symmetric(
                           horizontal: 5.0,
-                      ),
-                      child: FilterChip(
-                        label: Text(category),
-                        selected: controller.selectedKnowledgeCategories
-                            .contains(category),
-                        onSelected: (selected) {
-                          controller.onKnowledgeSelected(
-                            selected: selected,
-                            knowledgeCategory: category,
-                          );
-                        },
-                      ),
-                    );
-                  },
-                ).toList(),
-              ),
-              //- Last filter option -//
-              Center(
-                child: FilterChip(
-                  label: Text(knowledgeCategories.last),
-                  selected: controller.selectedKnowledgeCategories
-                      .contains(knowledgeCategories.last),
-                  onSelected: (selected) {
-                    controller.onKnowledgeSelected(
-                      selected: selected,
-                      knowledgeCategory: knowledgeCategories.last,
-                    );
-                  },
+                        ),
+                        child: FilterChip(
+                          label: Text(category),
+                          selected: controller.selectedKnowledgeCategories
+                              .contains(category),
+                          onSelected: (selected) {
+                            controller.onKnowledgeSelected(
+                              selected: selected,
+                              knowledgeCategory: category,
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  ).toList(),
                 ),
-              ),
-              //-- Questions and answers text --//
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  top: 10.0,
-                  bottom: 10.0,
-                  start: 10.0,
-                ),
-                child: Text(
-                  '167'.tr,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontSize: 17.0,
-                      ),
-                ),
-              ),
-              //-- List of knowledge base --//
-              Expanded(
-                child: Skeletonizer(
-                  enabled: controller.knowledgeLoading,
-                  child: ListView.builder(
-                    itemCount: controller.knowledgeLoading
-                        ? dummyKnowledgeData.length
-                        : selectedKnowledgeData.length,
-                    itemBuilder: (context, index) {
-                      var knowledge = controller.knowledgeLoading
-                          ? dummyKnowledgeData[index]
-                          : selectedKnowledgeData[index];
-                      return KnowledgeCard(
-                        knowledge: knowledge,
-                        topPadding: (index == 0) ? 5.0 : 0.0,
-                        onTab: () {
-                          // go to knowledge details page
-                          controller.goToKnowledgeDetails(
-                            guiId: knowledge.guiId,
-                            id: knowledge.id,
-                          );
-                        },
+                //- Last filter option -//
+                Center(
+                  child: FilterChip(
+                    label: Text(knowledgeCategories.last),
+                    selected: controller.selectedKnowledgeCategories
+                        .contains(knowledgeCategories.last),
+                    onSelected: (selected) {
+                      controller.onKnowledgeSelected(
+                        selected: selected,
+                        knowledgeCategory: knowledgeCategories.last,
                       );
                     },
                   ),
                 ),
-              ),
-            ],
+                //-- Questions and answers text --//
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    top: 15.0,
+                    bottom: 15.0,
+                  ),
+                  child: Text(
+                    '167'.tr,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontSize: 17.0,
+                        ),
+                  ),
+                ),
+                //-- List of knowledge base --//
+                Expanded(
+                  child: ConditionalBuilder(
+                    condition: controller.knowledgeList.isNotEmpty ||
+                        controller.knowledgeLoading,
+                    builder: (context) => Skeletonizer(
+                      enabled: controller.knowledgeLoading,
+                      child: ListView.builder(
+                        itemCount: controller.knowledgeLoading
+                            ? dummyKnowledgeData.length
+                            : selectedKnowledgeData.length,
+                        itemBuilder: (context, index) {
+                          var knowledge = controller.knowledgeLoading
+                              ? dummyKnowledgeData[index]
+                              : selectedKnowledgeData[index];
+                          return KnowledgeCard(
+                            knowledge: knowledge,
+                            topPadding: (index == 0) ? 5.0 : 0.0,
+                            onTab: () {
+                              // go to knowledge details page
+                              controller.goToKnowledgeDetails(
+                                guiId: knowledge.guiId,
+                                id: knowledge.id,
+                              );
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                    fallback: (context) {
+                      return EmptyData(
+                        text: '170'.tr,
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },

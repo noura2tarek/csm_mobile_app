@@ -21,7 +21,8 @@ import 'package:csm_app/core/utils/bindings/terms_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_details_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_type_bindings.dart';
 import 'package:csm_app/data/models/ticket_details_model.dart';
-import 'package:csm_app/view/screens/announcements/announcements.dart';
+import 'package:csm_app/view/screens/announcements/announcement_details_screen.dart';
+import 'package:csm_app/view/screens/announcements/announcements_screen.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/forget_password_screen.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/reset_password_screen.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/success_reset_password.dart';
@@ -44,15 +45,17 @@ import 'package:csm_app/view/screens/layout/home_layout.dart';
 import 'package:csm_app/view/screens/more/more_page.dart';
 import 'package:csm_app/view/screens/more/privacy_policy_screen.dart';
 import 'package:csm_app/view/screens/more/terms_conditions_screen.dart';
-import 'package:csm_app/view/screens/notifications/notifications.dart';
-import 'package:csm_app/view/screens/outages/outages.dart';
+import 'package:csm_app/view/screens/outages/outage_details_screen.dart';
+import 'package:csm_app/view/screens/outages/outages_screen.dart';
 import 'package:csm_app/view/screens/search/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import '../../../../core/utils/app_strings_en.dart';
 import '../../../../core/utils/bindings/add_note_bindings.dart';
+import '../../../../core/utils/bindings/announcement_details_bindings.dart';
 import '../../../../core/utils/bindings/forget_password_bindings.dart';
 import '../../../../core/utils/bindings/knowledge_bindings.dart';
+import '../../../../core/utils/bindings/outage_details_bindings.dart';
 import '../../../../core/utils/bindings/quick_ticket_bindings.dart';
 import '../../../../core/utils/bindings/reset_password_bindings.dart';
 import '../../../../core/utils/bindings/verify_code_bindings.dart';
@@ -63,6 +66,7 @@ import '../../../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 import '../../../../view/screens/home/my_open_tickets/ticket_details_screen.dart';
 import '../../../../view/screens/more/contact_screen.dart';
 import '../../../../view/screens/more/settings_screen.dart';
+import '../../../models/announcement_and_out_model.dart';
 import '../../../models/category_model.dart';
 import '../../../models/item_model.dart';
 import '../../../models/knowledge_model.dart';
@@ -74,7 +78,7 @@ List<Widget> screens = [
   HomeScreen(),
   AnnouncementsScreen(),
   OutagesScreen(),
-  NotificationsScreen(),
+  //NotificationsScreen(),
   MoreScreen(),
 ];
 // Ticket Options //
@@ -197,6 +201,20 @@ List<String?> dummyNames = const [
   'Category 2',
   'Category 3',
   'Category 4'
+];
+//- Dummy announcements and outages -//
+AnnouncementAndOutData dummyAnnOutage = AnnouncementAndOutData(
+  id: 'e86c35cb-1de5-4050-9dbb-60689da17cb9',
+  guiId: 'ANN0000000001',
+  summary: 'This is an announcement',
+  description: 'New Email ',
+  createdAt: '39 minutes ago',
+  serviceName: 'Paymob Services',
+);
+//- Dummy announcements and outages List -//
+List<AnnouncementAndOutData> dummyAnnOutList = [
+  dummyAnnOutage,
+  dummyAnnOutage,
 ];
 
 // Get pages routes list //
@@ -371,5 +389,17 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.searchKnowledgeRoute,
     page: () => SearchKnowledgeScreen(),
     binding: SearchKnBindings(),
+  ),
+  // announcement details route
+  GetPage(
+    name: AppRoutes.announcementDetailsRoute,
+    page: () => AnnouncementDetailsScreen(),
+    binding: AnnouncementDetailsBindings(),
+  ),
+  // Outage details route
+  GetPage(
+    name: AppRoutes.outageDetailsRoute,
+    page: () => OutageDetailsScreen(),
+   binding: OutageDetailsBindings(),
   ),
 ];

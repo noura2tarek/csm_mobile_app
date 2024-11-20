@@ -231,6 +231,5 @@ class AppStringsAr {
   static const String knowledgeInfo = 'معلومات المعرفة';
   static const String questionsAndAnswers = 'الاسئلة والاجابات';
   static const String article = 'المقال';
-
-
+  static const String noDataFound = 'لم يتم العثور على بيانات';
 }

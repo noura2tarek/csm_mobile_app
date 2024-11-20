@@ -1,9 +1,9 @@
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
-import '../../../core/utils/app_images.dart';
+import '../../core/utils/app_images.dart';
 
-class EmptyTickets extends StatelessWidget {
-  const EmptyTickets({super.key, required this.text});
+class EmptyData extends StatelessWidget {
+  const EmptyData({super.key, required this.text});
 
   final String text;
 

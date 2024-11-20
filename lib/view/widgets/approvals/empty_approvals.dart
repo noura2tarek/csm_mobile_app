@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../create_ticket/empty_tickets.dart';
+import '../empty_data_widget.dart';
 
 class EmptyApprovals extends StatelessWidget {
   const EmptyApprovals({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return EmptyTickets(
+    return EmptyData(
       text: '102'.tr,
     );
   }

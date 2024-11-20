@@ -241,4 +241,6 @@ class AppStringsEn {
   static const String loadFailed = "Load Failed!Click retry!";
   static const String releaseToLoadMore = "release to load more";
   static const String noMoreData = "No more Data";
+  //
+  static const String noDataFound = 'No Data Found';
 }

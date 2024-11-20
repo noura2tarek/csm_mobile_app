@@ -164,6 +164,7 @@ class MyTranslations extends Translations {
           '167': AppStringsEn.questionsAndAnswers,
           '168': AppStringsEn.article,
           '169': AppStringsEn.published,
+          '170': AppStringsEn.noDataFound,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -324,6 +325,7 @@ class MyTranslations extends Translations {
           '167': AppStringsAr.questionsAndAnswers,
           '168': AppStringsAr.article,
           '169': AppStringsAr.createdFromText,
+          '170': AppStringsAr.noDataFound,
         },
       };
 }

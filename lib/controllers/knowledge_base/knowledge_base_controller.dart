@@ -2,7 +2,6 @@ import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:get/get.dart';
-import '../../core/functions/functions.dart';
 import '../../core/utils/app_routes.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
@@ -36,10 +35,7 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
   void onInit() async {
     localeController = Get.find();
     knowledgeLoading = false;
-    bool networkConnection = await checkInternetC();
-    if (networkConnection == true) {
-      await getKnowledgeBase();
-    }
+    getKnowledgeBase();
     super.onInit();
   }
 
@@ -49,7 +45,8 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
   @override
   getKnowledgeBase() async {
     knowledgeLoading = true;
-    await DioHelper.getData(
+    update();
+    DioHelper.getData(
       url: ApiConstants.knowledgeBasePath,
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',

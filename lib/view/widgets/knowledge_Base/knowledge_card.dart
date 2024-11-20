@@ -30,12 +30,11 @@ class KnowledgeCard extends StatelessWidget {
           ),
         ),
         margin: EdgeInsetsDirectional.only(
-          start: 10.0,
-          end: 10.0,
           bottom: 10.0,
           top: topPadding ?? 0.0,
         ),
         child: Container(
+          //0.18
           height: Get.height * 0.20,
           padding: const EdgeInsetsDirectional.symmetric(
             horizontal: 10.0,
