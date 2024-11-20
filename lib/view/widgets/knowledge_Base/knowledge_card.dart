@@ -34,8 +34,7 @@ class KnowledgeCard extends StatelessWidget {
           top: topPadding ?? 0.0,
         ),
         child: Container(
-          //0.18
-          height: Get.height * 0.20,
+          height: Get.height * 0.17,
           padding: const EdgeInsetsDirectional.symmetric(
             horizontal: 10.0,
             vertical: 20.0,

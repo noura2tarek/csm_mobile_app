@@ -2,8 +2,8 @@ import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:get/get.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
-import '../../data/models/announcement_and_out_details_model.dart';
-import '../../data/models/announcement_and_out_model.dart';
+import '../../data/models/announcement_out_details_model.dart';
+import '../../data/models/announcement_out_model.dart';
 import '../../data/models/attachment_model.dart';
 
 abstract class AnnouncementDetailsController extends GetxController {
@@ -51,7 +51,7 @@ class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
   }
 
   AttachmentModel? attachmentModel;
-  List<AttachmentData>? attachmentList;
+  List<AttachmentData> attachmentList =[];
 
   getAnnouncementAttachments() {
     DioHelper.getData(
@@ -60,7 +60,7 @@ class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
     ).then((value) {
       isLoading = false;
       attachmentModel = AttachmentModel.fromJson(value.data);
-      attachmentList = attachmentModel?.data!;
+      attachmentList = attachmentModel?.data ?? [];
       update();
     }).catchError((error) {
       isLoading = false;

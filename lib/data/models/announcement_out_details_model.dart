@@ -1,4 +1,4 @@
-import 'package:csm_app/data/models/announcement_and_out_model.dart';
+import 'package:csm_app/data/models/announcement_out_model.dart';
 
 class AnnouncementAndOutDetailsModel {
   String? status;

@@ -18,7 +18,6 @@ class MyOpenTicketsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     OpenTicketsControllerImp openTicketsController = Get.find();
-
     return Scaffold(
       appBar: CustomAppBar(
         title: '14'.tr,

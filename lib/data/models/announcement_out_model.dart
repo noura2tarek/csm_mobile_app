@@ -26,6 +26,7 @@ class AnnouncementAndOutData {
   String? description;
   String? serviceName;
   String? createdAt;
+  String? createdFrom;
 
   AnnouncementAndOutData({
     this.id,
@@ -34,6 +35,7 @@ class AnnouncementAndOutData {
     this.description,
     this.serviceName,
     this.createdAt,
+    this.createdFrom,
   });
 
   AnnouncementAndOutData.fromJson(Map<String, dynamic> json) {
@@ -43,5 +45,6 @@ class AnnouncementAndOutData {
     description = json['description'];
     serviceName = json['serviceName'];
     createdAt = json['created_at'];
+    createdFrom = json['createdFrom'];
   }
 }

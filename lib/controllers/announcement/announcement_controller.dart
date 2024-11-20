@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
-import 'package:csm_app/data/models/announcement_and_out_model.dart';
+import 'package:csm_app/data/models/announcement_out_model.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import '../../core/utils/app_routes.dart';
@@ -17,8 +17,6 @@ abstract class AnnouncementsController extends GetxController {
 
   // On refresh
   Future<void> onRefresh();
-
-  Future<void> onLoading();
 }
 
 class AnnouncementsControllerImp extends AnnouncementsController {
@@ -51,8 +49,9 @@ class AnnouncementsControllerImp extends AnnouncementsController {
     ).then((value) {
       announcementsLoading = false;
       announcementsModel = AnnouncementAndOutModel.fromJson(value.data);
-      announcementsList = announcementsModel.data!;
-      //print('the length of announcements is ${announcementsList.length}');
+      if(announcementsModel.data != null){
+        announcementsList = announcementsModel.data!;
+      }
       update();
     }).catchError((error) {
       announcementsLoading = false;
@@ -76,13 +75,5 @@ class AnnouncementsControllerImp extends AnnouncementsController {
     await Future.delayed(const Duration(milliseconds: 1000));
     getAnnouncements();
     refreshController.refreshCompleted();
-  }
-
-  // on loading
-  @override
-  Future<void> onLoading() async {
-    await Future.delayed(const Duration(milliseconds: 1000));
-    getAnnouncements();
-    refreshController.loadComplete();
   }
 }

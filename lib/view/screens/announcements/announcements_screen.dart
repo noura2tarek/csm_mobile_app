@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../data/data_source/static/lists/lists.dart';
-import '../../../data/models/announcement_and_out_model.dart';
-import '../../widgets/custom_card.dart';
+import '../../../data/models/announcement_out_model.dart';
+import '../../widgets/ann_outage_widgets/custom_card.dart';
 
 class AnnouncementsScreen extends StatelessWidget {
   const AnnouncementsScreen({super.key});
@@ -14,19 +14,14 @@ class AnnouncementsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(AnnouncementsControllerImp());
     return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: 10.0,
-        vertical: 10.0,
-      ),
+      padding: const EdgeInsetsDirectional.all(10.0),
       child: GetBuilder<AnnouncementsControllerImp>(
         builder: (controller) {
           List<AnnouncementAndOutData> announcementsList = [];
-          if (controller.announcementsList.isNotEmpty) {
+          if (controller.announcementsList.isNotEmpty &&
+              controller.announcementsModel.data != null) {
             announcementsList = controller.announcementsList;
-          } else {
-            announcementsList = dummyAnnOutList;
           }
-
           return RefreshIndicator(
             onRefresh: controller.onRefresh,
             child: ConditionalBuilder(
@@ -37,17 +32,24 @@ class AnnouncementsScreen extends StatelessWidget {
                   enabled: controller.announcementsLoading,
                   child: ListView.builder(
                     scrollDirection: Axis.vertical,
-                    itemCount: announcementsList.length,
+                    itemCount: controller.announcementsLoading
+                        ? dummyAnnOutList.length
+                        : announcementsList.length,
                     itemBuilder: (context, index) {
-                      var announcement = announcementsList[index];
+                      var announcement = controller.announcementsLoading
+                          ? dummyAnnOutList[index]
+                          : announcementsList[index];
                       return CustomCard(
                         onTab: () {
                           // go to Announcement details
+                          controller.goToAnnouncementDetails(
+                            guiId: announcement.guiId ?? "",
+                            id: announcement.id ?? "",
+                          );
                         },
-                        isAnnouncement: true,
                         summary: announcement.summary,
                         subTitle: announcement.description,
-                        date: announcement.createdAt,
+                        date: announcement.createdFrom,
                       );
                     },
                   ),
@@ -67,24 +69,3 @@ class AnnouncementsScreen extends StatelessWidget {
     );
   }
 }
-
-// Card(
-//             margin: const EdgeInsetsDirectional.only(bottom: 10.0),
-//             color: AppColors.lightWhite,
-//             child: Padding(
-//               padding: const EdgeInsetsDirectional.all(15.0),
-//               child: RichText(
-//                 text: TextSpan(
-//                   children: <TextSpan>[
-//                     TextSpan(
-//                         text: '73'.tr,
-//                         style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold, fontSize: 16.0),
-//                     ),
-//                      TextSpan(
-//                       text: '\nSummary, Description',
-//                       style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0)),
-//                   ],
-//                 ),
-//               ),
-//             ),
-//           );

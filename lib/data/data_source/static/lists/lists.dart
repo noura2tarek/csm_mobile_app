@@ -66,7 +66,7 @@ import '../../../../view/screens/home/my_approvals_mg/my_approvals_screen.dart';
 import '../../../../view/screens/home/my_open_tickets/ticket_details_screen.dart';
 import '../../../../view/screens/more/contact_screen.dart';
 import '../../../../view/screens/more/settings_screen.dart';
-import '../../../models/announcement_and_out_model.dart';
+import '../../../models/announcement_out_model.dart';
 import '../../../models/category_model.dart';
 import '../../../models/item_model.dart';
 import '../../../models/knowledge_model.dart';
@@ -209,6 +209,7 @@ AnnouncementAndOutData dummyAnnOutage = AnnouncementAndOutData(
   summary: 'This is an announcement',
   description: 'New Email ',
   createdAt: '39 minutes ago',
+  createdFrom: '39 minutes ago',
   serviceName: 'Paymob Services',
 );
 //- Dummy announcements and outages List -//

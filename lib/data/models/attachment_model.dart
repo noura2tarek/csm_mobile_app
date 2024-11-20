@@ -24,16 +24,12 @@ class AttachmentData {
   String? announcementId;
   String? outageId;
   String? attachment;
-  int? isActive;
-  String? createdAt;
 
   AttachmentData({
     this.id,
     this.announcementId,
     this.outageId,
     this.attachment,
-    this.isActive,
-    this.createdAt,
   });
 
   AttachmentData.fromJson(Map<String, dynamic> json) {
@@ -41,7 +37,5 @@ class AttachmentData {
     announcementId = json['annoucment_id'];
     outageId = json['outage_id'];
     attachment = json['attachment'];
-    isActive = json['is_active'];
-    createdAt = json['created_at'];
   }
 }

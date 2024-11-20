@@ -1,3 +1,4 @@
+import 'package:csm_app/core/functions/functions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_images.dart';
@@ -9,13 +10,11 @@ class KnowledgeColumn extends StatelessWidget {
     super.key,
     required this.knowledge,
     this.articleSize = 11.5,
-    this.imageVisibility = true,
   });
 
   final KnowledgeData knowledge;
   final double? articleSize;
-  final bool imageVisibility;
-
+  
   @override
   Widget build(BuildContext context) {
     String? title;
@@ -43,35 +42,32 @@ class KnowledgeColumn extends StatelessWidget {
       children: [
         //-- First row --//
         // Question and icon //
-        if (imageVisibility)
-          Row(
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 6.0),
-                child: Image.asset(
-                  Assets.openBookIcon,
-                  height: 20.0,
-                  width: 20.0,
-                ),
+        Row(
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 6.0),
+              child: Image.asset(
+                Assets.openBookIcon,
+                height: 20.0,
+                width: 20.0,
               ),
-              Expanded(
+            ),
+            Expanded(
+              child: Expanded(
                 child: KnowledgeText(
-                  text: title,
+                  text: capitalize(title ?? ""),
                 ),
               ),
-            ],
-          ),
-        if (!imageVisibility)
-          KnowledgeText(
-            text: title,
-          ),
+            ),
+          ],
+        ),
         const SizedBox(
           height: 10.0,
         ),
         //-- Knowledge solution text --//
         Expanded(
           child: Text(
-            '$subTitle.',
+            '${capitalize(subTitle ?? "")}.',
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
             style: Theme.of(context).textTheme.bodySmall!.copyWith(
@@ -80,15 +76,16 @@ class KnowledgeColumn extends StatelessWidget {
                 ),
           ),
         ),
+        const SizedBox(height: 5.0),
         //--  created from text --//
-        //if (createdFrom != null && createdFrom!.isNotEmpty)
-        Text(
-          '${'168'.tr}: ${knowledge.guiId} • ${'169'.tr}: ${knowledge.createdFrom}',
-          style: Theme.of(context)
-              .textTheme
-              .bodySmall
-              ?.copyWith(fontSize: articleSize),
-        ),
+        if (knowledge.createdFrom != null && knowledge.createdFrom!.isNotEmpty)
+          Text(
+            '${'168'.tr}: ${knowledge.guiId} • ${'169'.tr}: ${knowledge.createdFrom}',
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(fontSize: articleSize),
+          ),
       ],
     );
   }

@@ -61,9 +61,10 @@ class CreateRequestControllerImp extends CreateRequestController {
       sDigitalCategoryId = '';
       sDigitalSubCategoryId = '';
       sDigitalItemId = '';
-      update();
       // then nav back to home
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
+      currentIndex = 0;
+      update();
     }).catchError((error) {
       update();
     });

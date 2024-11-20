@@ -1,10 +1,10 @@
-import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/functions/functions.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_images.dart';
+import '../../../data/data_source/remote/api_constants.dart';
 import '../my_divider.dart';
 import '../reactive_file_widget.dart';
 import '../ticket_details/custom_text.dart';
@@ -12,7 +12,8 @@ import 'kn_details_headline.dart';
 import 'kn_info_text.dart';
 
 class KnDetailsBody extends StatelessWidget {
-  KnDetailsBody({super.key, required this.knowledgeData});
+  KnDetailsBody(
+      {super.key, required this.knowledgeData, this.isKnowledge = true});
 
   final KnowledgeData? knowledgeData;
   List<Attachment>? attachments = [];
@@ -23,6 +24,7 @@ class KnDetailsBody extends StatelessWidget {
   String secondValue = '';
   String thirdTitle = '';
   String thirdValue = '';
+  final bool isKnowledge;
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +102,7 @@ class KnDetailsBody extends StatelessWidget {
         ),
         KnInfoText(text: thirdValue),
         const MyDivider(),
+        // work around fix
         Visibility(
           visible: type == 'Known Error',
           child: CustomText(
@@ -112,11 +115,12 @@ class KnDetailsBody extends StatelessWidget {
           child: KnInfoText(text: '${knowledgeData?.workAroundFix}'),
         ),
         Visibility(visible: type == 'Known Error', child: const MyDivider()),
+        // keywords
         CustomText(
           text: '163'.tr,
           fontSize: 17.0,
         ),
-        KnInfoText(text: '${knowledgeData?.workAroundFix}'),
+        KnInfoText(text: '${knowledgeData?.keywords}'),
         SizedBox(
           height: 8.0,
           child: Container(

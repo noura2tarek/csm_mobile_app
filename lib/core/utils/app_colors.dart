@@ -50,6 +50,9 @@ class AppColors {
   static const Color grey5 = Color(0xfff4f5f7);
   //light grey
   static const Color lightGrey = Color(0xffc4c4c4);
+  // outage color
+  static Color outageColor = const Color(0xffffcaca).withOpacity(0.6);
+  static Color noOutageColor = const Color(0xffeaf1e9);
 
 //////////////////////////
   static Color grey22 = Colors.grey.shade600;

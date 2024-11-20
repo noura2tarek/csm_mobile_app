@@ -1,0 +1,104 @@
+import 'package:csm_app/data/models/announcement_out_model.dart';
+import 'package:csm_app/view/widgets/ann_outage_widgets/custom_description_text.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../../../core/utils/app_colors.dart';
+import '../../../../core/utils/app_images.dart';
+import '../../knowledge_Base/knowledge_text.dart';
+import '../custom_date_row.dart';
+import 'outage_container.dart';
+
+class OutageCard extends StatelessWidget {
+  const OutageCard({
+    super.key,
+    this.outageModel,
+    required this.onTab,
+  });
+
+  final AnnouncementAndOutData? outageModel;
+  final void Function() onTab;
+
+  @override
+  Widget build(BuildContext context) {
+    var date = outageModel?.createdFrom;
+    return InkWell(
+      onTap: onTab,
+      child: Card(
+        elevation: 0.0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          side: const BorderSide(
+            color: AppColors.grey,
+            width: 1.0,
+          ),
+        ),
+        margin: const EdgeInsetsDirectional.only(bottom: 10.0),
+        color: AppColors.lightWhite,
+        child: Container(
+          height: Get.height * 0.26,
+          padding: const EdgeInsetsDirectional.all(10.0),
+          width: Get.width,
+          decoration: BoxDecoration(
+            color: AppColors.white.withOpacity(0.8),
+            borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.2),
+                // Spread radius
+                spreadRadius: 3,
+                blurRadius: 4,
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // First row
+              Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 7.0),
+                    child: Image.asset(
+                      Assets.imagesOutageIcon,
+                      height: 25.0,
+                      width: 25.0,
+                      color: AppColors.redColor.withOpacity(0.8),
+                    ),
+                  ),
+                  Text(
+                    "ATTENTION",
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium!
+                        .copyWith(fontWeight: FontWeight.bold, fontSize: 16.0),
+                  ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.symmetric(vertical: 9.0),
+                child: OutageContainer(
+                  firstColor: AppColors.redColor,
+                  secondColor: AppColors.outageColor,
+                  text:
+                      "We are facing issues with our ${outageModel?.serviceName}",
+                ),
+              ),
+              //-- Summary Text --//
+              KnowledgeText(text: outageModel?.summary ?? ""),
+              const SizedBox(
+                height: 5.0,
+              ),
+              //-- Description text --//
+              Expanded(
+                child: CustomDescriptionText(
+                  subTitle: outageModel?.description ?? "",
+                ),
+              ),
+              if (date != null && date.isNotEmpty) CustomDateText(date: date),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

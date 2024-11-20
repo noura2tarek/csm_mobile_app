@@ -1,0 +1,82 @@
+import 'package:csm_app/data/data_source/remote/api_constants.dart';
+import 'package:get/get.dart';
+import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
+import '../../data/models/announcement_out_details_model.dart';
+import '../../data/models/announcement_out_model.dart';
+import '../../data/models/attachment_model.dart';
+
+abstract class OutageDetailsController extends GetxController {
+  //get Outage details
+  getOutageDetails();
+
+  // On Refresh
+  Future<void> onRefresh();
+}
+
+class OutageDetailsControllerImp extends OutageDetailsController {
+  late String guiId;
+  late String id;
+
+  @override
+  void onInit() {
+    guiId = Get.arguments['guiId'];
+    id = Get.arguments['outageId'];
+    getOutageDetails();
+    super.onInit();
+  }
+
+  // -- Get Outage Details method --//
+  AnnouncementAndOutDetailsModel? outageDetailsModel;
+  AnnouncementAndOutData? outageDetailsData;
+
+  bool isLoading = false;
+
+  @override
+  getOutageDetails() {
+    isLoading = true;
+    update();
+    DioHelper.getData(
+      url: ApiConstants.getOutageDetailsPath(guiId: guiId),
+      token: pToken,
+    ).then((value) {
+      getOutageAttachments();
+      outageDetailsModel = AnnouncementAndOutDetailsModel.fromJson(value.data);
+      outageDetailsData = outageDetailsModel?.data!;
+    }).catchError((error) {
+      isLoading = false;
+      update();
+    });
+  }
+
+  AttachmentModel? attachmentModel;
+  List<AttachmentData>? attachmentList;
+
+  getOutageAttachments() {
+    DioHelper.getData(
+      url: ApiConstants.getOutageAttachmentsPath(guiId: guiId),
+      token: pToken,
+    ).then((value) {
+      isLoading = false;
+      attachmentModel = AttachmentModel.fromJson(value.data);
+      attachmentList = attachmentModel?.data!;
+      update();
+    }).catchError((error) {
+      isLoading = false;
+      update();
+    });
+  }
+
+  //-- On Refresh --//
+  @override
+  Future<void> onRefresh() async {
+    await Future.delayed(const Duration(milliseconds: 1000));
+    getOutageDetails();
+  }
+
+  @override
+  void onClose() {
+    outageDetailsModel = null;
+    super.onClose();
+  }
+}

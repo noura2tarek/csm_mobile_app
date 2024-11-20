@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
-import '../../core/utils/app_images.dart';
-import 'knowledge_Base/knowledge_text.dart';
+import '../../../core/utils/app_images.dart';
+import '../knowledge_Base/knowledge_text.dart';
+import 'custom_date_row.dart';
+import 'custom_description_text.dart';
+
 
 class CustomCard extends StatelessWidget {
   const CustomCard({
@@ -62,62 +65,42 @@ class CustomCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               //-- First row --//
-
               Row(
                 children: [
                   Padding(
                     padding: const EdgeInsetsDirectional.only(end: 6.0),
                     child: Image.asset(
-                      isAnnouncement
-                          ? Assets.imagesAnnouncementIcon
-                          : Assets.imagesOutageIcon,
+                      Assets.imagesAnnouncementIcon,
                       height: 30.0,
                       width: 30.0,
-                      color: isAnnouncement
-                          ? AppColors.primaryColor
-                          : AppColors.redColor,
+                      color: AppColors.primaryColor,
                     ),
                   ),
-                  //'73'.tr
                   Expanded(
                     child: Text(
-                      isAnnouncement ? '73'.tr : 'ATTENTION:',
+                      '73'.tr,
                       style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                           fontWeight: FontWeight.bold, fontSize: 16.0),
                     ),
                   ),
                 ],
               ),
-
               const SizedBox(
                 height: 10.0,
               ),
               //-- Summary Text --//
               KnowledgeText(text: summary),
-              // const SizedBox(
-              //   height: 5.0,
-              // ),
+              const SizedBox(
+                height: 5.0,
+              ),
               //-- Description text --//
               Expanded(
-                child: Text(
-                  subTitle ?? "",
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14.0,
-                      ),
+                child: CustomDescriptionText(
+                  subTitle: subTitle ?? "",
                 ),
               ),
               //--  Created from text --//
-              //if (createdFrom != null && createdFrom!.isNotEmpty)
-              Text(
-                'Created at: $date',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(fontSize: 12),
-              ),
+              if (date != null) CustomDateText(date: date ?? ""),
             ],
           ),
         ),
