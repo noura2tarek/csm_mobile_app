@@ -14,10 +14,9 @@ class AppRoutes {
   static const String homeRoute = "/home";
 
   //announcements
-  static const String announcementRoute = "/announcement";
-
-  //outages
-  static const String outageRoute = "/outage";
+   static const String announcementDetailsRoute = "/announcementDetails";
+  // outages
+   static const String outageDetailsRoute = "/outageDetails";
 
   //notifications
   static const String notificationRoute = "/notification";

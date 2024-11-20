@@ -1,0 +1,83 @@
+import 'package:csm_app/data/data_source/remote/api_constants.dart';
+import 'package:get/get.dart';
+import '../../data/data_source/remote/dio_helper.dart';
+import '../../data/data_source/static/values/values.dart';
+import '../../data/models/announcement_and_out_details_model.dart';
+import '../../data/models/announcement_and_out_model.dart';
+import '../../data/models/attachment_model.dart';
+
+abstract class AnnouncementDetailsController extends GetxController {
+  //get knowledge details
+  getAnnouncementDetails();
+
+  // On Refresh
+  Future<void> onRefresh();
+}
+
+class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
+  late String guiId;
+  late String id;
+
+  @override
+  void onInit() {
+    guiId = Get.arguments['guiId'];
+    id = Get.arguments['announcementId'];
+    getAnnouncementDetails();
+    super.onInit();
+  }
+
+  // -- Get Announcement Details method --//
+  AnnouncementAndOutDetailsModel? announcementsDetailsModel;
+  AnnouncementAndOutData? announcementsDetailsData;
+
+  bool isLoading = false;
+
+  @override
+  getAnnouncementDetails() {
+    isLoading = true;
+    update();
+    DioHelper.getData(
+      url: ApiConstants.getAnnouncementDetailsPath(guiId: guiId),
+      token: pToken,
+    ).then((value) {
+      getAnnouncementAttachments();
+      announcementsDetailsModel =
+          AnnouncementAndOutDetailsModel.fromJson(value.data);
+      announcementsDetailsData = announcementsDetailsModel?.data!;
+    }).catchError((error) {
+      isLoading = false;
+      update();
+    });
+  }
+
+  AttachmentModel? attachmentModel;
+  List<AttachmentData>? attachmentList;
+
+  getAnnouncementAttachments() {
+    DioHelper.getData(
+      url: ApiConstants.getAnnouncementAttachmentsPath(guiId: guiId),
+      token: pToken,
+    ).then((value) {
+      isLoading = false;
+      attachmentModel = AttachmentModel.fromJson(value.data);
+      attachmentList = attachmentModel?.data!;
+      update();
+    }).catchError((error) {
+      isLoading = false;
+      update();
+    });
+  }
+
+  //-- On Refresh --//
+  @override
+  Future<void> onRefresh() async {
+    await Future.delayed(const Duration(milliseconds: 1000));
+    getAnnouncementDetails();
+  }
+
+  @override
+  void onClose() {
+    announcementsDetailsModel = null;
+    super.onClose();
+  }
+}

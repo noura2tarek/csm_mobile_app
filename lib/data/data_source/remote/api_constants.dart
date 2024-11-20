@@ -1,6 +1,6 @@
 class ApiConstants {
   //static const String baseUrl = 'https://csm-api.aitbeg.com/api/v1';
-  static const String baseUrl = 'http://192.168.1.8:5000/api/v1';
+  static const String baseUrl = 'http://192.168.1.5:5000/api/v1';
   // static const String baseUrl = 'http://localhost:5000/api/v1';
 
   // Auth
@@ -138,7 +138,7 @@ class ApiConstants {
           {required String incidentId, required String noteAttachment}) =>
       "$baseUrl/incident/download/$incidentId/$noteAttachment";
 
-  //-- Get all knowledge base --///////
+  ////////-- Get all knowledge base --///////
   static const String knowledgeBasePath = '$baseUrl/knowledge/all';
 
   // Get Knowledge details
@@ -153,4 +153,29 @@ class ApiConstants {
 
   // Search in Knowledge using key in query parameters
   static String searchKnowledgePath() => "$baseUrl/knowledge/search";
+  //------ Announcement Apis  -----//
+  //4
+  // Get all announcements
+  static const String announcementsPath = '$baseUrl/announcement/all';
+
+  // Get announcement details by guiId
+  static String getAnnouncementDetailsPath({required String guiId}) =>
+      "$baseUrl/announcement/$guiId";
+
+  // Get announcement attachments by guiId
+  static String getAnnouncementAttachmentsPath({required String guiId}) =>
+      "$baseUrl/announcement/$guiId/attachments";
+
+  //------  Outage Apis  -----///
+  //4
+  // Get all outages
+  static const String outagesPath = '$baseUrl/outage/all';
+
+  // Get outage details by guiId
+  static String getOutageDetailsPath({required String guiId}) =>
+      "$baseUrl/outage/$guiId";
+
+  // Get announcement attachments by guiId
+  static String getOutageAttachmentsPath({required String guiId}) =>
+      "$baseUrl/outage/$guiId/attachments";
 }
