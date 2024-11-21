@@ -14,7 +14,7 @@ class AnnouncementsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(AnnouncementsControllerImp());
     return Padding(
-      padding: const EdgeInsetsDirectional.all(10.0),
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 12.0),
       child: GetBuilder<AnnouncementsControllerImp>(
         builder: (controller) {
           List<AnnouncementAndOutData> announcementsList = [];
@@ -40,6 +40,7 @@ class AnnouncementsScreen extends StatelessWidget {
                           ? dummyAnnOutList[index]
                           : announcementsList[index];
                       return CustomCard(
+                        topPadding: (index == 0) ? 12.0 : 0.0,
                         onTab: () {
                           // go to Announcement details
                           controller.goToAnnouncementDetails(

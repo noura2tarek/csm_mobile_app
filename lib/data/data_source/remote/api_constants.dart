@@ -166,6 +166,11 @@ class ApiConstants {
   static String getAnnouncementAttachmentsPath({required String guiId}) =>
       "$baseUrl/announcement/$guiId/attachments";
 
+  // Download announcement attachment - Get
+  static String downloadAnnouncementAttachmentPath(
+          {required String annGuiId, required String attachment}) =>
+      "$baseUrl/announcement/download/$annGuiId/$attachment";
+
   //------  Outage Apis  -----///
   //4
   // Get all outages
@@ -175,7 +180,12 @@ class ApiConstants {
   static String getOutageDetailsPath({required String guiId}) =>
       "$baseUrl/outage/$guiId";
 
-  // Get announcement attachments by guiId
+  // Get outage attachments by guiId
   static String getOutageAttachmentsPath({required String guiId}) =>
       "$baseUrl/outage/$guiId/attachments";
+
+  // Download outage attachment - Get
+  static String downloadOutageAttachmentPath(
+          {required String outGuiId, required String attachment}) =>
+      "$baseUrl/outage/download/$outGuiId/$attachment";
 }

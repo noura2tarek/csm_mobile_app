@@ -1,3 +1,4 @@
+import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/data/models/announcement_out_model.dart';
 import 'package:csm_app/view/widgets/ann_outage_widgets/custom_description_text.dart';
 import 'package:flutter/material.dart';
@@ -13,9 +14,11 @@ class OutageCard extends StatelessWidget {
     super.key,
     this.outageModel,
     required this.onTab,
+    this.topPadding,
   });
 
   final AnnouncementAndOutData? outageModel;
+  final double? topPadding;
   final void Function() onTab;
 
   @override
@@ -32,26 +35,29 @@ class OutageCard extends StatelessWidget {
             width: 1.0,
           ),
         ),
-        margin: const EdgeInsetsDirectional.only(bottom: 10.0),
+        margin: EdgeInsetsDirectional.only(
+          bottom: 12.0,
+          top: topPadding ?? 0.0,
+        ),
         color: AppColors.lightWhite,
         child: Container(
-          height: Get.height * 0.26,
-          padding: const EdgeInsetsDirectional.all(10.0),
+          height: Get.height * 0.27,
+          padding: const EdgeInsetsDirectional.all(14.0),
           width: Get.width,
           decoration: BoxDecoration(
             color: AppColors.white.withOpacity(0.8),
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.2),
-                // Spread radius
+                color: Colors.grey.withOpacity(0.12),
                 spreadRadius: 3,
-                blurRadius: 4,
+                blurRadius: 5,
               ),
             ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // First row
               Row(
@@ -84,12 +90,10 @@ class OutageCard extends StatelessWidget {
                 ),
               ),
               //-- Summary Text --//
-              KnowledgeText(text: outageModel?.summary ?? ""),
-              const SizedBox(
-                height: 5.0,
-              ),
+              KnowledgeText(text: capitalize(outageModel?.summary ?? "")),
               //-- Description text --//
-              Expanded(
+              Padding(
+                padding: const EdgeInsetsDirectional.symmetric(vertical: 6.0),
                 child: CustomDescriptionText(
                   subTitle: outageModel?.description ?? "",
                 ),

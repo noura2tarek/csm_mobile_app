@@ -16,7 +16,7 @@ class OutagesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(OutagesControllerImp());
     return Padding(
-      padding: const EdgeInsetsDirectional.all(10.0),
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 12.0),
       child: GetBuilder<OutagesControllerImp>(
         builder: (controller) {
           List<AnnouncementAndOutData> outagesList = [];
@@ -42,6 +42,7 @@ class OutagesScreen extends StatelessWidget {
                           ? dummyAnnOutList[index]
                           : outagesList[index];
                       return OutageCard(
+                        topPadding: (index == 0) ? 12.0 : 0.0,
                         onTab: () {
                           // go to Outage details
                           controller.goToOutageDetails(

@@ -5,6 +5,7 @@ import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import '../../../data/models/attachment_model.dart';
 import '../../widgets/custom_body_list.dart';
 
 class AnnouncementDetailsScreen extends StatelessWidget {
@@ -17,6 +18,11 @@ class AnnouncementDetailsScreen extends StatelessWidget {
       body: GetBuilder<AnnouncementDetailsControllerImp>(
         builder: (controller) {
           AnnouncementAndOutData? announcementDetailsData;
+          List<AttachmentData> attachments = [];
+          if (controller.attachmentList.isNotEmpty) {
+            attachments = controller.attachmentList;
+          }
+
           if (controller.announcementsDetailsData != null) {
             announcementDetailsData = controller.announcementsDetailsData;
           } else {
@@ -26,15 +32,21 @@ class AnnouncementDetailsScreen extends StatelessWidget {
             onRefresh: controller.onRefresh,
             child: Skeletonizer(
               enabled: controller.isLoading,
-              child: CustomBodyList(
-                isKnowledge: false,
-                firstTitle: 'Summary',
-                firstValue: announcementDetailsData?.summary ?? "",
-                secondTitle: 'Description',
-                secondValue: announcementDetailsData?.description ?? "",
-                isOutage: false,
-                url: '',
-                attachments: controller.attachmentList,
+              child: ListView(
+                children: [
+                  CustomBodyList(
+                    isAnnouncement: true,
+                    guiId: announcementDetailsData?.guiId ?? "",
+                    isKnowledge: false,
+                    firstTitle: 'Summary',
+                    firstValue: announcementDetailsData?.summary ?? "",
+                    secondTitle: 'Description',
+                    secondValue: announcementDetailsData?.description ?? "",
+                    isOutage: false,
+                    attachments: attachments,
+                    id: announcementDetailsData?.id ?? "",
+                  ),
+                ],
               ),
             ),
           );

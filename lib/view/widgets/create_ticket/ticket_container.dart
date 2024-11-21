@@ -37,12 +37,8 @@ class TicketContainer extends StatelessWidget {
         elevation: 0.0,
         child: AnimatedContainer(
           curve: Curves.easeInOut,
-          height: Get.height * 0.19,
-          //156
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: 15.0,
-            vertical: 20.0,
-          ),
+          height: Get.height * 0.16,
+          padding: const EdgeInsetsDirectional.all(15.0),
           // equal to MediaQuery.of(context).size.width
           width: Get.width / 1.25,
           duration: const Duration(milliseconds: 350),

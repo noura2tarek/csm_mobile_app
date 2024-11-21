@@ -67,6 +67,7 @@ import '../../../../view/screens/home/my_open_tickets/ticket_details_screen.dart
 import '../../../../view/screens/more/contact_screen.dart';
 import '../../../../view/screens/more/settings_screen.dart';
 import '../../../models/announcement_out_model.dart';
+import '../../../models/attachment_model.dart';
 import '../../../models/category_model.dart';
 import '../../../models/item_model.dart';
 import '../../../models/knowledge_model.dart';
@@ -108,14 +109,18 @@ KnowledgeData dummyKnowledge = KnowledgeData(
   knowledgeType: 'how-to',
   question: 'How To Install Microsoft Office ?',
   answer: 'Step1 : Open microsoft-office.exe ',
-  problem: null,
-  resolution: null,
-  error: null,
-  rootCause: null,
+  technicalIssues: 'Technical Issues',
+  problem: 'this is a problem and resolution',
+  resolution: 'resolution ',
+  cause: 'this is a cause',
+  error: 'this is an error',
+  rootCause: 'root cause for this error',
+  technicalNotes: "Technical Notes",
+  workAroundFix: "Work Around Fix",
   keywords: ["office", "microsoft"],
   attachment: [
-    Attachment(attachment: 'Sun Nov 10 2024itsolutions.ico'),
-    Attachment(attachment: 'Sun Nov 10 2024itsolutions.ico'),
+    AttachmentData(attachment: 'Sun Nov 10 2024itsolutions.ico'),
+    AttachmentData(attachment: 'Sun Nov 10 2024itsolutions.ico'),
   ],
 );
 
@@ -214,6 +219,7 @@ AnnouncementAndOutData dummyAnnOutage = AnnouncementAndOutData(
 );
 //- Dummy announcements and outages List -//
 List<AnnouncementAndOutData> dummyAnnOutList = [
+  dummyAnnOutage,
   dummyAnnOutage,
   dummyAnnOutage,
 ];
@@ -401,6 +407,6 @@ List<GetPage<dynamic>>? getPages = [
   GetPage(
     name: AppRoutes.outageDetailsRoute,
     page: () => OutageDetailsScreen(),
-   binding: OutageDetailsBindings(),
+    binding: OutageDetailsBindings(),
   ),
 ];

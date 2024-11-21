@@ -53,10 +53,8 @@ class KnowledgeColumn extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: Expanded(
-                child: KnowledgeText(
-                  text: capitalize(title ?? ""),
-                ),
+              child: KnowledgeText(
+                text: capitalize(title ?? ""),
               ),
             ),
           ],

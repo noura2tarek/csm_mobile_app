@@ -1,4 +1,6 @@
 // This model handles Get all knowledge base data and search knowledge api
+import 'package:csm_app/data/models/attachment_model.dart';
+
 class KnowledgeModel {
   String? status;
   int? length;
@@ -25,7 +27,7 @@ class KnowledgeData {
   String? guiId;
   String? createdFrom;
   String? knowledgeType;
-  List<Attachment>? attachment;
+  List<AttachmentData>? attachment;
   List<String>? keywords;
   String? question;
   String? answer;
@@ -45,10 +47,14 @@ class KnowledgeData {
     this.createdFrom,
     this.problem,
     this.resolution,
+    this.cause,
     this.question,
     this.answer,
+    this.technicalIssues,
     this.error,
     this.rootCause,
+    this.technicalNotes,
+    this.workAroundFix,
     this.attachment,
     this.keywords,
   });
@@ -58,9 +64,9 @@ class KnowledgeData {
     guiId = json['gui_id'];
     createdFrom = json['createdFrom'];
     if (json['attachment'] != null) {
-      attachment = <Attachment>[];
+      attachment = <AttachmentData>[];
       json['attachment'].forEach((v) {
-        attachment!.add(new Attachment.fromJson(v));
+        attachment!.add(AttachmentData.fromJson(v));
       });
     }
     keywords = json['keywords'].cast<String>();

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../data/data_source/static/lists/lists.dart';
 import '../../../data/models/announcement_out_model.dart';
+import '../../../data/models/attachment_model.dart';
 import '../../widgets/custom_appbar.dart';
 import '../../widgets/custom_body_list.dart';
 
@@ -17,8 +18,10 @@ class OutageDetailsScreen extends StatelessWidget {
       body: GetBuilder<OutageDetailsControllerImp>(
         builder: (controller) {
           AnnouncementAndOutData? outageDetailsData;
+          List<AttachmentData> attachments = [];
           if (controller.outageDetailsData != null) {
             outageDetailsData = controller.outageDetailsData;
+            attachments = controller.attachmentList ?? [];
           } else {
             outageDetailsData = dummyAnnOutage;
           }
@@ -26,17 +29,22 @@ class OutageDetailsScreen extends StatelessWidget {
             onRefresh: controller.onRefresh,
             child: Skeletonizer(
               enabled: controller.isLoading,
-              child: CustomBodyList(
-                isKnowledge: false,
-                firstTitle: 'Summary',
-                firstValue: outageDetailsData?.summary ?? "",
-                secondTitle: 'Description',
-                secondValue: outageDetailsData?.description ?? "",
-                isOutage: true,
-                thirdTitle: 'Service',
-                thirdValue: outageDetailsData?.serviceName ?? "",
-                url: '',
-                attachments: controller.attachmentList,
+              child: ListView(
+                children: [
+                  CustomBodyList(
+                    isKnowledge: false,
+                    firstTitle: 'Summary',
+                    firstValue: outageDetailsData?.summary ?? "",
+                    secondTitle: 'Description',
+                    secondValue: outageDetailsData?.description ?? "",
+                    isOutage: true,
+                    thirdTitle: 'Service',
+                    thirdValue: outageDetailsData?.serviceName ?? "",
+                    attachments: attachments,
+                    id: outageDetailsData?.id ?? "",
+                    guiId: outageDetailsData?.guiId ?? "",
+                  ),
+                ],
               ),
             ),
           );

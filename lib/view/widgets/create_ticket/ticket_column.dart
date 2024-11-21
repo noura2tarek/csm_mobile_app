@@ -1,19 +1,20 @@
+import 'package:csm_app/view/widgets/create_ticket/ticket_status_container.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import '../../../core/functions/functions.dart';
 import '../../../core/utils/app_colors.dart';
+import '../ann_outage_widgets/custom_date_row.dart';
 
 class TicketColumn extends StatelessWidget {
   const TicketColumn({
     super.key,
+    this.digitalItemName,
+    this.createdFrom,
+    this.isOpenedVisible = false,
     required this.beforeDate,
     required this.guiId,
     required this.status,
     required this.description,
     required this.openedDate,
-    this.digitalItemName,
-    this.createdFrom,
-    this.isOpenedVisible = false,
     required this.ticketType,
     required this.summary,
   });
@@ -47,22 +48,8 @@ class TicketColumn extends StatelessWidget {
                   ),
             ),
             // -- Ticket Status --//
-            Container(
-              height: 24.0,
-              alignment: Alignment.center,
-              padding: const EdgeInsetsDirectional.symmetric(
-                  vertical: 4.0, horizontal: 8.0),
-              decoration: BoxDecoration(
-                color: AppColors.orange.withOpacity(0.22),
-                borderRadius: const BorderRadius.all(Radius.circular(2.0)),
-              ),
-              child: Text(
-                status != null ? capitalize(status!) : "NA",
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall!
-                    .copyWith(color: AppColors.redColor, fontSize: 11.0),
-              ), // ticket status
+            TicketStatusContainer(
+              status: status,
             ),
           ],
         ),
@@ -78,7 +65,7 @@ class TicketColumn extends StatelessWidget {
                     : capitalize(ticketType ?? " ")
                 : capitalize(description),
             overflow: TextOverflow.ellipsis,
-            maxLines: 2,
+            maxLines: 1,
             style: Theme.of(context)
                 .textTheme
                 .bodySmall!
@@ -114,19 +101,8 @@ class TicketColumn extends StatelessWidget {
 
         //-- Third row - created from text --//
         if (createdFrom != null && createdFrom!.isNotEmpty)
-          Row(
-            children: [
-              // created from text
-              Text(
-                '98'.tr,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              Text(
-                createdFrom ?? "NA",
-                textDirection: TextDirection.ltr,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
+          CustomDateText(
+            date: createdFrom ?? "NA",
           ),
       ],
     );

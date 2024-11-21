@@ -9,7 +9,7 @@ class CustomDescriptionText extends StatelessWidget {
     return Text(
       capitalize( subTitle),
       overflow: TextOverflow.ellipsis,
-      maxLines: 2,
+      maxLines: 1,
       style: Theme.of(context).textTheme.bodySmall!.copyWith(
         fontWeight: FontWeight.w400,
         fontSize: 14.0,

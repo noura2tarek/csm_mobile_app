@@ -1,3 +1,5 @@
+import 'package:csm_app/data/data_source/remote/api_constants.dart';
+import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:csm_app/view/widgets/reactive_file_widget.dart';
 import 'package:csm_app/view/widgets/ticket_details/custom_text.dart';
 import 'package:flutter/material.dart';
@@ -10,46 +12,79 @@ import 'knowledge_Base/kn_info_text.dart';
 import 'my_divider.dart';
 
 class CustomBodyList extends StatelessWidget {
-  const CustomBodyList({
+  CustomBodyList({
     super.key,
-    this.isKnowledge = true,
-    required this.firstTitle,
-    required this.firstValue,
-    required this.secondTitle,
-    required this.secondValue,
-    required this.attachments,
+    this.knowledgeData,
+    this.firstTitle,
+    this.firstValue,
+    this.secondTitle,
+    this.secondValue,
     this.thirdTitle,
     this.thirdValue,
-    this.guiId,
     this.type,
     this.fourthTitle,
     this.fourthValue,
     this.fifthTitle,
     this.fifthValue,
-    required this.url,
+    required this.attachments,
+    required this.guiId,
+    required this.id,
+    this.isKnowledge = true,
     this.isOutage = false,
+    this.isAnnouncement = false,
   });
 
   final bool isKnowledge;
-  final String firstTitle;
-  final String firstValue;
-  final String secondTitle;
-  final String secondValue;
-  final String? thirdTitle;
-  final String? thirdValue;
+  final KnowledgeData? knowledgeData;
+  String? firstTitle;
+  String? firstValue;
+  String? secondTitle;
+  String? secondValue;
+  String? thirdTitle;
+  String? thirdValue;
   final String? type;
   final String? guiId;
+  final String? id;
   final String? fourthTitle;
   final String? fourthValue;
   final String? fifthTitle;
-  final String? fifthValue;
+  final List<String>? fifthValue;
   final List<AttachmentData>? attachments;
-  final String url;
   final bool isOutage;
+  final bool isAnnouncement;
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
+    if (isKnowledge) {
+      switch (type) {
+        case 'How To':
+          firstTitle = '153'.tr;
+          secondTitle = '154'.tr;
+          thirdTitle = '155'.tr;
+          firstValue = knowledgeData?.question ?? '';
+          secondValue = knowledgeData?.answer ?? '';
+          thirdValue = knowledgeData?.technicalIssues ?? '';
+          break;
+        case 'Problem & Resolution':
+          firstTitle = '156'.tr;
+          secondTitle = '157'.tr;
+          thirdTitle = '158'.tr;
+          firstValue = knowledgeData?.problem ?? '';
+          secondValue = knowledgeData?.resolution ?? '';
+          thirdValue = knowledgeData?.cause ?? '';
+          break;
+        case 'Known Error':
+          firstTitle = '159'.tr;
+          secondTitle = '160'.tr;
+          thirdTitle = '161'.tr;
+          firstValue = knowledgeData?.error ?? '';
+          secondValue = knowledgeData?.rootCause ?? '';
+          thirdValue = knowledgeData?.technicalNotes ?? '';
+          break;
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         /*----------- knowledge id & type ----------*/
         Visibility(
@@ -60,7 +95,10 @@ class CustomBodyList extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 KnDetailsHeadline(text: guiId ?? ""),
-                const Text(' - '),
+                const Padding(
+                  padding: EdgeInsetsDirectional.symmetric(horizontal: 5.0),
+                  child: Text('-'),
+                ),
                 KnDetailsHeadline(
                   text: type ?? "",
                 ),
@@ -69,26 +107,35 @@ class CustomBodyList extends StatelessWidget {
           ),
         ),
         Visibility(
-          visible: isKnowledge,
-          child: SizedBox(
-            height: 8.0,
-            child: Container(
-              color: AppColors.lightWhite,
+          visible: isOutage || isAnnouncement,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(
+                top: 23.0, bottom: 13.0, start: 23.0),
+            child: KnDetailsHeadline(
+              text: guiId ?? "",
+              textColor: AppColors.grey3,
+              fontSize: 17.0,
             ),
+          ),
+        ),
+        SizedBox(
+          height: 8.0,
+          child: Container(
+            color: AppColors.lightWhite,
           ),
         ),
         /*----------- Knowledge details ----------*/
         CustomText(
-          text: firstTitle,
+          text: firstTitle ?? "",
           fontSize: 17.0,
         ),
-        KnInfoText(text: firstValue),
+        KnInfoText(text: firstValue ?? ""),
         const MyDivider(),
         CustomText(
-          text: secondTitle,
+          text: secondTitle ?? "",
           fontSize: 17.0,
         ),
-        KnInfoText(text: secondValue),
+        KnInfoText(text: secondValue ?? ""),
         Visibility(visible: isOutage || isKnowledge, child: const MyDivider()),
         Visibility(
           visible: isOutage || isKnowledge,
@@ -124,9 +171,17 @@ class CustomBodyList extends StatelessWidget {
             fontSize: 17.0,
           ),
         ),
+        // Keywords value
         Visibility(
           visible: isKnowledge,
-          child: KnInfoText(text: fifthValue ?? ""),
+          child: ListView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: fifthValue?.length ?? 0,
+            itemBuilder: (context, index) {
+              return KnInfoText(text: fifthValue?[index] ?? "");
+            },
+          ),
         ),
         SizedBox(
           height: 8.0,
@@ -169,7 +224,18 @@ class CustomBodyList extends StatelessWidget {
               ),
               child: ReactiveFileWidget(
                 //  API download path
-                url: url,
+                url: isOutage
+                    ? ApiConstants.downloadOutageAttachmentPath(
+                        outGuiId: guiId ?? "",
+                        attachment: attachment,
+                      )
+                    : isAnnouncement
+                        ? ApiConstants.downloadAnnouncementAttachmentPath(
+                            annGuiId: guiId ?? "", attachment: attachment)
+                        : ApiConstants.downloadKnowledgeAttachmentPath(
+                            attachment: attachment,
+                            knowledgeId: id ?? "",
+                          ),
                 fileName: attachment,
                 fileImage: (attachment.isNotEmpty)
                     ? attachment.split('.').last == 'png' ||

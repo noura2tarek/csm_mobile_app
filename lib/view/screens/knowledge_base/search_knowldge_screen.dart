@@ -47,34 +47,37 @@ class SearchKnowledgeScreen extends StatelessWidget {
         builder: (controller) {
           List<KnowledgeData> knowledgeListD = [];
           knowledgeListD = controller.knowledgeList;
-          return ConditionalBuilder(
-            condition: knowledgeListD.isNotEmpty,
-            builder: (context) => ListView.builder(
-              itemCount: knowledgeListD.length,
-              itemBuilder: (context, index) {
-                var knowledge = knowledgeListD[index];
-                return KnowledgeCard(
-                  knowledge: knowledge,
-                  topPadding: (index == 0) ? 10.0 : 0.0,
-                  onTab: () {
-                    // go to knowledge details page
-                    controller.goToKnowledgeDetails(
-                      guiId: knowledge.guiId,
-                      id: knowledge.id,
-                    );
-                  },
+          return Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 10.0),
+            child: ConditionalBuilder(
+              condition: knowledgeListD.isNotEmpty,
+              builder: (context) => ListView.builder(
+                itemCount: knowledgeListD.length,
+                itemBuilder: (context, index) {
+                  var knowledge = knowledgeListD[index];
+                  return KnowledgeCard(
+                    knowledge: knowledge,
+                    topPadding: (index == 0) ? 10.0 : 0.0,
+                    onTab: () {
+                      // go to knowledge details page
+                      controller.goToKnowledgeDetails(
+                        guiId: knowledge.guiId,
+                        id: knowledge.id,
+                      );
+                    },
+                  );
+                },
+              ),
+              fallback: (context) {
+                return GetX<SearchKnControllerImp>(
+                  builder: (controller) => Center(
+                      child: Text(
+                    controller.noResults.value,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  )),
                 );
               },
             ),
-            fallback: (context) {
-              return GetX<SearchKnControllerImp>(
-                builder: (controller) => Center(
-                    child: Text(
-                  controller.noResults.value,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                )),
-              );
-            },
           );
         },
       ),

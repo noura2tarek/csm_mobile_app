@@ -91,28 +91,25 @@ class KnowledgeBaseScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: knowledgeCategories1.map(
                     (category) {
-                      return Expanded(
-                        flex: category == knowledgeCategories[1] ? 2 : 1,
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.symmetric(
-                            horizontal: 2.0,
+                      return Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          end: category == knowledgeCategories1[0] ? 10.0 : 0.0,
+                        ),
+                        child: FilterChip(
+                          padding: const EdgeInsetsDirectional.all(8.0),
+                          label: Text(
+                            category,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          child: FilterChip(
-                            padding: const EdgeInsetsDirectional.all(8.0),
-                            label: Text(
-                              category,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            selected: controller.selectedKnowledgeCategories
-                                .contains(category),
-                            onSelected: (selected) {
-                              controller.onKnowledgeSelected(
-                                selected: selected,
-                                knowledgeCategory: category,
-                              );
-                            },
-                          ),
+                          selected: controller.selectedKnowledgeCategories
+                              .contains(category),
+                          onSelected: (selected) {
+                            controller.onKnowledgeSelected(
+                              selected: selected,
+                              knowledgeCategory: category,
+                            );
+                          },
                         ),
                       );
                     },
@@ -148,15 +145,14 @@ class KnowledgeBaseScreen extends StatelessWidget {
                   ),
                 ),
                 //-- List of knowledge base --//
-                Expanded(
-                  child: ConditionalBuilder(
-                    condition: controller.knowledgeList.isNotEmpty ||
-                        controller.knowledgeLoading,
-                    builder: (context) => Skeletonizer(
+                ConditionalBuilder(
+                  condition: controller.knowledgeList.isNotEmpty ||
+                      controller.knowledgeLoading,
+                  builder: (context) => Expanded(
+                    child: Skeletonizer(
                       enabled: controller.knowledgeLoading,
                       child: ListView.builder(
-                        //shrinkWrap: true,
-                        //physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
                         itemCount: controller.knowledgeLoading
                             ? dummyKnowledgeData.length
                             : selectedKnowledgeData.length,
@@ -178,12 +174,12 @@ class KnowledgeBaseScreen extends StatelessWidget {
                         },
                       ),
                     ),
-                    fallback: (context) {
-                      return EmptyData(
-                        text: '170'.tr,
-                      );
-                    },
                   ),
+                  fallback: (context) {
+                    return EmptyData(
+                      text: '170'.tr,
+                    );
+                  },
                 ),
               ],
             ),

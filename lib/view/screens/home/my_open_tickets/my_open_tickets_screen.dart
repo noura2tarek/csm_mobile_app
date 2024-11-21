@@ -49,10 +49,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
         onRefresh: openTicketsController.onRefresh,
         onLoading: openTicketsController.onLoading,
         child: Padding(
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: 10.0,
-            vertical: 10.0,
-          ),
+          padding: const EdgeInsetsDirectional.all(10.0),
           /*--------- List of open tickets --------*/
           child: GetBuilder<OpenTicketsControllerImp>(
             builder: (controller) {
