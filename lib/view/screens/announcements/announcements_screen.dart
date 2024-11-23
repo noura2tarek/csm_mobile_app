@@ -57,9 +57,9 @@ class AnnouncementsScreen extends StatelessWidget {
                 );
               },
               fallback: (context) {
-                return const Center(
+                return Center(
                   child: Text(
-                    'No announcements yet',
+                    '171'.tr,
                   ),
                 );
               },

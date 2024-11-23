@@ -36,7 +36,8 @@ class OutageContainer extends StatelessWidget {
             child: Text(
               text,
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: AppColors.black),
+                    color: AppColors.black,
+                  ),
             ),
           ),
         ),

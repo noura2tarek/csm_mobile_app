@@ -165,6 +165,13 @@ class MyTranslations extends Translations {
           '168': AppStringsEn.article,
           '169': AppStringsEn.published,
           '170': AppStringsEn.noDataFound,
+          '171': AppStringsEn.noAnnouncementsFound,
+          '172': AppStringsEn.announcementInfo,
+          '173': AppStringsEn.noOutageText,
+          '174': AppStringsEn.attention,
+          '175': AppStringsEn.weAreFacingIssues,
+          '176': AppStringsEn.service,
+          '177': AppStringsEn.outageInfo,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -183,8 +190,8 @@ class MyTranslations extends Translations {
           '14': AppStringsAr.myOpenTickets,
           '15': AppStringsAr.viewAll,
           '16': AppStringsAr.pending,
-          '17': AppStringsAr.opened, //18
-          '18': AppStringsAr.myApprovals, //19
+          '17': AppStringsAr.opened,
+          '18': AppStringsAr.myApprovals,
           '23': AppStringsAr.home,
           '24': AppStringsAr.announcements,
           '25': AppStringsAr.outages,
@@ -326,6 +333,13 @@ class MyTranslations extends Translations {
           '168': AppStringsAr.article,
           '169': AppStringsAr.createdFromText,
           '170': AppStringsAr.noDataFound,
+          '171': AppStringsAr.noAnnouncementsFound,
+          '172': AppStringsAr.announcementInfo,
+          '173': AppStringsAr.noOutageText,
+          '174': AppStringsAr.attention,
+          '175': AppStringsAr.weAreFacingIssues,
+          '176': AppStringsAr.service,
+          '177': AppStringsAr.outageInfo,
         },
       };
 }

@@ -47,14 +47,14 @@ class MoreScreen extends StatelessWidget {
     ];
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: 5.0, vertical: 18.0),
+          horizontal: 5.0, vertical: 18.0,
+      ),
       // Options list
       child: ListView.separated(
         itemCount: strings.length,
         scrollDirection: Axis.vertical,
         itemBuilder: (context, index) {
           return CustomListTile(
-            // textStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(fontSize: 16.0),
             leadingIcon: Icon(icons[index]),
             itemTitle: strings[index],
             onTab: functions[index],

@@ -33,7 +33,7 @@ class AppStringsAr {
   static const String search = "بحث...";
   static const String myOpenTickets = "طلباتي المفتوحة";
   static const String viewAll = "عرض الكل";
-  static const String pending = "قيد الانتظار";
+  static const String pending = "قيد الإنتظار";
   static const String opened = "فتحت في:  ";
 
   //
@@ -44,8 +44,8 @@ class AppStringsAr {
   static const String home = "الرئيسية";
 
   // الاعلانات
-  static const String announcements = "الاعلانات";
-  static const String announcement = "اعلان:  ";
+  static const String announcements = "الإعلانات";
+  static const String announcement = "إعلان:  ";
 
   // التنبيهات
   static const String outages = "انقطاع الخدمات";
@@ -231,5 +231,16 @@ class AppStringsAr {
   static const String knowledgeInfo = 'معلومات المعرفة';
   static const String questionsAndAnswers = 'الاسئلة والاجابات';
   static const String article = 'المقال';
+
+  //
   static const String noDataFound = 'لم يتم العثور على بيانات';
+  static const String noAnnouncementsFound = 'لاتوجد إعلانات حتي الان';
+  static const String announcementInfo = 'معلومات الإعلان';
+  static const String noOutageText = 'لا يوجد انقطاع فى الخدمات حتى الآن';
+  static const String attention = 'انتباه';
+
+  // check our
+  static const String weAreFacingIssues = 'نحن نواجه مشاكل مع لدينا';
+  static const String service = 'الخدمة';
+  static const String outageInfo = 'معلومات الانقطاع';
 }

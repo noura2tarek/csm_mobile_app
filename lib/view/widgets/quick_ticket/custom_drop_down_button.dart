@@ -48,7 +48,10 @@ class CustomDropDownButton extends StatelessWidget {
                 value: item,
                 child: Text(
                   item,
-                  style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0, color: AppColors.black3),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        fontSize: 14.0,
+                        color: AppColors.black3,
+                      ),
                 ),
               ),
             )

@@ -14,7 +14,7 @@ class OutageDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBar(title: 'Outage Info'),
+      appBar: CustomAppBar(title: '177'.tr),
       body: GetBuilder<OutageDetailsControllerImp>(
         builder: (controller) {
           AnnouncementAndOutData? outageDetailsData;
@@ -33,12 +33,12 @@ class OutageDetailsScreen extends StatelessWidget {
                 children: [
                   CustomBodyList(
                     isKnowledge: false,
-                    firstTitle: 'Summary',
+                    firstTitle: '151'.tr,
                     firstValue: outageDetailsData?.summary ?? "",
-                    secondTitle: 'Description',
+                    secondTitle: '34'.tr,
                     secondValue: outageDetailsData?.description ?? "",
                     isOutage: true,
-                    thirdTitle: 'Service',
+                    thirdTitle: '176'.tr,
                     thirdValue: outageDetailsData?.serviceName ?? "",
                     attachments: attachments,
                     id: outageDetailsData?.id ?? "",

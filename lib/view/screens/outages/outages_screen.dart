@@ -57,10 +57,13 @@ class OutagesScreen extends StatelessWidget {
                 );
               },
               fallback: (context) {
-                return OutageContainer(
-                  firstColor: AppColors.approveColor,
-                  secondColor: AppColors.noOutageColor,
-                  text: 'No system is reporting an issue till now',
+                return Padding(
+                  padding: const EdgeInsetsDirectional.only(top: 12.0),
+                  child: OutageContainer(
+                    firstColor: AppColors.approveColor,
+                    secondColor: AppColors.noOutageColor,
+                    text: '173'.tr,
+                  ),
                 );
               },
             ),

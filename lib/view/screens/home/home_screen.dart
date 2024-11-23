@@ -103,7 +103,7 @@ class HomeScreen extends StatelessWidget {
                       builder: (context) => Skeletonizer(
                         enabled: controller.openTicketsLoading,
                         child: SizedBox(
-                          height: Get.height * 0.19, //140
+                          height: Get.height * 0.19,
                           child: TicketsListFilled(
                             ticketsList: controller.openTicketsLoading
                                 ? dummyTicketData

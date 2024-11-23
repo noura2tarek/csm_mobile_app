@@ -14,7 +14,7 @@ class AnnouncementDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBar(title: 'Announcement Info'),
+      appBar: CustomAppBar(title: '172'.tr),
       body: GetBuilder<AnnouncementDetailsControllerImp>(
         builder: (controller) {
           AnnouncementAndOutData? announcementDetailsData;
@@ -38,9 +38,9 @@ class AnnouncementDetailsScreen extends StatelessWidget {
                     isAnnouncement: true,
                     guiId: announcementDetailsData?.guiId ?? "",
                     isKnowledge: false,
-                    firstTitle: 'Summary',
+                    firstTitle: '151'.tr,
                     firstValue: announcementDetailsData?.summary ?? "",
-                    secondTitle: 'Description',
+                    secondTitle: '34'.tr,
                     secondValue: announcementDetailsData?.description ?? "",
                     isOutage: false,
                     attachments: attachments,

@@ -246,7 +246,7 @@ class PrivacyPolicy extends StatelessWidget {
                   ],
                 );
               },
-              fallback: (context) => const Center(child: Text("No Data found")),
+              fallback: (context) => Center(child: Text('170'.tr)),
             );
           },
         ),

@@ -11,18 +11,16 @@ class CustomCard extends StatelessWidget {
   const CustomCard({
     super.key,
     required this.onTab,
-    this.topPadding,
     required this.summary,
     required this.subTitle,
     required this.date,
-    this.isAnnouncement = true,
+    this.topPadding,
   });
 
   final double? topPadding;
   final String? summary;
   final String? subTitle;
   final String? date;
-  final bool isAnnouncement;
   final void Function()? onTab;
 
   @override

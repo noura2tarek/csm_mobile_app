@@ -72,7 +72,7 @@ class OutageCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "ATTENTION",
+                   '174'.tr,
                     style: Theme.of(context)
                         .textTheme
                         .bodyMedium!
@@ -86,7 +86,7 @@ class OutageCard extends StatelessWidget {
                   firstColor: AppColors.redColor,
                   secondColor: AppColors.outageColor,
                   text:
-                      "We are facing issues with our ${outageModel?.serviceName}",
+                      "${'175'.tr} ${outageModel?.serviceName}",
                 ),
               ),
               //-- Summary Text --//

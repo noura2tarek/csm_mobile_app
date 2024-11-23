@@ -2,7 +2,7 @@ class AppStringsEn {
   static const String appTitle = 'CSM App';
   static const String welcomeTo = "Welcome to";
   static const String csm = "Customer Services Management";
-  static const String csmAppDetails =  "CSM App (Customer Services Management)";
+  static const String csmAppDetails = "CSM App (Customer Services Management)";
   static const String loginToRequest = "Login to request services or get help";
   static const String enterYourEmail = 'Enter your email..';
   static const String name = "Name: ";
@@ -207,17 +207,23 @@ class AppStringsEn {
   static const String noCategoriesFound = 'No Categories Found';
   static const String noItemsFound = 'No Items Found';
   static const String noIssuesFound = 'No Issues Found';
-  static const String theFileSizeNotExceed = 'The size of the attached file must not exceed 5 MB.';
+  static const String theFileSizeNotExceed =
+      'The size of the attached file must not exceed 5 MB.';
   static const String attachOnly3Files = 'You can attach only 3 files.';
   static const String itemQAndA = 'Item Q&A';
   static const String summary = 'Summary';
+
   // check internet
-  static const String checkInternet = 'No Internet Connection, check internet and try again.';
+  static const String checkInternet =
+      'No Internet Connection, check internet and try again.';
+
   // Error handler UI
   static const String errorWidget = "Error Widget";
   static const String errorOccurred = 'Error Occurred';
   static const String somethingWentWrong = 'Something went wrong!';
-  static const String pleaseWaitUntilError = 'please wait until the error is fixed and try again later.';
+  static const String pleaseWaitUntilError =
+      'please wait until the error is fixed and try again later.';
+
   // Knowledge base
   static const String knowledgeBaseA = "Knowledge Base";
   static const String questionA = 'Question';
@@ -236,11 +242,20 @@ class AppStringsEn {
   static const String questionsAndAnswers = 'Questions and answers';
   static const String article = 'Article';
   static const String published = 'Published';
+
   // smart refresh indicator
   static const String pullUpLoad = 'pull up load';
   static const String loadFailed = "Load Failed!Click retry!";
   static const String releaseToLoadMore = "release to load more";
   static const String noMoreData = "No more Data";
+
   //
   static const String noDataFound = 'No Data Found';
+  static const String noAnnouncementsFound = 'No announcements yet';
+  static const String announcementInfo = 'Announcement Info';
+  static const String noOutageText = 'No system is reporting an issue till now';
+  static const String attention = 'ATTENTION';
+  static const String weAreFacingIssues = 'We are facing issues with our';
+  static const String service = 'Service';
+  static const String outageInfo = 'Outage Info';
 }

@@ -69,6 +69,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
           ? ApiConstants.getRequestDetailsPath(id: guiId)
           : ApiConstants.getIncidentDetailsPath(id: guiId),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       isLoading = false;
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
@@ -88,6 +89,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
           ? ApiConstants.getRequestNotesPath(id: id)
           : ApiConstants.getIncidentNotesPath(id: id),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       notesModel = NotesModel.fromJson(value.data);
       ticketNotes = notesModel!.data!;
@@ -118,7 +120,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       // go back to previous route
-      //Get.back();
       Navigator.pop(context);
       // Show snack bar
       // Request Canceled Successfully

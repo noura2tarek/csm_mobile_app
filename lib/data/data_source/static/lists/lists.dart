@@ -76,12 +76,13 @@ import '../../../models/tickets_model.dart';
 // list of screens of bottom nav bar
 // public list
 List<Widget> screens = [
-  HomeScreen(),
-  AnnouncementsScreen(),
-  OutagesScreen(),
+  const HomeScreen(),
+  const AnnouncementsScreen(),
+  const OutagesScreen(),
   //NotificationsScreen(),
   MoreScreen(),
 ];
+
 // Ticket Options //
 final List<String> ticketOptions = [
   AppStringsEn.request,

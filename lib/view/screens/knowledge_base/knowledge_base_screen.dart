@@ -176,8 +176,10 @@ class KnowledgeBaseScreen extends StatelessWidget {
                     ),
                   ),
                   fallback: (context) {
-                    return EmptyData(
-                      text: '170'.tr,
+                    return Expanded(
+                      child: EmptyData(
+                        text: '170'.tr,
+                      ),
                     );
                   },
                 ),

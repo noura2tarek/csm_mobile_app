@@ -46,7 +46,6 @@ class KnowledgeCard extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                 color: Colors.grey.withOpacity(0.2),
-                // Spread radius
                 spreadRadius: 3,
                 blurRadius: 4,
               ),

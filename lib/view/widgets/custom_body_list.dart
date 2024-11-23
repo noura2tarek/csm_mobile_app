@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../../core/utils/app_colors.dart';
 import '../../core/utils/app_images.dart';
 import '../../data/models/attachment_model.dart';
+import 'container_divider.dart';
 import 'knowledge_Base/kn_details_headline.dart';
 import 'knowledge_Base/kn_info_text.dart';
 import 'my_divider.dart';
@@ -22,9 +23,7 @@ class CustomBodyList extends StatelessWidget {
     this.thirdTitle,
     this.thirdValue,
     this.type,
-    this.fourthTitle,
     this.fourthValue,
-    this.fifthTitle,
     this.fifthValue,
     required this.attachments,
     required this.guiId,
@@ -45,9 +44,7 @@ class CustomBodyList extends StatelessWidget {
   final String? type;
   final String? guiId;
   final String? id;
-  final String? fourthTitle;
   final String? fourthValue;
-  final String? fifthTitle;
   final List<String>? fifthValue;
   final List<AttachmentData>? attachments;
   final bool isOutage;
@@ -86,7 +83,7 @@ class CustomBodyList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        /*----------- knowledge id & type ----------*/
+        /*---------- knowledge GUI Id & type ---------*/
         Visibility(
           visible: isKnowledge,
           child: Padding(
@@ -106,6 +103,7 @@ class CustomBodyList extends StatelessWidget {
             ),
           ),
         ),
+        /*--------- Outage or announcement GUI Id -------*/
         Visibility(
           visible: isOutage || isAnnouncement,
           child: Padding(
@@ -118,12 +116,7 @@ class CustomBodyList extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(
-          height: 8.0,
-          child: Container(
-            color: AppColors.lightWhite,
-          ),
-        ),
+        const ContainerDivider(),
         /*----------- Knowledge details ----------*/
         CustomText(
           text: firstTitle ?? "",
@@ -145,29 +138,29 @@ class CustomBodyList extends StatelessWidget {
           ),
         ),
         Visibility(
-            visible: isOutage || isKnowledge,
-            child: KnInfoText(text: thirdValue ?? "")),
+          visible: isOutage || isKnowledge,
+          child: KnInfoText(text: thirdValue ?? ""),
+        ),
         Visibility(visible: isKnowledge, child: const MyDivider()),
-        //'162'.tr
-        //work around fix
+        //work around fix - fourth title
         Visibility(
           visible: type == 'Known Error' && isKnowledge == true,
           child: CustomText(
-            text: fourthTitle ?? "",
+            text: '162'.tr,
             fontSize: 17.0,
           ),
         ),
+        // Fourth value //
         Visibility(
           visible: type == 'Known Error' && isKnowledge == true,
           child: KnInfoText(text: fourthValue ?? ""),
         ),
         Visibility(visible: type == 'Known Error', child: const MyDivider()),
-        //163'.tr
-        // keywords
+        // Keywords -- fifth title
         Visibility(
           visible: isKnowledge,
           child: CustomText(
-            text: fifthTitle ?? "",
+            text: '163'.tr,
             fontSize: 17.0,
           ),
         ),
@@ -183,13 +176,9 @@ class CustomBodyList extends StatelessWidget {
             },
           ),
         ),
-        SizedBox(
-          height: 8.0,
-          child: Container(
-            color: AppColors.lightWhite,
-          ),
-        ),
-        // Attachments text //
+        //-- White container --//
+        const ContainerDivider(),
+        //-- Attachments text --//
         Visibility(
           visible: attachments?.isNotEmpty ?? false,
           child: CustomText(
@@ -197,17 +186,15 @@ class CustomBodyList extends StatelessWidget {
             fontSize: 16.0,
           ),
         ),
-        // White container //
+        //-- White container --//
         Visibility(
           visible: attachments?.isNotEmpty ?? false,
-          child: SizedBox(
-            height: 8.0,
-            child: Container(
-              color: AppColors.lightWhite,
-            ),
-          ),
+          child: const ContainerDivider(),
         ),
-        const SizedBox(height: 15),
+        Visibility(
+          visible: attachments?.isNotEmpty ?? false,
+          child: const SizedBox(height: 15),
+        ),
         /*-------------- List of attachments -------------*/
         ...List.generate(
           attachments?.length ?? 0,

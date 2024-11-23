@@ -7,7 +7,7 @@ class CustomDescriptionText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      capitalize( subTitle),
+      capitalize(subTitle),
       overflow: TextOverflow.ellipsis,
       maxLines: 1,
       style: Theme.of(context).textTheme.bodySmall!.copyWith(
