@@ -10,7 +10,7 @@ class ApiConstants {
   static const String forgetPasswordApi = '$baseUrl/auth/forgot-password';
 
   // type: patch - reset p.
-  // - need password, confirm password amd email in body and reset token in path
+  // need password, confirm password amd email in body and reset token in path
   static String resetPasswordApi({required String code}) =>
       '$baseUrl/auth/reset-password/$code';
 

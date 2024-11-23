@@ -10,7 +10,7 @@ import '../../data/models/knowledge_model.dart';
 
 abstract class SearchKnController extends GetxController {
   // Search method
-  search({required String? searchKey});
+  searchKn({required String? searchKey});
 
   refreshCancel({required TextEditingController controller});
 
@@ -45,7 +45,7 @@ class SearchKnControllerImp extends SearchKnController {
 
   //-- Search method --//
   @override
-  search({required String? searchKey}) {
+  searchKn({required String? searchKey}) {
     noResults('');
     DioHelper.getData(
       url: ApiConstants.searchKnowledgePath(),

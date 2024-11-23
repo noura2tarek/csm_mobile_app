@@ -1,5 +1,6 @@
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:get/get.dart';
+import '../../core/localization/locale_controller.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
 import '../../data/models/announcement_out_details_model.dart';
@@ -17,11 +18,12 @@ abstract class AnnouncementDetailsController extends GetxController {
 class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
   late String guiId;
   late String id;
-
+  late LocaleController localeController;
   @override
   void onInit() {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['announcementId'];
+    localeController = Get.find();
     getAnnouncementDetails();
     super.onInit();
   }
@@ -39,6 +41,7 @@ class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
     DioHelper.getData(
       url: ApiConstants.getAnnouncementDetailsPath(guiId: guiId),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       getAnnouncementAttachments();
       announcementsDetailsModel =
@@ -57,6 +60,7 @@ class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
     DioHelper.getData(
       url: ApiConstants.getAnnouncementAttachmentsPath(guiId: guiId),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       isLoading = false;
       attachmentModel = AttachmentModel.fromJson(value.data);

@@ -17,6 +17,7 @@ abstract class OutagesController extends GetxController {
 
   // On refresh
   Future<void> onRefresh();
+  Future<void> onLoading();
 }
 
 class OutagesControllerImp extends OutagesController {
@@ -76,5 +77,14 @@ class OutagesControllerImp extends OutagesController {
     await Future.delayed(const Duration(milliseconds: 1000));
     getOutages();
     refreshController.refreshCompleted();
+  }
+
+  // on loading
+  @override
+  Future<void> onLoading() async {
+    await Future.delayed(const Duration(milliseconds: 1000));
+    getOutages();
+    update();
+    refreshController.loadComplete();
   }
 }

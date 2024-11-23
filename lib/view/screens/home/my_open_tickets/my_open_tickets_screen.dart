@@ -23,7 +23,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
         title: '14'.tr,
       ),
       body: refresh.SmartRefresher(
-        enablePullUp: true,
+        enablePullUp: false,
         enablePullDown: true,
         footer: refresh.CustomFooter(
           builder: (BuildContext context, refresh.LoadStatus? mode) {

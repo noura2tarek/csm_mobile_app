@@ -1,33 +1,60 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/outage/outage_controller.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../core/utils/app_colors.dart';
+import '../../../core/utils/app_strings_en.dart';
 import '../../../data/data_source/static/lists/lists.dart';
 import '../../../data/models/announcement_out_model.dart';
 import '../../widgets/ann_outage_widgets/outages/outage_container.dart';
 import '../../widgets/ann_outage_widgets/outages/outage_card.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
 
 class OutagesScreen extends StatelessWidget {
   const OutagesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    Get.put(OutagesControllerImp());
-    return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(horizontal: 12.0),
-      child: GetBuilder<OutagesControllerImp>(
-        builder: (controller) {
-          List<AnnouncementAndOutData> outagesList = [];
-          if (controller.outagesList.isNotEmpty &&
-              controller.outagesModel.data != null) {
-            outagesList = controller.outagesList;
+   OutagesControllerImp controller =  Get.put(OutagesControllerImp(), permanent: false);
+    return refresh.SmartRefresher(
+      enablePullUp: false,
+      enablePullDown: true,
+      footer: refresh.CustomFooter(
+        builder: (BuildContext context, refresh.LoadStatus? mode) {
+          Widget body;
+          if (mode == refresh.LoadStatus.idle) {
+            body = const Text(AppStringsEn.pullUpLoad);
+          } else if (mode == refresh.LoadStatus.loading) {
+            body = const CupertinoActivityIndicator();
+          } else if (mode == refresh.LoadStatus.failed) {
+            body = const Text(AppStringsEn.loadFailed);
+          } else if (mode == refresh.LoadStatus.canLoading) {
+            body = const Text(AppStringsEn.releaseToLoadMore);
+          } else {
+            body = const Text(AppStringsEn.noMoreData);
           }
+          return SizedBox(
+            height: 55.0,
+            child: Center(child: body),
+          );
+        },
+      ),
+      controller: controller.refreshController,
+      onRefresh: controller.onRefresh,
+      onLoading: controller.onLoading,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.symmetric(horizontal: 12.0),
+        child: GetBuilder<OutagesControllerImp>(
+          builder: (controller) {
+            List<AnnouncementAndOutData> outagesList = [];
+            if (controller.outagesList.isNotEmpty &&
+                controller.outagesModel.data != null) {
+              outagesList = controller.outagesList;
+            }
 
-          return RefreshIndicator(
-            onRefresh: controller.onRefresh,
-            child: ConditionalBuilder(
+            return ConditionalBuilder(
               condition: outagesList.isNotEmpty || controller.outageLoading,
               builder: (context) {
                 return Skeletonizer(
@@ -66,9 +93,9 @@ class OutagesScreen extends StatelessWidget {
                   ),
                 );
               },
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

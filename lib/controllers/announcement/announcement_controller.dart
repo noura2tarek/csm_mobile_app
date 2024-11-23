@@ -17,6 +17,7 @@ abstract class AnnouncementsController extends GetxController {
 
   // On refresh
   Future<void> onRefresh();
+  Future<void> onLoading();
 }
 
 class AnnouncementsControllerImp extends AnnouncementsController {
@@ -76,4 +77,13 @@ class AnnouncementsControllerImp extends AnnouncementsController {
     getAnnouncements();
     refreshController.refreshCompleted();
   }
+  // on loading
+  @override
+  Future<void> onLoading() async {
+    await Future.delayed(const Duration(milliseconds: 1000));
+    getAnnouncements();
+    update();
+    refreshController.loadComplete();
+  }
+
 }

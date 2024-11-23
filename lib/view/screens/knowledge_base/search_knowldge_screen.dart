@@ -34,10 +34,10 @@ class SearchKnowledgeScreen extends StatelessWidget {
             searchController.refreshCancel(controller: textEditingController);
           },
           onSelectedF: (value) {
-            searchController.search(searchKey: value.toString().trim());
+            searchController.searchKn(searchKey: value.toString().trim());
           },
           onSubmittedF: (value) {
-            searchController.search(searchKey: value.toString().trim());
+            searchController.searchKn(searchKey: value.toString().trim());
           },
           languageValue: searchController.localeController.languageValue,
           sTextEditingController: textEditingController,

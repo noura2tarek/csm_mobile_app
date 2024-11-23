@@ -1,30 +1,58 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/announcement/announcement_controller.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import '../../../core/utils/app_strings_en.dart';
 import '../../../data/data_source/static/lists/lists.dart';
 import '../../../data/models/announcement_out_model.dart';
 import '../../widgets/ann_outage_widgets/custom_card.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
 
 class AnnouncementsScreen extends StatelessWidget {
   const AnnouncementsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    Get.put(AnnouncementsControllerImp());
-    return Padding(
-      padding: const EdgeInsetsDirectional.symmetric(horizontal: 12.0),
-      child: GetBuilder<AnnouncementsControllerImp>(
-        builder: (controller) {
-          List<AnnouncementAndOutData> announcementsList = [];
-          if (controller.announcementsList.isNotEmpty &&
-              controller.announcementsModel.data != null) {
-            announcementsList = controller.announcementsList;
+    AnnouncementsControllerImp announcementsController =
+        Get.put(AnnouncementsControllerImp(), permanent: false);
+    return refresh.SmartRefresher(
+      enablePullUp: false,
+      enablePullDown: true,
+      footer: refresh.CustomFooter(
+        builder: (BuildContext context, refresh.LoadStatus? mode) {
+          Widget body;
+          if (mode == refresh.LoadStatus.idle) {
+            body = const Text(AppStringsEn.pullUpLoad);
+          } else if (mode == refresh.LoadStatus.loading) {
+            body = const CupertinoActivityIndicator();
+          } else if (mode == refresh.LoadStatus.failed) {
+            body = const Text(AppStringsEn.loadFailed);
+          } else if (mode == refresh.LoadStatus.canLoading) {
+            body = const Text(AppStringsEn.releaseToLoadMore);
+          } else {
+            body = const Text(AppStringsEn.noMoreData);
           }
-          return RefreshIndicator(
-            onRefresh: controller.onRefresh,
-            child: ConditionalBuilder(
+          return SizedBox(
+            height: 55.0,
+            child: Center(child: body),
+          );
+        },
+      ),
+      controller: announcementsController.refreshController,
+      onRefresh: announcementsController.onRefresh,
+      onLoading: announcementsController.onLoading,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.symmetric(horizontal: 12.0),
+        child: GetBuilder<AnnouncementsControllerImp>(
+          builder: (controller) {
+            List<AnnouncementAndOutData> announcementsList = [];
+            if (controller.announcementsList.isNotEmpty &&
+                controller.announcementsModel.data != null) {
+              announcementsList = controller.announcementsList;
+            }
+            return ConditionalBuilder(
               condition: announcementsList.isNotEmpty ||
                   controller.announcementsLoading,
               builder: (context) {
@@ -63,9 +91,9 @@ class AnnouncementsScreen extends StatelessWidget {
                   ),
                 );
               },
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

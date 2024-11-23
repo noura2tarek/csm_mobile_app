@@ -1,5 +1,6 @@
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:get/get.dart';
+import '../../core/localization/locale_controller.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
 import '../../data/models/announcement_out_details_model.dart';
@@ -17,11 +18,13 @@ abstract class OutageDetailsController extends GetxController {
 class OutageDetailsControllerImp extends OutageDetailsController {
   late String guiId;
   late String id;
+  late LocaleController localeController;
 
   @override
   void onInit() {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['outageId'];
+    localeController = Get.find();
     getOutageDetails();
     super.onInit();
   }
@@ -39,6 +42,7 @@ class OutageDetailsControllerImp extends OutageDetailsController {
     DioHelper.getData(
       url: ApiConstants.getOutageDetailsPath(guiId: guiId),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       getOutageAttachments();
       outageDetailsModel = AnnouncementAndOutDetailsModel.fromJson(value.data);
@@ -56,6 +60,7 @@ class OutageDetailsControllerImp extends OutageDetailsController {
     DioHelper.getData(
       url: ApiConstants.getOutageAttachmentsPath(guiId: guiId),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       isLoading = false;
       attachmentModel = AttachmentModel.fromJson(value.data);
