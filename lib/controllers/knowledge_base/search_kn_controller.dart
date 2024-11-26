@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/controllers/knowledge_base/knowledge_base_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +59,7 @@ class SearchKnControllerImp extends SearchKnController {
       knowledgeList.value = knowledgeModel.data!;
     }).catchError((error) {
       noResults('143'.tr);
-      log("error occurred =============");
+      //log("error occurred =============");
     });
   }
 

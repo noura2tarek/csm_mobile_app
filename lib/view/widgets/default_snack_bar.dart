@@ -13,7 +13,7 @@ SnackbarController defaultSnackBar({
     message,
     colorText: textColor,
     backgroundColor: color,
-    duration: const Duration(seconds: 4),
+    duration: const Duration(seconds: 2),
     snackPosition: SnackPosition.BOTTOM,
     messageText: Text(
       message,

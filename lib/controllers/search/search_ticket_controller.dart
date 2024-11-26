@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -61,7 +60,7 @@ class SearchControllerImp extends SearchController {
       ticketsList.value = ticketsModel.data!;
     }).catchError((error) {
       noResults('143'.tr);
-      log("error occured=============");
+      //log("error occurred =============");
     });
   }
 
