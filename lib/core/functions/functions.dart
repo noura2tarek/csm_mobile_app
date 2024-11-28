@@ -8,7 +8,6 @@ import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:intl/intl.dart' as intl;
 import 'package:basic_utils/basic_utils.dart';
 
 //Public methods
@@ -142,16 +141,16 @@ Color chooseToastColor(ToastStates state) {
   return color;
 }
 
-// format date method
-String formatDate(String date) {
-  DateTime dateWithTime = DateTime.parse(date);
-  var dateFormat = intl.DateFormat.yMMMd();
+// Format date method //
+// String formatDate(String date) {
+//   DateTime dateWithTime = DateTime.parse(date);
+//   var dateFormat = intl.DateFormat.yMMMd();
+//
+//   var dateString = dateFormat.add_jm().format(dateWithTime);
+//   return dateString;
+// }
 
-  var dateString = dateFormat.add_jm().format(dateWithTime);
-  return dateString;
-}
-
-// capitalize
+//-- Capitalize --//
 String capitalize(String value) {
   String cValue = StringUtils.capitalize(value);
   return cValue;
