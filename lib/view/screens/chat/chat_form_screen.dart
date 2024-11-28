@@ -38,7 +38,10 @@ class ChatFormScreen extends StatelessWidget {
                   ),
                   Text(
                     '86'.tr,
-                    style: Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall!
+                        .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
                   ),
                   const SizedBox(
                     height: 25.0,
@@ -116,9 +119,7 @@ class ChatFormScreen extends StatelessWidget {
                   /* ------------ Start Chat button ---------- */
                   CustomButton(
                     onPressed: () {
-                      if (formKey.currentState!.validate()) {
-                       
-                      }
+                      if (formKey.currentState!.validate()) {}
                     },
                     buttonText: '94'.tr,
                   ),

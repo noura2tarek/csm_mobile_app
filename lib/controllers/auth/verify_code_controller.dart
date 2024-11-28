@@ -25,7 +25,7 @@ class VerifyCodeControllerImp extends VerifyCodeController {
   @override
   void onInit() {
     userEmail = Get.arguments['email'];
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     super.onInit();
   }
 

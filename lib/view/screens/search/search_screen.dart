@@ -12,10 +12,10 @@ class SearchScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SearchControllerImp searchController = Get.find();
+    SearchControllerImp searchController = Get.find<SearchControllerImp>();
     TextEditingController searchTextController =
         searchController.searchController;
-    LocaleController localeController = Get.find();
+    LocaleController localeController = Get.find<LocaleController>();
     List<String> items = searchController.stringItems;
     return Scaffold(
       appBar: AppBar(

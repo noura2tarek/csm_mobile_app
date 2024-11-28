@@ -15,16 +15,11 @@ class MyServices extends GetxService {
     await SecureStorage.init();
     await DioHelper.init();
     currentIndex = CacheHelper.getData(key: 'currentIndex') as int?;
-    //print('current index is $currentIndex');
     userId = await SecureStorage.read(key: 'userId');
-    //print('user id is $userId');
     pUserId = userId ?? '';
     rememberMeValue = await SecureStorage.read(key: "rememberMe");
-    //print('remember value is $rememberMeValue');
     userEmail = await SecureStorage.read(key: "userEmail");
-    //print('user email value is $userEmail');
     userPassword = await SecureStorage.read(key: "userPassword");
-    //print('user password value is $userPassword');
     //-- End services --//
     return this;
   }

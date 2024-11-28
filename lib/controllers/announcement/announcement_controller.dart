@@ -17,17 +17,18 @@ abstract class AnnouncementsController extends GetxController {
 
   // On refresh
   Future<void> onRefresh();
+
   Future<void> onLoading();
 }
 
 class AnnouncementsControllerImp extends AnnouncementsController {
   late LocaleController localeController;
-  RefreshController refreshController =
-      RefreshController(initialRefresh: false);
+  late RefreshController refreshController;
 
   @override
   void onInit() async {
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
+    refreshController = RefreshController(initialRefresh: false);
     getAnnouncements();
     super.onInit();
   }
@@ -50,7 +51,7 @@ class AnnouncementsControllerImp extends AnnouncementsController {
     ).then((value) {
       announcementsLoading = false;
       announcementsModel = AnnouncementAndOutModel.fromJson(value.data);
-      if(announcementsModel.data != null){
+      if (announcementsModel.data != null) {
         announcementsList = announcementsModel.data!;
       }
       update();
@@ -77,13 +78,12 @@ class AnnouncementsControllerImp extends AnnouncementsController {
     getAnnouncements();
     refreshController.refreshCompleted();
   }
+
   // on loading
   @override
   Future<void> onLoading() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getAnnouncements();
-    update();
     refreshController.loadComplete();
   }
-
 }

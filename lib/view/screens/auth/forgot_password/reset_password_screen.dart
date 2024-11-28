@@ -12,7 +12,7 @@ class ResetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ResetPasswordControllerImp controller = Get.find();
+    ResetPasswordControllerImp controller = Get.find<ResetPasswordControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '135'.tr,

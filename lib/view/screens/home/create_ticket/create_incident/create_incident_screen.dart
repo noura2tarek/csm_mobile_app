@@ -17,7 +17,7 @@ class CreateIncidentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CreateIncidentControllerImp controller = Get.find();
+    CreateIncidentControllerImp controller = Get.find<CreateIncidentControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '65'.tr,

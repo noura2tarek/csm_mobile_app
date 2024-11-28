@@ -15,7 +15,7 @@ class SelectSubCategoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SubCategoryControllerImp subController = Get.find();
+    SubCategoryControllerImp subController = Get.find<SubCategoryControllerImp>();
     List<SubCategories> subCategoriesList = [];
     List<String?> subCategoriesNames = [];
 

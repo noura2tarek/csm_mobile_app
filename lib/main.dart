@@ -51,7 +51,6 @@ class CSM extends StatelessWidget {
         // theme default in the beginning
         theme: controller.appTheme,
         // initialRoute: AppRoutes.loginRoute,
-        //home: TestHomeScreen(),
         //  or need to put initialRoute when use "/"
         getPages: getPages,
       ),

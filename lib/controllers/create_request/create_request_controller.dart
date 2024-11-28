@@ -30,8 +30,8 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
     controllersList = [];
-    openTicketsController = Get.find();
-    localeController = Get.find();
+    openTicketsController = Get.find<OpenTicketsControllerImp>();
+    localeController = Get.find<LocaleController>();
   }
 
   //-- Add request method --//

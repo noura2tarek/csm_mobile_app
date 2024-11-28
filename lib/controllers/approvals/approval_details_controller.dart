@@ -1,11 +1,10 @@
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
+import 'package:csm_app/view/widgets/default_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/functions/functions.dart';
-import '../../core/utils/app_colors.dart';
-import '../../core/utils/app_styles.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
 import '../../data/models/questions_and_answers_model.dart';
@@ -40,9 +39,9 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     guiId = Get.arguments['guiId'];
     controllersList = [];
     getApprovalDetails();
-    homeLayoutController = Get.find();
-    approvalsController = Get.find();
-    localeController = Get.find();
+    homeLayoutController = Get.find<HomeLayoutControllerImp>();
+    approvalsController = Get.find<ApprovalsControllerImp>();
+    localeController = Get.find<LocaleController>();
     rejectReasonController = TextEditingController();
     super.onInit();
   }
@@ -52,20 +51,23 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   TicketDetailsData? approvalDetailsData;
 
   bool isLoading = false;
+
   // request details //
   @override
   getApprovalDetails() {
     isLoading = true;
+    update();
     DioHelper.getData(
       url: ApiConstants.getRequestDetailsPath(id: guiId),
       token: pToken,
     ).then((value) {
-      isLoading = false;
       approvalDetailsModel = TicketDetailsModel.fromJson(value.data);
       approvalDetailsData = approvalDetailsModel?.data?.first;
       getQuestionsAndAnswersOfRequest();
+    }).catchError((error) {
+      isLoading = false;
       update();
-    }).catchError((error) {});
+    });
   }
 
   //-- Get questions and answers of item request method --//
@@ -80,11 +82,15 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
         url: ApiConstants.getItemQuestionsAndAnswersPath(itemId: itemId),
         token: pToken,
       ).then((value) {
+        isLoading = false;
         questionsAndAnswersModel =
             QuestionsAndAnswersModel.fromJson(value.data);
         questionsAndAnswersList = questionsAndAnswersModel.data ?? [];
         update();
-      }).catchError((error) {});
+      }).catchError((error) {
+        isLoading = false;
+        update();
+      });
     }
   }
 
@@ -96,22 +102,13 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      // back to previous route
+      // Back to previous route
       Get.back();
       // Show snack bar
       // Request Approved Successfully
-      Get.snackbar(
-        "",
-        "${value.data['message']}",
-        colorText: AppColors.black2,
-        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
-        snackPosition: SnackPosition.BOTTOM,
-        messageText: Text(
-          "${value.data['message']}",
-          style: AppStyles.mediumStyle18
-              .copyWith(fontSize: 17.0, color: AppColors.black2),
-        ),
-        titleText: Container(),
+      defaultSnackBar(
+          message: '${value.data['message']}',
+          color: chooseToastColor(ToastStates.SUCCESS),
       );
       // call get approvals again
       approvalsController.getApprovals();
@@ -131,20 +128,12 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      Get.back(); // go back to previous route
-      // snack bar - rejected
-      Get.snackbar(
-        "",
-        "${value.data['message']}",
-        colorText: AppColors.black2,
-        backgroundColor: chooseToastColor(ToastStates.SUCCESS),
-        snackPosition: SnackPosition.BOTTOM,
-        messageText: Text(
-          "${value.data['message']}",
-          style: AppStyles.mediumStyle18
-              .copyWith(fontSize: 17.0, color: AppColors.black2),
-        ),
-        titleText: Container(),
+      // go back to previous route
+      Get.back();
+      // Snack bar - rejected successfully
+      defaultSnackBar(
+          message: '${value.data['message']}',
+          color: chooseToastColor(ToastStates.SUCCESS),
       );
       // call get approvals again
       approvalsController.getApprovals();
@@ -156,7 +145,6 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getApprovalDetails();
-    update();
   }
 
   @override

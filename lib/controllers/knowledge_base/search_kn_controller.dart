@@ -33,8 +33,8 @@ class SearchKnControllerImp extends SearchKnController {
   @override
   void onInit() {
     searchController = TextEditingController();
-    localeController = Get.find();
-    knowledgeBaseControllerImp = Get.find();
+    localeController = Get.find<LocaleController>();
+    knowledgeBaseControllerImp = Get.find<KnowledgeBaseControllerImp>();
     knowledgeStrings = knowledgeBaseControllerImp.knowledgeStrings;
     knowledgeList = <KnowledgeData>[].obs;
     noResults = ''.obs;

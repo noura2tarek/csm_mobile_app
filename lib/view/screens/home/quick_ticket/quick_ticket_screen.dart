@@ -19,7 +19,7 @@ class QuickTicketScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    QuickTicketControllerImp quickTicketController = Get.find();
+    QuickTicketControllerImp quickTicketController = Get.find<QuickTicketControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '32'.tr,

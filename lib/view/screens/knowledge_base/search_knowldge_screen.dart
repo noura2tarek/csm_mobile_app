@@ -12,7 +12,7 @@ class SearchKnowledgeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextEditingController textEditingController = TextEditingController();
-    SearchKnControllerImp searchController = Get.find();
+    SearchKnControllerImp searchController = Get.find<SearchKnControllerImp>();
     textEditingController = searchController.searchController;
     List<String> knowledgeStrings = searchController.knowledgeStrings;
     return Scaffold(

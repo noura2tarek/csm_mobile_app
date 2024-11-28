@@ -22,12 +22,13 @@ abstract class OutagesController extends GetxController {
 
 class OutagesControllerImp extends OutagesController {
   late LocaleController localeController;
-  RefreshController refreshController =
-      RefreshController(initialRefresh: false);
+  late RefreshController refreshController;
+
 
   @override
   void onInit() async {
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
+    refreshController = RefreshController(initialRefresh: false);
     getOutages();
     super.onInit();
   }
@@ -53,7 +54,6 @@ class OutagesControllerImp extends OutagesController {
       if (outagesModel.data != null) {
         outagesList = outagesModel.data!;
       }
-      //print('the length of outages is ${outagesList.length}');
       update();
     }).catchError((error) {
       outageLoading = false;
@@ -84,7 +84,6 @@ class OutagesControllerImp extends OutagesController {
   Future<void> onLoading() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getOutages();
-    update();
     refreshController.loadComplete();
   }
 }

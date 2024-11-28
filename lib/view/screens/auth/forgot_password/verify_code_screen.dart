@@ -12,7 +12,7 @@ class VerifyCodeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    VerifyCodeControllerImp controller = Get.find();
+    VerifyCodeControllerImp controller = Get.find<VerifyCodeControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '131'.tr,

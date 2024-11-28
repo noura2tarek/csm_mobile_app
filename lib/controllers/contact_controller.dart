@@ -15,7 +15,7 @@ class ContactControllerImp extends ContactController {
 
   @override
   void onInit() {
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     getContactData();
     super.onInit();
   }
@@ -37,7 +37,7 @@ class ContactControllerImp extends ContactController {
       contactData = contactModel!.data;
       update();
     }).catchError((error) {
-      log(error.toString());
+      //log(error.toString());
     });
   }
 }

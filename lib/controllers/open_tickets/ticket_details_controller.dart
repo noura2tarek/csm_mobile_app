@@ -46,12 +46,11 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['id'];
     ticketType = Get.arguments['ticketType'];
-    homeLayoutController = Get.find();
+    homeLayoutController = Get.find<HomeLayoutControllerImp>();
     customerInfoModel = homeLayoutController.customerInfoModel;
-    openTicketsController = Get.find();
-    localeController = Get.find();
+    openTicketsController = Get.find<OpenTicketsControllerImp>();
+    localeController = Get.find<LocaleController>();
     getTicketDetails();
-    getTicketNotes();
     super.onInit();
   }
 
@@ -64,6 +63,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   @override
   getTicketDetails() {
     isLoading = true;
+    update();
     DioHelper.getData(
       url: ticketType == "request"
           ? ApiConstants.getRequestDetailsPath(id: guiId)
@@ -71,10 +71,9 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      isLoading = false;
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
       ticketDetailsData = ticketDetailsModel!.data!.first;
-      update();
+      getTicketNotes();
     }).catchError((error) {});
   }
 
@@ -91,6 +90,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
+      isLoading = false;
       notesModel = NotesModel.fromJson(value.data);
       ticketNotes = notesModel!.data!;
       update();
@@ -184,7 +184,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     await Future.delayed(const Duration(milliseconds: 1000));
     getTicketDetails();
     getTicketNotes();
-    update();
   }
 
   @override

@@ -13,6 +13,7 @@ abstract class SearchController extends GetxController {
   search({required String? searchString});
 
   refreshCancel({required TextEditingController controller});
+
   goToTicketDetails(
       {required String? guiId,
       required String? ticketType,
@@ -22,18 +23,17 @@ abstract class SearchController extends GetxController {
 class SearchControllerImp extends SearchController {
   late TextEditingController searchController;
   late TicketsModel ticketsModel;
-
-  RxList<TicketData> ticketsList = <TicketData>[].obs;
+  late RxList<TicketData> ticketsList;
   late HomeLayoutControllerImp homeLayoutController;
   late LocaleController localeController;
   List<String> stringItems = [];
- // String  language = 'English';
+
   @override
   void onInit() {
     searchController = TextEditingController();
-    homeLayoutController = Get.find();
-    localeController = Get.find();
-   // language = localeController.languageValue;
+    homeLayoutController = Get.find<HomeLayoutControllerImp>();
+    localeController = Get.find<LocaleController>();
+    ticketsList = <TicketData>[].obs;
     stringItems = homeLayoutController.stringItems;
     super.onInit();
   }
@@ -46,16 +46,15 @@ class SearchControllerImp extends SearchController {
     ticketsList.value = <TicketData>[].obs;
     noResults('');
     DioHelper.getData(
-            url: ApiConstants.searchTicketPath(
-              itemName: (searchString == null || searchString.isEmpty)
-                  ? "item"
-                  : searchString,
-            ),
-            // get token from public variables
-            token: pToken,
-            lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
-    )
-        .then((value) {
+      url: ApiConstants.searchTicketPath(
+        itemName: (searchString == null || searchString.isEmpty)
+            ? "item"
+            : searchString,
+      ),
+      // get token from public variables
+      token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
+    ).then((value) {
       ticketsModel = TicketsModel.fromJson(value.data);
       ticketsList.value = ticketsModel.data!;
     }).catchError((error) {
@@ -79,15 +78,17 @@ class SearchControllerImp extends SearchController {
   }
 
   bool cancelView = false;
+
   @override
-  refreshCancel({required TextEditingController controller}){
-    if(controller.text.isEmpty) {
+  refreshCancel({required TextEditingController controller}) {
+    if (controller.text.isEmpty) {
       cancelView = false;
     } else {
       cancelView = true;
     }
     update();
   }
+
   @override
   void dispose() {
     searchController.dispose();

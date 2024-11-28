@@ -42,7 +42,7 @@ class LoginControllerImp extends LoginController {
     passwordController = TextEditingController();
     emailController.text = userEmail ?? '';
     passwordController.text = userPassword ?? '';
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     checkValue = rememberMeValue == 'true' ? true : false;
     super.onInit();
   }

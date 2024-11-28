@@ -24,12 +24,12 @@ abstract class ApprovalsController extends GetxController {
 
 class ApprovalsControllerImp extends ApprovalsController {
   late LocaleController localeController;
-  RefreshController refreshController =
-      RefreshController(initialRefresh: false);
+  late RefreshController refreshController;
 
   @override
   void onInit() async {
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
+    refreshController = RefreshController(initialRefresh: false);
     bool networkConnection = await checkInternetC();
     if (networkConnection == true && isManager == true) {
       await getApprovals();
@@ -47,6 +47,7 @@ class ApprovalsControllerImp extends ApprovalsController {
   @override
   Future<List<TicketData?>>? getApprovals() async {
     approvalsLoading = true;
+    update();
     await DioHelper.getData(
       url: ApiConstants.getRequestApprovalsPath,
       token: pToken,
@@ -78,7 +79,6 @@ class ApprovalsControllerImp extends ApprovalsController {
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getApprovals();
-    update();
     refreshController.refreshCompleted();
   }
 
@@ -87,7 +87,6 @@ class ApprovalsControllerImp extends ApprovalsController {
   Future<void> onLoading() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getApprovals();
-    update();
     refreshController.loadComplete();
   }
 }

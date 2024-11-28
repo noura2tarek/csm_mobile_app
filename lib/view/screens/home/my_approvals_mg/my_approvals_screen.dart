@@ -17,7 +17,7 @@ class MyApprovalsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ApprovalsControllerImp approvalsController = Get.find();
+    ApprovalsControllerImp approvalsController = Get.find<ApprovalsControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '18'.tr,

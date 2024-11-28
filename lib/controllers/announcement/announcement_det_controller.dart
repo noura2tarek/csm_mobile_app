@@ -19,11 +19,12 @@ class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
   late String guiId;
   late String id;
   late LocaleController localeController;
+
   @override
   void onInit() {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['announcementId'];
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     getAnnouncementDetails();
     super.onInit();
   }
@@ -43,10 +44,10 @@ class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      getAnnouncementAttachments();
       announcementsDetailsModel =
           AnnouncementAndOutDetailsModel.fromJson(value.data);
       announcementsDetailsData = announcementsDetailsModel?.data!;
+      getAnnouncementAttachments();
     }).catchError((error) {
       isLoading = false;
       update();

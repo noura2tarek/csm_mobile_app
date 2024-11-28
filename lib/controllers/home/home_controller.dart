@@ -22,8 +22,8 @@ class HomeControllerImp extends HomeController {
 
   @override
   void onInit() {
-    openTicketsController = Get.find();
-    approvalsController = Get.find();
+    openTicketsController = Get.find<OpenTicketsControllerImp>();
+    approvalsController = Get.find<ApprovalsControllerImp>();
     super.onInit();
   }
 

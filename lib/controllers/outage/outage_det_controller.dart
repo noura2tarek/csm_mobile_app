@@ -24,7 +24,7 @@ class OutageDetailsControllerImp extends OutageDetailsController {
   void onInit() {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['outageId'];
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     getOutageDetails();
     super.onInit();
   }

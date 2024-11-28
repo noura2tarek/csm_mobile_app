@@ -5,19 +5,14 @@ import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:csm_app/view/widgets/settings/custom_options_column.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../data/data_source/static/lists/lists.dart';
 
 class SettingsScreen extends StatelessWidget {
-  SettingsScreen({super.key});
-
-  // static languages
-  final List<String> languageOptions = [
-    "English",
-    "Arabic",
-  ];
+  const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    LocaleController controller = Get.find();
+    LocaleController controller = Get.find<LocaleController>();
 
     return Scaffold(
       appBar: CustomAppBar(

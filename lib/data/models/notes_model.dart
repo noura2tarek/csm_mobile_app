@@ -21,7 +21,7 @@ class NotesModel {
 class NoteData {
   String? incidentId;
   String? noteTxt;
-  List<String>? noteAttachement;
+  List<String>? noteAttachment;
   String? authorName;
   String? authorImage;
   String? createdAt;
@@ -29,7 +29,7 @@ class NoteData {
   NoteData.fromJson(Map<String, dynamic> json) {
     incidentId = json['incidentId'];
     noteTxt = json['noteTxt'];
-    noteAttachement = json['noteAttachement'].cast<String>();
+    noteAttachment = json['noteAttachement'].cast<String>();
     authorName = json['authorName'];
     authorImage = json['authorImage'];
     createdAt = json['createdAt'];

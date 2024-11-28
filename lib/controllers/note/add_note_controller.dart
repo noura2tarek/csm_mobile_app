@@ -10,7 +10,6 @@ import '../../data/data_source/remote/api_constants.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
 import '../../view/widgets/default_snack_bar.dart';
-//import 'dart:html' as html; // For web file handling
 
 abstract class AddNoteController extends GetxController {
   addFileAttachment({required BuildContext context});
@@ -37,7 +36,7 @@ class AddNoteControllerImp extends AddNoteController {
   @override
   void onInit() {
     noteController = TextEditingController();
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     ticketDetailsController = Get.put(TicketDetailsControllerImp());
     ticketType = Get.arguments['ticketType'];
     id = Get.arguments['id'];
@@ -50,22 +49,6 @@ class AddNoteControllerImp extends AddNoteController {
   //  Pick file //
   @override
   addFileAttachment({required BuildContext context}) {
-    // add attachment method in web
-    // html.FileUploadInputElement uploadInput = html.FileUploadInputElement();
-    // uploadInput.multiple = true; // Allow multiple file selection
-    // uploadInput.accept =
-    //     'image/*'; // You can set accepted file types here, e.g., only images
-    //
-    // uploadInput.click(); // Open file picker dialog
-    //
-    // // Listen to when the files are selected
-    // uploadInput.onChange.listen((e) {
-    //   final files = uploadInput.files;
-    //   if (files != null) {
-    //     filesA.value = files;
-    //     //uploadMultipleFilesNote(files: files, noteTxt: '');
-    //   }
-    // });
     // pick file from phone
     pickFileAttachment(
       context: context,
@@ -76,33 +59,33 @@ class AddNoteControllerImp extends AddNoteController {
   }
 
   // add note multiple file in web
-  uploadMultipleFilesNote({required String noteTxt}) async {
-    diop.FormData formData = diop.FormData();
-    // Create a list of MultipartFile
-    List<diop.MultipartFile> fileList = [];
-
-    // for (html.File file in filesA) {
-    //   // Convert html.File to Blob and then to MultipartFile
-    //   final reader = html.FileReader();
-    //   reader.readAsArrayBuffer(file);
-    //   await reader.onLoad.first; // Wait for the file to load
-    //
-    //   final fileBytes = reader.result as List<int>;
-    //   diop.MultipartFile multipartFile = diop.MultipartFile.fromBytes(
-    //     fileBytes,
-    //     filename: file.name, // Use the original file name
-    //   );
-    //   fileList.add(multipartFile);
-    // }
-    formData = diop.FormData.fromMap({
-      'noteAttachement': (fileList.isNotEmpty) ? fileList : null,
-      "noteTxt": noteTxt,
-      "authorId": pUserId,
-      if (ticketType == 'request') 'requestId': id,
-      if (ticketType == 'incident') 'incidentId': id,
-    });
-    postNote(formData: formData);
-  }
+  // uploadMultipleFilesNote({required String noteTxt}) async {
+  //   diop.FormData formData = diop.FormData();
+  //   // Create a list of MultipartFile
+  //   List<diop.MultipartFile> fileList = [];
+  //
+  //   // for (html.File file in filesA) {
+  //   //   // Convert html.File to Blob and then to MultipartFile
+  //   //   final reader = html.FileReader();
+  //   //   reader.readAsArrayBuffer(file);
+  //   //   await reader.onLoad.first; // Wait for the file to load
+  //   //
+  //   //   final fileBytes = reader.result as List<int>;
+  //   //   diop.MultipartFile multipartFile = diop.MultipartFile.fromBytes(
+  //   //     fileBytes,
+  //   //     filename: file.name, // Use the original file name
+  //   //   );
+  //   //   fileList.add(multipartFile);
+  //   // }
+  //   formData = diop.FormData.fromMap({
+  //     'noteAttachement': (fileList.isNotEmpty) ? fileList : null,
+  //     "noteTxt": noteTxt,
+  //     "authorId": pUserId,
+  //     if (ticketType == 'request') 'requestId': id,
+  //     if (ticketType == 'incident') 'incidentId': id,
+  //   });
+  //   postNote(formData: formData);
+  // }
 
   @override
   addNoteToTicket({required String noteTxt}) async {
@@ -118,12 +101,6 @@ class AddNoteControllerImp extends AddNoteController {
         filename: file.name,
       ));
     }
-    //  'noteAttachement': (pickedFiles.isNotEmpty)
-    //           ? diop.MultipartFile.fromFileSync(
-    //               pickedFiles[0].path!,
-    //               filename: pickedFiles[0].name,
-    //             )
-    //           : null,
     formData = diop.FormData.fromMap({
       'noteAttachement': (fileList.isNotEmpty) ? fileList : null,
       "noteTxt": noteTxt,
@@ -145,7 +122,6 @@ class AddNoteControllerImp extends AddNoteController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       token: pToken,
     ).then((value) {
-      print('note added successfully');
       // if success
       // go back to previous route
       Get.back();
@@ -161,7 +137,7 @@ class AddNoteControllerImp extends AddNoteController {
       noteController.text = '';
       update();
     }).catchError((error) {
-      print('error occurred is $error');
+     // print('error occurred is $error');
     });
   }
 

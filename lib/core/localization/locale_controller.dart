@@ -1,25 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../data/data_source/local/cache_helper.dart';
-import '../services/services.dart';
 import '../utils/app_theme.dart';
 
 class LocaleController extends GetxController {
-  MyServices services = Get.find();
-
   //initial locale
   Locale? initialLanguage;
-  String languageValue = 'English'; // value in drop down button
+
+  // value in drop down button
+  String languageValue = 'English';
 
   // initial theme
   ThemeData appTheme = englishTheme;
 
-  //change lang method
+  //-- Change lang method --//
   void changeLang(String? lang) {
     languageValue = lang ?? 'English';
     Locale locale = Locale(lang == 'English' ? 'en' : 'ar');
-    CacheHelper.savaData(
-        key: "lang", value: lang == 'English' ? 'en' : 'ar'); // save lang code
+    // save lang code
+    CacheHelper.savaData(key: "lang", value: lang == 'English' ? 'en' : 'ar');
     appTheme = lang == 'English' ? englishTheme : arabicTheme;
     Get.changeTheme(appTheme);
     Get.updateLocale(locale);
@@ -39,8 +38,9 @@ class LocaleController extends GetxController {
       appTheme = englishTheme;
       languageValue = 'English';
     } else {
-      initialLanguage = Get
-          .deviceLocale; //the initialLanguage will be the device initialLanguage, when the user open the application in the first time
+      initialLanguage = Get.deviceLocale;
+      //the initialLanguage will be the device initialLanguage,
+      // when the user open the application in the first time
       appTheme = englishTheme;
     }
     super.onInit();

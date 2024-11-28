@@ -83,6 +83,12 @@ List<Widget> screens = [
   MoreScreen(),
 ];
 
+//- Static Languages -//
+final List<String> languageOptions = [
+  "English",
+  "Arabic",
+];
+
 // Ticket Options //
 final List<String> ticketOptions = [
   AppStringsEn.request,

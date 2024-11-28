@@ -12,7 +12,7 @@ class ContactScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ContactControllerImp contactController = Get.find();
+    ContactControllerImp contactController = Get.find<ContactControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '74'.tr,

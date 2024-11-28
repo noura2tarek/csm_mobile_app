@@ -12,7 +12,7 @@ class HomeLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    HomeLayoutControllerImp hController = Get.find();
+    HomeLayoutControllerImp hController = Get.find<HomeLayoutControllerImp>();
     return Scaffold(
       appBar: AppBar(
         //-- User name --//
@@ -23,7 +23,7 @@ class HomeLayout extends StatelessWidget {
               Text(
                 '9'.tr,
               ),
-              Text(controller.customerInfoModel?.data?.firstName ?? "       "),
+              Text(controller.customerInfoModel?.data?.firstName ?? "        "),
             ],
           ),
         ),

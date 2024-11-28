@@ -28,7 +28,7 @@ class ResetPasswordControllerImp extends ResetPasswordController {
   void onInit() {
     passwordController = TextEditingController();
     confirmPasswordController = TextEditingController();
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     userEmail = Get.arguments['email'];
     super.onInit();
   }

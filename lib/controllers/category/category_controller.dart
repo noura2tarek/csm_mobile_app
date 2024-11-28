@@ -26,7 +26,7 @@ class CategoryControllerImp extends CategoryController {
     if (categoryModel != null) {
       categoryModel = null;
     }
-    homeLayoutController = Get.find();
+    homeLayoutController = Get.find<HomeLayoutControllerImp>();
     if (homeLayoutController.customerInfoModel != null) {
       getDCategoriesOfCompany(
         companyId: homeLayoutController.customerInfoModel!.data!.companyId,
@@ -42,6 +42,7 @@ class CategoryControllerImp extends CategoryController {
   @override
   getDCategoriesOfCompany({required String companyId, required String token}) {
     isLoading = true;
+    update();
     DioHelper.getData(
       url: ApiConstants.getDigitalCategories(id: companyId),
       token: token,
@@ -49,7 +50,6 @@ class CategoryControllerImp extends CategoryController {
       isLoading = false;
       categoryModel = DigitalCategoryModel.fromJson(value.data);
       categoriesList = categoryModel!.data;
-
       update();
     }).catchError((error) {
       isLoading = false;

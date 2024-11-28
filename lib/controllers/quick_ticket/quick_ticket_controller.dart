@@ -42,8 +42,8 @@ class QuickTicketControllerImp extends QuickTicketController {
   void onInit() {
     descriptionController = TextEditingController();
     super.onInit();
-    openTicketsController = Get.find();
-    localeController = Get.find();
+    openTicketsController = Get.find<OpenTicketsControllerImp>();
+    localeController = Get.find<LocaleController>();
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
     filesA = [];

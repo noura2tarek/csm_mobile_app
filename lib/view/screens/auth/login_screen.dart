@@ -15,7 +15,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LoginControllerImp controller = Get.find();
+    LoginControllerImp controller = Get.find<LoginControllerImp>();
     return Scaffold(
       body: SafeArea(
         child: Center(

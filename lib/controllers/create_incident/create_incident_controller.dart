@@ -49,8 +49,8 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     sDigitalItemId = Get.arguments['sDigitalItemId'];
     sDigitalItemName = Get.arguments['sDigitalItemName'];
     descriptionController = TextEditingController();
-    openTicketsController = Get.find();
-    localeController = Get.find();
+    openTicketsController = Get.find<OpenTicketsControllerImp>();
+    localeController = Get.find<LocaleController>();
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
     super.onInit();

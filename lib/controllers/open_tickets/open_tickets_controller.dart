@@ -29,12 +29,12 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   late TicketsModel openTicketsModel;
   late LocaleController localeController;
   List<TicketData> ticketsList = [];
-  RefreshController refreshController =
-      RefreshController(initialRefresh: false);
+  late RefreshController refreshController;
 
   @override
   void onInit() async {
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
+    refreshController = RefreshController(initialRefresh: false);
     bool networkConnection = await checkInternetC();
     if (networkConnection == true) {
       await getOpenTickets();
@@ -80,7 +80,6 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getOpenTickets();
-    update();
     refreshController.refreshCompleted();
   }
 
@@ -88,7 +87,6 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   Future<void> onLoading() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getOpenTickets();
-    update();
     refreshController.loadComplete();
   }
 }

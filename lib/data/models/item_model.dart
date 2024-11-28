@@ -31,13 +31,15 @@ class ItemData {
   String? status;
   String? description;
   late String companyId;
-  ItemData(
-      {required this.id,
-      this.catalogItemName,
-      this.itemIcon,
-      this.price,
-      this.priceUnit,
-      this.description});
+
+  ItemData({
+    required this.id,
+    this.catalogItemName,
+    this.itemIcon,
+    this.price,
+    this.priceUnit,
+    this.description,
+  });
 
   ItemData.fromJson(Map<String, dynamic> json) {
     id = json['id'];

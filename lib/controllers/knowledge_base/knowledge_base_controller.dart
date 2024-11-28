@@ -33,7 +33,7 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
 
   @override
   void onInit() async {
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     knowledgeLoading = false;
     getKnowledgeBase();
     super.onInit();

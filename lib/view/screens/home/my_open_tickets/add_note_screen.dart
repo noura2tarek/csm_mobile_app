@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
-//import 'dart:html' as html; // For web file handling
 
 DateFormat dateFormat = DateFormat().add_yMd();
 
@@ -16,7 +15,7 @@ class AddNoteScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AddNoteControllerImp controller = Get.find();
+    AddNoteControllerImp controller = Get.find<AddNoteControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '69'.tr,
@@ -57,7 +56,6 @@ class AddNoteScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(15.0),
         child: Column(
-          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             /*----------------  Note TextField  ------------------*/
             TextField(
@@ -93,10 +91,6 @@ class AddNoteScreen extends StatelessWidget {
                       },
                       fileName: pickedFiles[index].name,
                       fileSize: filesSizes[index],
-                      // fileImage:
-                      //     pickedFiles[index].type.split('/').first == 'image'
-                      //         ? Assets.imagesPhotoIcon
-                      //         : Assets.imagesFileIcon,
                       fileImage: (pickedFiles[index].extension == 'jpg' ||
                               pickedFiles[index].extension == 'png' ||
                               pickedFiles[index].extension == 'svg')

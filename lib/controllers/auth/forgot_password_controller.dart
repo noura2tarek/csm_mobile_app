@@ -17,7 +17,7 @@ class ForgotPasswordControllerImp extends ForgotPasswordController {
   @override
   void onInit() {
     emailController = TextEditingController();
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     super.onInit();
   }
 

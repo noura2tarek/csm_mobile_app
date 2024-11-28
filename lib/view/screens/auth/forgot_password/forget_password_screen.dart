@@ -13,7 +13,7 @@ class ForgetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ForgotPasswordControllerImp controller = Get.find();
+    ForgotPasswordControllerImp controller = Get.find<ForgotPasswordControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '129'.tr,

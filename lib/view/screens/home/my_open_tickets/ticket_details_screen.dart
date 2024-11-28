@@ -429,44 +429,44 @@ class TicketDetailsScreen extends StatelessWidget {
                               ),
                             ),
                           //-- Note File --//
-                          if (ticketNotes[index].noteAttachement != null &&
-                              ticketNotes[index].noteAttachement!.isNotEmpty)
+                          if (ticketNotes[index].noteAttachment != null &&
+                              ticketNotes[index].noteAttachment!.isNotEmpty)
                             ...List.generate(
-                                ticketNotes[index].noteAttachement!.length,
+                                ticketNotes[index].noteAttachment!.length,
                                 (attachmentIndex) {
                               return ReactiveFileWidget(
                                 url: ticketType == "request"
                                     ? ApiConstants.downloadRequestNotePath(
                                         requestId: ticketModel?.id ?? "",
                                         noteAttachment:
-                                            ticketNotes[index].noteAttachement?[
+                                            ticketNotes[index].noteAttachment?[
                                                     attachmentIndex] ??
                                                 "File..",
                                       )
                                     : ApiConstants.downloadIncidentNotePath(
                                         incidentId: ticketModel?.id ?? "",
                                         noteAttachment:
-                                            ticketNotes[index].noteAttachement?[
+                                            ticketNotes[index].noteAttachment?[
                                                     attachmentIndex] ??
                                                 "File..",
                                       ),
                                 fileName: ticketNotes[index]
-                                        .noteAttachement?[attachmentIndex] ??
+                                        .noteAttachment?[attachmentIndex] ??
                                     "File..",
                                 fileImage: ticketNotes[index]
-                                                .noteAttachement?[
+                                                .noteAttachment?[
                                                     attachmentIndex]
                                                 .split('.')
                                                 .last ==
                                             'png' ||
                                         ticketNotes[index]
-                                                .noteAttachement?[
+                                                .noteAttachment?[
                                                     attachmentIndex]
                                                 .split('.')
                                                 .last ==
                                             'jpg' ||
                                         ticketNotes[index]
-                                                .noteAttachement?[
+                                                .noteAttachment?[
                                                     attachmentIndex]
                                                 .split('.')
                                                 .last ==

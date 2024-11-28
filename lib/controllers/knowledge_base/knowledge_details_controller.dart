@@ -22,7 +22,7 @@ class KnowledgeDetailsControllerImp extends KnowledgeDetailsController {
   void onInit() {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['id'];
-    localeController = Get.find();
+    localeController = Get.find<LocaleController>();
     getKnowledgeDetails();
     super.onInit();
   }

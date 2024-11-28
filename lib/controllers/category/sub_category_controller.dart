@@ -40,6 +40,7 @@ class SubCategoryControllerImp extends SubCategoryController {
     required String subCatName,
   }) {
     isLoading = true;
+    update();
     if (chooseTicketController.request) {
       Get.offNamed(AppRoutes.selectCategoryItemRoute, arguments: {
         'sDigitalCategoryId': sDigitalCategoryId,
