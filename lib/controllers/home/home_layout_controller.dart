@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/data/models/item_model.dart';
@@ -26,15 +25,17 @@ abstract class HomeLayoutController extends GetxController {
 }
 
 class HomeLayoutControllerImp extends HomeLayoutController {
-  MyServices services = Get.find();
+  late MyServices services ;
   CustomerInfoModel? customerInfoModel;
-  String? token = pToken;
+  String? token;
   late ApprovalsControllerImp approvalsController;
 
   @override
   void onInit() {
     checkInternet();
+    services  = Get.find();
     int? index = services.currentIndex;
+    token = pToken;
     approvalsController = Get.put(ApprovalsControllerImp(), permanent: false);
     if (index == null) {
       currentIndex = 0;
@@ -96,7 +97,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       // company id
       update();
     }).catchError((error) {
-      log(error.toString());
+      //log(error.toString());
     });
   }
 
@@ -129,7 +130,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       }
       update();
     }).catchError((error) {
-      log(error.toString());
+      //log(error.toString());
     });
   }
 }
