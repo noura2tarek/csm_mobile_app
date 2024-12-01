@@ -21,7 +21,6 @@ class OutageContainer extends StatelessWidget {
           height: 60.0,
           padding: const EdgeInsetsDirectional.all(10.0),
           decoration: BoxDecoration(
-            //approve
             color: firstColor,
           ),
         ),

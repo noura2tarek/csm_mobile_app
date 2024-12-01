@@ -9,9 +9,9 @@ import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../controllers/home/home_layout_controller.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
-import '../../../core/utils/app_colors.dart';
 import '../../../data/data_source/static/lists/lists.dart';
 import '../../../data/data_source/static/values/values.dart';
+import '../../widgets/container_divider.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
@@ -63,12 +63,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 25.0),
-          SizedBox(
-            height: 14.0,
-            child: Container(
-              color: AppColors.lightWhite,
-            ),
-          ),
+          const ContainerDivider(height: 14.0),
           const SizedBox(height: 25.0),
           /* ------------ My open Tickets & view all Texts ----------- */
           Padding(
@@ -134,12 +129,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 25.0),
-          SizedBox(
-            height: 14.0,
-            child: Container(
-              color: AppColors.lightWhite,
-            ),
-          ),
+          const ContainerDivider(height: 14.0),
           const SizedBox(height: 25.0),
           /* ------------ My Approvals & view all Texts ----------- */
           GetBuilder<HomeLayoutControllerImp>(
