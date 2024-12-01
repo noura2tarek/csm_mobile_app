@@ -258,4 +258,5 @@ class AppStringsEn {
   static const String weAreFacingIssues = 'We are facing issues with our';
   static const String service = 'Service';
   static const String outageInfo = 'Outage Info';
+  static const String comingSoon = 'Coming soon';
 }

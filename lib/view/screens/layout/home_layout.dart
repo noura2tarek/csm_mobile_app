@@ -23,7 +23,8 @@ class HomeLayout extends StatelessWidget {
               Text(
                 '9'.tr,
               ),
-              Text(controller.customerInfoModel?.data?.firstName ?? "        "),
+              Text(
+                  controller.customerInfoModel?.data?.firstName ?? "         "),
             ],
           ),
         ),
@@ -32,7 +33,7 @@ class HomeLayout extends StatelessWidget {
           padding: const EdgeInsetsDirectional.only(start: 18.0, top: 3.0),
           child: IconButton(
             iconSize: 29.0,
-            tooltip: 'Coming soon',
+            tooltip: '178'.tr,
             onPressed: () {
               //hController.goToChatPage();
             },
@@ -54,7 +55,6 @@ class HomeLayout extends StatelessWidget {
               }
               return Padding(
                 padding: const EdgeInsetsDirectional.only(end: 18.0, top: 4.0),
-                //35 radius
                 child: Container(
                   width: 32.0,
                   height: 32.0,

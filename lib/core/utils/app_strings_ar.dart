@@ -243,4 +243,5 @@ class AppStringsAr {
   static const String weAreFacingIssues = 'نحن نواجه مشاكل مع لدينا';
   static const String service = 'الخدمة';
   static const String outageInfo = 'معلومات الانقطاع';
+  static const String comingSoon = 'قريباً';
 }

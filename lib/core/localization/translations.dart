@@ -172,6 +172,7 @@ class MyTranslations extends Translations {
           '175': AppStringsEn.weAreFacingIssues,
           '176': AppStringsEn.service,
           '177': AppStringsEn.outageInfo,
+          '178': AppStringsEn.comingSoon,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -340,6 +341,7 @@ class MyTranslations extends Translations {
           '175': AppStringsAr.weAreFacingIssues,
           '176': AppStringsAr.service,
           '177': AppStringsAr.outageInfo,
+          '178': AppStringsAr.comingSoon,
         },
       };
 }
