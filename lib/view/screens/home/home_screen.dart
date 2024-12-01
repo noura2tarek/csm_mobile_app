@@ -211,8 +211,9 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-/*-----------  Filled widgets  -----------*/
+/*-----------------  Filled widgets  --------------------*/
 
+/*-------------  Approvals List widget -------------*/
 class ApprovalsList extends StatelessWidget {
   const ApprovalsList({
     super.key,
@@ -257,6 +258,7 @@ class ApprovalsList extends StatelessWidget {
   }
 }
 
+/*-------------  Open tickets List widget -------------*/
 class TicketsListFilled extends StatelessWidget {
   const TicketsListFilled({
     super.key,

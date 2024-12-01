@@ -98,7 +98,6 @@ class TicketColumn extends StatelessWidget {
             height: 10.0,
           ),
         ),
-
         //-- Third row - created from text --//
         if (createdFrom != null && createdFrom!.isNotEmpty)
           CustomDateText(

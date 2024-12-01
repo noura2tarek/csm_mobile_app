@@ -74,7 +74,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
       ticketDetailsData = ticketDetailsModel!.data!.first;
       getTicketNotes();
-    }).catchError((error) {});
+    }).catchError((error) {
+      isLoading = false;
+      update();
+    });
   }
 
 // -- Get Ticket Notes method --//
@@ -94,7 +97,10 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       notesModel = NotesModel.fromJson(value.data);
       ticketNotes = notesModel!.data!;
       update();
-    }).catchError((error) {});
+    }).catchError((error) {
+      isLoading = false;
+      update();
+    });
   }
 
   // -- Go to add note route --//

@@ -38,11 +38,11 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     requestId = Get.arguments['requestId'];
     guiId = Get.arguments['guiId'];
     controllersList = [];
-    getApprovalDetails();
     homeLayoutController = Get.find<HomeLayoutControllerImp>();
     approvalsController = Get.find<ApprovalsControllerImp>();
     localeController = Get.find<LocaleController>();
     rejectReasonController = TextEditingController();
+    getApprovalDetails();
     super.onInit();
   }
 
@@ -60,6 +60,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     DioHelper.getData(
       url: ApiConstants.getRequestDetailsPath(id: guiId),
       token: pToken,
+      lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       approvalDetailsModel = TicketDetailsModel.fromJson(value.data);
       approvalDetailsData = approvalDetailsModel?.data?.first;
@@ -81,6 +82,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       DioHelper.getData(
         url: ApiConstants.getItemQuestionsAndAnswersPath(itemId: itemId),
         token: pToken,
+        lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
       ).then((value) {
         isLoading = false;
         questionsAndAnswersModel =
@@ -107,8 +109,8 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       // Show snack bar
       // Request Approved Successfully
       defaultSnackBar(
-          message: '${value.data['message']}',
-          color: chooseToastColor(ToastStates.SUCCESS),
+        message: '${value.data['message']}',
+        color: chooseToastColor(ToastStates.SUCCESS),
       );
       // call get approvals again
       approvalsController.getApprovals();
@@ -132,8 +134,8 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
       Get.back();
       // Snack bar - rejected successfully
       defaultSnackBar(
-          message: '${value.data['message']}',
-          color: chooseToastColor(ToastStates.SUCCESS),
+        message: '${value.data['message']}',
+        color: chooseToastColor(ToastStates.SUCCESS),
       );
       // call get approvals again
       approvalsController.getApprovals();

@@ -44,9 +44,10 @@ class OutageDetailsControllerImp extends OutageDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      getOutageAttachments();
       outageDetailsModel = AnnouncementAndOutDetailsModel.fromJson(value.data);
       outageDetailsData = outageDetailsModel?.data!;
+      getOutageAttachments();
+      //update();
     }).catchError((error) {
       isLoading = false;
       update();

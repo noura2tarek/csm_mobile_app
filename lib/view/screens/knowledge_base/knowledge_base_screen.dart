@@ -26,7 +26,7 @@ class KnowledgeBaseScreen extends StatelessWidget {
         // selected knowledge list
         List<String> selectedKnowledgeCategories =
             controller.selectedKnowledgeCategories;
-        List<KnowledgeData> selectedKnowledgeData = knowledgeList.where(
+        List<KnowledgeData> selectedKnowledgeDataList = knowledgeList.where(
           (knowledge) {
             String mappedType = mapping(knowledge.knowledgeType ?? '');
             return selectedKnowledgeCategories.contains(mappedType) ||
@@ -42,7 +42,7 @@ class KnowledgeBaseScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                //-- Search Bar Container --//
+                //---- Search Bar Container ----//
                 Padding(
                   padding: const EdgeInsetsDirectional.symmetric(
                     vertical: 10.0,
@@ -73,20 +73,18 @@ class KnowledgeBaseScreen extends StatelessWidget {
                           ),
                           Text(
                             '10'.tr,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall!
-                                .copyWith(
-                                  color: AppColors.black,
-                                  fontSize: 14.0,
-                                ),
+                            style:
+                                Theme.of(context).textTheme.bodySmall!.copyWith(
+                                      color: AppColors.black,
+                                      fontSize: 14.0,
+                                    ),
                           ),
                         ],
                       ),
                     ),
                   ),
                 ),
-                // ---- Filters Row ----//
+                //------- Filters Row -------//
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: knowledgeCategories1.map(
@@ -115,7 +113,7 @@ class KnowledgeBaseScreen extends StatelessWidget {
                     },
                   ).toList(),
                 ),
-                //- Last filter option -//
+                //---- Last filter option ----//
                 Center(
                   child: FilterChip(
                     padding: const EdgeInsetsDirectional.all(8.0),
@@ -130,7 +128,7 @@ class KnowledgeBaseScreen extends StatelessWidget {
                     },
                   ),
                 ),
-                //-- Questions and answers text --//
+                //--- Questions and answers text ---//
                 Padding(
                   padding: const EdgeInsetsDirectional.only(
                     top: 15.0,
@@ -138,40 +136,25 @@ class KnowledgeBaseScreen extends StatelessWidget {
                   ),
                   child: Text(
                     '167'.tr,
-                    style:
-                        Theme.of(context).textTheme.headlineSmall?.copyWith(
-                              fontSize: 17.0,
-                            ),
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontSize: 17.0,
+                        ),
                   ),
                 ),
-                //-- List of knowledge base --//
+                //---- List of knowledge base ----//
                 ConditionalBuilder(
                   condition: controller.knowledgeList.isNotEmpty ||
                       controller.knowledgeLoading,
                   builder: (context) => Expanded(
                     child: Skeletonizer(
                       enabled: controller.knowledgeLoading,
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: controller.knowledgeLoading
-                            ? dummyKnowledgeData.length
-                            : selectedKnowledgeData.length,
-                        itemBuilder: (context, index) {
-                          var knowledge = controller.knowledgeLoading
-                              ? dummyKnowledgeData[index]
-                              : selectedKnowledgeData[index];
-                          return KnowledgeCard(
-                            knowledge: knowledge,
-                            topPadding: (index == 0) ? 5.0 : 0.0,
-                            onTab: () {
-                              // go to knowledge details page
-                              controller.goToKnowledgeDetails(
-                                guiId: knowledge.guiId,
-                                id: knowledge.id,
-                              );
-                            },
-                          );
-                        },
+                      child: KnowledgeListWidget(
+                        selectedKnowledgeDataList:
+                            controller.knowledgeLoading &&
+                                    selectedKnowledgeDataList.isEmpty
+                                ? dummyKnowledgeData
+                                : selectedKnowledgeDataList,
+                        controller: controller,
                       ),
                     ),
                   ),
@@ -186,6 +169,41 @@ class KnowledgeBaseScreen extends StatelessWidget {
               ],
             ),
           ),
+        );
+      },
+    );
+  }
+}
+
+/*-------------  Knowledge List widget -------------*/
+
+class KnowledgeListWidget extends StatelessWidget {
+  const KnowledgeListWidget({
+    super.key,
+    required this.selectedKnowledgeDataList,
+    required this.controller,
+  });
+
+  final List<KnowledgeData> selectedKnowledgeDataList;
+  final KnowledgeBaseControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount: selectedKnowledgeDataList.length,
+      itemBuilder: (context, index) {
+        var knowledge = selectedKnowledgeDataList[index];
+        return KnowledgeCard(
+          knowledge: knowledge,
+          topPadding: (index == 0) ? 5.0 : 0.0,
+          onTab: () {
+            // go to knowledge details page
+            controller.goToKnowledgeDetails(
+              guiId: knowledge.guiId,
+              id: knowledge.id,
+            );
+          },
         );
       },
     );

@@ -58,29 +58,15 @@ class AnnouncementsScreen extends StatelessWidget {
               builder: (context) {
                 return Skeletonizer(
                   enabled: controller.announcementsLoading,
-                  child: ListView.builder(
-                    scrollDirection: Axis.vertical,
-                    itemCount: controller.announcementsLoading
-                        ? dummyAnnOutList.length
-                        : announcementsList.length,
-                    itemBuilder: (context, index) {
-                      var announcement = controller.announcementsLoading
-                          ? dummyAnnOutList[index]
-                          : announcementsList[index];
-                      return CustomCard(
-                        topPadding: (index == 0) ? 12.0 : 0.0,
-                        onTab: () {
-                          // go to Announcement details
-                          controller.goToAnnouncementDetails(
-                            guiId: announcement.guiId ?? "",
-                            id: announcement.id ?? "",
-                          );
-                        },
-                        summary: announcement.summary,
-                        subTitle: announcement.description,
-                        date: announcement.createdFrom,
-                      );
-                    },
+                  child: RefreshIndicator(
+                    onRefresh: controller.onRefresh,
+                    child: AnnouncementListWidget(
+                      announcementsList: controller.announcementsLoading &&
+                              announcementsList.isEmpty
+                          ? dummyAnnOutList
+                          : announcementsList,
+                      controller: controller,
+                    ),
                   ),
                 );
               },
@@ -95,6 +81,43 @@ class AnnouncementsScreen extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+/*------------ Announcement list widget ------------*/
+
+class AnnouncementListWidget extends StatelessWidget {
+  const AnnouncementListWidget({
+    super.key,
+    required this.announcementsList,
+    required this.controller,
+  });
+
+  final List<AnnouncementAndOutData> announcementsList;
+  final AnnouncementsControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      scrollDirection: Axis.vertical,
+      itemCount: announcementsList.length,
+      itemBuilder: (context, index) {
+        var announcement = announcementsList[index];
+        return CustomCard(
+          topPadding: (index == 0) ? 12.0 : 0.0,
+          onTab: () {
+            // go to Announcement details
+            controller.goToAnnouncementDetails(
+              guiId: announcement.guiId ?? "",
+              id: announcement.id ?? "",
+            );
+          },
+          summary: announcement.summary,
+          subTitle: announcement.description,
+          date: announcement.createdFrom,
+        );
+      },
     );
   }
 }

@@ -17,18 +17,18 @@ abstract class OutagesController extends GetxController {
 
   // On refresh
   Future<void> onRefresh();
+
   Future<void> onLoading();
 }
 
 class OutagesControllerImp extends OutagesController {
   late LocaleController localeController;
-  late RefreshController refreshController;
-
+  RefreshController refreshController =
+      RefreshController(initialRefresh: false);
 
   @override
   void onInit() async {
     localeController = Get.find<LocaleController>();
-    refreshController = RefreshController(initialRefresh: false);
     getOutages();
     super.onInit();
   }
@@ -77,6 +77,7 @@ class OutagesControllerImp extends OutagesController {
     await Future.delayed(const Duration(milliseconds: 1000));
     getOutages();
     refreshController.refreshCompleted();
+    update();
   }
 
   // on loading
@@ -85,5 +86,6 @@ class OutagesControllerImp extends OutagesController {
     await Future.delayed(const Duration(milliseconds: 1000));
     getOutages();
     refreshController.loadComplete();
+    update();
   }
 }

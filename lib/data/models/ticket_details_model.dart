@@ -57,6 +57,10 @@ class TicketDetailsData {
     this.description,
     this.statusReason,
     this.digitalItemName,
+    this.category,
+    this.userEmail,
+    this.userMobileNumber,
+    this.customer,
   });
 
   TicketDetailsData.fromJson(Map<String, dynamic> json) {

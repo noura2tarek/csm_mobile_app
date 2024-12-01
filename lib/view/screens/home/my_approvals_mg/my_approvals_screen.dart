@@ -17,7 +17,8 @@ class MyApprovalsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ApprovalsControllerImp approvalsController = Get.find<ApprovalsControllerImp>();
+    ApprovalsControllerImp approvalsController =
+        Get.find<ApprovalsControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '18'.tr,
@@ -49,13 +50,10 @@ class MyApprovalsScreen extends StatelessWidget {
         onRefresh: approvalsController.onRefresh,
         onLoading: approvalsController.onLoading,
         child: Padding(
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: 10.0,
-            vertical: 10.0,
-          ),
+          padding: const EdgeInsetsDirectional.all(10.0),
           child: GetBuilder<ApprovalsControllerImp>(
             builder: (controller) {
-              List<TicketData>? approvalsList;
+              List<TicketData> approvalsList = [];
               approvalsList = controller.approvalsList;
               return ConditionalBuilder(
                   condition:
@@ -65,7 +63,8 @@ class MyApprovalsScreen extends StatelessWidget {
                         child: Skeletonizer(
                           enabled: controller.approvalsLoading,
                           child: ApprovalsListD(
-                            approvalsList: controller.approvalsLoading
+                            approvalsList: controller.approvalsLoading &&
+                                    approvalsList.isEmpty
                                 ? dummyTicketData
                                 : approvalsList,
                             controller: controller,
@@ -83,7 +82,7 @@ class MyApprovalsScreen extends StatelessWidget {
   }
 }
 
-/*---------- Approvals list widget ----------*/
+/*------------ Approvals list widget ------------*/
 class ApprovalsListD extends StatelessWidget {
   const ApprovalsListD({
     super.key,

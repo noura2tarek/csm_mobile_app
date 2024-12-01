@@ -8,7 +8,7 @@ import '../../data/models/announcement_out_model.dart';
 import '../../data/models/attachment_model.dart';
 
 abstract class AnnouncementDetailsController extends GetxController {
-  //get knowledge details
+  //get announcement details
   getAnnouncementDetails();
 
   // On Refresh
@@ -48,6 +48,7 @@ class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
           AnnouncementAndOutDetailsModel.fromJson(value.data);
       announcementsDetailsData = announcementsDetailsModel?.data!;
       getAnnouncementAttachments();
+      //update();
     }).catchError((error) {
       isLoading = false;
       update();

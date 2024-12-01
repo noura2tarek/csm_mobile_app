@@ -17,7 +17,8 @@ class MyOpenTicketsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    OpenTicketsControllerImp openTicketsController = Get.find<OpenTicketsControllerImp>();
+    OpenTicketsControllerImp openTicketsController =
+        Get.find<OpenTicketsControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '14'.tr,
@@ -63,9 +64,10 @@ class MyOpenTicketsScreen extends StatelessWidget {
                   child: Skeletonizer(
                     enabled: controller.openTicketsLoading,
                     child: OpenTicketsList(
-                      ticketsList: controller.openTicketsLoading
-                          ? dummyTicketData
-                          : ticketsList,
+                      ticketsList:
+                          controller.openTicketsLoading && ticketsList.isEmpty
+                              ? dummyTicketData
+                              : ticketsList,
                       controller: controller,
                     ),
                   ),

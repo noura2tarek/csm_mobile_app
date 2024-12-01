@@ -20,7 +20,6 @@ class CancelButton extends StatelessWidget {
       padding: const EdgeInsetsDirectional.only(
           start: 18.0, end: 18.0, bottom: 10.0),
       child: CustomButton(
-        // width: 100.0,
         bgColor: AppColors.redColor.withOpacity(0.9),
         buttonText: '43'.tr,
         borderRadius: borderRadius,

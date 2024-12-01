@@ -9,7 +9,7 @@ class CustomDateText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      '${'98'.tr} $date',
+      '${'98'.tr}$date',
       style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12),
     );
   }

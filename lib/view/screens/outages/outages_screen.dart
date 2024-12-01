@@ -17,7 +17,8 @@ class OutagesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-   OutagesControllerImp controller =  Get.put(OutagesControllerImp(), permanent: false);
+    OutagesControllerImp outageController =
+        Get.put(OutagesControllerImp(), permanent: false);
     return refresh.SmartRefresher(
       enablePullUp: false,
       enablePullDown: true,
@@ -41,9 +42,9 @@ class OutagesScreen extends StatelessWidget {
           );
         },
       ),
-      controller: controller.refreshController,
-      onRefresh: controller.onRefresh,
-      onLoading: controller.onLoading,
+      controller: outageController.refreshController,
+      onRefresh: outageController.onRefresh,
+      onLoading: outageController.onLoading,
       child: Padding(
         padding: const EdgeInsetsDirectional.symmetric(horizontal: 12.0),
         child: GetBuilder<OutagesControllerImp>(
@@ -53,33 +54,20 @@ class OutagesScreen extends StatelessWidget {
                 controller.outagesModel.data != null) {
               outagesList = controller.outagesList;
             }
-
             return ConditionalBuilder(
               condition: outagesList.isNotEmpty || controller.outageLoading,
               builder: (context) {
                 return Skeletonizer(
                   enabled: controller.outageLoading,
-                  child: ListView.builder(
-                    scrollDirection: Axis.vertical,
-                    itemCount: controller.outageLoading
-                        ? dummyAnnOutList.length
-                        : outagesList.length,
-                    itemBuilder: (context, index) {
-                      var outage = controller.outageLoading
-                          ? dummyAnnOutList[index]
-                          : outagesList[index];
-                      return OutageCard(
-                        topPadding: (index == 0) ? 12.0 : 0.0,
-                        onTab: () {
-                          // go to Outage details
-                          controller.goToOutageDetails(
-                            guiId: outage.guiId ?? "",
-                            id: outage.id ?? "",
-                          );
-                        },
-                        outageModel: outage,
-                      );
-                    },
+                  child: RefreshIndicator(
+                    onRefresh: controller.onRefresh,
+                    child: OutagesListWidget(
+                      outagesList:
+                          controller.outageLoading && outagesList.isEmpty
+                              ? dummyAnnOutList
+                              : outagesList,
+                      controller: controller,
+                    ),
                   ),
                 );
               },
@@ -97,6 +85,41 @@ class OutagesScreen extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+/*------------ Outages list widget ------------*/
+
+class OutagesListWidget extends StatelessWidget {
+  const OutagesListWidget({
+    super.key,
+    required this.outagesList,
+    required this.controller,
+  });
+
+  final List<AnnouncementAndOutData> outagesList;
+  final OutagesControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      scrollDirection: Axis.vertical,
+      itemCount: outagesList.length,
+      itemBuilder: (context, index) {
+        var outage = outagesList[index];
+        return OutageCard(
+          topPadding: (index == 0) ? 12.0 : 0.0,
+          onTab: () {
+            // go to Outage details
+            controller.goToOutageDetails(
+              guiId: outage.guiId ?? "",
+              id: outage.id ?? "",
+            );
+          },
+          outageModel: outage,
+        );
+      },
     );
   }
 }

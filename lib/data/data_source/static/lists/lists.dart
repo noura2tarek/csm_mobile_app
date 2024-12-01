@@ -141,8 +141,8 @@ List<KnowledgeData> dummyKnowledgeData = [
 // Dummy ticket details data //
 TicketDetailsData dummyTicketDetails = TicketDetailsData(
   ticketType: 'request',
-  description: 'testttttt',
-  summary: 'testttttt',
+  description: 'Descriptionn',
+  summary: 'Summaryy',
   openedDate: "2024/11/3 0:56:37",
   digitalItemName: 'Laptop',
   status: 'resolved',
@@ -155,6 +155,10 @@ TicketDetailsData dummyTicketDetails = TicketDetailsData(
   assigneeMobileNumber: "01061447456",
   priority: 'Medium',
   expectedResolution: null,
+  category: 'category 1',
+  customer: 'User Tarek yasser',
+  userEmail: '01111111111',
+  userMobileNumber: 'user.yasser@ait.com',
 );
 
 // Dummy ticket Data //
