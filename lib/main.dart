@@ -44,11 +44,11 @@ class CSM extends StatelessWidget {
       child: GetMaterialApp(
         title: AppStringsEn.appTitle,
         debugShowCheckedModeBanner: false,
-        // default locale
+        // Default locale
         locale: controller.initialLanguage,
-        //translations
+        // Translations
         translations: MyTranslations(),
-        // theme default in the beginning
+        // Default theme in the beginning
         theme: controller.appTheme,
         // initialRoute: AppRoutes.loginRoute,
         //  or need to put initialRoute when use "/"
