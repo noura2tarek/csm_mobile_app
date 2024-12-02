@@ -65,11 +65,7 @@ class DioHelper {
                 );
                 break;
               case 500:
-                log('error: 500 - Internal Server Error.');
-                // delete this toast later
-                // showToast(
-                //     message: e.response?.data['message'],
-                //     state: ToastStates.NOTIFY);
+                //log('error: 500 - Internal Server Error.');
                 break;
               case 501:
                 log('error: 501 - Not Implemented Server Error.');
