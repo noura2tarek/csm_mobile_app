@@ -12,9 +12,10 @@ import '../../../controllers/open_tickets/open_tickets_controller.dart';
 import '../../../data/data_source/static/lists/lists.dart';
 import '../../../data/data_source/static/values/values.dart';
 import '../../widgets/container_divider.dart';
+import '../../widgets/home/approvals_horizontal_list.dart';
 import '../../widgets/home/custom_column.dart';
-import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/home/custom_row.dart';
+import '../../widgets/home/tickets_List_h.dart';
 import '../../widgets/open_tickets/empty_open_tickets.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -175,7 +176,7 @@ class HomeScreen extends StatelessWidget {
                         height: Get.height * 0.19,
                         child: Skeletonizer(
                           enabled: controller.approvalsLoading,
-                          child: ApprovalsList(
+                          child: ApprovalsHorizontalList(
                             approvalsList: controller.approvalsLoading
                                 ? dummyTicketData
                                 : approvalsList,
@@ -197,136 +198,6 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/*-----------------  Filled widgets  --------------------*/
-
-/*-------------  Approvals List widget -------------*/
-class ApprovalsList extends StatelessWidget {
-  const ApprovalsList({
-    super.key,
-    required this.approvalsList,
-    required this.controller,
-  });
-
-  final List<TicketData> approvalsList;
-  final ApprovalsControllerImp controller;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.separated(
-      scrollDirection: Axis.horizontal,
-      shrinkWrap: true,
-      itemCount: approvalsList.length,
-      itemBuilder: (context, index) {
-        return TicketContainer(
-          digitalItemName: approvalsList[index].digitalCatalogItem,
-          ticketType: approvalsList[index].ticketType,
-          createdFrom: approvalsList[index].createdFrom,
-          status: approvalsList[index].status,
-          description: approvalsList[index].description,
-          summary: approvalsList[index].summary,
-          openedDate: approvalsList[index].openedDate,
-          guiId: approvalsList[index].guiId,
-          beforeDate: '17'.tr,
-          onTab: () {
-            controller.goToApprovalDetails(
-              id: approvalsList[index].id ?? "",
-              guiId: approvalsList[index].guiId ?? "",
-            );
-          },
-        );
-      },
-      separatorBuilder: (context, index) {
-        return const SizedBox(
-          width: 7.0,
-        );
-      },
-    );
-  }
-}
-
-/*-------------  Open tickets List widget -------------*/
-class TicketsListFilled extends StatelessWidget {
-  const TicketsListFilled({
-    super.key,
-    required this.ticketsList,
-    required this.controller,
-    required this.scrollDirection,
-    this.physics,
-  });
-
-  final List<TicketData> ticketsList;
-  final OpenTicketsControllerImp controller;
-  final Axis scrollDirection;
-  final ScrollPhysics? physics;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.separated(
-      scrollDirection: scrollDirection,
-      physics: physics,
-      shrinkWrap: true,
-      itemBuilder: (context, index) {
-        return TicketContainerFilled(
-          ticketsList: ticketsList,
-          index: index,
-          controller: controller,
-        );
-      },
-      separatorBuilder: (context, index) {
-        double height = 0;
-        double width = 0;
-        if (scrollDirection == Axis.vertical) {
-          height = 5.0;
-        } else {
-          width = 7.0;
-        }
-        return SizedBox(
-          height: height,
-          width: width,
-        );
-      },
-      itemCount: (ticketsList.length >= 4)
-          ? (ticketsList.length * 0.5).round()
-          : ticketsList.length,
-    );
-  }
-}
-
-class TicketContainerFilled extends StatelessWidget {
-  const TicketContainerFilled({
-    super.key,
-    required this.ticketsList,
-    required this.index,
-    required this.controller,
-  });
-
-  final List<TicketData> ticketsList;
-  final int index;
-  final OpenTicketsControllerImp controller;
-
-  @override
-  Widget build(BuildContext context) {
-    return TicketContainer(
-      digitalItemName: ticketsList[index].digitalCatalogItem,
-      ticketType: ticketsList[index].ticketType,
-      createdFrom: ticketsList[index].createdFrom,
-      status: ticketsList[index].status,
-      description: ticketsList[index].description,
-      summary: ticketsList[index].summary,
-      guiId: ticketsList[index].guiId,
-      openedDate: ticketsList[index].openedDate,
-      beforeDate: '17'.tr,
-      onTab: () {
-        controller.goToTicketDetails(
-          guiId: ticketsList[index].guiId,
-          id: ticketsList[index].id,
-          ticketType: ticketsList[index].ticketType,
-        );
-      },
     );
   }
 }
