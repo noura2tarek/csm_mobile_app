@@ -16,6 +16,7 @@ import '../../../../data/data_source/remote/api_constants.dart';
 import '../../../../data/data_source/static/lists/lists.dart';
 import '../../../../data/models/notes_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
+import '../../../widgets/container_divider.dart';
 import '../../../widgets/default_dialog.dart';
 import '../../../widgets/my_divider.dart';
 import '../../../widgets/reactive_file_widget.dart';
@@ -27,10 +28,11 @@ class TicketDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      /*----------- App Bar ------------*/
+      /*---------- App Bar -----------*/
       appBar: CustomAppBar(
         title: '144'.tr,
       ),
+      /*----------- Body ------------*/
       body: GetBuilder<TicketDetailsControllerImp>(
         builder: (controller) {
           TicketDetailsData? ticketModel;
@@ -106,12 +108,7 @@ class TicketDetailsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(
-                  height: 8.0,
-                  child: Container(
-                    color: AppColors.lightWhite,
-                  ),
-                ),
+                const ContainerDivider(),
                 /*--------------- Escalate & reopen & cancel buttons -------------*/
                 Padding(
                   padding: const EdgeInsetsDirectional.all(13.0),
@@ -211,12 +208,7 @@ class TicketDetailsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(
-                  height: 8.0,
-                  child: Container(
-                    color: AppColors.lightWhite,
-                  ),
-                ),
+                const ContainerDivider(),
                 /*-------------- Add note Button -------------*/
                 Padding(
                   padding: const EdgeInsetsDirectional.all(10.0),
@@ -270,12 +262,7 @@ class TicketDetailsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: 8.0,
-                  child: Container(
-                    color: AppColors.lightWhite,
-                  ),
-                ),
+                const ContainerDivider(),
                 /*-------------- List of notes -------------*/
                 Padding(
                   padding:

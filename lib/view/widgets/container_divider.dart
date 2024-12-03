@@ -6,11 +6,9 @@ class ContainerDivider extends StatelessWidget {
   final double height;
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
       height: height,
-      child: Container(
-        color: AppColors.lightWhite,
-      ),
+      color: AppColors.lightWhite,
     );
   }
 }
