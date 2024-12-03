@@ -79,7 +79,7 @@ class LoginScreen extends StatelessWidget {
                       validatorMethod: (value) {
                         if (value!.isEmpty) {
                           return '41'.tr;
-                        } else if (!value.isValidEmail){
+                        } else if (!value.isValidEmail) {
                           return '41'.tr;
                         } else {
                           return null;
