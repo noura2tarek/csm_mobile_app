@@ -1,3 +1,4 @@
+import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -49,7 +50,8 @@ class LoginScreen extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 30.0),
+                    padding: const EdgeInsetsDirectional.only(
+                        start: 30.0, bottom: 8.0),
                     child: Text(
                       '2'.tr,
                       style: Theme.of(context)
@@ -58,24 +60,18 @@ class LoginScreen extends StatelessWidget {
                           .copyWith(fontWeight: FontWeight.bold),
                     ),
                   ),
-                  const SizedBox(
-                    height: 8.0,
-                  ),
                   Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 30.0),
+                    padding: const EdgeInsetsDirectional.only(
+                        start: 30.0, bottom: 30.0),
                     child: Text(
                       '3'.tr,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
-                  const SizedBox(
-                    height: 30.0,
-                  ),
                   /* ------------ Email Text Field ---------- */
                   Padding(
-                    padding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: 30.0,
-                    ),
+                    padding: const EdgeInsetsDirectional.only(
+                        start: 30.0, end: 30.0, bottom: 15.0),
                     child: CustomFormField(
                       controller: controller.emailController,
                       hintText: '4'.tr,
@@ -83,14 +79,13 @@ class LoginScreen extends StatelessWidget {
                       validatorMethod: (value) {
                         if (value!.isEmpty) {
                           return '41'.tr;
+                        } else if (!value.isValidEmail){
+                          return '41'.tr;
                         } else {
                           return null;
                         }
                       },
                     ),
-                  ),
-                  const SizedBox(
-                    height: 15.0,
                   ),
                   /* ------------  Password Text Field ---------- */
                   Padding(
@@ -146,8 +141,8 @@ class LoginScreen extends StatelessWidget {
                   ),
                   /* ----------- Login Button ---------- */
                   Padding(
-                    padding:
-                        const EdgeInsetsDirectional.symmetric(horizontal: 30.0),
+                    padding: const EdgeInsetsDirectional.only(
+                        start: 30.0, end: 30.0, bottom: 2.0),
                     child: GetX<LoginControllerImp>(
                       builder: (controller) {
                         if (controller.isLoading.value) {
@@ -170,9 +165,6 @@ class LoginScreen extends StatelessWidget {
                         }
                       },
                     ),
-                  ),
-                  const SizedBox(
-                    height: 2.0,
                   ),
                   /* ----------- Forgot password Button ---------- */
                   Padding(
