@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:get/get.dart';
 import '../../core/functions/functions.dart';
 import '../../core/localization/locale_controller.dart';
@@ -11,8 +10,10 @@ import '../../view/widgets/default_snack_bar.dart';
 abstract class VerifyCodeController extends GetxController {
   // check the code which user entered correct or not
   checkCode({required String? code});
+
   // resend code to user email method
   resendCode();
+
   // continue to reset password screen
   continueM();
 }
@@ -68,7 +69,7 @@ class VerifyCodeControllerImp extends VerifyCodeController {
           color: chooseToastColor(ToastStates.SUCCESS));
       update();
     }).catchError((error) {
-      log(error.toString());
+      // log(error.toString());
     });
   }
 }
