@@ -26,20 +26,19 @@ class VerifyCodeScreen extends StatelessWidget {
           child: Column(
             children: [
               //-- Verification text --//
-              Text(
-                '132'.tr,
-                style: Theme.of(context).textTheme.headlineLarge!,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(
-                height: 10.0,
+              Padding(
+                padding: const EdgeInsetsDirectional.only(bottom: 10.0),
+                child: Text(
+                  '132'.tr,
+                  style: Theme.of(context).textTheme.headlineLarge!,
+                  textAlign: TextAlign.center,
+                ),
               ),
               GetBuilder<VerifyCodeControllerImp>(
                 builder: (controller) => CustomTextAuth(
                   text: "${"133".tr}${controller.userEmail}",
                 ),
               ),
-
               //-- OTP field to receive code --//
               Container(
                 margin: const EdgeInsets.symmetric(vertical: 70.0),
@@ -55,16 +54,13 @@ class VerifyCodeScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(17.0),
                   //set to true to show as box or false to show as dash
                   showFieldAsBox: true,
-                  //runs when a code is typed in
-                  onCodeChanged: (String code) {
-                    //handle validation or checks here
-                  },
                   //runs when every text field is filled
                   onSubmit: (String verificationCode) {
                     controller.checkCode(code: verificationCode);
                   }, // end onSubmit
                 ),
               ),
+              //--- Continue button ---//
               ContinueButton(
                 onPressed: () {
                   controller.continueM();

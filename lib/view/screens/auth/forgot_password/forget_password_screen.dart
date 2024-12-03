@@ -1,3 +1,4 @@
+import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +14,8 @@ class ForgetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ForgotPasswordControllerImp controller = Get.find<ForgotPasswordControllerImp>();
+    ForgotPasswordControllerImp controller =
+        Get.find<ForgotPasswordControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '129'.tr,
@@ -29,18 +31,19 @@ class ForgetPasswordScreen extends StatelessWidget {
             child: Column(
               children: [
                 //-- Forgot password text --//
-                Text(
-                  '129'.tr,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(
-                  height: 10.0,
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(bottom: 10.0),
+                  child: Text(
+                    '129'.tr,
+                    style: Theme.of(context).textTheme.headlineLarge,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
                 //-- please enter email text --//
                 CustomTextAuth(
                   text: '130'.tr,
                 ),
+                /*---------- Email Text Field -----------*/
                 Container(
                   margin: const EdgeInsets.symmetric(vertical: 70.0),
                   child: CustomFormField(
@@ -49,8 +52,10 @@ class ForgetPasswordScreen extends StatelessWidget {
                     hintText: '4'.tr,
                     suffixIcon: Icons.email_outlined,
                     keyboardType: TextInputType.emailAddress,
-                    validatorMethod: (String? v) {
-                      if (v!.isEmpty) {
+                    validatorMethod: (String? value) {
+                      if (value!.isEmpty) {
+                        return '41'.tr;
+                      } else if (!value.isValidEmail) {
                         return '41'.tr;
                       } else {
                         return null;
@@ -58,11 +63,13 @@ class ForgetPasswordScreen extends StatelessWidget {
                     },
                   ),
                 ),
+                /*---------- Continue Button -----------*/
                 ContinueButton(
                   onPressed: () {
                     if (formKey.currentState!.validate()) {
                       controller.checkMail(
-                          email: controller.emailController.text);
+                        email: controller.emailController.text,
+                      );
                     }
                   },
                 ),

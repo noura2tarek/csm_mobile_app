@@ -12,7 +12,8 @@ class ResetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ResetPasswordControllerImp controller = Get.find<ResetPasswordControllerImp>();
+    ResetPasswordControllerImp controller =
+        Get.find<ResetPasswordControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '135'.tr,
@@ -28,13 +29,13 @@ class ResetPasswordScreen extends StatelessWidget {
             child: Column(
               children: [
                 //-- New password text --//
-                Text(
-                  '136'.tr,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(
-                  height: 3.0,
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(bottom: 3.0),
+                  child: Text(
+                    '136'.tr,
+                    style: Theme.of(context).textTheme.headlineLarge,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
                 // Please enter password text //
                 Text('140'.tr),
@@ -74,15 +75,9 @@ class ResetPasswordScreen extends StatelessWidget {
                     },
                     keyboardType: TextInputType.visiblePassword,
                     obsecure: controller.obsecure2,
-                    onChanged: (v) {
-                      if (!(v.compareTo(controller.passwordController.text) ==
-                          0)) {
-                      } else if ((v
-                              .compareTo(controller.passwordController.text) ==
-                          0)) {}
-                    },
-                    validatorMethod: (String? v) {
-                      if (!(v?.compareTo(controller.passwordController.text) ==
+                    validatorMethod: (String? value) {
+                      if (!(value
+                              ?.compareTo(controller.passwordController.text) ==
                           0)) {
                         return '139'.tr;
                       } else {
