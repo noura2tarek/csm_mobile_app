@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const String baseUrl = 'https://csm-api.aitbeg.com/api/v1';
+  static const String baseUrl = 'https://api.csm.aitbeg.com/api/v1';
   //static const String baseUrl = 'http://192.168.1.5:5000/api/v1';
 
   //--  Auth APIS --//
@@ -152,6 +152,7 @@ class ApiConstants {
 
   // Search in Knowledge using key in query parameters
   static String searchKnowledgePath() => "$baseUrl/knowledge/search";
+
   //------ Announcement Apis  -----//
   //4
   // Get all announcements

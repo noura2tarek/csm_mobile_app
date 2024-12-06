@@ -19,22 +19,24 @@ class DioHelper {
       InterceptorsWrapper(
         onRequest: (options, handler) {
           // Do something before request is sent
-          log('Request ${options.method}: ${options.path}');
-          log('Request body : ${options.data}');
-          log('Request headers : ${options.headers}');
+          //log('Request ${options.method}: ${options.path}');
+          //log('Request body : ${options.data}');
+          //log('Request headers : ${options.headers}');
           return handler.next(options); // continue with the request
         },
         onResponse: (response, handler) {
           // Do something with the response data
-          log('Response ${response.statusCode}: ${response.data}');
-          return handler.next(response); // continue with the response
+          //log('Response ${response.statusCode}: ${response.data}');
+          // continue with the response
+          return handler.next(response);
         },
         onError: (DioException e, ErrorInterceptorHandler handler) {
           // Handle request errors
           if (e.type == DioExceptionType.badResponse) {
             switch (e.response!.statusCode) {
               case 400:
-                log('error: 400 - Bad Request.');
+                //log('error: 400 - Bad Request.');
+                getOb.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
@@ -42,7 +44,8 @@ class DioHelper {
                 );
                 break;
               case 401:
-                log('error: 401 - Unauthorized.');
+                //log('error: 401 - Unauthorized.');
+                getOb.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
@@ -50,7 +53,9 @@ class DioHelper {
                 );
                 break;
               case 404:
-                log('error: 404 - Not found');
+                //log('error: 404 - Not found');
+                // wrong email or password
+                getOb.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
@@ -58,7 +63,8 @@ class DioHelper {
                 );
                 break;
               case 409:
-                log('error: 409 - Conflict with other request.');
+                //log('error: 409 - Conflict with other request.');
+                getOb.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.WARNING),
@@ -68,17 +74,17 @@ class DioHelper {
                 //log('error: 500 - Internal Server Error.');
                 break;
               case 501:
-                log('error: 501 - Not Implemented Server Error.');
+                //log('error: 501 - Not Implemented Server Error.');
                 break;
               case 502:
-                log('error: 502 - Bad Gateway Server Error.');
+                //log('error: 502 - Bad Gateway Server Error.');
                 break;
               default:
-                log('error: ${e.response!.statusCode} - ${e.response?.data['message']}');
+                //log('error: ${e.response!.statusCode} - ${e.response?.data['message']}');
                 break;
             }
           } else if (e.type == DioExceptionType.connectionError) {
-            log('error: Please check your internet connection.');
+            //log('error: Please check your internet connection.');
             getOb.Get.closeAllSnackbars();
             defaultSnackBar(
               message: '152'.tr,
@@ -86,7 +92,8 @@ class DioHelper {
               color: chooseToastColor(ToastStates.NOTIFY),
             );
           }
-          return handler.next(e); // continue with the error
+          // continue with the error
+          return handler.next(e);
         },
       ),
     );
@@ -134,28 +141,6 @@ class DioHelper {
           followRedirects: false,
         ));
   }
-
-  //method to get stream data from api
-  // static Future<Response> getStreamData({
-  //   required String url,
-  //   Map<String, dynamic>? query,
-  //   // API body
-  //   Map<String, dynamic>? data,
-  //   String lang = 'en',
-  //   String? token,
-  // }) async {
-  //   _dio.options.headers = {
-  //     // 'Content-Type': 'application/json',
-  //     'Accept-Language': lang,
-  //     'Authorization': "Bearer $token",
-  //   };
-  //   return await _dio.get(url,
-  //       queryParameters: query,
-  //       data: data,
-  //       options: Options(
-  //         responseType: ResponseType.stream,
-  //       ));
-  // }
 
   //method to send data to api
   static Future<Response> postData({
