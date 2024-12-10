@@ -64,19 +64,19 @@ class AddNoteControllerImp extends AddNoteController {
   //   // Create a list of MultipartFile
   //   List<diop.MultipartFile> fileList = [];
   //
-  //   // for (html.File file in filesA) {
-  //   //   // Convert html.File to Blob and then to MultipartFile
-  //   //   final reader = html.FileReader();
-  //   //   reader.readAsArrayBuffer(file);
-  //   //   await reader.onLoad.first; // Wait for the file to load
-  //   //
-  //   //   final fileBytes = reader.result as List<int>;
-  //   //   diop.MultipartFile multipartFile = diop.MultipartFile.fromBytes(
-  //   //     fileBytes,
-  //   //     filename: file.name, // Use the original file name
-  //   //   );
-  //   //   fileList.add(multipartFile);
-  //   // }
+  // for (html.File file in filesA) {
+  //   // Convert html.File to Blob and then to MultipartFile
+  //   final reader = html.FileReader();
+  //   reader.readAsArrayBuffer(file);
+  //   await reader.onLoad.first; // Wait for the file to load
+  //
+  //   final fileBytes = reader.result as List<int>;
+  //   diop.MultipartFile multipartFile = diop.MultipartFile.fromBytes(
+  //     fileBytes,
+  //     filename: file.name, // Use the original file name
+  //   );
+  //   fileList.add(multipartFile);
+  // }
   //   formData = diop.FormData.fromMap({
   //     'noteAttachement': (fileList.isNotEmpty) ? fileList : null,
   //     "noteTxt": noteTxt,
@@ -93,22 +93,34 @@ class AddNoteControllerImp extends AddNoteController {
     diop.FormData formData = diop.FormData();
     // Create a list of MultipartFile
     List<diop.MultipartFile> fileList = [];
-
-    for (var file in pickedFiles) {
-      // String fileName = basename(file.path);  // Get the file name from the file path
-      fileList.add(diop.MultipartFile.fromFileSync(
-        file.path!,
-        filename: file.name,
-      ));
+    if (pickedFiles.isNotEmpty) {
+      for (var file in pickedFiles) {
+        // Get the file name from the file path
+        // String fileName = basename(file.path);
+        fileList.add(diop.MultipartFile.fromFileSync(
+          file.path!,
+          filename: file.name,
+        ));
+      }
     }
-    formData = diop.FormData.fromMap({
-      'noteAttachement': (fileList.isNotEmpty) ? fileList : null,
-      "noteTxt": noteTxt,
-      "authorId": pUserId,
-      if (ticketType == 'request') 'requestId': id,
-      if (ticketType == 'incident') 'incidentId': id,
-    });
-    postNote(formData: formData);
+    if (fileList.isNotEmpty || noteTxt.isNotEmpty) {
+      formData = diop.FormData.fromMap({
+        'noteAttachement': (fileList.isNotEmpty) ? fileList : [],
+        "noteTxt": noteTxt,
+        "authorId": pUserId,
+        if (ticketType == 'request') 'requestId': id,
+        if (ticketType == 'incident') 'incidentId': id,
+      });
+      postNote(formData: formData);
+    } else {
+      // go back to previous route
+      Get.back();
+      // then show snack bar
+      defaultSnackBar(
+        message: '179'.tr,
+        color: chooseToastColor(ToastStates.NOTIFY),
+      );
+    }
   }
 
   //-- Post ticket note --//
@@ -125,19 +137,19 @@ class AddNoteControllerImp extends AddNoteController {
       // if success
       // go back to previous route
       Get.back();
-      // then show snack bar
-      defaultSnackBar(
-        message: "${value.data['message']}",
-        color: chooseToastColor(ToastStates.SUCCESS),
-      );
       // call get notes again //
       ticketDetailsController.getTicketNotes();
       pickedFiles = <PlatformFile>[].obs;
       filesSizes = <String>[].obs;
       noteController.text = '';
       update();
+      // show snack bar
+      defaultSnackBar(
+        message: "${value.data['message']}",
+        color: chooseToastColor(ToastStates.SUCCESS),
+      );
     }).catchError((error) {
-     // print('error occurred is $error');
+      // print('error occurred is $error');
     });
   }
 

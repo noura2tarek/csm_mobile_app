@@ -36,9 +36,9 @@ class CreateRequestControllerImp extends CreateRequestController {
 
   //-- Add request method --//
   @override
-  Future addRequest({
+  addRequest({
     List<QuestionModel>? questions,
-  }) async {
+  }) {
     DioHelper.postData(
       url: ApiConstants.addRequestPath,
       data: {
@@ -61,13 +61,13 @@ class CreateRequestControllerImp extends CreateRequestController {
       sDigitalCategoryId = '';
       sDigitalSubCategoryId = '';
       sDigitalItemId = '';
-      // then nav back to home
+      // Nav back to home
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
+      // then Get open tickets again
+      openTicketsController.getOpenTickets();
       currentIndex = 0;
       update();
-    }).catchError((error) {
-      update();
-    });
+    }).catchError((error) {});
   }
 
   List<QuestionModel> questionsDataModel = [];

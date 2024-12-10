@@ -239,9 +239,13 @@ class AppStringsAr {
   static const String noOutageText = 'لا يوجد انقطاع فى الخدمات حتى الآن';
   static const String attention = 'انتباه';
 
-  // check our
+  // Ann & outage
   static const String weAreFacingIssues = 'نحن نواجه مشاكل مع';
   static const String service = 'الخدمة';
   static const String outageInfo = 'معلومات الانقطاع';
   static const String comingSoon = 'قريباً';
+
+  // Empty note discarded
+  static const String emptyNoteDiscarded = 'تم التخلص من الملاحظة الفارغة';
+  static const String thisFieldIsRequired = 'هذه الخانة مطلوبة';
 }

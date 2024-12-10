@@ -27,9 +27,9 @@ class AddNoteScreen extends StatelessWidget {
                   noteTxt: controller.noteController.text);
             },
             icon: const Icon(
-              Icons.check_circle_outline,
-              color: AppColors.orange,
-              size: 30.0,
+              Icons.check_circle_outlined,
+              color: AppColors.approveColor,
+              size: 29.0,
             ),
           ),
           /*---------------  Attach Icon Button  ----------------*/
@@ -77,31 +77,53 @@ class AddNoteScreen extends StatelessWidget {
             /*--------- List of attachment files --------*/
             GetX<AddNoteControllerImp>(
               builder: (controller) {
-                 final List<PlatformFile> pickedFiles = controller.pickedFiles;
-                //final List<html.File> pickedFiles = controller.filesA;
+                final List<PlatformFile> pickedFiles = controller.pickedFiles;
                 final List<String> filesSizes = controller.filesSizes;
-                return ListView.builder(
-                  physics: const NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                  itemCount: pickedFiles.length,
-                  itemBuilder: (context, index) => FileRow(
-                      icon: Icons.cancel_outlined,
-                      onPressed: () {
-                        controller.removeFileAttachment(index: index);
-                      },
-                      fileName: pickedFiles[index].name,
-                      fileSize: filesSizes[index],
-                      fileImage: (pickedFiles[index].extension == 'jpg' ||
-                              pickedFiles[index].extension == 'png' ||
-                              pickedFiles[index].extension == 'svg')
-                          ? Assets.imagesPhotoIcon
-                          : Assets.imagesFileIcon,
-                      ),
+                return AttachmentFilesList(
+                  pickedFiles: pickedFiles,
+                  filesSizes: filesSizes,
+                  controller: controller,
                 );
               },
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+//------ List of attachment files widget ------//
+class AttachmentFilesList extends StatelessWidget {
+  const AttachmentFilesList({
+    super.key,
+    required this.pickedFiles,
+    required this.filesSizes,
+    required this.controller,
+  });
+
+  final List<PlatformFile> pickedFiles;
+  final List<String> filesSizes;
+  final AddNoteControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: pickedFiles.length,
+      itemBuilder: (context, index) => FileRow(
+        icon: Icons.cancel_outlined,
+        onPressed: () {
+          controller.removeFileAttachment(index: index);
+        },
+        fileName: pickedFiles[index].name,
+        fileSize: filesSizes[index],
+        fileImage: (pickedFiles[index].extension == 'jpg' ||
+                pickedFiles[index].extension == 'png' ||
+                pickedFiles[index].extension == 'svg')
+            ? Assets.imagesPhotoIcon
+            : Assets.imagesFileIcon,
       ),
     );
   }

@@ -15,12 +15,16 @@ import '../../view/widgets/default_snack_bar.dart';
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
+
   // Pick file
   addAttachment({required BuildContext context});
+
   // Remove file
   removeFileAttachment({required int index});
+
   // Add incident method
   addIncident({required String description});
+
   postIncident({required diop.FormData formData});
 }
 
@@ -61,18 +65,20 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   addIncident({required String description}) async {
     // Create a list of MultipartFile
     List<diop.MultipartFile> fileList = [];
-
-    for (var file in pickedFiles) {
-      // String fileName = basename(file.path);
-      // Get the file name from the file path
-      fileList.add(diop.MultipartFile.fromFileSync(
-        file.path!,
-        filename: file.name,
-      ));
+    if (pickedFiles.isNotEmpty) {
+      for (var file in pickedFiles) {
+        // String fileName = basename(file.path);
+        // Get the file name from the file path
+        fileList.add(diop.MultipartFile.fromFileSync(
+          file.path!,
+          filename: file.name,
+        ));
+      }
     }
+
     diop.FormData formData = diop.FormData.fromMap({
-      "attachment": (fileList.isNotEmpty) ? fileList : null,
-      "description": description,
+      "attachment": (fileList.isNotEmpty) ? fileList : [],
+      "description": description.isEmpty ? "" : description,
       "urgency": urgencyValue,
       "categoryName": sDigitalCategoryName,
       "digitalSubCategoryId": sDigitalSubCategoryId,
@@ -97,9 +103,10 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       defaultSnackBar(
           message: "${value.data['message']}",
           color: chooseToastColor(ToastStates.SUCCESS));
-      // then nav back to home
-      update();
+      // Nav back to home
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
+      // then Get open tickets again
+      openTicketsController.getOpenTickets();
     }).catchError((error) {});
   }
 

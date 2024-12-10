@@ -40,17 +40,25 @@ class DetailsInfoRow extends StatelessWidget {
           ),
         ),
         const SizedBox(
-          width: 12.0,
+          width: 5.0,
         ),
         // second column
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              DetailsCustomText(text: text5,),
-              DetailsCustomText(text: text6,),
-              DetailsCustomText(text: text7,),
-              DetailsCustomText(text: text8,),
+              DetailsCustomText(
+                text: text5,
+              ),
+              DetailsCustomText(
+                text: text6,
+              ),
+              DetailsCustomText(
+                text: text7,
+              ),
+              DetailsCustomText(
+                text: text8,
+              ),
             ],
           ),
         ),

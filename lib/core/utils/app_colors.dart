@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 class AppColors {
   /*------------- Light theme  ----------*/
   static const Color primaryColor = Color(0xff113a72);
+  static const Color green = Colors.green;
+  static const Color amber = Colors.amber;
+  static const Color dRed = Colors.red;
 
   //status text color & reject color
   static const Color redColor = Color(0xffff2b2b);

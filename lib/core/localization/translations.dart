@@ -173,6 +173,8 @@ class MyTranslations extends Translations {
           '176': AppStringsEn.service,
           '177': AppStringsEn.outageInfo,
           '178': AppStringsEn.comingSoon,
+          '179': AppStringsEn.emptyNoteDiscarded,
+          '180': AppStringsEn.thisFieldIsRequired,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -342,6 +344,8 @@ class MyTranslations extends Translations {
           '176': AppStringsAr.service,
           '177': AppStringsAr.outageInfo,
           '178': AppStringsAr.comingSoon,
+          '179': AppStringsAr.emptyNoteDiscarded,
+          '180': AppStringsAr.thisFieldIsRequired,
         },
       };
 }

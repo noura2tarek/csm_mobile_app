@@ -15,11 +15,14 @@ import '../../../widgets/quick_ticket/custom_rich_text.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
 
 class QuickTicketScreen extends StatelessWidget {
-  const QuickTicketScreen({super.key});
+  QuickTicketScreen({super.key});
+
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    QuickTicketControllerImp quickTicketController = Get.find<QuickTicketControllerImp>();
+    QuickTicketControllerImp quickTicketController =
+        Get.find<QuickTicketControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '32'.tr,
@@ -53,15 +56,16 @@ class QuickTicketScreen extends StatelessWidget {
               horizontalPadding: 0.0,
             ),
             /*-------- Options Column - with urgency drop down -------*/
-            CustomOpColumn(
-              urgencyValue: quickTicketController.urgencyValue,
-              urgencyOptions: urgencyOptions,
-              descriptionController:
-                  quickTicketController.descriptionController,
-              // Description star visibility
-              starVisible: false,
-              onChanged: (value) =>
-                  quickTicketController.onChangedUrgency(value: value),
+            Form(
+              key: formKey,
+              child: CustomOpColumn(
+                urgencyValue: quickTicketController.urgencyValue,
+                urgencyOptions: urgencyOptions,
+                descriptionController:
+                    quickTicketController.descriptionController,
+                onChanged: (value) =>
+                    quickTicketController.onChangedUrgency(value: value),
+              ),
             ),
             /*----------- Add Attachment button ----------*/
             Padding(
@@ -120,9 +124,12 @@ class QuickTicketScreen extends StatelessWidget {
             /*------------ Submit button ----------*/
             SubmitButton(
               onPressed: () {
-                quickTicketController.submitQuickTicket(
+                if (formKey.currentState!.validate()) {
+                  quickTicketController.submitQuickTicket(
                     description:
-                        quickTicketController.descriptionController.text);
+                        quickTicketController.descriptionController.text,
+                  );
+                }
               },
             ),
             /*--------- Cancel button --------*/

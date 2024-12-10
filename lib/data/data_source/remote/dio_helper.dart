@@ -19,9 +19,9 @@ class DioHelper {
       InterceptorsWrapper(
         onRequest: (options, handler) {
           // Do something before request is sent
-          //log('Request ${options.method}: ${options.path}');
-          //log('Request body : ${options.data}');
-          //log('Request headers : ${options.headers}');
+          // log('Request ${options.method}: ${options.path}');
+          // log('Request body : ${options.data}');
+          // log('Request headers : ${options.headers}');
           return handler.next(options); // continue with the request
         },
         onResponse: (response, handler) {
@@ -53,7 +53,7 @@ class DioHelper {
                 );
                 break;
               case 404:
-                //log('error: 404 - Not found');
+                // log('error: 404 - Not found');
                 // wrong email or password
                 getOb.Get.closeAllSnackbars();
                 defaultSnackBar(
@@ -88,7 +88,6 @@ class DioHelper {
             getOb.Get.closeAllSnackbars();
             defaultSnackBar(
               message: '152'.tr,
-              textColor: AppColors.white,
               color: chooseToastColor(ToastStates.NOTIFY),
             );
           }

@@ -9,7 +9,7 @@ class DetailsCustomText extends StatelessWidget {
       padding: const EdgeInsetsDirectional.only(bottom: 10.0),
       child: Text(
         text,
-        maxLines: 1,
+        maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style:
         Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0),

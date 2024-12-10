@@ -262,6 +262,7 @@ class TicketDetailsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (controller.notesLoading) const LinearProgressIndicator(),
                 const ContainerDivider(),
                 /*-------------- List of notes -------------*/
                 Padding(

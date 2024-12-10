@@ -83,9 +83,11 @@ class TicketDetailsControllerImp extends TicketDetailsController {
 // -- Get Ticket Notes method --//
   NotesModel? notesModel;
   List<NoteData> ticketNotes = [];
-
+  bool notesLoading = false;
   @override
   getTicketNotes() {
+    notesLoading = true;
+    update();
     DioHelper.getData(
       url: ticketType == "request"
           ? ApiConstants.getRequestNotesPath(id: id)
@@ -94,11 +96,13 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       isLoading = false;
+      notesLoading = false;
       notesModel = NotesModel.fromJson(value.data);
       ticketNotes = notesModel!.data!;
       update();
     }).catchError((error) {
       isLoading = false;
+      notesLoading = false;
       update();
     });
   }

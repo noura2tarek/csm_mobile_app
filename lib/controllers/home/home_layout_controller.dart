@@ -1,4 +1,3 @@
-import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/data/models/item_model.dart';
 import 'package:get/get.dart';
@@ -25,23 +24,23 @@ abstract class HomeLayoutController extends GetxController {
 }
 
 class HomeLayoutControllerImp extends HomeLayoutController {
-  late MyServices services ;
+  late MyServices services;
   CustomerInfoModel? customerInfoModel;
   String? token;
   late ApprovalsControllerImp approvalsController;
 
   @override
   void onInit() {
-    checkInternet();
-    services  = Get.find();
+    services = Get.find();
     int? index = services.currentIndex;
     token = pToken;
-    approvalsController = Get.put(ApprovalsControllerImp(), permanent: false);
     if (index == null) {
       currentIndex = 0;
     } else {
       currentIndex = index;
     }
+    checkInternet();
+    approvalsController = Get.put(ApprovalsControllerImp(), permanent: false);
     super.onInit();
   }
 
@@ -58,7 +57,6 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       Get.closeAllSnackbars();
       defaultSnackBar(
         message: '152'.tr,
-        textColor: AppColors.white,
         color: chooseToastColor(ToastStates.NOTIFY),
       );
     }

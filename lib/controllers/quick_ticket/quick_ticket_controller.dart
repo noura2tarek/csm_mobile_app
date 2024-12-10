@@ -16,12 +16,16 @@ import '../open_tickets/open_tickets_controller.dart';
 abstract class QuickTicketController extends GetxController {
   onChangedUrgency({required String? value});
   onChangedTicketType({required String? value});
+
   //-- Add quick ticket -- //
   submitQuickTicket({required String description});
+
   //-- Post quick ticket -- //
   postQuickTicket({required diop.FormData formData});
+
   //-- Add attachment -- //
   addAttachment({required BuildContext context});
+
   // -- Remove attachment -- //
   removeFileAttachment({required int index});
 }
@@ -55,17 +59,18 @@ class QuickTicketControllerImp extends QuickTicketController {
   submitQuickTicket({required String description}) {
     // Create a list of MultipartFile
     List<diop.MultipartFile> fileList = [];
-
-    for (var file in pickedFiles) {
-      fileList.add(diop.MultipartFile.fromFileSync(
-        file.path!,
-        filename: file.name,
-      ));
+    if (pickedFiles.isNotEmpty) {
+      for (var file in pickedFiles) {
+        fileList.add(diop.MultipartFile.fromFileSync(
+          file.path!,
+          filename: file.name,
+        ));
+      }
     }
 
     diop.FormData formData = diop.FormData.fromMap({
-      //empty string or null.
-      "attachment": (fileList.isNotEmpty) ? fileList : "",
+      //empty list or null.
+      "attachment": (fileList.isNotEmpty) ? fileList : [],
       "description": description,
       "urgency": urgencyValue,
     });
@@ -85,15 +90,15 @@ class QuickTicketControllerImp extends QuickTicketController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
+      // show Snack Bar submitted successfully
+      defaultSnackBar(
+        message: "${value.data['message']}",
+        color: chooseToastColor(ToastStates.SUCCESS),
+      );
+      // then nav back to home
+      Get.offAllNamed(AppRoutes.homeLayoutRoute);
       // call get open tickets again from open tickets controller
       openTicketsController.getOpenTickets();
-      // show  Snack Bar submitted successfully
-      defaultSnackBar(
-          message: "${value.data['message']}",
-          color: chooseToastColor(ToastStates.SUCCESS));
-      // then nav back to home
-      update();
-      Get.offAllNamed(AppRoutes.homeLayoutRoute);
     }).catchError((error) {});
   }
 

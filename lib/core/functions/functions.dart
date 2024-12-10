@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -126,16 +127,16 @@ Color chooseToastColor(ToastStates state) {
   late Color color;
   switch (state) {
     case ToastStates.SUCCESS:
-      color = Colors.green;
+      color = AppColors.green;
       break;
     case ToastStates.WARNING:
-      color = Colors.amber;
+      color = AppColors.amber;
       break;
     case ToastStates.ERROR:
-      color = Colors.red;
+      color = AppColors.dRed;
       break;
     case ToastStates.NOTIFY:
-      color = Colors.grey;
+      color = AppColors.grey300!;
       break;
   }
   return color;
@@ -194,7 +195,7 @@ Future<String?> getDownloadPath() async {
     }
     // ignore: empty_catches
   } catch (err) {}
-  return directory?.path; //  directory?.path;
+  return directory?.path;
 }
 
 //-- check internet method --//

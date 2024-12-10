@@ -49,20 +49,7 @@ class CustomOpColumn extends StatelessWidget {
         /*-------- Description Text field widget -------*/
         Padding(
           padding: const EdgeInsetsDirectional.symmetric(horizontal: 18.0),
-          child: TextField(
-            controller: descriptionController,
-            keyboardType: TextInputType.text,
-            cursorHeight: 25.0,
-            maxLines: 2,
-            decoration: InputDecoration(
-              border: OutlineInputBorder(
-                borderSide: BorderSide(color: AppColors.grey.withOpacity(0.7)),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: AppColors.grey.withOpacity(0.7)),
-              ),
-            ),
-          ),
+          child: DescriptionTextField(descriptionController: descriptionController),
         ),
         const SizedBox(
           height: 20.0,
@@ -93,7 +80,6 @@ class CustomOpColumn extends StatelessWidget {
           horizontalPadding: 0.0,
         ),
         /*-------- Digital categories text -------*/
-
         Visibility(
           visible: operationalVisibility,
           child: Padding(
@@ -107,19 +93,19 @@ class CustomOpColumn extends StatelessWidget {
             ),
           ),
         ),
-
         /*-------- Items of Digital categories -------*/
         Visibility(
           visible: operationalVisibility,
           child: GestureDetector(
             onTap: () {
-               //nav to select category screen
-                Get.offNamed(AppRoutes.selectCategoryRoute);
+              //nav to select category screen
+              Get.offNamed(AppRoutes.selectCategoryRoute);
             },
             child: Container(
               margin: const EdgeInsetsDirectional.all(20.0),
               padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: 8.0, vertical: 10.0,
+                horizontal: 8.0,
+                vertical: 10.0,
               ),
               height: 43.0,
               width: MediaQuery.of(context).size.width / 1.1,
@@ -186,6 +172,36 @@ class CustomOpColumn extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+//
+/*--------------- Description text field widget --------------*/
+class DescriptionTextField extends StatelessWidget {
+  const DescriptionTextField({
+    super.key,
+    required this.descriptionController,
+  });
+
+  final TextEditingController descriptionController;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: descriptionController,
+      keyboardType: TextInputType.text,
+      cursorHeight: 25.0,
+      maxLines: 2,
+      validator: (value) => value!.trim().isEmpty ? '180'.tr : null,
+      decoration: InputDecoration(
+        border: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.grey.withOpacity(0.7)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.grey.withOpacity(0.7)),
+        ),
+      ),
     );
   }
 }
