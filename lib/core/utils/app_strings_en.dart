@@ -48,12 +48,10 @@ class AppStringsEn {
   static const String myOpenTickets = "My Open Tickets";
   static const String viewAll = "View All";
   static const String pending = "Pending";
-  static const String pendingApproval = "Pending Approval";
   static const String opened = "Opened Date: ";
 
   //
   static const String myApprovals = "My Approvals";
-  static const String submitted = 'Submitted: ';
   static const String home = "Home";
   static const String announcements = "Announcements";
   static const String announcement = "Announcement:  ";

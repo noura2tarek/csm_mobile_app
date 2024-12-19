@@ -22,8 +22,8 @@ class MyTranslations extends Translations {
           '14': AppStringsEn.myOpenTickets,
           '15': AppStringsEn.viewAll,
           '16': AppStringsEn.pending,
-          '17': AppStringsEn.opened, //18
-          '18': AppStringsEn.myApprovals, //19
+          '17': AppStringsEn.opened,
+          '18': AppStringsEn.myApprovals,
           '23': AppStringsEn.home,
           '24': AppStringsEn.announcements,
           '25': AppStringsEn.outages,
