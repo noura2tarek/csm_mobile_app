@@ -114,6 +114,7 @@ class TicketDetailsScreen extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.all(13.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    spacing: 10.0,
                     children: [
                       /*------------ Reopen button ----------*/
                       Expanded(
@@ -130,8 +131,12 @@ class TicketDetailsScreen extends StatelessWidget {
                                 bodyText: '115'.tr,
                                 sureForIncident: '116'.tr,
                                 sureForRequest: '117'.tr,
-                                buttonColor:
-                                    AppColors.primaryColor.withOpacity(0.8),
+                                buttonColor: AppColors.primaryColor.withValues(
+                                  alpha: 0.8,
+                                  red: 1.0,
+                                  green: 1.0,
+                                  blue: 1.0,
+                                ),
                                 buttonText: '100'.tr,
                                 // re open method
                                 confirmPressed: () =>
@@ -159,7 +164,6 @@ class TicketDetailsScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10.0),
                       /*------------ Escalate button ----------*/
                       Expanded(
                         child: EscalateButton(
@@ -173,7 +177,12 @@ class TicketDetailsScreen extends StatelessWidget {
                               bodyText: '120'.tr,
                               sureForIncident: '121'.tr,
                               sureForRequest: '122'.tr,
-                              buttonColor: AppColors.redColor.withOpacity(0.8),
+                              buttonColor: AppColors.redColor.withValues(
+                                alpha: 0.8,
+                                red: 1.0,
+                                green: 1.0,
+                                blue: 1.0,
+                              ),
                               buttonText: '99'.tr,
                               // escalate method
                               confirmPressed: () =>
@@ -182,7 +191,6 @@ class TicketDetailsScreen extends StatelessWidget {
                           },
                         ),
                       ),
-                      const SizedBox(width: 10.0),
                       /*------------ Cancel button ----------*/
                       Expanded(
                         child: CancelTicketButton(
@@ -195,8 +203,12 @@ class TicketDetailsScreen extends StatelessWidget {
                               bodyText: '109'.tr,
                               sureForIncident: '110'.tr,
                               sureForRequest: '111'.tr,
-                              buttonColor:
-                                  AppColors.primaryColor.withOpacity(0.8),
+                              buttonColor: AppColors.primaryColor.withValues(
+                                alpha: 0.8,
+                                red: 1.0,
+                                green: 1.0,
+                                blue: 1.0,
+                              ),
                               buttonText: '112'.tr,
                               // cancel method
                               confirmPressed: () =>
@@ -235,10 +247,11 @@ class TicketDetailsScreen extends StatelessWidget {
                                     height: 45.75,
                                     imageUrl: userImage,
                                     fit: BoxFit.cover,
-                                    progressIndicatorBuilder: (context, url,
-                                            downloadProgress) =>
-                                        CircularProgressIndicator(
-                                            value: downloadProgress.progress),
+                                    progressIndicatorBuilder:
+                                        (context, url, downloadProgress) =>
+                                            CircularProgressIndicator(
+                                      value: downloadProgress.progress,
+                                    ),
                                     errorWidget: (context, url, error) =>
                                         const Icon(Icons.error),
                                   )
@@ -277,7 +290,8 @@ class TicketDetailsScreen extends StatelessWidget {
                       List<String> noteAttachments =
                           ticketNotes[index].noteAttachment ?? [];
                       return Visibility(
-                        visible: (noteTxt.isNotEmpty && noteAttachments.isNotEmpty),
+                        visible:
+                            (noteTxt.isNotEmpty && noteAttachments.isNotEmpty),
                         child: Padding(
                           padding: const EdgeInsetsDirectional.symmetric(
                               vertical: 15.0),
@@ -293,7 +307,8 @@ class TicketDetailsScreen extends StatelessWidget {
                                     clipBehavior: Clip.antiAliasWithSaveLayer,
                                     decoration: const BoxDecoration(
                                       borderRadius: BorderRadius.all(
-                                          Radius.circular(45.0)),
+                                        Radius.circular(45.0),
+                                      ),
                                     ),
                                     child: (ticketNotes[index].authorImage !=
                                                 null &&
