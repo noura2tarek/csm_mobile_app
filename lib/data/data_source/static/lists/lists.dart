@@ -250,7 +250,7 @@ List<GetPage<dynamic>>? getPages = [
   ),
   GetPage(
     name: AppRoutes.verifyCodeRoute,
-    page: () => VerifyCodeScreen(),
+    page: () => const VerifyCodeScreen(),
     binding: VerifyCodeBindings(),
   ),
   GetPage(
@@ -260,7 +260,7 @@ List<GetPage<dynamic>>? getPages = [
   ),
   GetPage(
     name: AppRoutes.successResetPasswordRoute,
-    page: () => SuccessResetPasswordScreen(),
+    page: () => const SuccessResetPasswordScreen(),
     binding: SuccessResetBindings(),
   ),
   // GetPage(
@@ -270,18 +270,18 @@ List<GetPage<dynamic>>? getPages = [
   // Home
   GetPage(
     name: AppRoutes.homeLayoutRoute,
-    page: () => HomeLayout(),
+    page: () => const HomeLayout(),
     binding: LayoutBindings(),
   ),
   GetPage(
     name: AppRoutes.homeRoute,
-    page: () => HomeScreen(),
+    page: () => const HomeScreen(),
     // binding: HomeBindings(),
   ),
   // Ticket
   GetPage(
     name: AppRoutes.chooseTicketTypeRoute,
-    page: () => ChooseTicketTypeScreen(),
+    page: () => const ChooseTicketTypeScreen(),
     binding: TicketTypeBindings(),
   ),
   GetPage(
@@ -291,25 +291,25 @@ List<GetPage<dynamic>>? getPages = [
   ),
   GetPage(
     name: AppRoutes.myOpenTicketsRoute,
-    page: () => MyOpenTicketsScreen(),
+    page: () => const MyOpenTicketsScreen(),
     binding: OpenTicketsBindings(),
   ),
   // Approvals route
   GetPage(
     name: AppRoutes.myApprovalsRoute,
-    page: () => MyApprovalsScreen(),
+    page: () => const MyApprovalsScreen(),
     binding: ApprovalsBindings(),
   ),
   // Ticket Details Route
   GetPage(
     name: AppRoutes.ticketDetailsRoute,
-    page: () => TicketDetailsScreen(),
+    page: () => const TicketDetailsScreen(),
     binding: TicketDetailsBindings(),
   ),
   // Add Note route
   GetPage(
     name: AppRoutes.addNoteRoute,
-    page: () => AddNoteScreen(),
+    page: () => const AddNoteScreen(),
     binding: AddNoteBindings(),
   ),
   // Approval Details route
@@ -321,30 +321,30 @@ List<GetPage<dynamic>>? getPages = [
   // Category
   GetPage(
     name: AppRoutes.selectCategoryRoute,
-    page: () => SelectCategoryScreen(),
+    page: () => const SelectCategoryScreen(),
     binding: CategoryBindings(),
   ),
   GetPage(
     name: AppRoutes.selectSubCategoryRoute,
-    page: () => SelectSubCategoryScreen(),
+    page: () => const SelectSubCategoryScreen(),
     binding: SubCategoryBindings(),
   ),
   // Issues route
   GetPage(
     name: AppRoutes.selectIncidentIssueRoute,
-    page: () => SelectIncidentIssue(),
+    page: () => const SelectIncidentIssue(),
     binding: IssueBindings(),
   ),
   // Create incident route
   GetPage(
     name: AppRoutes.createIncidentRoute,
-    page: () => CreateIncidentScreen(),
+    page: () => const CreateIncidentScreen(),
     binding: IncidentBindings(),
   ),
   // Items route
   GetPage(
     name: AppRoutes.selectCategoryItemRoute,
-    page: () => SelectCategoryItemScreen(),
+    page: () => const SelectCategoryItemScreen(),
     binding: CategoryItemBindings(),
   ),
   // Issues Questions -- delete later
@@ -361,25 +361,25 @@ List<GetPage<dynamic>>? getPages = [
   // Contact us Route
   GetPage(
     name: AppRoutes.contactRoute,
-    page: () => ContactScreen(),
+    page: () => const ContactScreen(),
     binding: ContactBindings(),
   ),
   // Terms and conditions
   GetPage(
     name: AppRoutes.termsRoute,
-    page: () => TermsAndConditions(),
+    page: () => const TermsAndConditions(),
     binding: TermsBindings(),
   ),
   // Privacy policy
   GetPage(
     name: AppRoutes.privacyRoute,
-    page: () => PrivacyPolicy(),
+    page: () => const PrivacyPolicy(),
     binding: PrivacyBindings(),
   ),
   // Settings Route
   GetPage(
     name: AppRoutes.settingsRoute,
-    page: () => SettingsScreen(),
+    page: () => const SettingsScreen(),
   ),
   // Chat
   GetPage(
@@ -389,35 +389,35 @@ List<GetPage<dynamic>>? getPages = [
   // Search
   GetPage(
     name: AppRoutes.searchRoute,
-    page: () => SearchScreen(),
+    page: () => const SearchScreen(),
     binding: SearchBindings(),
   ),
   // Knowledge base
   GetPage(
     name: AppRoutes.knowledgeBaseRoute,
-    page: () => KnowledgeBaseScreen(),
+    page: () => const KnowledgeBaseScreen(),
     binding: KnowledgeBindings(),
   ),
   GetPage(
     name: AppRoutes.knowledgeDetailsRoute,
-    page: () => KnowledgeDetailsScreen(),
+    page: () => const KnowledgeDetailsScreen(),
     binding: KnowledgeDetailsBindings(),
   ),
   GetPage(
     name: AppRoutes.searchKnowledgeRoute,
-    page: () => SearchKnowledgeScreen(),
+    page: () => const SearchKnowledgeScreen(),
     binding: SearchKnBindings(),
   ),
   // announcement details route
   GetPage(
     name: AppRoutes.announcementDetailsRoute,
-    page: () => AnnouncementDetailsScreen(),
+    page: () => const AnnouncementDetailsScreen(),
     binding: AnnouncementDetailsBindings(),
   ),
   // Outage details route
   GetPage(
     name: AppRoutes.outageDetailsRoute,
-    page: () => OutageDetailsScreen(),
+    page: () => const OutageDetailsScreen(),
     binding: OutageDetailsBindings(),
   ),
 ];
