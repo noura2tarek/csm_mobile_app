@@ -69,8 +69,7 @@ class QuickTicketControllerImp extends QuickTicketController {
     }
 
     diop.FormData formData = diop.FormData.fromMap({
-      //empty list or null.
-      "attachment": (fileList.isNotEmpty) ? fileList : [],
+      "attachment": (fileList.isNotEmpty) ? fileList : null,
       "description": description,
       "urgency": urgencyValue,
     });

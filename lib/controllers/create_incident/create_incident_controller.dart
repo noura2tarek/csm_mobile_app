@@ -77,7 +77,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     }
 
     diop.FormData formData = diop.FormData.fromMap({
-      "attachment": (fileList.isNotEmpty) ? fileList : [],
+      "attachment": (fileList.isNotEmpty) ? fileList : null,
       "description": description.isEmpty ? "" : description,
       "urgency": urgencyValue,
       "categoryName": sDigitalCategoryName,
