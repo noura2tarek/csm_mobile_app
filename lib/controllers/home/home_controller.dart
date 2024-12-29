@@ -69,7 +69,7 @@ class HomeControllerImp extends HomeController {
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     openTicketsController.getOpenTickets();
-    if (homeLayoutController.isManagerV == true || isManager) {
+    if (isManager == true) {
       approvalsController.getApprovals();
     }
   }
