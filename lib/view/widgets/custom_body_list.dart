@@ -1,7 +1,6 @@
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:csm_app/view/widgets/reactive_file_widget.dart';
-import 'package:csm_app/view/widgets/ticket_details/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_colors.dart';
@@ -11,19 +10,20 @@ import 'container_divider.dart';
 import 'knowledge_Base/kn_details_headline.dart';
 import 'knowledge_Base/kn_info_text.dart';
 import 'my_divider.dart';
+import 'ticket_details_widgets/custom_text.dart';
 
 class CustomBodyList extends StatelessWidget {
   CustomBodyList({
     super.key,
     this.knowledgeData,
     this.firstTitle,
-    this.firstValue,
+    this.firstValue = '',
     this.secondTitle,
-    this.secondValue,
+    this.secondValue = '',
     this.thirdTitle,
-    this.thirdValue,
+    this.thirdValue = '',
     this.type,
-    this.fourthValue,
+    this.fourthValue = '',
     this.fifthValue,
     required this.attachments,
     required this.guiId,
@@ -36,15 +36,15 @@ class CustomBodyList extends StatelessWidget {
   final bool isKnowledge;
   final KnowledgeData? knowledgeData;
   String? firstTitle;
-  String? firstValue;
+  String firstValue;
   String? secondTitle;
-  String? secondValue;
+  String secondValue;
   String? thirdTitle;
-  String? thirdValue;
+  String thirdValue;
   final String? type;
   final String? guiId;
   final String? id;
-  final String? fourthValue;
+  final String fourthValue;
   final List<String>? fifthValue;
   final List<AttachmentData>? attachments;
   final bool isOutage;
@@ -117,21 +117,32 @@ class CustomBodyList extends StatelessWidget {
           ),
         ),
         const ContainerDivider(),
-        /*----------- Knowledge details ----------*/
-        CustomText(
-          text: firstTitle ?? "",
-          fontSize: 17.0,
-        ),
-        KnInfoText(text: firstValue ?? ""),
-        const MyDivider(),
-        CustomText(
-          text: secondTitle ?? "",
-          fontSize: 17.0,
-        ),
-        KnInfoText(text: secondValue ?? ""),
-        Visibility(visible: isOutage || isKnowledge, child: const MyDivider()),
+        /*----------- Knowledge or announcement or outage details ----------*/
         Visibility(
-          visible: isOutage || isKnowledge,
+          visible: firstValue.isNotEmpty,
+          child: CustomText(
+            text: firstTitle ?? "",
+            fontSize: 17.0,
+          ),
+        ),
+        KnInfoText(text: firstValue),
+        Visibility(
+          visible: firstValue.isNotEmpty,
+          child: const MyDivider(),
+        ),
+        Visibility(
+          visible: secondValue.isNotEmpty,
+          child: CustomText(
+            text: secondTitle ?? "",
+            fontSize: 17.0,
+          ),
+        ),
+        KnInfoText(text: secondValue),
+        Visibility(
+            visible: (isOutage || isKnowledge) && secondValue.isNotEmpty,
+            child: const MyDivider()),
+        Visibility(
+          visible: (isOutage || isKnowledge) && thirdValue.isNotEmpty,
           child: CustomText(
             text: thirdTitle ?? "",
             fontSize: 17.0,
@@ -139,12 +150,16 @@ class CustomBodyList extends StatelessWidget {
         ),
         Visibility(
           visible: isOutage || isKnowledge,
-          child: KnInfoText(text: thirdValue ?? ""),
+          child: KnInfoText(text: thirdValue),
         ),
-        Visibility(visible: isKnowledge, child: const MyDivider()),
-        //work around fix - fourth title
         Visibility(
-          visible: type == 'Known Error' && isKnowledge == true,
+            visible: isKnowledge && thirdValue.isNotEmpty,
+            child: const MyDivider()),
+        // work around fix - fourth title
+        Visibility(
+          visible: type == 'Known Error' &&
+              isKnowledge == true &&
+              fourthValue.isNotEmpty,
           child: CustomText(
             text: '162'.tr,
             fontSize: 17.0,
@@ -153,9 +168,11 @@ class CustomBodyList extends StatelessWidget {
         // Fourth value //
         Visibility(
           visible: type == 'Known Error' && isKnowledge == true,
-          child: KnInfoText(text: fourthValue ?? ""),
+          child: KnInfoText(text: fourthValue),
         ),
-        Visibility(visible: type == 'Known Error', child: const MyDivider()),
+        Visibility(
+            visible: type == 'Known Error' && fourthValue.isNotEmpty,
+            child: const MyDivider()),
         // Keywords -- fifth title
         Visibility(
           visible: isKnowledge,

@@ -19,14 +19,14 @@ class DioHelper {
       InterceptorsWrapper(
         onRequest: (options, handler) {
           // Do something before request is sent
-          // log('Request ${options.method}: ${options.path}');
-          // log('Request body : ${options.data}');
-          // log('Request headers : ${options.headers}');
+          log('Request ${options.method}: ${options.path}');
+          log('Request body : ${options.data}');
+          log('Request headers : ${options.headers}');
           return handler.next(options); // continue with the request
         },
         onResponse: (response, handler) {
           // Do something with the response data
-          //log('Response ${response.statusCode}: ${response.data}');
+          log('Response ${response.statusCode}: ${response.data}');
           // continue with the response
           return handler.next(response);
         },
@@ -35,7 +35,7 @@ class DioHelper {
           if (e.type == DioExceptionType.badResponse) {
             switch (e.response!.statusCode) {
               case 400:
-                //log('error: 400 - Bad Request.');
+                log('error: 400 - Bad Request.');
                 getOb.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
@@ -44,7 +44,7 @@ class DioHelper {
                 );
                 break;
               case 401:
-                //log('error: 401 - Unauthorized.');
+                log('error: 401 - Unauthorized.');
                 getOb.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
@@ -53,8 +53,8 @@ class DioHelper {
                 );
                 break;
               case 404:
-                // log('error: 404 - Not found');
-                // wrong email or password
+                 log('error: 404 - Not found');
+                // wrong email or password or no results
                 getOb.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
@@ -71,7 +71,7 @@ class DioHelper {
                 );
                 break;
               case 500:
-                //log('error: 500 - Internal Server Error.');
+                log('error: 500 - Internal Server Error.');
                 break;
               case 501:
                 //log('error: 501 - Not Implemented Server Error.');

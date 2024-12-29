@@ -75,10 +75,10 @@ class AddNoteScreen extends StatelessWidget {
             ),
             const Spacer(),
             /*--------- List of attachment files --------*/
-            GetX<AddNoteControllerImp>(
+            GetBuilder<AddNoteControllerImp>(
               builder: (controller) {
-                final List<PlatformFile> pickedFiles = controller.pickedFiles;
-                final List<String> filesSizes = controller.filesSizes;
+                 List<PlatformFile> pickedFiles = controller.pickedFiles;
+                 List<String> filesSizes = controller.filesSizes;
                 return AttachmentFilesList(
                   pickedFiles: pickedFiles,
                   filesSizes: filesSizes,

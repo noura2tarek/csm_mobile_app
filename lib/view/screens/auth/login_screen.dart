@@ -96,7 +96,7 @@ class LoginScreen extends StatelessWidget {
                         controller: controller.passwordController,
                         hintText: '5'.tr,
                         keyboardType: TextInputType.visiblePassword,
-                        obsecure: controller.obsecure,
+                        obsecure: controller.secure,
                         suffixIcon: controller.suffixIcon,
                         suffixPressed: () {
                           controller.changePasswordVisibility();

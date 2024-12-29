@@ -34,10 +34,10 @@ class _ReactiveFileWidgetState extends State<ReactiveFileWidget> {
   late bool fileExists;
   double progress = 0;
   late String filePath;
-  late CancelToken cancelToken;
+  late CancelToken _cancelToken;
 
   //-- Download method -- //
-  downloadF({
+  _downloadF({
     required String url,
     required String path,
   }) async {
@@ -57,7 +57,7 @@ class _ReactiveFileWidgetState extends State<ReactiveFileWidget> {
             progress = (count / total);
           });
         },
-        cancelToken: cancelToken,
+        cancelToken: _cancelToken,
       );
       setState(() {
         isDownloading = false;
@@ -71,12 +71,12 @@ class _ReactiveFileWidgetState extends State<ReactiveFileWidget> {
   }
 
   //-- start Download method --//
-  startDownload({required String url}) async {
-    cancelToken = CancelToken();
+  _startDownload({required String url}) async {
+    _cancelToken = CancelToken();
     var storePath = await getPath();
     filePath = '$storePath/${widget.fileName}';
     if (await Permission.storage.request().isGranted) {
-      downloadF(url: url, path: filePath);
+      _downloadF(url: url, path: filePath);
     } else {
       var status = await Permission.manageExternalStorage.request();
       if (status.isDenied) {
@@ -84,19 +84,19 @@ class _ReactiveFileWidgetState extends State<ReactiveFileWidget> {
       } else if (status.isPermanentlyDenied) {
         openAppSettings();
       } else {
-        downloadF(url: url, path: filePath);
+        _downloadF(url: url, path: filePath);
       }
     }
   }
 
   //-- Cancel download --//
-  cancelDownload() {
-    cancelDownloadF(cancelToken: cancelToken, isDownloading: isDownloading);
+  _cancelDownload() {
+    cancelDownloadF(cancelToken: _cancelToken, isDownloading: isDownloading);
     setState(() {});
   }
 
   //-- Check if file exists method --//
-  checkFileExistF() async {
+  _checkFileExistF() async {
     bool isExist = await checkFileExist(fileName: widget.fileName);
     setState(() {
       fileExists = isExist;
@@ -106,10 +106,10 @@ class _ReactiveFileWidgetState extends State<ReactiveFileWidget> {
   @override
   void initState() {
     super.initState();
-    cancelToken = CancelToken();
+    _cancelToken = CancelToken();
     isDownloading = false;
     fileExists = false;
-    checkFileExistF();
+    _checkFileExistF();
   }
 
   @override
@@ -145,7 +145,7 @@ class _ReactiveFileWidgetState extends State<ReactiveFileWidget> {
         visible: !fileExists,
         child: IconButton(
           onPressed: () {
-            startDownload(url: widget.url);
+            _startDownload(url: widget.url);
           },
           icon: isDownloading
               ? Stack(
@@ -156,7 +156,8 @@ class _ReactiveFileWidgetState extends State<ReactiveFileWidget> {
                       strokeWidth: 2.4,
                       backgroundColor: Colors.grey,
                       valueColor: const AlwaysStoppedAnimation<Color>(
-                          AppColors.primaryColor),
+                          AppColors.primaryColor,
+                      ),
                     ),
                     IconButton(
                         icon: const Icon(
@@ -164,7 +165,7 @@ class _ReactiveFileWidgetState extends State<ReactiveFileWidget> {
                           size: 16.0,
                         ),
                         onPressed: () {
-                          cancelDownload();
+                          _cancelDownload();
                         })
                   ],
                 )

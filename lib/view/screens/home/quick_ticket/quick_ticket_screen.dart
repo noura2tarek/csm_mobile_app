@@ -2,7 +2,7 @@ import 'package:csm_app/controllers/quick_ticket/quick_ticket_controller.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../core/utils/app_images.dart';
+import '../../../../core/functions/functions.dart';
 import '../../../../data/data_source/static/lists/lists.dart';
 import '../../../widgets/create_ticket/cancel_button.dart';
 import '../../../widgets/create_ticket/submit_button.dart';
@@ -101,11 +101,8 @@ class QuickTicketScreen extends StatelessWidget {
                       icon: Icons.cancel_outlined,
                       fileName: pickedFiles[index].name,
                       fileSize: filesSizes[index],
-                      fileImage: (pickedFiles[index].extension == 'jpg' ||
-                              pickedFiles[index].extension == 'png' ||
-                              pickedFiles[index].extension == 'svg')
-                          ? Assets.imagesPhotoIcon
-                          : Assets.imagesFileIcon,
+                      fileImage: fileAttachmentImage(
+                          extension: pickedFiles[index].extension ?? ''),
                     );
                   },
                 );

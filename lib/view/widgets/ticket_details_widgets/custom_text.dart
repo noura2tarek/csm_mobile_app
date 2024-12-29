@@ -19,15 +19,21 @@ class CustomText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsetsDirectional.only(
-          start: startPadding, bottom: bottomPadding, top: topPadding),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-              color: AppColors.grey3,
-              fontSize: fontSize,
-            ),
+    return Visibility(
+      visible: text.isNotEmpty,
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(
+          start: startPadding,
+          bottom: bottomPadding,
+          top: topPadding,
+        ),
+        child: Text(
+          text,
+          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: AppColors.grey3,
+                fontSize: fontSize,
+              ),
+        ),
       ),
     );
   }

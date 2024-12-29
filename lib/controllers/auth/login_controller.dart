@@ -32,10 +32,10 @@ class LoginControllerImp extends LoginController {
   late TextEditingController passwordController;
   late LocaleController localeController;
   IconData suffixIcon = Icons.visibility_outlined;
-  bool obsecure = true;
+  bool secure = true;
   late bool checkValue;
   Rx<bool> isLoading = false.obs;
-
+  late HomeLayoutControllerImp homeLayoutController;
   @override
   void onInit() {
     emailController = TextEditingController();
@@ -44,6 +44,7 @@ class LoginControllerImp extends LoginController {
     passwordController.text = userPassword ?? '';
     localeController = Get.find<LocaleController>();
     checkValue = rememberMeValue == 'true' ? true : false;
+    homeLayoutController = Get.put(HomeLayoutControllerImp(), permanent: true);
     super.onInit();
   }
 
@@ -68,10 +69,13 @@ class LoginControllerImp extends LoginController {
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
       isLoading(false);
       pUserId = decodedToken['id'];
+       homeLayoutController.getAllItems();
+       homeLayoutController.getCustomerInfo();
       await CacheHelper.savaData(key: 'token', value: pToken);
       SecureStorage.write(key: 'userId', value: pUserId).then((value) {
         return Get.offAllNamed(AppRoutes.homeLayoutRoute);
       });
+
       // if (decodedToken['userType'] == 'customer') {
       //   Get.offAllNamed(AppRoutes.homeLayoutRoute);
       // } else {
@@ -84,15 +88,15 @@ class LoginControllerImp extends LoginController {
 
   @override
   changePasswordVisibility() {
-    obsecure = !obsecure;
+    secure = !secure;
     suffixIcon =
-        obsecure ? Icons.visibility_outlined : Icons.visibility_off_outlined;
+        secure ? Icons.visibility_outlined : Icons.visibility_off_outlined;
     update();
   }
 
   @override
   goToForgetPassword() {
-    Get.toNamed(AppRoutes.forgotPasswordRoute); // off named
+    Get.toNamed(AppRoutes.forgotPasswordRoute);
   }
 
   //---- Remember me logic ----//
@@ -115,7 +119,6 @@ class LoginControllerImp extends LoginController {
     SecureStorage.deleteData(key: 'userId');
     CacheHelper.removeData(key: 'currentIndex').then((_) {
       currentIndex = 0;
-      HomeLayoutControllerImp().dispose();
       Get.offAllNamed(AppRoutes.loginRoute);
     });
   }

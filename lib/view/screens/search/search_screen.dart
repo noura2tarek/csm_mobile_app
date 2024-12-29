@@ -17,49 +17,55 @@ class SearchScreen extends StatelessWidget {
         searchController.searchController;
     LocaleController localeController = Get.find<LocaleController>();
     List<String> items = searchController.stringItems;
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: false,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios,
-            size: 18.0,
-          ),
-          onPressed: () {
-            Get.back();
-          },
-        ),
-        title: Column(
-          children: [
-            // Auto complete text field and suggest options. //
-            AutoCompleteField(
-              items: items,
-              cancelIconVisibility: searchController.cancelView,
-              onChangedF: (value) {
-                searchController.refreshCancel(
-                    controller: searchTextController);
+    return GetX<SearchControllerImp>(
+      builder: (controller) {
+        List<TicketData> ticketsList = [];
+        ticketsList = controller.ticketsList;
+        return Scaffold(
+          appBar: AppBar(
+            centerTitle: false,
+            leading: IconButton(
+              icon: const Icon(
+                Icons.arrow_back_ios,
+                size: 18.0,
+              ),
+              onPressed: () {
+                Get.back();
               },
-              onSelectedF: (value) {
-                searchController.search(searchString: value.toString());
-              },
-              onSubmittedF: (value) {
-                searchController.search(searchString: value.toString());
-              },
-              languageValue: localeController.languageValue,
-              sTextEditingController: searchTextController,
             ),
-          ],
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: 10.0, vertical: 10.0),
-        /*--------- List of tickets in result of search --------*/
-        child: GetX<SearchControllerImp>(
-          builder: (controller) {
-            List<TicketData> ticketsList = [];
-            ticketsList = controller.ticketsList;
-            return ConditionalBuilder(
+            title: Column(
+              children: [
+                // Auto complete text field and suggest options. //
+                AutoCompleteField(
+                  items: items,
+                  cancelIconVisibility: searchController.cancelView,
+                  onChangedF: (value) {
+                    searchController.refreshCancel(
+                        controller: searchTextController);
+                  },
+                  onSelectedF: (value) {
+                    searchController.search(searchString: value.toString());
+                  },
+                  onSubmittedF: (value) {
+                    searchController.search(searchString: value.toString());
+                  },
+                  languageValue: localeController.languageValue,
+                  sTextEditingController: searchTextController,
+                ),
+              ],
+            ),
+            bottom: controller.isLoading.value
+                ? const PreferredSize(
+                    preferredSize: Size.fromHeight(1.0),
+                    child: LinearProgressIndicator(),
+                  )
+                : null,
+          ),
+          body: Padding(
+            padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: 10.0, vertical: 10.0),
+            /*--------- List of tickets in result of search --------*/
+            child: ConditionalBuilder(
               condition: ticketsList.isNotEmpty,
               builder: (context) => ListView.builder(
                 scrollDirection: Axis.vertical,
@@ -94,10 +100,10 @@ class SearchScreen extends StatelessWidget {
                   )),
                 );
               },
-            );
-          },
-        ),
-      ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

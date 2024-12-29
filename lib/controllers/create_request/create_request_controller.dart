@@ -8,7 +8,6 @@ import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
 import '../../data/models/question_model.dart';
 import '../../view/widgets/default_snack_bar.dart';
-import '../open_tickets/open_tickets_controller.dart';
 
 abstract class CreateRequestController extends GetxController {
   // add request method
@@ -20,7 +19,6 @@ class CreateRequestControllerImp extends CreateRequestController {
   String sDigitalSubCategoryId = '';
   String sDigitalItemId = '';
   late List<TextEditingController> controllersList;
-  late OpenTicketsControllerImp openTicketsController;
   late LocaleController localeController;
 
   @override
@@ -30,7 +28,6 @@ class CreateRequestControllerImp extends CreateRequestController {
     sDigitalSubCategoryId = Get.arguments['sDigitalSubCategoryId'];
     sDigitalItemId = Get.arguments['sDigitalItemId'];
     controllersList = [];
-    openTicketsController = Get.find<OpenTicketsControllerImp>();
     localeController = Get.find<LocaleController>();
   }
 
@@ -45,7 +42,7 @@ class CreateRequestControllerImp extends CreateRequestController {
         "digitalCategoryId": sDigitalCategoryId,
         "digitalSubCategoryId": sDigitalSubCategoryId,
         "digitalItemId": sDigitalItemId,
-        "questionsAndAnswers": (questions != null)
+        "questionsAndAnswers": (questions != null && questions.isNotEmpty)
             ? questions.map((e) => e.toJson()).toList()
             : [],
       },
@@ -53,7 +50,7 @@ class CreateRequestControllerImp extends CreateRequestController {
       token: pToken,
     ).then((value) {
       // if success
-      // show  Snack Bar submitted successfully
+      // Show Snack Bar submitted successfully
       defaultSnackBar(
           message: "${value.data['message']}",
           color: chooseToastColor(ToastStates.SUCCESS));
@@ -63,8 +60,6 @@ class CreateRequestControllerImp extends CreateRequestController {
       sDigitalItemId = '';
       // Nav back to home
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
-      // then Get open tickets again
-      openTicketsController.getOpenTickets();
       currentIndex = 0;
       update();
     }).catchError((error) {});

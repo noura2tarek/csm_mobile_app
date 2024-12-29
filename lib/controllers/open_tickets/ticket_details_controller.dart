@@ -84,6 +84,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   NotesModel? notesModel;
   List<NoteData> ticketNotes = [];
   bool notesLoading = false;
+
   @override
   getTicketNotes() {
     notesLoading = true;
@@ -193,7 +194,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getTicketDetails();
-    getTicketNotes();
   }
 
   @override

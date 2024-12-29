@@ -52,7 +52,7 @@ class ResetPasswordScreen extends StatelessWidget {
                         controller.changePassword1Visibility();
                       },
                       keyboardType: TextInputType.visiblePassword,
-                      obsecure: controller.obsecure1,
+                      obsecure: controller.secure1,
                       validatorMethod: (String? v) {
                         if (v!.isEmpty) {
                           return '42'.tr;
@@ -74,7 +74,7 @@ class ResetPasswordScreen extends StatelessWidget {
                       controller.changePassword2Visibility();
                     },
                     keyboardType: TextInputType.visiblePassword,
-                    obsecure: controller.obsecure2,
+                    obsecure: controller.secure2,
                     validatorMethod: (String? value) {
                       if (!(value
                               ?.compareTo(controller.passwordController.text) ==

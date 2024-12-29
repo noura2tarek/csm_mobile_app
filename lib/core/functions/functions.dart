@@ -11,6 +11,8 @@ import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:basic_utils/basic_utils.dart';
 
+import '../utils/app_images.dart';
+
 //Public methods
 /*  ------- Get file size method -------- */
 String getFileSizeString({required int bytes, int decimals = 0}) {
@@ -38,10 +40,10 @@ Future<List<PlatformFile>?> pickFile() async {
 }
 
 /*  ------- Pick file Attachment Method -------- */
-pickFileAttachment(
-    {required RxList<PlatformFile> pickedFiles,
-    required RxList<String> filesSizes,
-    required BuildContext context}) {
+Future<void> pickFileAttachment(
+    {required List<PlatformFile> pickedFiles,
+    required List<String> filesSizes,
+    required BuildContext context}) async {
   if (pickedFiles.length == 3) {
     // attachEnabled(false);
     // Attach only 3 files warning
@@ -55,7 +57,7 @@ pickFileAttachment(
     ).show();
     return;
   }
-  pickFile().then((List<PlatformFile>? files) async {
+  await pickFile().then((List<PlatformFile>? files) {
     if (files != null) {
       for (var file in files) {
         //the file's size must not exceed 5
@@ -251,4 +253,16 @@ extension EmailValidator on String {
         r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$');
     return emailRegex.hasMatch(this);
   }
+}
+
+//-- File Attachment image method --//
+String fileAttachmentImage({required String extension}) {
+  String image = '';
+  extension == 'png' ||
+          extension == 'jpeg' ||
+          extension == 'jpg' ||
+          extension == 'svg'
+      ? image = Assets.imagesPhotoIcon
+      : image = Assets.imagesFileIcon;
+  return image;
 }

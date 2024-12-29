@@ -24,6 +24,7 @@ class OutageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var date = outageModel?.createdFrom;
+    String description = outageModel?.description ?? "";
     return InkWell(
       onTap: onTab,
       child: Card(
@@ -45,11 +46,11 @@ class OutageCard extends StatelessWidget {
           padding: const EdgeInsetsDirectional.all(14.0),
           width: Get.width,
           decoration: BoxDecoration(
-            color: AppColors.white.withOpacity(0.8),
+            color: AppColors.white,
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.12),
+                color: Colors.grey,
                 spreadRadius: 3,
                 blurRadius: 5,
               ),
@@ -68,7 +69,7 @@ class OutageCard extends StatelessWidget {
                       Assets.imagesOutageIcon,
                       height: 25.0,
                       width: 25.0,
-                      color: AppColors.redColor.withOpacity(0.8),
+                      color: AppColors.redColor,
                     ),
                   ),
                   Text(
@@ -91,10 +92,13 @@ class OutageCard extends StatelessWidget {
               //-- Summary Text --//
               KnowledgeText(text: capitalize(outageModel?.summary ?? "")),
               //-- Description text --//
-              Padding(
-                padding: const EdgeInsetsDirectional.symmetric(vertical: 6.0),
-                child: CustomDescriptionText(
-                  subTitle: outageModel?.description ?? "",
+              Visibility(
+                visible: description.isNotEmpty,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.symmetric(vertical: 6.0),
+                  child: CustomDescriptionText(
+                    subTitle: description,
+                  ),
                 ),
               ),
               if (date != null && date.isNotEmpty) CustomDateText(date: date),

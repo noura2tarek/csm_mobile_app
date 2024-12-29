@@ -27,7 +27,6 @@ class CSM extends StatelessWidget {
   Widget build(BuildContext context) {
     LocaleController controller = Get.put(LocaleController(), permanent: true);
     return RefreshConfiguration(
-      //headerBuilder: () => WaterDropHeader(),
       footerBuilder: () => const ClassicFooter(),
       headerTriggerDistance: 80.0,
       springDescription: const SpringDescription(

@@ -6,13 +6,16 @@ class CustomDescriptionText extends StatelessWidget {
   final String subTitle;
   @override
   Widget build(BuildContext context) {
-    return Text(
-      capitalize(subTitle),
-      overflow: TextOverflow.ellipsis,
-      maxLines: 1,
-      style: Theme.of(context).textTheme.bodySmall!.copyWith(
-        fontWeight: FontWeight.w400,
-        fontSize: 14.0,
+    return Visibility(
+      visible: subTitle.isNotEmpty,
+      child: Text(
+        capitalize(subTitle),
+        overflow: TextOverflow.ellipsis,
+        maxLines: 1,
+        style: Theme.of(context).textTheme.bodySmall!.copyWith(
+          fontWeight: FontWeight.w400,
+          fontSize: 14.0,
+        ),
       ),
     );
   }

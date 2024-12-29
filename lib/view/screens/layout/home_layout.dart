@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:csm_app/view/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/home/home_layout_controller.dart';
@@ -49,10 +49,8 @@ class HomeLayout extends StatelessWidget {
           // -- User image --//
           GetBuilder<HomeLayoutControllerImp>(
             builder: (controller) {
-              String? userImage;
-              if (controller.customerInfoModel?.data?.image != null) {
-                userImage = controller.customerInfoModel?.data?.image!;
-              }
+              String userImage = '';
+              userImage = controller.customerInfoModel?.data?.image ?? '';
               return Padding(
                 padding: const EdgeInsetsDirectional.only(end: 18.0, top: 4.0),
                 child: Container(
@@ -62,18 +60,9 @@ class HomeLayout extends StatelessWidget {
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(15.0)),
                   ),
-                  child: (userImage != null && userImage.isNotEmpty)
-                      ? CachedNetworkImage(
-                          width: 32.0,
-                          height: 32.0,
+                  child: (userImage.isNotEmpty)
+                      ? CustomNetworkImage(
                           imageUrl: userImage,
-                          fit: BoxFit.cover,
-                          progressIndicatorBuilder:
-                              (context, url, downloadProgress) =>
-                                  CircularProgressIndicator(
-                                      value: downloadProgress.progress),
-                          errorWidget: (context, url, error) =>
-                              const Icon(Icons.error),
                         )
                       : Image.asset(Assets.imagesProfileIcon),
                 ),
@@ -100,13 +89,13 @@ class HomeLayout extends StatelessWidget {
                     start: 14.0, top: 14.0, bottom: 14.0),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16.0),
-                  color: AppColors.white.withOpacity(0.2),
+                  color: AppColors.white,
                 ),
                 child: Row(
                   children: [
                     Icon(
                       Icons.search,
-                      color: AppColors.white.withOpacity(0.7),
+                      color: AppColors.white,
                     ),
                     const SizedBox(
                       width: 10.0,
@@ -114,7 +103,7 @@ class HomeLayout extends StatelessWidget {
                     Text(
                       '10'.tr,
                       style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                            color: AppColors.white.withOpacity(0.7),
+                            color: AppColors.white,
                             fontSize: 14.0,
                           ),
                     ),
@@ -142,7 +131,7 @@ class HomeLayout extends StatelessWidget {
                     size: 27.0,
                     color: currentIndex == 0
                         ? AppColors.primaryColor
-                        : AppColors.grey2.withOpacity(0.8),
+                        : AppColors.grey2,
                   ),
                   label: '23'.tr),
               BottomNavigationBarItem(
@@ -175,7 +164,7 @@ class HomeLayout extends StatelessWidget {
                     Icons.menu,
                     color: currentIndex == 4
                         ? AppColors.primaryColor
-                        : AppColors.grey2.withOpacity(0.8),
+                        : AppColors.grey2,
                   ),
                   label: '27'.tr),
             ],

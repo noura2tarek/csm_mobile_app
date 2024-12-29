@@ -7,13 +7,9 @@ import '../../data/data_source/static/values/values.dart';
 abstract class HomeController extends GetxController {
   // abstract methods here
   goToChooseTicketType();
-
   goToQuickTicket();
-
   goToKnowledgeBase();
-
   goToMyOpenTickets();
-
   goToMyApprovals();
 
   // on refresh

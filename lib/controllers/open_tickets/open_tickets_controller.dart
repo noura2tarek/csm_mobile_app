@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import '../../core/functions/functions.dart';
 import '../../core/utils/app_routes.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
@@ -35,7 +35,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
   void onInit() async {
     localeController = Get.find<LocaleController>();
     refreshController = RefreshController(initialRefresh: false);
-    bool networkConnection = await checkInternetC();
+   bool networkConnection = await checkInternetC();
     if (networkConnection == true) {
       await getOpenTickets();
     }
@@ -83,7 +83,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
     refreshController.refreshCompleted();
   }
 
-  @override
+   @override
   Future<void> onLoading() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getOpenTickets();

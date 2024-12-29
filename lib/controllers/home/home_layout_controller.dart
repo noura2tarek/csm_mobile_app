@@ -1,6 +1,7 @@
 import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/data/models/item_model.dart';
 import 'package:get/get.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import '../../core/functions/functions.dart';
 import '../../core/services/services.dart';
 import '../../core/utils/app_routes.dart';
@@ -26,14 +27,12 @@ abstract class HomeLayoutController extends GetxController {
 class HomeLayoutControllerImp extends HomeLayoutController {
   late MyServices services;
   CustomerInfoModel? customerInfoModel;
-  String? token;
   late ApprovalsControllerImp approvalsController;
 
   @override
   void onInit() {
     services = Get.find();
     int? index = services.currentIndex;
-    token = pToken;
     if (index == null) {
       currentIndex = 0;
     } else {
@@ -48,8 +47,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   @override
   Future<void> checkInternet() async {
     //check internet
-    bool connection = await checkInternetC();
-    networkConnection = connection;
+    bool connection = await InternetConnectionChecker().hasConnection;
     if (connection == true) {
       getCustomerInfo();
       getAllItems();
@@ -79,7 +77,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     DioHelper.getData(
       url: ApiConstants.getCustomerInfoPath,
       // get token from public variable
-      token: token,
+      token: pToken,
     ).then((value) {
       customerInfoModel = CustomerInfoModel.fromJson(value.data);
       if (customerInfoModel?.data?.manager == 0) {
@@ -119,10 +117,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     ).then((value) {
       itemsModel = ItemModel.fromJson(value.data);
       final List<ItemData> itemsData = itemsModel!.data!;
-      final List<ItemData> itemsOfUserCom = itemsData
-          .where((element) =>
-              (element.companyId == customerInfoModel?.data?.companyId))
-          .toList();
+      final List<ItemData> itemsOfUserCom = itemsData;
       for (var element in itemsOfUserCom) {
         stringItems.add(element.itemName!);
       }

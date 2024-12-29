@@ -1,4 +1,3 @@
-import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
@@ -15,13 +14,10 @@ import '../../view/widgets/default_snack_bar.dart';
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
-
   // Pick file
   addAttachment({required BuildContext context});
-
   // Remove file
   removeFileAttachment({required int index});
-
   // Add incident method
   addIncident({required String description});
 
@@ -37,7 +33,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
   String sDigitalItemName = '';
   String urgencyValue = AppStringsEn.low;
   late TextEditingController descriptionController;
-  late OpenTicketsControllerImp openTicketsController;
   late LocaleController localeController;
 
   // picked file variables
@@ -53,7 +48,6 @@ class CreateIncidentControllerImp extends CreateIncidentController {
     sDigitalItemId = Get.arguments['sDigitalItemId'];
     sDigitalItemName = Get.arguments['sDigitalItemName'];
     descriptionController = TextEditingController();
-    openTicketsController = Get.find<OpenTicketsControllerImp>();
     localeController = Get.find<LocaleController>();
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
@@ -99,14 +93,12 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
       // if success
-      // show  Snack Bar submitted successfully
+      // Show Snack Bar submitted successfully
       defaultSnackBar(
           message: "${value.data['message']}",
           color: chooseToastColor(ToastStates.SUCCESS));
       // Nav back to home
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
-      // then Get open tickets again
-      openTicketsController.getOpenTickets();
     }).catchError((error) {});
   }
 

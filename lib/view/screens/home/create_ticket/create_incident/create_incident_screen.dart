@@ -3,7 +3,7 @@ import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../core/utils/app_images.dart';
+import '../../../../../core/functions/functions.dart';
 import '../../../../../data/data_source/static/lists/lists.dart';
 import '../../../../widgets/create_ticket/cancel_button.dart';
 import '../../../../widgets/create_ticket/submit_button.dart';
@@ -17,7 +17,8 @@ class CreateIncidentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CreateIncidentControllerImp controller = Get.find<CreateIncidentControllerImp>();
+    CreateIncidentControllerImp controller =
+        Get.find<CreateIncidentControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '65'.tr,
@@ -69,11 +70,8 @@ class CreateIncidentScreen extends StatelessWidget {
                       icon: Icons.cancel_outlined,
                       fileName: pickedFiles[index].name,
                       fileSize: filesSizes[index],
-                      fileImage: (pickedFiles[index].extension == 'jpg' ||
-                              pickedFiles[index].extension == 'png' ||
-                              pickedFiles[index].extension == 'svg')
-                          ? Assets.imagesPhotoIcon
-                          : Assets.imagesFileIcon,
+                      fileImage: fileAttachmentImage(
+                          extension: pickedFiles[index].extension ?? ""),
                     );
                   },
                 );

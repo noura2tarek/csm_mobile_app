@@ -29,9 +29,9 @@ class AddNoteControllerImp extends AddNoteController {
   late String id;
 
   // picked file variables
-  late RxList<PlatformFile> pickedFiles;
-  late RxList<String> filesSizes;
-  late RxList<File> filesA;
+  late List<PlatformFile> pickedFiles;
+  late List<String> filesSizes;
+  late List<File> filesA;
 
   @override
   void onInit() {
@@ -40,9 +40,9 @@ class AddNoteControllerImp extends AddNoteController {
     ticketDetailsController = Get.put(TicketDetailsControllerImp());
     ticketType = Get.arguments['ticketType'];
     id = Get.arguments['id'];
-    pickedFiles = <PlatformFile>[].obs;
-    filesSizes = <String>[].obs;
-    filesA = <File>[].obs;
+    pickedFiles = <PlatformFile>[];
+    filesSizes = <String>[];
+    filesA = <File>[];
     super.onInit();
   }
 
@@ -54,38 +54,8 @@ class AddNoteControllerImp extends AddNoteController {
       context: context,
       pickedFiles: pickedFiles,
       filesSizes: filesSizes,
-    );
-    update();
+    ).then((value) => update());
   }
-
-  // add note multiple file in web
-  // uploadMultipleFilesNote({required String noteTxt}) async {
-  //   diop.FormData formData = diop.FormData();
-  //   // Create a list of MultipartFile
-  //   List<diop.MultipartFile> fileList = [];
-  //
-  // for (html.File file in filesA) {
-  //   // Convert html.File to Blob and then to MultipartFile
-  //   final reader = html.FileReader();
-  //   reader.readAsArrayBuffer(file);
-  //   await reader.onLoad.first; // Wait for the file to load
-  //
-  //   final fileBytes = reader.result as List<int>;
-  //   diop.MultipartFile multipartFile = diop.MultipartFile.fromBytes(
-  //     fileBytes,
-  //     filename: file.name, // Use the original file name
-  //   );
-  //   fileList.add(multipartFile);
-  // }
-  //   formData = diop.FormData.fromMap({
-  //     'noteAttachement': (fileList.isNotEmpty) ? fileList : null,
-  //     "noteTxt": noteTxt,
-  //     "authorId": pUserId,
-  //     if (ticketType == 'request') 'requestId': id,
-  //     if (ticketType == 'incident') 'incidentId': id,
-  //   });
-  //   postNote(formData: formData);
-  // }
 
   @override
   addNoteToTicket({required String noteTxt}) async {
@@ -105,7 +75,7 @@ class AddNoteControllerImp extends AddNoteController {
     }
     if (fileList.isNotEmpty || noteTxt.isNotEmpty) {
       formData = diop.FormData.fromMap({
-        'noteAttachement': (fileList.isNotEmpty) ? fileList : [],
+        'noteAttachement': (fileList.isNotEmpty) ? fileList : null,
         "noteTxt": noteTxt,
         "authorId": pUserId,
         if (ticketType == 'request') 'requestId': id,
@@ -115,7 +85,7 @@ class AddNoteControllerImp extends AddNoteController {
     } else {
       // go back to previous route
       Get.back();
-      // then show snack bar
+      // then show snack bar empty note discarded
       defaultSnackBar(
         message: '179'.tr,
         color: chooseToastColor(ToastStates.NOTIFY),
@@ -163,17 +133,17 @@ class AddNoteControllerImp extends AddNoteController {
   @override
   void dispose() {
     noteController.dispose();
-    pickedFiles = <PlatformFile>[].obs;
-    filesSizes = <String>[].obs;
-    filesA = <File>[].obs;
+    pickedFiles = <PlatformFile>[];
+    filesSizes = <String>[];
+    filesA = <File>[];
     super.dispose();
   }
 
   @override
   void onClose() {
-    pickedFiles = <PlatformFile>[].obs;
-    filesSizes = <String>[].obs;
-    filesA = <File>[].obs;
+    pickedFiles = <PlatformFile>[];
+    filesSizes = <String>[];
+    filesA = <File>[];
     super.onClose();
   }
 }

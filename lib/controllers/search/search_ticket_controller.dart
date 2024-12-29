@@ -27,6 +27,7 @@ class SearchControllerImp extends SearchController {
   late HomeLayoutControllerImp homeLayoutController;
   late LocaleController localeController;
   List<String> stringItems = [];
+  Rx<bool> isLoading = false.obs;
 
   @override
   void onInit() {
@@ -45,6 +46,7 @@ class SearchControllerImp extends SearchController {
   search({required String? searchString}) {
     ticketsList.value = <TicketData>[].obs;
     noResults('');
+    isLoading(true);
     DioHelper.getData(
       url: ApiConstants.searchTicketPath(
         itemName: (searchString == null || searchString.isEmpty)
@@ -55,9 +57,11 @@ class SearchControllerImp extends SearchController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
+      isLoading(false);
       ticketsModel = TicketsModel.fromJson(value.data);
       ticketsList.value = ticketsModel.data!;
     }).catchError((error) {
+      isLoading(false);
       noResults('143'.tr);
       //log("error occurred =============");
     });

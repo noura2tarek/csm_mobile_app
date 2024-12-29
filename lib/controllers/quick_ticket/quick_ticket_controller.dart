@@ -11,7 +11,6 @@ import '../../core/utils/app_strings_en.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
 import '../../view/widgets/default_snack_bar.dart';
-import '../open_tickets/open_tickets_controller.dart';
 
 abstract class QuickTicketController extends GetxController {
   onChangedUrgency({required String? value});
@@ -34,7 +33,6 @@ class QuickTicketControllerImp extends QuickTicketController {
   String urgencyValue = AppStringsEn.low;
   String ticketTypeValue = AppStringsEn.request;
   late TextEditingController descriptionController;
-  late OpenTicketsControllerImp openTicketsController;
   late LocaleController localeController;
 
   // picked file variables
@@ -46,7 +44,6 @@ class QuickTicketControllerImp extends QuickTicketController {
   void onInit() {
     descriptionController = TextEditingController();
     super.onInit();
-    openTicketsController = Get.find<OpenTicketsControllerImp>();
     localeController = Get.find<LocaleController>();
     pickedFiles = <PlatformFile>[].obs;
     filesSizes = <String>[].obs;
@@ -89,15 +86,13 @@ class QuickTicketControllerImp extends QuickTicketController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      // show Snack Bar submitted successfully
+      // Show Snack Bar submitted successfully
       defaultSnackBar(
         message: "${value.data['message']}",
         color: chooseToastColor(ToastStates.SUCCESS),
       );
       // then nav back to home
       Get.offAllNamed(AppRoutes.homeLayoutRoute);
-      // call get open tickets again from open tickets controller
-      openTicketsController.getOpenTickets();
     }).catchError((error) {});
   }
 

@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,8 +18,8 @@ class ResetPasswordControllerImp extends ResetPasswordController {
   late TextEditingController confirmPasswordController;
   IconData suffixIcon1 = Icons.visibility_outlined;
   IconData suffixIcon2 = Icons.visibility_outlined;
-  bool obsecure1 = true;
-  bool obsecure2 = true;
+  bool secure1 = true;
+  bool secure2 = true;
   late LocaleController localeController;
   late String userEmail;
 
@@ -49,23 +48,23 @@ class ResetPasswordControllerImp extends ResetPasswordController {
       // After finish go to success reset password screen
       Get.offNamed(AppRoutes.successResetPasswordRoute);
     }).catchError((error) {
-      log(error.toString());
+      //log(error.toString());
     });
   }
 
   @override
   changePassword1Visibility() {
-    obsecure1 = !obsecure1;
+    secure1 = !secure1;
     suffixIcon1 =
-        obsecure1 ? Icons.visibility_outlined : Icons.visibility_off_outlined;
+        secure1 ? Icons.visibility_outlined : Icons.visibility_off_outlined;
     update();
   }
 
   @override
   changePassword2Visibility() {
-    obsecure2 = !obsecure2;
+    secure2 = !secure2;
     suffixIcon2 =
-        obsecure2 ? Icons.visibility_outlined : Icons.visibility_off_outlined;
+        secure2 ? Icons.visibility_outlined : Icons.visibility_off_outlined;
     update();
   }
 

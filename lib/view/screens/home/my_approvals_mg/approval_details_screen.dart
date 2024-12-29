@@ -14,11 +14,11 @@ import '../../../widgets/custom_button.dart';
 import '../../../widgets/my_divider.dart';
 import '../../../widgets/approvals/approve_button.dart';
 import '../../../widgets/questions_screen/custom_question_column.dart';
-import '../../../widgets/ticket_details/column_details.dart';
-import '../../../widgets/ticket_details/custom_body_text.dart';
-import '../../../widgets/ticket_details/custom_text.dart';
-import '../../../widgets/ticket_details/details_info_row.dart';
-import '../../../widgets/ticket_details/info_custom_text.dart';
+import '../../../widgets/ticket_details_widgets/column_details.dart';
+import '../../../widgets/ticket_details_widgets/custom_body_text.dart';
+import '../../../widgets/ticket_details_widgets/custom_text.dart';
+import '../../../widgets/ticket_details_widgets/details_info_row.dart';
+import '../../../widgets/ticket_details_widgets/info_custom_text.dart';
 
 class ApprovalDetailsScreen extends StatelessWidget {
   ApprovalDetailsScreen({super.key});
@@ -128,27 +128,16 @@ class ApprovalDetailsScreen extends StatelessWidget {
                           text: '150'.tr,
                         ),
                       /*----------- Questions and answers list ----------*/
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(bottom: 15.0),
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          scrollDirection: Axis.vertical,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: questionsAndAnswersList.length,
-                          itemBuilder: (context, index) {
-                            controllersList[index].text =
-                                questionsAndAnswersList[index].answer ?? "";
-                            return CustomQuestionColumn(
-                              fontSize: 15.0,
-                              startPadding: 23.0,
-                              height: 45.0,
-                              enabled: false,
-                              questionText: questions[index],
-                              answerController: controllersList[index],
-                            );
-                          },
+                      if (questionsAndAnswersList.isNotEmpty)
+                        Padding(
+                          padding:
+                              const EdgeInsetsDirectional.only(bottom: 15.0),
+                          child: QuestionsAndAnswersList(
+                            questionsAndAnswersList: questionsAndAnswersList,
+                            controllersList: controllersList,
+                            questions: questions,
+                          ),
                         ),
-                      ),
                       if (questionsAndAnswersList.isNotEmpty ||
                           summary.isNotEmpty)
                         const MyDivider(),
@@ -254,8 +243,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                                             .rejectReasonController.text,
                                       );
                                     },
-                                    bgColor:
-                                        AppColors.primaryColor.withOpacity(0.8),
+                                    bgColor: AppColors.primaryColor,
                                   ),
                                 ],
                               ),
@@ -271,6 +259,43 @@ class ApprovalDetailsScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/////////////////////////////////////////////
+/*----------- Questions and answers list view ----------*/
+class QuestionsAndAnswersList extends StatelessWidget {
+  const QuestionsAndAnswersList({
+    super.key,
+    required this.questionsAndAnswersList,
+    required this.controllersList,
+    required this.questions,
+  });
+
+  final List<QuestionDetailsData> questionsAndAnswersList;
+  final List<TextEditingController> controllersList;
+  final List<String> questions;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      shrinkWrap: true,
+      scrollDirection: Axis.vertical,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: questionsAndAnswersList.length,
+      itemBuilder: (context, index) {
+        controllersList[index].text =
+            questionsAndAnswersList[index].answer ?? "";
+        return CustomQuestionColumn(
+          fontSize: 15.0,
+          startPadding: 23.0,
+          height: 45.0,
+          enabled: false,
+          questionText: questions[index],
+          answerController: controllersList[index],
+        );
+      },
     );
   }
 }
