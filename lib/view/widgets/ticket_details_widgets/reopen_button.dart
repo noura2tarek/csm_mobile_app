@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 import '../custom_button.dart';
 
-class EscalateButton extends StatelessWidget {
-  const EscalateButton({super.key, required this.onPressed});
+class ReopenButton extends StatelessWidget {
+  const ReopenButton({super.key, required this.onPressed});
 
   final void Function()? onPressed;
 
@@ -13,9 +13,9 @@ class EscalateButton extends StatelessWidget {
     return CustomButton(
       height: 41.0,
       //width: MediaQuery.of(context).size.width / 2.0,
-      bgColor: AppColors.redColor.withOpacity(0.8),
+      bgColor: AppColors.primaryColor,
       borderRadius: 4.0,
-      buttonText: '99'.tr,
+      buttonText: '100'.tr,
       onPressed: onPressed,
     );
   }
