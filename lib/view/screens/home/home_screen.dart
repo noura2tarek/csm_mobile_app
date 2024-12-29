@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
       onRefresh: hController.onRefresh,
       child: ListView(
         children: [
-          /* ----------- choose create ticket, quick ticket or knowledge. row ---------- */
+          /* ----------- Choose create ticket, quick ticket or knowledge. row ---------- */
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 21.0, top: 21.0),
             child: Row(
@@ -123,7 +123,7 @@ class HomeScreen extends StatelessWidget {
                     );
                   },
                   fallback: (context) {
-                    Future.delayed(const Duration(seconds: 2), () {});
+                    Future.delayed(const Duration(seconds: 3), () {});
                     return const EmptyOpenTickets();
                   },
                 );
@@ -135,7 +135,7 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 25.0),
           /* ------------ My Approvals & view all Texts ----------- */
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
+            builder: (hLayoutController) => Visibility(
               visible: isManager,
               child: Padding(
                 padding:
@@ -186,7 +186,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       fallback: (context) {
-                        Future.delayed(const Duration(seconds: 2), () {});
+                        Future.delayed(const Duration(seconds: 3), () {});
                         return const EmptyApprovals();
                       },
                     );

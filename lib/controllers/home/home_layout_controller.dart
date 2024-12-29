@@ -16,13 +16,9 @@ abstract class HomeLayoutController extends GetxController {
   // abstract methods here
   // get customer info  & all items in page initialization
   getCustomerInfo();
-
   getAllItems();
-
   goToSearchPage();
-
   goToChatPage();
-
   changeBottomIndex(int index);
 
   Future<void> checkInternet();
@@ -78,6 +74,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     update();
   }
 
+  //bool isManagerV = false;
   @override
   getCustomerInfo() {
     DioHelper.getData(
@@ -88,16 +85,17 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       customerInfoModel = CustomerInfoModel.fromJson(value.data);
       if (customerInfoModel?.data?.manager == 0) {
         isManager = false;
+       // update();
       } else {
         isManager = true;
         approvalsController.getApprovals();
+       // update();
       }
       // get from model:
       // get image
       // get first name
       // bool manager
       // company id
-      update();
     }).catchError((error) {
       //log(error.toString());
     });
