@@ -19,9 +19,9 @@ class DioHelper {
       InterceptorsWrapper(
         onRequest: (options, handler) {
           // Do something before request is sent
-          // log('Request ${options.method}: ${options.path}');
-          // log('Request body : ${options.data}');
-          // log('Request headers : ${options.headers}');
+          //log('Request ${options.method}: ${options.path}');
+          //log('Request body : ${options.data}');
+          //log('Request headers : ${options.headers}');
           return handler.next(options); // continue with the request
         },
         onResponse: (response, handler) {
