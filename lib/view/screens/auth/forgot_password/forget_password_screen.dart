@@ -10,7 +10,7 @@ import '../../../widgets/choose_ticket_type/continue_button.dart';
 class ForgetPasswordScreen extends StatelessWidget {
   ForgetPasswordScreen({super.key});
 
-  final formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class ForgetPasswordScreen extends StatelessWidget {
             vertical: 33.0,
           ),
           child: Form(
-            key: formKey,
+            key: _formKey,
             child: Column(
               children: [
                 //-- Forgot password text --//
@@ -66,7 +66,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                 /*---------- Continue Button -----------*/
                 ContinueButton(
                   onPressed: () {
-                    if (formKey.currentState!.validate()) {
+                    if (_formKey.currentState!.validate()) {
                       controller.checkMail(
                         email: controller.emailController.text,
                       );

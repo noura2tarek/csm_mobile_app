@@ -71,7 +71,8 @@ class CreateIncidentScreen extends StatelessWidget {
                       fileName: pickedFiles[index].name,
                       fileSize: filesSizes[index],
                       fileImage: fileAttachmentImage(
-                          extension: pickedFiles[index].extension ?? ""),
+                          extension: pickedFiles[index].extension ?? "",
+                      ),
                     );
                   },
                 );

@@ -53,7 +53,7 @@ class DioHelper {
                 );
                 break;
               case 404:
-                 // log('error: 404 - Not found');
+                //log('error: 404 - Not found');
                 // wrong email or password or no results
                 getOb.Get.closeAllSnackbars();
                 defaultSnackBar(
@@ -71,7 +71,7 @@ class DioHelper {
                 );
                 break;
               case 500:
-                //log('error: 500 - Internal Server Error.');
+                // log('error: 500 - Internal Server Error.');
                 break;
               case 501:
                 //log('error: 501 - Not Implemented Server Error.');

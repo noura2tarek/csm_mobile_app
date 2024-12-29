@@ -5,15 +5,15 @@ import '../../../core/utils/app_colors.dart';
 import '../my_divider.dart';
 
 class AutoCompleteField extends StatelessWidget {
-  AutoCompleteField(
-      {super.key,
-      required this.items,
-      required this.sTextEditingController,
-      required this.languageValue,
-      required this.onChangedF,
-      required this.onSubmittedF,
-      required this.onSelectedF,
-        required this.cancelIconVisibility,
+  AutoCompleteField({
+    super.key,
+    required this.items,
+    required this.sTextEditingController,
+    required this.languageValue,
+    required this.onChangedF,
+    required this.onSubmittedF,
+    required this.onSelectedF,
+    required this.cancelIconVisibility,
   });
 
   final List<String> items;
@@ -23,7 +23,6 @@ class AutoCompleteField extends StatelessWidget {
   final void Function(String)? onSubmittedF;
   final void Function(String)? onSelectedF;
   final bool cancelIconVisibility;
-
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +46,7 @@ class AutoCompleteField extends StatelessWidget {
           controller: textEditingController,
           focusNode: focusNode,
           onEditingComplete: onEditingComplete,
-          cursorColor: AppColors.white.withOpacity(0.7),
+          cursorColor: AppColors.white.withValues(alpha: 0.7),
           style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                 color: AppColors.white,
                 fontSize: 16.0,
@@ -58,7 +57,9 @@ class AutoCompleteField extends StatelessWidget {
             border: InputBorder.none,
             hintText: '10'.tr,
             hintStyle: Theme.of(context).textTheme.bodySmall!.copyWith(
-                fontSize: 16.0, color: AppColors.white.withOpacity(0.7)),
+                  fontSize: 16.0,
+                  color: AppColors.white.withValues(alpha: 0.7),
+                ),
             suffixIcon: Visibility(
               visible: cancelIconVisibility,
               child: IconButton(

@@ -3,6 +3,7 @@ import 'package:csm_app/data/models/knowledge_model.dart';
 import 'package:csm_app/view/widgets/reactive_file_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../core/functions/functions.dart';
 import '../../core/utils/app_colors.dart';
 import '../../core/utils/app_images.dart';
 import '../../data/models/attachment_model.dart';
@@ -193,9 +194,9 @@ class CustomBodyList extends StatelessWidget {
             },
           ),
         ),
-        //-- White container --//
+        //--- White container ---//
         const ContainerDivider(),
-        //-- Attachments text --//
+        //--- Attachments text ---//
         Visibility(
           visible: attachments?.isNotEmpty ?? false,
           child: CustomText(
@@ -203,7 +204,7 @@ class CustomBodyList extends StatelessWidget {
             fontSize: 16.0,
           ),
         ),
-        //-- White container --//
+        //--- White container ---//
         Visibility(
           visible: attachments?.isNotEmpty ?? false,
           child: const ContainerDivider(),
@@ -218,7 +219,7 @@ class CustomBodyList extends StatelessWidget {
           (index) {
             String attachment = '';
             if (attachments?[index].attachment != null) {
-              attachment = attachments?[index].attachment ?? " ";
+              attachment = attachments?[index].attachment ?? "";
             }
             return Padding(
               padding: const EdgeInsetsDirectional.only(
@@ -242,12 +243,7 @@ class CustomBodyList extends StatelessWidget {
                           ),
                 fileName: attachment,
                 fileImage: (attachment.isNotEmpty)
-                    ? attachment.split('.').last == 'png' ||
-                            attachment.split('.').last == 'jpg' ||
-                            attachment.split('.').last == 'svg' ||
-                            attachment.split('.').last == 'ico'
-                        ? Assets.imagesPhotoIcon
-                        : Assets.imagesFileIcon
+                    ? fileAttachmentImage(extension: attachment.split('.').last)
                     : Assets.imagesFileIcon,
                 startPadding: 0.0,
               ),

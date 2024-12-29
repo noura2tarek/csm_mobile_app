@@ -47,7 +47,7 @@ class TicketContainer extends StatelessWidget {
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.1),
+                color: AppColors.grey.withValues(alpha: 0.2),
                 // Spread radius
                 spreadRadius: 3,
                 blurRadius: 5,

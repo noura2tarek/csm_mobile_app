@@ -31,10 +31,6 @@ class CustomCard extends StatelessWidget {
         elevation: 0.0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8.0),
-          side: const BorderSide(
-            color: AppColors.grey,
-            width: 1.0,
-          ),
         ),
         margin: EdgeInsetsDirectional.only(
           bottom: 12.0,
@@ -45,11 +41,11 @@ class CustomCard extends StatelessWidget {
           padding: const EdgeInsetsDirectional.all(15.0),
           width: Get.width,
           decoration: BoxDecoration(
-            color: AppColors.white.withOpacity(0.8),
+            color: AppColors.white,
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.12),
+                color: AppColors.grey.withValues(alpha: 0.2),
                 // Spread radius
                 spreadRadius: 3,
                 blurRadius: 5,

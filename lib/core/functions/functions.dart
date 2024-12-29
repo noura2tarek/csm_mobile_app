@@ -261,6 +261,7 @@ String fileAttachmentImage({required String extension}) {
   extension == 'png' ||
           extension == 'jpeg' ||
           extension == 'jpg' ||
+          extension == 'JPG' ||
           extension == 'svg'
       ? image = Assets.imagesPhotoIcon
       : image = Assets.imagesFileIcon;

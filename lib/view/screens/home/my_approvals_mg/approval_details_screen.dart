@@ -21,9 +21,7 @@ import '../../../widgets/ticket_details_widgets/details_info_row.dart';
 import '../../../widgets/ticket_details_widgets/info_custom_text.dart';
 
 class ApprovalDetailsScreen extends StatelessWidget {
-  ApprovalDetailsScreen({super.key});
-
-  final formKey = GlobalKey<FormState>();
+  const ApprovalDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

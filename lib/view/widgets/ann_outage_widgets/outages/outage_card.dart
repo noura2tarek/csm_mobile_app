@@ -31,10 +31,6 @@ class OutageCard extends StatelessWidget {
         elevation: 0.0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8.0),
-          side: const BorderSide(
-            color: AppColors.grey,
-            width: 1.0,
-          ),
         ),
         margin: EdgeInsetsDirectional.only(
           bottom: 12.0,
@@ -50,7 +46,7 @@ class OutageCard extends StatelessWidget {
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey,
+                color: AppColors.grey.withValues(alpha: 0.2),
                 spreadRadius: 3,
                 blurRadius: 5,
               ),

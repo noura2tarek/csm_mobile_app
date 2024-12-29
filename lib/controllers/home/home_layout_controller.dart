@@ -16,9 +16,13 @@ abstract class HomeLayoutController extends GetxController {
   // abstract methods here
   // get customer info  & all items in page initialization
   getCustomerInfo();
+
   getAllItems();
+
   goToSearchPage();
+
   goToChatPage();
+
   changeBottomIndex(int index);
 
   Future<void> checkInternet();
@@ -49,8 +53,10 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     //check internet
     bool connection = await InternetConnectionChecker().hasConnection;
     if (connection == true) {
-      getCustomerInfo();
-      getAllItems();
+      if (pToken.isNotEmpty) {
+        getCustomerInfo();
+        getAllItems();
+      }
     } else {
       Get.closeAllSnackbars();
       defaultSnackBar(

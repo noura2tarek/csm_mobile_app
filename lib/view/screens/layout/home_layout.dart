@@ -84,12 +84,13 @@ class HomeLayout extends StatelessWidget {
               onTap: () {
                 hController.goToSearchPage();
               },
+              //-- Search Container --//
               child: Container(
                 padding: const EdgeInsetsDirectional.only(
                     start: 14.0, top: 14.0, bottom: 14.0),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16.0),
-                  color: AppColors.white,
+                  color: AppColors.white.withValues(alpha: 0.2),
                 ),
                 child: Row(
                   children: [

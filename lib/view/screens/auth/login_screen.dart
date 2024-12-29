@@ -12,17 +12,17 @@ import '../../widgets/custom_button.dart';
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
 
-  final formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    LoginControllerImp controller = Get.find<LoginControllerImp>();
+    LoginControllerImp loginController = Get.find<LoginControllerImp>();
     return Scaffold(
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
             child: Form(
-              key: formKey,
+              key: _formKey,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,7 +73,7 @@ class LoginScreen extends StatelessWidget {
                     padding: const EdgeInsetsDirectional.only(
                         start: 30.0, end: 30.0, bottom: 15.0),
                     child: CustomFormField(
-                      controller: controller.emailController,
+                      controller: loginController.emailController,
                       hintText: '4'.tr,
                       keyboardType: TextInputType.emailAddress,
                       validatorMethod: (value) {
@@ -152,7 +152,7 @@ class LoginScreen extends StatelessWidget {
                           // -- Login button --///
                           return CustomButton(
                             onPressed: () {
-                              if (formKey.currentState!.validate()) {
+                              if (_formKey.currentState!.validate()) {
                                 //----- login method ----//
                                 controller.login(
                                   email: controller.emailController.text,
@@ -175,7 +175,7 @@ class LoginScreen extends StatelessWidget {
                       child: TextButton(
                         onPressed: () {
                           // nav to forget password
-                          controller.goToForgetPassword();
+                          loginController.goToForgetPassword();
                         },
                         child: Text(
                           '8'.tr,
