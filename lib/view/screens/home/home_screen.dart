@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
       onRefresh: hController.onRefresh,
       child: ListView(
         children: [
-          /* ----------- choose create ticket, quick ticket or knowledge. row ---------- */
+          /* ----------- Choose create ticket, quick ticket or knowledge. row ---------- */
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 21.0, top: 21.0),
             child: Row(
@@ -94,36 +94,38 @@ class HomeScreen extends StatelessWidget {
                       ticketsList.isNotEmpty || controller.openTicketsLoading,
                   builder: (context) {
                     // Check it user is manager or not , if not the list will be vertical
-                    return ConditionalBuilder(
-                      condition: isManager,
-                      builder: (context) => Skeletonizer(
-                        enabled: controller.openTicketsLoading,
-                        child: SizedBox(
-                          height: Get.height * 0.19,
+                    return GetBuilder<HomeLayoutControllerImp>(
+                      builder: (hLayoutController) => ConditionalBuilder(
+                        condition: hLayoutController.isManagerV,
+                        builder: (context) => Skeletonizer(
+                          enabled: controller.openTicketsLoading,
+                          child: SizedBox(
+                            height: Get.height * 0.19,
+                            child: TicketsListFilled(
+                              ticketsList: controller.openTicketsLoading
+                                  ? dummyTicketData
+                                  : ticketsList,
+                              controller: controller,
+                              scrollDirection: Axis.horizontal,
+                            ),
+                          ),
+                        ),
+                        fallback: (context) => Skeletonizer(
+                          enabled: controller.openTicketsLoading,
                           child: TicketsListFilled(
+                            physics: const NeverScrollableScrollPhysics(),
                             ticketsList: controller.openTicketsLoading
                                 ? dummyTicketData
                                 : ticketsList,
                             controller: controller,
-                            scrollDirection: Axis.horizontal,
+                            scrollDirection: Axis.vertical,
                           ),
-                        ),
-                      ),
-                      fallback: (context) => Skeletonizer(
-                        enabled: controller.openTicketsLoading,
-                        child: TicketsListFilled(
-                          physics: const NeverScrollableScrollPhysics(),
-                          ticketsList: controller.openTicketsLoading
-                              ? dummyTicketData
-                              : ticketsList,
-                          controller: controller,
-                          scrollDirection: Axis.vertical,
                         ),
                       ),
                     );
                   },
                   fallback: (context) {
-                    Future.delayed(const Duration(seconds: 2), () {});
+                    Future.delayed(const Duration(seconds: 3), () {});
                     return const EmptyOpenTickets();
                   },
                 );
@@ -135,8 +137,8 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 25.0),
           /* ------------ My Approvals & view all Texts ----------- */
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
-              visible: isManager,
+            builder: (hLayoutController) => Visibility(
+              visible: hLayoutController.isManagerV || isManager,
               child: Padding(
                 padding:
                     const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
@@ -152,14 +154,14 @@ class HomeScreen extends StatelessWidget {
           ),
           GetBuilder<HomeLayoutControllerImp>(
             builder: (controller) => Visibility(
-              visible: isManager,
+              visible: controller.isManagerV || isManager,
               child: const SizedBox(height: 10.0),
             ),
           ),
           /* ----------- List horizontal of my Approvals ---------- */
           GetBuilder<HomeLayoutControllerImp>(
             builder: (controller) => Visibility(
-              visible: isManager,
+              visible: controller.isManagerV || isManager,
               child: Padding(
                 padding:
                     const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
@@ -186,7 +188,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       fallback: (context) {
-                        Future.delayed(const Duration(seconds: 2), () {});
+                        Future.delayed(const Duration(seconds: 3), () {});
                         return const EmptyApprovals();
                       },
                     );

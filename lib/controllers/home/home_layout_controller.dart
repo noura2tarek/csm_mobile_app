@@ -77,7 +77,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     CacheHelper.savaData(key: 'currentIndex', value: index);
     update();
   }
-
+  bool isManagerV = false;
   @override
   getCustomerInfo() {
     DioHelper.getData(
@@ -87,17 +87,20 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     ).then((value) {
       customerInfoModel = CustomerInfoModel.fromJson(value.data);
       if (customerInfoModel?.data?.manager == 0) {
-        isManager = false;
+        isManagerV = false;
+        isManager = isManagerV;
+        update();
       } else {
-        isManager = true;
+        isManagerV = true;
+        isManager = isManagerV;
         approvalsController.getApprovals();
+        update();
       }
       // get from model:
       // get image
       // get first name
       // bool manager
       // company id
-      update();
     }).catchError((error) {
       //log(error.toString());
     });
@@ -133,3 +136,4 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     });
   }
 }
+
