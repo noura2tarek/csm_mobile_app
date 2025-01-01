@@ -11,8 +11,8 @@ abstract class SearchKnController extends GetxController {
   // Search method
   searchKn({required String? searchKey});
 
-  refreshCancel({required TextEditingController controller});
-
+  refreshCancel({required String searchString});
+  cancelSearch({required TextEditingController controller});
   goToKnowledgeDetails({
     required String? guiId,
     required String? id,
@@ -38,14 +38,16 @@ class SearchKnControllerImp extends SearchKnController {
     knowledgeStrings = knowledgeBaseControllerImp.knowledgeStrings;
     knowledgeList = <KnowledgeData>[].obs;
     noResults = ''.obs;
-    // language = localeController.languageValue;
     super.onInit();
   }
+
+  Rx<bool> isLoading = false.obs;
 
   //-- Search method --//
   @override
   searchKn({required String? searchKey}) {
     noResults('');
+    isLoading(true);
     DioHelper.getData(
       url: ApiConstants.searchKnowledgePath(),
       // get token from public variables
@@ -55,9 +57,11 @@ class SearchKnControllerImp extends SearchKnController {
       },
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
+      isLoading(false);
       knowledgeModel = KnowledgeModel.fromJson(value.data);
       knowledgeList.value = knowledgeModel.data!;
     }).catchError((error) {
+      isLoading(false);
       noResults('143'.tr);
       //log("error occurred =============");
     });
@@ -76,8 +80,14 @@ class SearchKnControllerImp extends SearchKnController {
   bool cancelView = false;
 
   @override
-  refreshCancel({required TextEditingController controller}) {
-    if (controller.text.isEmpty) {
+  cancelSearch({required TextEditingController controller}) {
+    controller.clear();
+    cancelView = false;
+    update();
+  }
+  @override
+  refreshCancel({required String searchString}) {
+    if (searchString.isEmpty) {
       cancelView = false;
     } else {
       cancelView = true;

@@ -13,7 +13,8 @@ class AutoCompleteField extends StatelessWidget {
     required this.onChangedF,
     required this.onSubmittedF,
     required this.onSelectedF,
-    required this.cancelIconVisibility,
+    this.cancelIconVisibility = false,
+    required this.cancelIconOnPressed,
   });
 
   final List<String> items;
@@ -23,6 +24,8 @@ class AutoCompleteField extends StatelessWidget {
   final void Function(String)? onSubmittedF;
   final void Function(String)? onSelectedF;
   final bool cancelIconVisibility;
+  final void Function({required TextEditingController controller})
+      cancelIconOnPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -63,14 +66,15 @@ class AutoCompleteField extends StatelessWidget {
             suffixIcon: Visibility(
               visible: cancelIconVisibility,
               child: IconButton(
-                  onPressed: () {
-                    sTextEditingController.clear();
-                  },
-                  icon: const Icon(
-                    Icons.cancel_outlined,
-                    color: AppColors.white,
-                    size: 22.0,
-                  )),
+                onPressed: () {
+                  cancelIconOnPressed(controller: sTextEditingController);
+                },
+                icon: const Icon(
+                  Icons.cancel_outlined,
+                  color: AppColors.white,
+                  size: 22.0,
+                ),
+              ),
             ),
           ),
         );

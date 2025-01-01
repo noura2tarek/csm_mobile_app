@@ -53,6 +53,8 @@ class CustomBodyList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List<String> keywords = [];
+    keywords = fifthValue ?? [];
     if (isKnowledge) {
       switch (type) {
         case 'How To':
@@ -176,7 +178,7 @@ class CustomBodyList extends StatelessWidget {
             child: const MyDivider()),
         // Keywords -- fifth title
         Visibility(
-          visible: isKnowledge,
+          visible: isKnowledge && keywords.isNotEmpty,
           child: CustomText(
             text: '163'.tr,
             fontSize: 17.0,

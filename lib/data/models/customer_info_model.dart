@@ -17,7 +17,6 @@ class UserData {
   String? image;
   String? email;
   String? mobileNumber;
-  int? supportUser; // bool is support (1) or not (0)
   int? alternativeApprover;
   int? manager; // bool is manager (1) or not (0)
   String? companyName;
@@ -29,7 +28,6 @@ class UserData {
     image = json['image'];
     email = json['email'];
     mobileNumber = json['mobileNumber'];
-    supportUser = json['supportUser'];
     alternativeApprover = json['alternativeApprover'];
     manager = json['manager'];
     companyName = json['companyName'];

@@ -7,11 +7,15 @@ class CustomNetworkImage extends StatelessWidget {
     required this.imageUrl,
     this.width = 32.0,
     this.height = 32.0,
+    this.fit,
+    this.placeholder,
   });
 
   final String imageUrl;
   final double width;
   final double height;
+  final BoxFit? fit;
+  final Widget Function(BuildContext, String)? placeholder;
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +23,12 @@ class CustomNetworkImage extends StatelessWidget {
       width: width,
       height: height,
       imageUrl: imageUrl,
-      fit: BoxFit.cover,
-      progressIndicatorBuilder: (context, url, downloadProgress) =>
-          CircularProgressIndicator(value: downloadProgress.progress),
+      fit: fit,
+      // Use progress indicator or place holder
+      // progressIndicatorBuilder: (context, url, downloadProgress) =>
+      //     CircularProgressIndicator(value: downloadProgress.progress),
       errorWidget: (context, url, error) => const Icon(Icons.error),
+      placeholder: placeholder,
     );
   }
 }

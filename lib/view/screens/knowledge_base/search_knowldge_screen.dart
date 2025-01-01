@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../controllers/knowledge_base/search_kn_controller.dart';
 import '../../widgets/search/auto_complete_field.dart';
 import '../../widgets/knowledge_Base/knowledge_card.dart';
+import '../../widgets/search/no_results_text.dart';
 
 class SearchKnowledgeScreen extends StatelessWidget {
   const SearchKnowledgeScreen({super.key});
@@ -27,20 +28,34 @@ class SearchKnowledgeScreen extends StatelessWidget {
             Get.back();
           },
         ),
-        title: AutoCompleteField(
-          items: knowledgeStrings,
-          cancelIconVisibility: searchController.cancelView,
-          onChangedF: (value) {
-            searchController.refreshCancel(controller: textEditingController);
-          },
-          onSelectedF: (value) {
-            searchController.searchKn(searchKey: value.toString().trim());
-          },
-          onSubmittedF: (value) {
-            searchController.searchKn(searchKey: value.toString().trim());
-          },
-          languageValue: searchController.localeController.languageValue,
-          sTextEditingController: textEditingController,
+        title: Column(
+          children: [
+            GetBuilder<SearchKnControllerImp>(
+              builder: (controller) => AutoCompleteField(
+                items: knowledgeStrings,
+                cancelIconOnPressed: searchController.cancelSearch,
+                cancelIconVisibility: controller.cancelView,
+                onChangedF: (value) {
+                  searchController.refreshCancel(
+                    searchString: value,
+                  );
+                },
+                onSelectedF: (value) {
+                  searchController.searchKn(searchKey: value.toString().trim());
+                },
+                onSubmittedF: (value) {
+                  searchController.searchKn(searchKey: value.toString().trim());
+                },
+                languageValue: searchController.localeController.languageValue,
+                sTextEditingController: textEditingController,
+              ),
+            ),
+            GetX<SearchKnControllerImp>(
+              builder: (controller) => Visibility(
+                  visible: controller.isLoading.value,
+                  child: LinearProgressIndicator()),
+            )
+          ],
         ),
       ),
       body: GetX<SearchKnControllerImp>(
@@ -71,10 +86,10 @@ class SearchKnowledgeScreen extends StatelessWidget {
               fallback: (context) {
                 return GetX<SearchKnControllerImp>(
                   builder: (controller) => Center(
-                      child: Text(
-                    controller.noResults.value,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  )),
+                    child: NoResultsText(
+                      text: controller.noResults.value,
+                    ),
+                  ),
                 );
               },
             ),

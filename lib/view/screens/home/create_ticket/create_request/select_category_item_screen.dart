@@ -14,7 +14,8 @@ class SelectCategoryItemScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CategoryItemControllerImp categoryItemController = Get.find<CategoryItemControllerImp>();
+    CategoryItemControllerImp categoryItemController =
+        Get.find<CategoryItemControllerImp>();
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -26,7 +27,7 @@ class SelectCategoryItemScreen extends StatelessWidget {
           if (controller.itemsList.isNotEmpty) {
             items = controller.itemsList;
           }
-          // Items Grid view list
+          //-- Items Grid view list --//
           return ConditionalBuilder(
             condition: items.isNotEmpty || controller.isLoading,
             builder: (context) => Padding(
@@ -53,7 +54,8 @@ class SelectCategoryItemScreen extends StatelessWidget {
   }
 }
 
-//-- Items Grid view list widget --//
+///////////////////////////////////////////
+//----- Items Grid view list widget -----//
 class ItemsListWidget extends StatelessWidget {
   const ItemsListWidget({
     super.key,

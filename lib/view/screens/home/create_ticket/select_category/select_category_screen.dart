@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/category/category_controller.dart';
 import 'package:csm_app/data/models/category_model.dart';
@@ -10,6 +9,7 @@ import '../../../../../core/utils/app_images.dart';
 import '../../../../../core/utils/app_routes.dart';
 import '../../../../../data/data_source/static/lists/lists.dart';
 import '../../../../widgets/custom_appbar.dart';
+import '../../../../widgets/custom_network_image.dart';
 import '../../../../widgets/my_divider.dart';
 import '../../../../widgets/select_category/custom_list_tile.dart';
 
@@ -65,6 +65,7 @@ class SelectCategoryScreen extends StatelessWidget {
   }
 }
 
+//////////////////////////////////////////////
 /*--------- Categories List Widget ---------*/
 class CategoriesListWidget extends StatelessWidget {
   const CategoriesListWidget({
@@ -81,15 +82,15 @@ class CategoriesListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      itemCount: categoriesList.length,
       // length of categories
+      itemCount: categoriesList.length,
       scrollDirection: Axis.vertical,
       itemBuilder: (context, index) {
+        String categoryIcon = categoriesList[index].categoryIcon ?? '';
         return CustomListTile(
           itemTitle: categoriesNames[index] ?? "NA",
-          leadingIcon: (categoriesList[index].categoryIcon != null &&
-                  categoriesList[index].categoryIcon!.isNotEmpty)
-              ? CachedNetworkImage(
+          leadingIcon: (categoryIcon.isNotEmpty)
+              ? CustomNetworkImage(
                   height: 33.0,
                   width: 33.0,
                   fit: BoxFit.cover,
@@ -98,7 +99,7 @@ class CategoriesListWidget extends StatelessWidget {
                     height: 33.0,
                     width: 33.0,
                   ),
-                  imageUrl: categoriesList[index].categoryIcon ?? "",
+                  imageUrl: categoryIcon,
                 )
               : SvgPicture.asset(
                   Assets.noImageFound,
@@ -106,7 +107,7 @@ class CategoriesListWidget extends StatelessWidget {
                   width: 33.0,
                 ),
           onTab: () {
-            //get sub category of selected category
+            // Get sub category of selected category
             if (categoriesList[index].subCategories.isNotEmpty) {
               controller.subCategoriesList =
                   categoriesList[index].subCategories;

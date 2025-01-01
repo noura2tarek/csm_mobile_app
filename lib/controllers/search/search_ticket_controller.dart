@@ -12,7 +12,9 @@ abstract class SearchController extends GetxController {
   // Search method
   search({required String? searchString});
 
-  refreshCancel({required TextEditingController controller});
+  void refreshCancel({required String searchString});
+
+  cancelSearch({required TextEditingController controller});
 
   goToTicketDetails(
       {required String? guiId,
@@ -45,7 +47,6 @@ class SearchControllerImp extends SearchController {
   @override
   search({required String? searchString}) {
     ticketsList.value = <TicketData>[].obs;
-    noResults('');
     isLoading(true);
     DioHelper.getData(
       url: ApiConstants.searchTicketPath(
@@ -59,7 +60,15 @@ class SearchControllerImp extends SearchController {
     ).then((value) {
       isLoading(false);
       ticketsModel = TicketsModel.fromJson(value.data);
-      ticketsList.value = ticketsModel.data!;
+      ticketsList.value = ticketsModel.data!
+          .where((ticket) =>
+              ticket.customer! ==
+              homeLayoutController.customerInfoModel?.data?.fullName)
+          .toList();
+
+      if (ticketsList.isEmpty) {
+        noResults('143'.tr);
+      }
     }).catchError((error) {
       isLoading(false);
       noResults('143'.tr);
@@ -84,8 +93,15 @@ class SearchControllerImp extends SearchController {
   bool cancelView = false;
 
   @override
-  refreshCancel({required TextEditingController controller}) {
-    if (controller.text.isEmpty) {
+  cancelSearch({required TextEditingController controller}) {
+    controller.clear();
+    cancelView = false;
+    update();
+  }
+
+  @override
+  void refreshCancel({required String searchString}) {
+    if (searchString.isEmpty) {
       cancelView = false;
     } else {
       cancelView = true;

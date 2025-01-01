@@ -148,7 +148,8 @@ class NoteItemWidget extends StatelessWidget {
                       ),
                 fileName: noteAttachments[attachmentIndex],
                 fileImage: fileAttachmentImage(
-                    extension: noteAttachments[attachmentIndex].split('.').last),
+                    extension:
+                        noteAttachments[attachmentIndex].split('.').last),
                 startPadding: 0.0,
               );
             }),

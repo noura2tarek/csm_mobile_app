@@ -41,14 +41,13 @@ class TicketContainer extends StatelessWidget {
           padding: const EdgeInsetsDirectional.all(15.0),
           // equal to MediaQuery.of(context).size.width
           width: Get.width / 1.25,
-          duration: const Duration(milliseconds: 350),
+          duration: const Duration(milliseconds: 300),
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),
             boxShadow: [
               BoxShadow(
                 color: AppColors.grey.withValues(alpha: 0.2),
-                // Spread radius
                 spreadRadius: 3,
                 blurRadius: 5,
               ),

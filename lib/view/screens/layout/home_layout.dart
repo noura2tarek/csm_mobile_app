@@ -56,7 +56,7 @@ class HomeLayout extends StatelessWidget {
                 child: Container(
                   width: 32.0,
                   height: 32.0,
-                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  //clipBehavior: Clip.antiAliasWithSaveLayer,
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(15.0)),
                   ),
@@ -161,13 +161,14 @@ class HomeLayout extends StatelessWidget {
               //     ),
               //     label: '26'.tr),
               BottomNavigationBarItem(
-                  icon: Icon(
-                    Icons.menu,
-                    color: currentIndex == 4
-                        ? AppColors.primaryColor
-                        : AppColors.grey2,
-                  ),
-                  label: '27'.tr),
+                icon: Icon(
+                  Icons.menu,
+                  color: currentIndex == 3
+                      ? AppColors.primaryColor
+                      : AppColors.grey2,
+                ),
+                label: '27'.tr,
+              ),
             ],
           );
         },
