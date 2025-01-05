@@ -9,6 +9,6 @@ class LayoutBindings implements Bindings {
   void dependencies() {
     Get.put(HomeLayoutControllerImp(), permanent: true);
     Get.put(OpenTicketsControllerImp(), permanent: false);
-    Get.put(ApprovalsControllerImp(), permanent: false);
+    Get.lazyPut(() => ApprovalsControllerImp());
   }
 }

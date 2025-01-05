@@ -1,4 +1,5 @@
 import 'package:csm_app/core/localization/locale_controller.dart';
+import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/data/data_source/local/cache_helper.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,7 @@ abstract class LoginController extends GetxController {
       {required String email, required String password});
 
   goToForgetPassword();
+
   // log out //
   logOut();
 }
@@ -36,6 +38,7 @@ class LoginControllerImp extends LoginController {
   late bool checkValue;
   Rx<bool> isLoading = false.obs;
   late HomeLayoutControllerImp homeLayoutController;
+
   @override
   void onInit() {
     emailController = TextEditingController();
@@ -69,10 +72,11 @@ class LoginControllerImp extends LoginController {
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
       isLoading(false);
       pUserId = decodedToken['id'];
-       homeLayoutController.getAllItems();
-       homeLayoutController.getCustomerInfo();
-      await CacheHelper.savaData(key: 'token', value: pToken);
-      SecureStorage.write(key: 'userId', value: pUserId).then((value) {
+      homeLayoutController.getAllItems();
+      homeLayoutController.getCustomerInfo();
+      await CacheHelper.savaData(key: AppStringsEn.tokenKey, value: pToken);
+      SecureStorage.write(key: AppStringsEn.userIdKey, value: pUserId)
+          .then((value) {
         return Get.offAllNamed(AppRoutes.homeLayoutRoute);
       });
 
@@ -105,20 +109,21 @@ class LoginControllerImp extends LoginController {
       {required String email, required String password}) async {
     if (value != null) checkValue = value;
     if (value == true) {
-      await SecureStorage.write(key: "rememberMe", value: value.toString());
-      SecureStorage.write(key: "userEmail", value: email);
-      await SecureStorage.write(key: "userPassword", value: password);
+      await SecureStorage.write(key: AppStringsEn.rememberMeKey, value: value.toString());
+      SecureStorage.write(key: AppStringsEn.userEmailKey, value: email);
+      SecureStorage.write(key: AppStringsEn.userPasswordKey, value: password);
     }
     update();
   }
 
   //--- Log out method ---//
   @override
-  logOut() async {
-    await CacheHelper.removeData(key: 'token');
-    SecureStorage.deleteData(key: 'userId');
-    CacheHelper.removeData(key: 'currentIndex').then((_) {
+  logOut() {
+    CacheHelper.removeData(key: AppStringsEn.tokenKey);
+    SecureStorage.deleteData(key: AppStringsEn.userIdKey);
+    CacheHelper.removeData(key: AppStringsEn.currentIndexKey).then((_) {
       currentIndex = 0;
+      isManager = false;
       Get.offAllNamed(AppRoutes.loginRoute);
     });
   }

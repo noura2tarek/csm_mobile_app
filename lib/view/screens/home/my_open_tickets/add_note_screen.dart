@@ -5,7 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import '../../../../core/utils/app_images.dart';
+import '../../../../core/functions/functions.dart';
 import '../../../widgets/quick_ticket/file_row.dart';
 
 DateFormat dateFormat = DateFormat().add_yMd();
@@ -57,7 +57,7 @@ class AddNoteScreen extends StatelessWidget {
         padding: const EdgeInsets.all(15.0),
         child: Column(
           children: [
-            /*----------------  Note TextField  ------------------*/
+            /*--------------  Note TextField  ----------------*/
             TextField(
               maxLines: 1,
               keyboardType: TextInputType.text,
@@ -77,8 +77,8 @@ class AddNoteScreen extends StatelessWidget {
             /*--------- List of attachment files --------*/
             GetBuilder<AddNoteControllerImp>(
               builder: (controller) {
-                 List<PlatformFile> pickedFiles = controller.pickedFiles;
-                 List<String> filesSizes = controller.filesSizes;
+                List<PlatformFile> pickedFiles = controller.pickedFiles;
+                List<String> filesSizes = controller.filesSizes;
                 return AttachmentFilesList(
                   pickedFiles: pickedFiles,
                   filesSizes: filesSizes,
@@ -93,6 +93,7 @@ class AddNoteScreen extends StatelessWidget {
   }
 }
 
+/////////////////////////////////////////////////
 //------ List of attachment files widget ------//
 class AttachmentFilesList extends StatelessWidget {
   const AttachmentFilesList({
@@ -119,11 +120,8 @@ class AttachmentFilesList extends StatelessWidget {
         },
         fileName: pickedFiles[index].name,
         fileSize: filesSizes[index],
-        fileImage: (pickedFiles[index].extension == 'jpg' ||
-                pickedFiles[index].extension == 'png' ||
-                pickedFiles[index].extension == 'svg')
-            ? Assets.imagesPhotoIcon
-            : Assets.imagesFileIcon,
+        fileImage:
+            fileAttachmentImage(extension: pickedFiles[index].extension ?? ''),
       ),
     );
   }

@@ -12,7 +12,8 @@ class ChooseTicketTypeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ChooseTicketTypeControllerImp controller = Get.find<ChooseTicketTypeControllerImp>();
+    ChooseTicketTypeControllerImp controller =
+        Get.find<ChooseTicketTypeControllerImp>();
     return Scaffold(
       appBar: CustomAppBar(
         title: '28'.tr,
@@ -46,7 +47,7 @@ class ChooseTicketTypeScreen extends StatelessWidget {
                           ? AppColors.white
                           : AppColors.black,
                       containerColor: controller.request == true
-                          ? AppColors.primaryColor.withOpacity(0.5)
+                          ? AppColors.primaryColor.withValues(alpha: 0.5)
                           : AppColors.white,
                       onTab: () {
                         controller.onContainerTab(identifier: 'request');
@@ -68,7 +69,7 @@ class ChooseTicketTypeScreen extends StatelessWidget {
                       imageLink: Assets.imagesIncidentIcon,
                       containerColor: controller.request == true
                           ? AppColors.white
-                          : AppColors.primaryColor.withOpacity(0.5),
+                          : AppColors.primaryColor.withValues(alpha: 0.5),
                       onTab: () {
                         controller.onContainerTab(identifier: 'incident');
                       },

@@ -48,8 +48,11 @@ class ApprovalDetailsScreen extends StatelessWidget {
 
           questionsAndAnswersList = controller.questionsAndAnswersList ?? [];
           for (var element in questionsAndAnswersList) {
+            String question = element.question ?? "";
             controllersList.add(TextEditingController());
-            questions.add(element.question ?? "NA");
+            if (question.isNotEmpty) {
+              questions.add(question);
+            }
           }
           return RefreshIndicator(
             onRefresh: controller.onRefresh,

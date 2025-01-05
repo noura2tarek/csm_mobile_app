@@ -33,10 +33,3 @@ class CustomCategoriesList extends StatelessWidget {
     );
   }
 }
-
-/*
-setState(() {
-              selectedCategory = widget.itemsStrings[index];
-            });
-            Get.toNamed(AppRoutes.selectSubCategoryRoute);
-*/

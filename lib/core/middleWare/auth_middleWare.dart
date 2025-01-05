@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../data/data_source/local/cache_helper.dart';
 import '../../data/data_source/static/values/values.dart';
 import '../utils/app_routes.dart';
+import '../utils/app_strings_en.dart';
 
 class AuthMiddleWare extends GetMiddleware {
   @override
@@ -10,7 +11,7 @@ class AuthMiddleWare extends GetMiddleware {
 
   @override
   RouteSettings? redirect(String? route) {
-    String? token = CacheHelper.getData(key: 'token') as String?;
+    String? token = CacheHelper.getData(key: AppStringsEn.tokenKey) as String?;
     if (token != null) {
       pToken = token;
       return const RouteSettings(name: AppRoutes.homeLayoutRoute);

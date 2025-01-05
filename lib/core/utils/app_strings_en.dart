@@ -86,8 +86,8 @@ class AppStringsEn {
   static const String reject = "Reject";
 
   // reject dialog
-  static const String writeRejectReason = "Write reject reason";
-  static const String pleaseWriteRejectReason = 'please write reject reason';
+  static const String writeRejectReason = "Write rejection reason";
+  static const String pleaseWriteRejectReason = 'Please write your rejection reason';
 
   //
   static const String digitalCategories = "Digital Categories";
@@ -259,4 +259,11 @@ class AppStringsEn {
   // Empty note
   static const String emptyNoteDiscarded = 'Empty note discarded';
   static const String thisFieldIsRequired = 'This field is required';
+  static const String currentIndexKey = 'currentIndex';
+  static const String tokenKey = 'token';
+  static const String userIdKey = 'userId';
+  static const String rememberMeKey = "rememberMe";
+  static const String userEmailKey = "userEmail";
+  static const String userPasswordKey = "userPassword";
+  static const String langKey = "lang";
 }

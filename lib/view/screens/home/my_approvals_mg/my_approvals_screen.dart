@@ -82,6 +82,7 @@ class MyApprovalsScreen extends StatelessWidget {
   }
 }
 
+////////////////////////////////////////////////////
 /*------------ Approvals list widget ------------*/
 class ApprovalsListD extends StatelessWidget {
   const ApprovalsListD({

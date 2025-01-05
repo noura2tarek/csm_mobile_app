@@ -84,6 +84,7 @@ class MyOpenTicketsScreen extends StatelessWidget {
   }
 }
 
+////////////////////////////////////////////////
 /*---------- Open tickets list widget ----------*/
 class OpenTicketsList extends StatelessWidget {
   const OpenTicketsList({

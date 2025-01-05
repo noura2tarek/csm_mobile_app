@@ -1,11 +1,9 @@
 import 'dart:async';
-//import 'package:csm_app/controllers/home/home_layout_controller.dart';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import '../../core/functions/functions.dart';
 import '../../core/utils/app_routes.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
@@ -26,17 +24,17 @@ abstract class ApprovalsController extends GetxController {
 class ApprovalsControllerImp extends ApprovalsController {
   late LocaleController localeController;
   late RefreshController refreshController;
-  //late HomeLayoutControllerImp homeLayoutController;
 
   @override
   void onInit() async {
     localeController = Get.find<LocaleController>();
     refreshController = RefreshController(initialRefresh: false);
-   // homeLayoutController = Get.find<HomeLayoutControllerImp>();
-    bool networkConnection = await checkInternetC();
-    if (networkConnection == true && isManager == true) {
-      await getApprovals();
-    }
+    //bool networkConnection = await checkInternetC();
+    print('is manager public from approvals controller is $isManager');
+
+    // if (networkConnection == true && isManager == true) {
+    //   getApprovals();
+    // }
     super.onInit();
   }
 
@@ -48,10 +46,10 @@ class ApprovalsControllerImp extends ApprovalsController {
   List<TicketData> approvalsList = [];
 
   @override
-  Future<List<TicketData?>>? getApprovals() async {
+  getApprovals() async {
     approvalsLoading = true;
     update();
-    await DioHelper.getData(
+    DioHelper.getData(
       url: ApiConstants.getRequestApprovalsPath,
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
@@ -59,12 +57,14 @@ class ApprovalsControllerImp extends ApprovalsController {
       approvalsLoading = false;
       approvalsModel = TicketsModel.fromJson(value.data);
       approvalsList = approvalsModel.data!;
+      print('done');
+      print(approvalsList.length);
+      update();
       update();
     }).catchError((error) {
       approvalsLoading = false;
       update();
     });
-    return approvalsList;
   }
 
   //--- Go to approval details method ---//

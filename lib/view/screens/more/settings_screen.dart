@@ -23,7 +23,7 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Change language option //
+            //-- Change language option --//
             CustomOptionColumn(
               dropDownFunction: (value) {
                 controller.changeLang(value);
@@ -36,7 +36,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(
               height: 20.0,
             ),
-            // About text //
+            //-- About text --//
             Text(
               '80'.tr,
               style: Theme.of(context).textTheme.headlineSmall,
@@ -44,12 +44,14 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(
               height: 10.0,
             ),
-            // App Name text //
+            //-- App Name text --//
             Text('81'.tr,
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall!
-                    .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0)),
+                    .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0,
+                ),
+            ),
             const SizedBox(
               height: 5.0,
             ),
@@ -59,7 +61,8 @@ class SettingsScreen extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .bodySmall!
-                  .copyWith(fontSize: 14.0, color: AppColors.primaryColor),
+                  .copyWith(fontSize: 14.0, color: AppColors.primaryColor,
+              ),
             ),
             const SizedBox(
               height: 10.0,
@@ -69,7 +72,8 @@ class SettingsScreen extends StatelessWidget {
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall!
-                    .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0)),
+                    .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0,
+                )),
             const SizedBox(
               height: 5.0,
             ),

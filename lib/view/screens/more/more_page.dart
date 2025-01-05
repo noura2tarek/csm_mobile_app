@@ -20,7 +20,8 @@ class MoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LoginControllerImp controller = Get.put((LoginControllerImp()));
+    LoginControllerImp controller =
+        Get.put(LoginControllerImp(), permanent: true);
     List<String> strings = [
       '74'.tr,
       '75'.tr,
@@ -45,9 +46,11 @@ class MoreScreen extends StatelessWidget {
         controller.logOut();
       }
     ];
+    //////////
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: 5.0, vertical: 18.0,
+        horizontal: 5.0,
+        vertical: 18.0,
       ),
       // Options list
       child: ListView.separated(

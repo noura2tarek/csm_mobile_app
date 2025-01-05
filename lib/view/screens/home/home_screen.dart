@@ -63,9 +63,11 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 25.0),
-          const ContainerDivider(height: 14.0),
-          const SizedBox(height: 25.0),
+          // Container divider //
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 25.0),
+            child: const ContainerDivider(height: 14.0),
+          ),
           /* ------------ My open Tickets & view all Texts ----------- */
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
@@ -95,7 +97,7 @@ class HomeScreen extends StatelessWidget {
                   builder: (context) {
                     // Check it user is manager or not , if not the list will be vertical
                     return ConditionalBuilder(
-                      condition: isManager,
+                      condition: isManager ?? false,
                       builder: (context) => Skeletonizer(
                         enabled: controller.openTicketsLoading,
                         child: SizedBox(
@@ -130,70 +132,67 @@ class HomeScreen extends StatelessWidget {
               },
             ),
           ),
-          const SizedBox(height: 25.0),
-          const ContainerDivider(height: 14.0),
-          const SizedBox(height: 25.0),
-          /* ------------ My Approvals & view all Texts ----------- */
-          GetBuilder<HomeLayoutControllerImp>(
-            builder: (hLayoutController) => Visibility(
-              visible: isManager,
-              child: Padding(
-                padding:
-                    const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-                child: GetBuilder<ApprovalsControllerImp>(
-                  builder: (controller) => CustomRow(
-                    listLength: controller.approvalsList.length,
-                    title: '18'.tr,
-                    onPressed: () => hController.goToMyApprovals(),
-                  ),
-                ),
-              ),
-            ),
+          //- Container divider -//
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 25.0),
+            child: const ContainerDivider(height: 14.0),
           ),
+          /*------------- My Approvals Section ------------*/
           GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
-              visible: isManager,
-              child: const SizedBox(height: 10.0),
-            ),
-          ),
-          /* ----------- List horizontal of my Approvals ---------- */
-          GetBuilder<HomeLayoutControllerImp>(
-            builder: (controller) => Visibility(
-              visible: isManager,
-              child: Padding(
-                padding:
-                    const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+            builder: (hLayoutController) {
+              return Visibility(
+                visible: hLayoutController.isManagerV,
                 child: GetBuilder<ApprovalsControllerImp>(
-                  init: ApprovalsControllerImp(),
                   builder: (controller) {
                     List<TicketData> approvalsList = [];
                     if (controller.approvalsList.isNotEmpty) {
                       approvalsList = controller.approvalsList;
                     }
-                    return ConditionalBuilder(
-                      condition: approvalsList.isNotEmpty ||
-                          controller.approvalsLoading,
-                      builder: (context) => SizedBox(
-                        height: Get.height * 0.19,
-                        child: Skeletonizer(
-                          enabled: controller.approvalsLoading,
-                          child: ApprovalsHorizontalList(
-                            approvalsList: controller.approvalsLoading
-                                ? dummyTicketData
-                                : approvalsList,
-                            controller: controller,
+                    return Column(
+                      children: [
+                        /* ---------- My Approvals & view all Texts ------- */
+                        Padding(
+                          padding: const EdgeInsetsDirectional.symmetric(
+                              horizontal: 21.0),
+                          child: CustomRow(
+                            listLength: controller.approvalsList.length,
+                            title: '18'.tr,
+                            onPressed: () => hController.goToMyApprovals(),
                           ),
                         ),
-                      ),
-                      fallback: (context) {
-                        Future.delayed(const Duration(seconds: 3), () {});
-                        return const EmptyApprovals();
-                      },
+                        const SizedBox(height: 10.0),
+                        /* ----------- List horizontal of my Approvals ---------- */
+                        Padding(
+                          padding: const EdgeInsetsDirectional.symmetric(
+                            horizontal: 21.0,
+                          ),
+                          child: ConditionalBuilder(
+                            condition: approvalsList.isNotEmpty ||
+                                controller.approvalsLoading,
+                            builder: (context) => SizedBox(
+                              height: Get.height * 0.19,
+                              child: Skeletonizer(
+                                enabled: controller.approvalsLoading,
+                                child: ApprovalsHorizontalList(
+                                  approvalsList: controller.approvalsLoading
+                                      ? dummyTicketData
+                                      : approvalsList,
+                                  controller: controller,
+                                ),
+                              ),
+                            ),
+                            fallback: (context) {
+                              Future.delayed(const Duration(seconds: 3), () {});
+                              return const EmptyApprovals();
+                            },
+                          ),
+                        ),
+                      ],
                     );
                   },
                 ),
-              ),
-            ),
+              );
+            },
           ),
           const SizedBox(
             height: 20.0,

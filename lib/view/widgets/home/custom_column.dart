@@ -16,7 +16,7 @@ class CustomColumn extends StatelessWidget {
       child: Column(
         children: [
           CircleAvatar(
-            backgroundColor: AppColors.orange.withOpacity(0.7),
+            backgroundColor: AppColors.orange.withValues(alpha: (0.7)),
             radius: 41.0,
             child: Image.asset(
               color: AppColors.white,
@@ -30,7 +30,10 @@ class CustomColumn extends StatelessWidget {
           ),
           Text(
             text,
-            style: Theme.of(context).textTheme.bodySmall!.copyWith(fontWeight: FontWeight.w600, fontSize: 14.0),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14.0,
+                ),
             textAlign: TextAlign.center,
           ),
         ],

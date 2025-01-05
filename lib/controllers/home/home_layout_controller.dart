@@ -1,3 +1,4 @@
+import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/data/models/customer_info_model.dart';
 import 'package:csm_app/data/models/item_model.dart';
 import 'package:get/get.dart';
@@ -16,9 +17,13 @@ abstract class HomeLayoutController extends GetxController {
   // abstract methods here
   // get customer info  & all items in page initialization
   getCustomerInfo();
+
   getAllItems();
+
   goToSearchPage();
+
   goToChatPage();
+
   changeBottomIndex(int index);
 
   Future<void> checkInternet();
@@ -28,11 +33,13 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   late MyServices services;
   CustomerInfoModel? customerInfoModel;
   late ApprovalsControllerImp approvalsController;
+  bool isManagerV = false;
 
   @override
   void onInit() {
     services = Get.find();
     int? index = services.currentIndex;
+    isManagerV = false;
     if (index == null) {
       currentIndex = 0;
     } else {
@@ -70,11 +77,10 @@ class HomeLayoutControllerImp extends HomeLayoutController {
   @override
   changeBottomIndex(int index) {
     currentIndex = index;
-    CacheHelper.savaData(key: 'currentIndex', value: index);
+    CacheHelper.savaData(key: AppStringsEn.currentIndexKey, value: index);
     update();
   }
 
-  //bool isManagerV = false;
   @override
   getCustomerInfo() {
     DioHelper.getData(
@@ -84,13 +90,21 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     ).then((value) {
       customerInfoModel = CustomerInfoModel.fromJson(value.data);
       if (customerInfoModel?.data?.manager == 0) {
+        isManagerV = false;
         isManager = false;
-       // update();
+        print('is manager public is $isManager');
+        print('is manager is $isManagerV');
+        print('user is not manager');
       } else {
+        isManagerV = true;
         isManager = true;
+        print('is manager public is $isManager');
+        print('is manager is $isManagerV');
+        print('user is manager');
         approvalsController.getApprovals();
-       // update();
+        update();
       }
+      update();
       // get from model:
       // get image
       // get first name
