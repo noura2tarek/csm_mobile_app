@@ -62,7 +62,7 @@ class CreateRequestControllerImp extends CreateRequestController {
       Get.offNamedUntil(AppRoutes.homeLayoutRoute, (route) => false);
       currentIndex = 0;
       update();
-    }).catchError((error) {});
+    }).catchError((_) {});
   }
 
   List<QuestionModel> questionsDataModel = [];

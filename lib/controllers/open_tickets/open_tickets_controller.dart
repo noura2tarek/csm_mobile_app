@@ -60,7 +60,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
       openTicketsModel = TicketsModel.fromJson(value.data);
       ticketsList.value = openTicketsModel.data!;
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       openTicketsLoading(false);
       update();
     });

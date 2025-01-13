@@ -65,7 +65,7 @@ Future<void> pickFileAttachment(
             // Attach only 3 files warning
             try {
               customAwesomeDialog(context, '149'.tr).show();
-            } catch (e) {
+            } catch (_) {
               //print(e);
             }
           } else {
@@ -73,7 +73,7 @@ Future<void> pickFileAttachment(
             // that the size of the file must not exceed 5 MB
             try {
               customAwesomeDialog(context, '148'.tr).show();
-            } catch (e) {
+            } catch (_) {
               // print(e);
             }
           }

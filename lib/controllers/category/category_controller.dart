@@ -56,7 +56,7 @@ class CategoryControllerImp extends CategoryController {
       categoryModel = DigitalCategoryModel.fromJson(value.data);
       categoriesList = categoryModel!.data;
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       isLoading = false;
       update();
     });

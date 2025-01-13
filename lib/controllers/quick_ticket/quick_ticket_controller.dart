@@ -93,7 +93,7 @@ class QuickTicketControllerImp extends QuickTicketController {
       );
       // then nav back to home
       Get.offNamedUntil(AppRoutes.homeLayoutRoute, (route) => false);
-    }).catchError((error) {});
+    }).catchError((_) {});
   }
 
   // on changed urgency  drop down

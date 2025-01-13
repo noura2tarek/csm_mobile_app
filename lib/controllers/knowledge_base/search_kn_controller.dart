@@ -60,10 +60,9 @@ class SearchKnControllerImp extends SearchKnController {
       isLoading(false);
       knowledgeModel = KnowledgeModel.fromJson(value.data);
       knowledgeList.value = knowledgeModel.data!;
-    }).catchError((error) {
+    }).catchError((_) {
       isLoading(false);
       noResults('143'.tr);
-      //log("error occurred =============");
     });
   }
 

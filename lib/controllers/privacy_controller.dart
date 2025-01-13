@@ -30,6 +30,6 @@ class PrivacyPolicyControllerImp extends PrivacyPolicyController {
       privacyModel = TermsAndPLModel.fromJson(value.data);
       privacyData = privacyModel!.data;
       update();
-    }).catchError((error) {});
+    }).catchError((_) {});
   }
 }

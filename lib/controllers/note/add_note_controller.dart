@@ -118,7 +118,7 @@ class AddNoteControllerImp extends AddNoteController {
         message: "${value.data['message']}",
         color: chooseToastColor(ToastStates.SUCCESS),
       );
-    }).catchError((error) {
+    }).catchError((_) {
       // print('error occurred is $error');
     });
   }

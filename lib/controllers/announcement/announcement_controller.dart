@@ -60,7 +60,7 @@ class AnnouncementsControllerImp extends AnnouncementsController {
         announcementsList = announcementsModel.data!;
       }
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       announcementsLoading = false;
       update();
     });

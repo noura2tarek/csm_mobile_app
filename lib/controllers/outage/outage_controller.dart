@@ -59,7 +59,7 @@ class OutagesControllerImp extends OutagesController {
         outagesList = outagesModel.data!;
       }
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       outageLoading = false;
       update();
     });

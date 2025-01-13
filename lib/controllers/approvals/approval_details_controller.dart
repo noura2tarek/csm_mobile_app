@@ -93,7 +93,7 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
             QuestionsAndAnswersModel.fromJson(value.data);
         questionsAndAnswersList = questionsAndAnswersModel.data ?? [];
         update();
-      }).catchError((error) {
+      }).catchError((_) {
         isLoading = false;
         update();
       });

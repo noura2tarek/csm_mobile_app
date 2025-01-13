@@ -83,7 +83,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
       ticketDetailsData = ticketDetailsModel!.data!.first;
       getTicketNotes();
-    }).catchError((error) {
+    }).catchError((_) {
       isLoading = false;
       update();
     });
@@ -110,7 +110,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       notesModel = NotesModel.fromJson(value.data);
       ticketNotes = notesModel!.data!;
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       isLoading = false;
       notesLoading = false;
       update();
@@ -148,7 +148,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
           color: chooseToastColor(ToastStates.SUCCESS));
       // Call get open tickets again
       openTicketsController.getOpenTickets();
-    }).catchError((error) {});
+    }).catchError((_) {});
   }
 
   //-- Escalate ticket method --//
@@ -172,7 +172,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       // get ticket details & open tickets again
       getTicketDetails();
       openTicketsController.getOpenTickets();
-    }).catchError((error) {});
+    }).catchError((_) {});
   }
 
   //-- Reopen ticket method --//
@@ -196,7 +196,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       // get ticket details & open tickets again
       getTicketDetails();
       openTicketsController.getOpenTickets();
-    }).catchError((error) {});
+    }).catchError((_) {});
   }
 
   @override

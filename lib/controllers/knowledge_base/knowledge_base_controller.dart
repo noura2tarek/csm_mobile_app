@@ -83,7 +83,7 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
         }
       }
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       knowledgeLoading = false;
       update();
     });

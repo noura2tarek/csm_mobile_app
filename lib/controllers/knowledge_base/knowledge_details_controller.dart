@@ -51,7 +51,7 @@ class KnowledgeDetailsControllerImp extends KnowledgeDetailsController {
       knowledgeDetailsModel = KnowledgeDetailsModel.fromJson(value.data);
       knowledgeDetailsData = knowledgeDetailsModel?.data!;
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       isLoading = false;
       update();
     });

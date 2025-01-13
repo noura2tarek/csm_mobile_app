@@ -50,7 +50,7 @@ class CategoryItemControllerImp extends CategoryItemController {
       //     "sDigitalItemId": itemId,
       //   });
       // }
-    }).catchError((error) {});
+    }).catchError((_) {});
   }
 
   @override

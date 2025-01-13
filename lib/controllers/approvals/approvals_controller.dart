@@ -60,7 +60,7 @@ class ApprovalsControllerImp extends ApprovalsController {
       update();
       // print('done');
       // print(approvalsList.length);
-    }).catchError((error) {
+    }).catchError((_) {
       approvalsLoading(false);
       update();
     });

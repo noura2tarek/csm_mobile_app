@@ -50,7 +50,7 @@ class OutageDetailsControllerImp extends OutageDetailsController {
       outageDetailsData = outageDetailsModel?.data!;
       getOutageAttachments();
       //update();
-    }).catchError((error) {
+    }).catchError((_) {
       isLoading = false;
       update();
     });
@@ -69,7 +69,7 @@ class OutageDetailsControllerImp extends OutageDetailsController {
       attachmentModel = AttachmentModel.fromJson(value.data);
       attachmentList = attachmentModel?.data!;
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       isLoading = false;
       update();
     });

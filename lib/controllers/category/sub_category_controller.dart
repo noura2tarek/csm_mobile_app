@@ -64,7 +64,7 @@ class SubCategoryControllerImp extends SubCategoryController {
       isLoading = false;
       itemsList = ItemModel.fromJson(value.data).data!;
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       isLoading = false;
       update();
     });

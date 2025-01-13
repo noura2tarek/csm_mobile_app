@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/data/models/terms&p_model.dart';
 import 'package:get/get.dart';
 import '../data/data_source/remote/api_constants.dart';
@@ -27,12 +26,11 @@ class TermsAndConditionsControllerImp extends TermsAndConditionsController {
       url: ApiConstants.getTermsPath,
       token: pToken,
     ).then((value) {
-      //log(value.data['message']);
       termsModel = TermsAndPLModel.fromJson(value.data);
       termsData = termsModel!.data;
       update();
     }).catchError((error) {
-      log(error.toString());
+      //log(error.toString());
     });
   }
 }

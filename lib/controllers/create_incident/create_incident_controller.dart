@@ -99,7 +99,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
           color: chooseToastColor(ToastStates.SUCCESS));
       // Nav back to home
       Get.offNamedUntil(AppRoutes.homeLayoutRoute, (route) => false);
-    }).catchError((error) {});
+    }).catchError((_) {});
   }
 
   // on changed urgency  drop down //

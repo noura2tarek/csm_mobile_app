@@ -69,10 +69,9 @@ class SearchControllerImp extends SearchController {
       if (ticketsList.isEmpty) {
         noResults('143'.tr);
       }
-    }).catchError((error) {
+    }).catchError((_) {
       isLoading(false);
       noResults('143'.tr);
-      //log("error occurred =============");
     });
   }
 

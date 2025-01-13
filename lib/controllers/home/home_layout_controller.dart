@@ -107,7 +107,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       // get first name
       // bool manager
       // company id
-    }).catchError((error) {
+    }).catchError((_) {
       //log(error.toString());
     });
   }
@@ -137,7 +137,7 @@ class HomeLayoutControllerImp extends HomeLayoutController {
         stringItems.add(element.itemName!);
       }
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       //log(error.toString());
     });
   }

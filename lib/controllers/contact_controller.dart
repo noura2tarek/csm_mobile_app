@@ -39,7 +39,7 @@ class ContactControllerImp extends ContactController {
       contactModel = ContactModel.fromJson(value.data);
       contactData = contactModel!.data;
       update();
-    }).catchError((error) {
+    }).catchError((_) {
       //log(error.toString());
     });
   }
