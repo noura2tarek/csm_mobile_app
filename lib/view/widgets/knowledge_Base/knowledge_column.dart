@@ -14,11 +14,12 @@ class KnowledgeColumn extends StatelessWidget {
 
   final KnowledgeData knowledge;
   final double? articleSize;
-  
+
   @override
   Widget build(BuildContext context) {
     String? title;
     String? subTitle;
+    ///////////////////////
     switch (knowledge.knowledgeType) {
       case 'how-to':
         title = knowledge.question;
@@ -37,6 +38,7 @@ class KnowledgeColumn extends StatelessWidget {
         subTitle = 'answer';
         break;
     }
+    /////////////////////////
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

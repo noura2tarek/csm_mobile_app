@@ -81,7 +81,6 @@ class LoginControllerImp extends LoginController {
           );
         },
       );
-
       // if (decodedToken['userType'] == 'customer') {
       //   Get.offAllNamed(AppRoutes.homeLayoutRoute);
       // } else {

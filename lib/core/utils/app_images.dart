@@ -26,13 +26,9 @@ class Assets {
   /// assets/images/incident_icon.png
   static const String imagesIncidentIcon = "assets/images/incident_icon.png";
 
-  /// Assets for imagesItemPhoto
-  /// assets/images/item_photo.png
-  static const String imagesItemPhoto = "assets/images/item_photo.png";
-
   /// Assets for imagesNotifyIcon
   /// assets/images/notify_icon.png
-  static const String imagesNotifyIcon = "assets/images/notify_icon.png";
+  // static const String imagesNotifyIcon = "assets/images/notify_icon.png";
 
   /// Assets for imagesOutageIcon
   /// assets/images/outage_icon.png
@@ -48,9 +44,6 @@ class Assets {
   /// Assets for imagesRequestIcon
   /// assets/images/request_icon.png
   static const String imagesRequestIcon = "assets/images/request_icon.png";
-
-  ///Assets for images grey photo
-  static const String greyPhoto = "assets/images/grey.svg";
 
   ///Assets for loading photo icon
   static const String loadingPhoto = 'assets/images/loading_photo.svg';

@@ -72,7 +72,7 @@ class HomeLayout extends StatelessWidget {
             },
           ),
         ],
-        //-------- Search -------//
+        //--------- Search ----------//
         bottom: PreferredSize(
           preferredSize: const Size(double.infinity, 60.0),
           child: Container(
@@ -122,59 +122,72 @@ class HomeLayout extends StatelessWidget {
       ),
       bottomNavigationBar: GetBuilder<HomeLayoutControllerImp>(
         builder: (controller) {
-          return BottomNavigationBar(
-            currentIndex: currentIndex,
-            onTap: (index) {
-              controller.changeBottomIndex(index);
-            },
-            items: [
-              BottomNavigationBarItem(
-                  icon: Icon(
-                    Icons.home_outlined,
-                    size: 27.0,
-                    color: currentIndex == 0
-                        ? AppColors.primaryColor
-                        : AppColors.grey2,
-                  ),
-                  label: '23'.tr),
-              BottomNavigationBarItem(
-                  icon: Image.asset(
-                    Assets.imagesAnnouncementIcon,
-                    filterQuality: FilterQuality.high,
-                    color: currentIndex == 1
-                        ? AppColors.primaryColor
-                        : AppColors.grey2,
-                  ),
-                  label: '24'.tr),
-              BottomNavigationBarItem(
-                  icon: Image.asset(
-                    Assets.imagesOutageIcon,
-                    color: currentIndex == 2
-                        ? AppColors.primaryColor
-                        : AppColors.grey2,
-                  ),
-                  label: '25'.tr),
-              // BottomNavigationBarItem(
-              //     icon: Image.asset(
-              //       Assets.imagesNotifyIcon,
-              //       color: currentIndex == 3
-              //           ? AppColors.primaryColor
-              //           : AppColors.grey2,
-              //     ),
-              //     label: '26'.tr),
-              BottomNavigationBarItem(
-                icon: Icon(
-                  Icons.menu,
-                  color: currentIndex == 3
-                      ? AppColors.primaryColor
-                      : AppColors.grey2,
-                ),
-                label: '27'.tr,
-              ),
-            ],
+          return AppBottomNavigationBar(
+            controller: controller,
           );
         },
       ),
+    );
+  }
+}
+
+///////////////////////////////////////////////////
+/*------------ Bottom Navigation Bar ----------*/
+class AppBottomNavigationBar extends StatelessWidget {
+  const AppBottomNavigationBar({
+    super.key,
+    required this.controller,
+  });
+
+  final HomeLayoutControllerImp controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return BottomNavigationBar(
+      currentIndex: currentIndex,
+      onTap: (index) {
+        controller.changeBottomIndex(index);
+      },
+      items: [
+        BottomNavigationBarItem(
+            icon: Icon(
+              Icons.home_outlined,
+              size: 27.0,
+              color:
+                  currentIndex == 0 ? AppColors.primaryColor : AppColors.grey2,
+            ),
+            label: '23'.tr),
+        BottomNavigationBarItem(
+            icon: Image.asset(
+              Assets.imagesAnnouncementIcon,
+              filterQuality: FilterQuality.high,
+              color:
+                  currentIndex == 1 ? AppColors.primaryColor : AppColors.grey2,
+            ),
+            label: '24'.tr),
+        BottomNavigationBarItem(
+            icon: Image.asset(
+              Assets.imagesOutageIcon,
+              color:
+                  currentIndex == 2 ? AppColors.primaryColor : AppColors.grey2,
+            ),
+            label: '25'.tr),
+        // BottomNavigationBarItem(
+        //     icon: Image.asset(
+        //       Assets.imagesNotifyIcon,
+        //       color: currentIndex == 3
+        //           ? AppColors.primaryColor
+        //           : AppColors.grey2,
+        //     ),
+        //     label: '26'.tr),
+        BottomNavigationBarItem(
+          icon: Icon(
+            Icons.menu,
+            color: currentIndex == 3 ? AppColors.primaryColor : AppColors.grey2,
+          ),
+          label: '27'.tr,
+        ),
+      ],
     );
   }
 }
