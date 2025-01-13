@@ -17,16 +17,18 @@ abstract class OutageDetailsController extends GetxController {
 
 class OutageDetailsControllerImp extends OutageDetailsController {
   late String guiId;
-  late String id;
   late LocaleController localeController;
 
   @override
   void onInit() {
     guiId = Get.arguments['guiId'];
-    id = Get.arguments['outageId'];
     localeController = Get.find<LocaleController>();
-    getOutageDetails();
     super.onInit();
+  }
+  @override
+  void onReady() {
+    getOutageDetails();
+    super.onReady();
   }
 
   // -- Get Outage Details method --//

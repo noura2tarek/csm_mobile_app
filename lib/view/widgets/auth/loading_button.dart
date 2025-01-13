@@ -10,7 +10,7 @@ class LoadingAuthButton extends StatelessWidget {
       width: double.infinity,
       height: 50.0,
       decoration: BoxDecoration(
-        color: AppColors.primaryColor.withOpacity(0.7),
+        color: AppColors.primaryColor.withValues(alpha: 0.7),
       ),
       child: const Center(
         child: Padding(

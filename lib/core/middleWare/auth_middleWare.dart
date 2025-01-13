@@ -14,8 +14,10 @@ class AuthMiddleWare extends GetMiddleware {
     String? token = CacheHelper.getData(key: AppStringsEn.tokenKey) as String?;
     if (token != null) {
       pToken = token;
+      //print('pToken is $pToken');
       return const RouteSettings(name: AppRoutes.homeLayoutRoute);
     } else {
+      //print('pToken is empty');
       return null;
     }
   }

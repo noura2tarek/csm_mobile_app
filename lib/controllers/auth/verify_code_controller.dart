@@ -48,9 +48,12 @@ class VerifyCodeControllerImp extends VerifyCodeController {
   // Continue method
   @override
   continueM() {
-    Get.offNamed(AppRoutes.resetPasswordRoute, arguments: {
-      'email': userEmail,
-    });
+    Get.offNamed(
+      AppRoutes.resetPasswordRoute,
+      arguments: {
+        'email': userEmail,
+      },
+    );
   }
 
   // Resend otp code or token

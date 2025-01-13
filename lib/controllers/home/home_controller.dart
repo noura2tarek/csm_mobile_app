@@ -3,18 +3,13 @@ import 'package:csm_app/controllers/home/home_layout_controller.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_routes.dart';
-import '../../data/data_source/static/values/values.dart';
 
 abstract class HomeController extends GetxController {
   // abstract methods here
   goToChooseTicketType();
-
   goToQuickTicket();
-
   goToKnowledgeBase();
-
   goToMyOpenTickets();
-
   goToMyApprovals();
 
   // on refresh
@@ -69,7 +64,7 @@ class HomeControllerImp extends HomeController {
   Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     openTicketsController.getOpenTickets();
-    if (isManager == true) {
+    if (homeLayoutController.isManagerV.value == true) {
       approvalsController.getApprovals();
     }
   }

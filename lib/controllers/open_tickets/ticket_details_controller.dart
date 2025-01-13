@@ -16,14 +16,19 @@ import '../home/home_layout_controller.dart';
 abstract class TicketDetailsController extends GetxController {
   //get ticket details
   getTicketDetails();
+
   // go to add note route
   goToAddNote();
+
   // get ticket notes
   getTicketNotes();
+
   // escalate  ticket
   escalateTicket({required BuildContext context});
+
   // re open ticket
   reopenTicket({required BuildContext context});
+
   // cancel ticket
   cancelTicket({required BuildContext context});
 
@@ -35,7 +40,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   late String guiId;
   late String id;
   late String ticketType;
-  late String authorId;
   CustomerInfoModel? customerInfoModel;
   late HomeLayoutControllerImp homeLayoutController;
   late OpenTicketsControllerImp openTicketsController;
@@ -50,8 +54,13 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     customerInfoModel = homeLayoutController.customerInfoModel;
     openTicketsController = Get.find<OpenTicketsControllerImp>();
     localeController = Get.find<LocaleController>();
-    getTicketDetails();
     super.onInit();
+  }
+
+  @override
+  void onReady() {
+    getTicketDetails();
+    super.onReady();
   }
 
   // -- Get Ticket Details method --//

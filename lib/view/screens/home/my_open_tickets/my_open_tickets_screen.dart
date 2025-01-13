@@ -55,20 +55,21 @@ class MyOpenTicketsScreen extends StatelessWidget {
           child: GetBuilder<OpenTicketsControllerImp>(
             builder: (controller) {
               List<TicketData> ticketsList = [];
-              ticketsList = controller.ticketsList;
+              ticketsList = openTicketsController.ticketsList;
               return ConditionalBuilder(
-                condition:
-                    ticketsList.isNotEmpty || controller.openTicketsLoading,
+                condition: ticketsList.isNotEmpty ||
+                    openTicketsController.openTicketsLoading.value,
                 builder: (context) => RefreshIndicator(
-                  onRefresh: controller.onRefresh,
+                  onRefresh: openTicketsController.onRefresh,
                   child: Skeletonizer(
-                    enabled: controller.openTicketsLoading,
+                    enabled: openTicketsController.openTicketsLoading.value,
                     child: OpenTicketsList(
                       ticketsList:
-                          controller.openTicketsLoading && ticketsList.isEmpty
+                          openTicketsController.openTicketsLoading.value &&
+                                  ticketsList.isEmpty
                               ? dummyTicketData
                               : ticketsList,
-                      controller: controller,
+                      controller: openTicketsController,
                     ),
                   ),
                 ),

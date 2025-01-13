@@ -26,7 +26,7 @@ class CancelButton extends StatelessWidget {
         height: height,
         onPressed: () {
           // nav back to home
-          Get.offAllNamed(AppRoutes.homeLayoutRoute);
+          Get.offNamedUntil(AppRoutes.homeLayoutRoute, (route) => false);
         },
       ),
     );

@@ -49,7 +49,7 @@ class AppColors {
   static const Color lightGrey = Color(0xffc4c4c4);
 
   // outage color
-  static Color outageColor = const Color(0xffffcaca).withOpacity(0.6);
+  static Color outageColor = const Color(0xffffcaca).withValues(alpha: 0.6);
   static Color noOutageColor = const Color(0xffeaf1e9);
   static const Color darkGrey = Color.fromRGBO(88, 88, 88, 1);
 }

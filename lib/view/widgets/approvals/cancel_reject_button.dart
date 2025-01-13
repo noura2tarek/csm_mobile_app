@@ -12,7 +12,7 @@ class CancelRejectButton extends StatelessWidget {
       width: 100.0,
       height: 40.0,
       textColor: AppColors.black,
-      bgColor: AppColors.grey300!.withOpacity(0.6),
+      bgColor: AppColors.grey300!.withValues(alpha: 0.6),
       buttonText: '43'.tr,
       onPressed: () => Get.back(),
     );

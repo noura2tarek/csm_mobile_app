@@ -7,7 +7,7 @@ class LayoutBindings implements Bindings {
   @override
   //Bindings are like a box with the dependencies we needed.
   void dependencies() {
-    Get.put(HomeLayoutControllerImp(), permanent: true);
+    Get.put(HomeLayoutControllerImp(), permanent: false);
     Get.put(OpenTicketsControllerImp(), permanent: false);
     Get.lazyPut(() => ApprovalsControllerImp());
   }

@@ -9,10 +9,11 @@ abstract class PrivacyPolicyController extends GetxController {
 }
 
 class PrivacyPolicyControllerImp extends PrivacyPolicyController {
+
   @override
-  void onInit() {
+  void onReady() {
     getPrivacyData();
-    super.onInit();
+    super.onReady();
   }
 
 // model variables
@@ -29,7 +30,6 @@ class PrivacyPolicyControllerImp extends PrivacyPolicyController {
       privacyModel = TermsAndPLModel.fromJson(value.data);
       privacyData = privacyModel!.data;
       update();
-    }).catchError((error) {
-    });
+    }).catchError((error) {});
   }
 }

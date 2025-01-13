@@ -266,4 +266,5 @@ class AppStringsEn {
   static const String userEmailKey = "userEmail";
   static const String userPasswordKey = "userPassword";
   static const String langKey = "lang";
+  static const String userNameKey = 'userName';
 }

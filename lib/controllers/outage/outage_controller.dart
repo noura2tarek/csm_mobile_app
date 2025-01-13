@@ -27,10 +27,14 @@ class OutagesControllerImp extends OutagesController {
       RefreshController(initialRefresh: false);
 
   @override
-  void onInit() async {
+  void onInit() {
     localeController = Get.find<LocaleController>();
-    getOutages();
     super.onInit();
+  }
+  @override
+  void onReady() {
+    getOutages();
+    super.onReady();
   }
 
   bool outageLoading = false;

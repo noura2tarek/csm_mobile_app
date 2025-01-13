@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/models/contact_model.dart';
 import 'package:get/get.dart';
@@ -16,8 +15,12 @@ class ContactControllerImp extends ContactController {
   @override
   void onInit() {
     localeController = Get.find<LocaleController>();
-    getContactData();
     super.onInit();
+  }
+  @override
+  void onReady() {
+    getContactData();
+    super.onReady();
   }
 
 // model variables
@@ -32,7 +35,7 @@ class ContactControllerImp extends ContactController {
             token: pToken,
             lang: (localeController.languageValue == 'English') ? 'en' : 'ar')
         .then((value) {
-      log(value.data['message']);
+      //log(value.data['message']);
       contactModel = ContactModel.fromJson(value.data);
       contactData = contactModel!.data;
       update();

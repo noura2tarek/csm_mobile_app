@@ -27,13 +27,18 @@ class CategoryControllerImp extends CategoryController {
       categoryModel = null;
     }
     homeLayoutController = Get.find<HomeLayoutControllerImp>();
+    super.onInit();
+  }
+
+  @override
+  void onReady() {
     if (homeLayoutController.customerInfoModel != null) {
       getDCategoriesOfCompany(
         companyId: homeLayoutController.customerInfoModel!.data!.companyId,
         token: pToken,
       );
     }
-    super.onInit();
+    super.onReady();
   }
 
   bool isLoading = false;

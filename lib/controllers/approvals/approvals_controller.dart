@@ -26,11 +26,11 @@ class ApprovalsControllerImp extends ApprovalsController {
   late RefreshController refreshController;
 
   @override
-  void onInit() async {
+  void onInit() {
     localeController = Get.find<LocaleController>();
     refreshController = RefreshController(initialRefresh: false);
     //bool networkConnection = await checkInternetC();
-    print('is manager public from approvals controller is $isManager');
+    //print('is manager public from approvals controller is $isManager');
 
     // if (networkConnection == true && isManager == true) {
     //   getApprovals();
@@ -38,31 +38,30 @@ class ApprovalsControllerImp extends ApprovalsController {
     super.onInit();
   }
 
-  bool approvalsLoading = false;
+  Rx<bool> approvalsLoading = false.obs;
 
   //--- Get Approvals method ---//
   late TicketsModel approvalsModel;
 
-  List<TicketData> approvalsList = [];
+  RxList<TicketData> approvalsList = <TicketData>[].obs;
 
   @override
-  getApprovals() async {
-    approvalsLoading = true;
+  getApprovals() {
+    approvalsLoading(true);
     update();
     DioHelper.getData(
       url: ApiConstants.getRequestApprovalsPath,
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      approvalsLoading = false;
+      approvalsLoading(false);
       approvalsModel = TicketsModel.fromJson(value.data);
-      approvalsList = approvalsModel.data!;
-      print('done');
-      print(approvalsList.length);
+      approvalsList.value = approvalsModel.data!;
       update();
-      update();
+      // print('done');
+      // print(approvalsList.length);
     }).catchError((error) {
-      approvalsLoading = false;
+      approvalsLoading(false);
       update();
     });
   }

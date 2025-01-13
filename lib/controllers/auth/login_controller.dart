@@ -9,7 +9,6 @@ import '../../core/utils/app_routes.dart';
 import '../../data/data_source/local/secure_storage.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
-import '../home/home_layout_controller.dart';
 
 abstract class LoginController extends GetxController {
   // login method //
@@ -22,7 +21,6 @@ abstract class LoginController extends GetxController {
   changePasswordVisibility();
   rememberMeMethod(bool? value,
       {required String email, required String password});
-
   goToForgetPassword();
 
   // log out //
@@ -37,7 +35,8 @@ class LoginControllerImp extends LoginController {
   bool secure = true;
   late bool checkValue;
   Rx<bool> isLoading = false.obs;
-  late HomeLayoutControllerImp homeLayoutController;
+
+  //late HomeLayoutControllerImp homeLayoutController;
 
   @override
   void onInit() {
@@ -47,7 +46,7 @@ class LoginControllerImp extends LoginController {
     passwordController.text = userPassword ?? '';
     localeController = Get.find<LocaleController>();
     checkValue = rememberMeValue == 'true' ? true : false;
-    homeLayoutController = Get.put(HomeLayoutControllerImp(), permanent: true);
+    //homeLayoutController = Get.put(HomeLayoutControllerImp());
     super.onInit();
   }
 
@@ -72,13 +71,16 @@ class LoginControllerImp extends LoginController {
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
       isLoading(false);
       pUserId = decodedToken['id'];
-      homeLayoutController.getAllItems();
-      homeLayoutController.getCustomerInfo();
-      await CacheHelper.savaData(key: AppStringsEn.tokenKey, value: pToken);
-      SecureStorage.write(key: AppStringsEn.userIdKey, value: pUserId)
-          .then((value) {
-        return Get.offAllNamed(AppRoutes.homeLayoutRoute);
-      });
+      //homeLayoutController.getAllItems();
+      //homeLayoutController.getCustomerInfo();
+      CacheHelper.savaData(key: AppStringsEn.tokenKey, value: pToken);
+      SecureStorage.write(key: AppStringsEn.userIdKey, value: pUserId).then(
+        (_) {
+          return Get.offNamed(
+            AppRoutes.homeLayoutRoute,
+          );
+        },
+      );
 
       // if (decodedToken['userType'] == 'customer') {
       //   Get.offAllNamed(AppRoutes.homeLayoutRoute);
@@ -109,7 +111,8 @@ class LoginControllerImp extends LoginController {
       {required String email, required String password}) async {
     if (value != null) checkValue = value;
     if (value == true) {
-      await SecureStorage.write(key: AppStringsEn.rememberMeKey, value: value.toString());
+      await SecureStorage.write(
+          key: AppStringsEn.rememberMeKey, value: value.toString());
       SecureStorage.write(key: AppStringsEn.userEmailKey, value: email);
       SecureStorage.write(key: AppStringsEn.userPasswordKey, value: password);
     }
@@ -118,14 +121,16 @@ class LoginControllerImp extends LoginController {
 
   //--- Log out method ---//
   @override
-  logOut() {
-    CacheHelper.removeData(key: AppStringsEn.tokenKey);
+  logOut() async {
+    await CacheHelper.removeData(key: AppStringsEn.tokenKey);
+    Get.offNamedUntil(AppRoutes.loginRoute, (route) => false);
     SecureStorage.deleteData(key: AppStringsEn.userIdKey);
-    CacheHelper.removeData(key: AppStringsEn.currentIndexKey).then((_) {
-      currentIndex = 0;
-      isManager = false;
-      Get.offAllNamed(AppRoutes.loginRoute);
-    });
+    CacheHelper.removeData(key: AppStringsEn.currentIndexKey);
+    pUserId = '';
+    currentIndex = 0;
+    pToken = '';
+    userName = '';
+    //isManager = false;
   }
 
   @override

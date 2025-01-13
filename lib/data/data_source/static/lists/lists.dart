@@ -67,7 +67,6 @@ import '../../../../view/screens/home/my_open_tickets/ticket_details_screen.dart
 import '../../../../view/screens/more/contact_screen.dart';
 import '../../../../view/screens/more/settings_screen.dart';
 import '../../../models/announcement_out_model.dart';
-import '../../../models/attachment_model.dart';
 import '../../../models/category_model.dart';
 import '../../../models/item_model.dart';
 import '../../../models/knowledge_model.dart';
@@ -125,10 +124,7 @@ KnowledgeData dummyKnowledge = KnowledgeData(
   technicalNotes: "Technical Notes",
   workAroundFix: "Work Around Fix",
   keywords: ["office", "microsoft"],
-  attachment: [
-    AttachmentData(attachment: 'Sun Nov 10 2024itsolutions.ico'),
-    AttachmentData(attachment: 'Sun Nov 10 2024itsolutions.ico'),
-  ],
+ // attachment: [],
 );
 
 List<KnowledgeData> dummyKnowledgeData = [

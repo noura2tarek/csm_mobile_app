@@ -22,8 +22,7 @@ abstract class HomeLayoutController extends GetxController {
 
   goToSearchPage();
 
-  goToChatPage();
-
+  //goToChatPage();
   changeBottomIndex(int index);
 
   Future<void> checkInternet();
@@ -32,22 +31,27 @@ abstract class HomeLayoutController extends GetxController {
 class HomeLayoutControllerImp extends HomeLayoutController {
   late MyServices services;
   CustomerInfoModel? customerInfoModel;
-  late ApprovalsControllerImp approvalsController;
-  bool isManagerV = false;
+  ApprovalsControllerImp approvalsController =
+      Get.put(ApprovalsControllerImp());
+
+  Rx<bool> isManagerV = false.obs;
 
   @override
   void onInit() {
     services = Get.find();
     int? index = services.currentIndex;
-    isManagerV = false;
     if (index == null) {
       currentIndex = 0;
     } else {
       currentIndex = index;
     }
-    checkInternet();
-    approvalsController = Get.put(ApprovalsControllerImp(), permanent: false);
     super.onInit();
+  }
+
+  @override
+  void onReady() {
+    checkInternet();
+    super.onReady();
   }
 
   //Internet Connection Checker
@@ -69,10 +73,10 @@ class HomeLayoutControllerImp extends HomeLayoutController {
     }
   }
 
-  @override
-  goToChatPage() {
-    Get.toNamed(AppRoutes.chatFormRoute);
-  }
+  // @override
+  // goToChatPage() {
+  //   Get.toNamed(AppRoutes.chatFormRoute);
+  // }
 
   @override
   changeBottomIndex(int index) {
@@ -87,24 +91,17 @@ class HomeLayoutControllerImp extends HomeLayoutController {
       url: ApiConstants.getCustomerInfoPath,
       // get token from public variable
       token: pToken,
-    ).then((value) {
+    ).then((value) async {
       customerInfoModel = CustomerInfoModel.fromJson(value.data);
-      if (customerInfoModel?.data?.manager == 0) {
-        isManagerV = false;
-        isManager = false;
-        print('is manager public is $isManager');
-        print('is manager is $isManagerV');
-        print('user is not manager');
-      } else {
-        isManagerV = true;
-        isManager = true;
-        print('is manager public is $isManager');
-        print('is manager is $isManagerV');
-        print('user is manager');
-        approvalsController.getApprovals();
-        update();
-      }
       update();
+      userName = customerInfoModel?.data?.firstName ?? "";
+      CacheHelper.savaData(key: AppStringsEn.userNameKey, value: userName);
+      if (customerInfoModel?.data?.manager == 0) {
+        isManagerV(false);
+      } else {
+        isManagerV(true);
+        approvalsController.getApprovals();
+      }
       // get from model:
       // get image
       // get first name

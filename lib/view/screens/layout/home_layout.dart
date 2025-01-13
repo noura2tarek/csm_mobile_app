@@ -23,8 +23,10 @@ class HomeLayout extends StatelessWidget {
               Text(
                 '9'.tr,
               ),
-              Text(
-                  controller.customerInfoModel?.data?.firstName ?? "         "),
+              Text(userName.isNotEmpty
+                  ? userName
+                  : controller.customerInfoModel?.data?.firstName ??
+                      "         "),
             ],
           ),
         ),

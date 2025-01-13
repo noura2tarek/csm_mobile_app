@@ -54,20 +54,21 @@ class MyApprovalsScreen extends StatelessWidget {
           child: GetBuilder<ApprovalsControllerImp>(
             builder: (controller) {
               List<TicketData> approvalsList = [];
-              approvalsList = controller.approvalsList;
+              approvalsList = approvalsController.approvalsList;
               return ConditionalBuilder(
-                  condition:
-                      approvalsList.isNotEmpty || controller.approvalsLoading,
+                  condition: approvalsList.isNotEmpty ||
+                      approvalsController.approvalsLoading.value,
                   builder: (context) => RefreshIndicator(
-                        onRefresh: controller.onRefresh,
+                        onRefresh: approvalsController.onRefresh,
                         child: Skeletonizer(
-                          enabled: controller.approvalsLoading,
+                          enabled: approvalsController.approvalsLoading.value,
                           child: ApprovalsListD(
-                            approvalsList: controller.approvalsLoading &&
-                                    approvalsList.isEmpty
-                                ? dummyTicketData
-                                : approvalsList,
-                            controller: controller,
+                            approvalsList:
+                                approvalsController.approvalsLoading.value &&
+                                        approvalsList.isEmpty
+                                    ? dummyTicketData
+                                    : approvalsList,
+                            controller: approvalsController,
                           ),
                         ),
                       ),

@@ -92,7 +92,7 @@ class QuickTicketControllerImp extends QuickTicketController {
         color: chooseToastColor(ToastStates.SUCCESS),
       );
       // then nav back to home
-      Get.offAllNamed(AppRoutes.homeLayoutRoute);
+      Get.offNamedUntil(AppRoutes.homeLayoutRoute, (route) => false);
     }).catchError((error) {});
   }
 

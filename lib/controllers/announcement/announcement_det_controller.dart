@@ -25,8 +25,13 @@ class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['announcementId'];
     localeController = Get.find<LocaleController>();
-    getAnnouncementDetails();
     super.onInit();
+  }
+
+  @override
+  void onReady() {
+    getAnnouncementDetails();
+    super.onReady();
   }
 
   // -- Get Announcement Details method --//
@@ -56,7 +61,7 @@ class AnnouncementDetailsControllerImp extends AnnouncementDetailsController {
   }
 
   AttachmentModel? attachmentModel;
-  List<AttachmentData> attachmentList =[];
+  List<AttachmentData> attachmentList = [];
 
   getAnnouncementAttachments() {
     DioHelper.getData(

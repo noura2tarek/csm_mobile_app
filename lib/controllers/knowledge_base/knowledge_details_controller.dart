@@ -18,13 +18,18 @@ class KnowledgeDetailsControllerImp extends KnowledgeDetailsController {
   late String guiId;
   late String id;
   late LocaleController localeController;
+
   @override
   void onInit() {
     guiId = Get.arguments['guiId'];
     id = Get.arguments['id'];
     localeController = Get.find<LocaleController>();
-    getKnowledgeDetails();
     super.onInit();
+  }
+  @override
+  void onReady() {
+    getKnowledgeDetails();
+    super.onReady();
   }
 
   // -- Get Knowledge Details method --//

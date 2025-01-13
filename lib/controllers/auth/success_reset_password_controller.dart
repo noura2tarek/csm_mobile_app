@@ -9,6 +9,6 @@ class SuccessResetPasswordControllerImp extends SuccessResetPasswordController {
 
   @override
   goToLogin() {
-    Get.offAllNamed(AppRoutes.loginRoute);
+    Get.offNamed(AppRoutes.loginRoute);
   }
 }

@@ -7,8 +7,8 @@ import 'app_colors.dart';
 ThemeData englishTheme = ThemeData(
   primaryColor: AppColors.primaryColor,
   primaryColorLight: AppColors.primaryColor,
-  colorScheme:
-      ColorScheme.fromSeed(seedColor: AppColors.primaryColor.withOpacity(0.9)),
+  colorScheme: ColorScheme.fromSeed(
+      seedColor: AppColors.primaryColor.withValues(alpha: 0.9)),
   useMaterial3: true,
   fontFamily: "Poppins",
   scaffoldBackgroundColor: AppColors.white,
@@ -73,12 +73,13 @@ ThemeData englishTheme = ThemeData(
   ),
   bottomNavigationBarTheme: BottomNavigationBarThemeData(
     elevation: 1.0,
-    backgroundColor: AppColors.lightWhite2.withOpacity(0.6),
+    backgroundColor: AppColors.lightWhite2.withValues(alpha: 0.6),
     type: BottomNavigationBarType.fixed,
     selectedItemColor: AppColors.primaryColor,
     selectedIconTheme: const IconThemeData(color: AppColors.primaryColor),
-    unselectedItemColor: AppColors.grey2.withOpacity(0.8),
-    unselectedIconTheme: IconThemeData(color: AppColors.grey2.withOpacity(0.8)),
+    unselectedItemColor: AppColors.grey2.withValues(alpha: 0.8),
+    unselectedIconTheme:
+        IconThemeData(color: AppColors.grey2.withValues(alpha: 0.8)),
   ),
   progressIndicatorTheme: const ProgressIndicatorThemeData(
     color: AppColors.primaryColor,
@@ -102,8 +103,8 @@ ThemeData englishTheme = ThemeData(
 ThemeData arabicTheme = ThemeData(
   primaryColor: AppColors.primaryColor,
   primaryColorLight: AppColors.primaryColor,
-  colorScheme:
-      ColorScheme.fromSeed(seedColor: AppColors.primaryColor.withOpacity(0.9)),
+  colorScheme: ColorScheme.fromSeed(
+      seedColor: AppColors.primaryColor.withValues(alpha: 0.9)),
   useMaterial3: true,
   fontFamily: "Cairo",
   scaffoldBackgroundColor: AppColors.white,
@@ -168,12 +169,13 @@ ThemeData arabicTheme = ThemeData(
   ),
   bottomNavigationBarTheme: BottomNavigationBarThemeData(
     elevation: 1.0,
-    backgroundColor: AppColors.lightWhite2.withOpacity(0.6),
+    backgroundColor: AppColors.lightWhite2.withValues(alpha: 0.6),
     type: BottomNavigationBarType.fixed,
     selectedItemColor: AppColors.primaryColor,
     selectedIconTheme: const IconThemeData(color: AppColors.primaryColor),
-    unselectedItemColor: AppColors.grey2.withOpacity(0.8),
-    unselectedIconTheme: IconThemeData(color: AppColors.grey2.withOpacity(0.8)),
+    unselectedItemColor: AppColors.grey2.withValues(alpha: 0.8),
+    unselectedIconTheme:
+        IconThemeData(color: AppColors.grey2.withValues(alpha: 0.8)),
   ),
   progressIndicatorTheme: const ProgressIndicatorThemeData(
     color: AppColors.primaryColor,

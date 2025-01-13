@@ -32,11 +32,15 @@ class KnowledgeBaseControllerImp extends KnowledgeBaseController {
   late bool knowledgeLoading;
 
   @override
-  void onInit() async {
-    localeController = Get.find<LocaleController>();
+  void onInit() {
     knowledgeLoading = false;
-    getKnowledgeBase();
+    localeController = Get.find<LocaleController>();
     super.onInit();
+  }
+  @override
+  void onReady() {
+    getKnowledgeBase();
+    super.onReady();
   }
 
   List<String> knowledgeStrings = [];

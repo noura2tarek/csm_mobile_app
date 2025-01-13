@@ -26,11 +26,16 @@ class AnnouncementsControllerImp extends AnnouncementsController {
   late RefreshController refreshController;
 
   @override
-  void onInit() async {
-    localeController = Get.find<LocaleController>();
+  void onInit() {
     refreshController = RefreshController(initialRefresh: false);
-    getAnnouncements();
+    localeController = Get.find<LocaleController>();
     super.onInit();
+  }
+
+  @override
+  void onReady() async {
+    getAnnouncements();
+    super.onReady();
   }
 
   bool announcementsLoading = false;

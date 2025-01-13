@@ -42,8 +42,12 @@ class ApprovalDetailsControllerImp extends ApprovalDetailsController {
     approvalsController = Get.find<ApprovalsControllerImp>();
     localeController = Get.find<LocaleController>();
     rejectReasonController = TextEditingController();
-    getApprovalDetails();
     super.onInit();
+  }
+  @override
+  void onReady() {
+    getApprovalDetails();
+    super.onReady();
   }
 
   //-- Get Approval details method --//

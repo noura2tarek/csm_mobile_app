@@ -84,7 +84,7 @@ class TicketColumn extends StatelessWidget {
               ),
               // opened date
               Text(
-                openedDate != null ? openedDate!.substring(0, 10) : "NA",
+                openedDate != null ? formatDate(openedDate!) : "NA",
                 textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.bodySmall,
               ),

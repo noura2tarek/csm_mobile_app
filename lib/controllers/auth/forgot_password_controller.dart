@@ -33,7 +33,8 @@ class ForgotPasswordControllerImp extends ForgotPasswordController {
       resetToken = v.data['data']['token'];
       update();
       // After finish go to verify code screen
-      Get.offNamed(AppRoutes.verifyCodeRoute, arguments: {'email': email});
+      Get.offNamedUntil(AppRoutes.verifyCodeRoute, (route) => false,
+          arguments: {'email': email});
     }).catchError((error) {});
   }
 

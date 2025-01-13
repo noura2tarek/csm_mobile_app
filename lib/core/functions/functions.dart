@@ -10,8 +10,8 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:basic_utils/basic_utils.dart';
-
 import '../utils/app_images.dart';
+import 'package:intl/intl.dart' as intl;
 
 //Public methods
 /*  ------- Get file size method -------- */
@@ -145,13 +145,16 @@ Color chooseToastColor(ToastStates state) {
 }
 
 // Format date method //
-// String formatDate(String date) {
-//   DateTime dateWithTime = DateTime.parse(date);
-//   var dateFormat = intl.DateFormat.yMMMd();
-//
-//   var dateString = dateFormat.add_jm().format(dateWithTime);
-//   return dateString;
-// }
+String formatDate(String date) {
+  if (date.isDateTime && date.isNotEmpty) {
+    DateTime dateWithTime = DateTime.parse(date);
+    var dateFormat = intl.DateFormat.yMMMd();
+
+    var dateString = dateFormat.add_jm().format(dateWithTime);
+    return dateString;
+  }
+  return date;
+}
 
 //-- Capitalize --//
 String capitalize(String value) {
@@ -191,8 +194,7 @@ Future<String?> getDownloadPath() async {
       // Put file in global download folder, if for an unknown reason it didn't exist, we fallback
       // ignore: avoid_slow_async_io
       if (!await directory.exists()) {
-        directory =
-            await getApplicationDocumentsDirectory(); //getExternalStorageDirectory
+        await Directory(directory.path).create(recursive: true);
       }
     }
     // ignore: empty_catches

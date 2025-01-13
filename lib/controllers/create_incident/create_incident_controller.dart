@@ -98,7 +98,7 @@ class CreateIncidentControllerImp extends CreateIncidentController {
           message: "${value.data['message']}",
           color: chooseToastColor(ToastStates.SUCCESS));
       // Nav back to home
-      Get.offAllNamed(AppRoutes.homeLayoutRoute);
+      Get.offNamedUntil(AppRoutes.homeLayoutRoute, (route) => false);
     }).catchError((error) {});
   }
 

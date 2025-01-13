@@ -1,4 +1,5 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
+import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:csm_app/view/widgets/custom_appbar.dart';
 import 'package:flutter/material.dart';
@@ -257,7 +258,7 @@ class NotesListView extends StatelessWidget {
           child: NoteItemWidget(
             authorImage: authorImage,
             authorName: authorName,
-            noteDate: ticketNotes[index].createdAt ?? '',
+            noteDate: formatDate(ticketNotes[index].createdAt ?? ''),
             noteTxt: noteTxt,
             noteAttachments: noteAttachments,
             ticketType: ticketType,

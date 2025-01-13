@@ -11,9 +11,9 @@ abstract class TermsAndConditionsController extends GetxController {
 
 class TermsAndConditionsControllerImp extends TermsAndConditionsController {
   @override
-  void onInit() {
+  void onReady() {
     getTermsCond();
-    super.onInit();
+    super.onReady();
   }
 
 // model variables

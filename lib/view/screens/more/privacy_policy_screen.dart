@@ -234,7 +234,7 @@ class PrivacyPolicy extends StatelessWidget {
                                       fontWeight: FontWeight.w400,
                                       fontSize: 16.0,
                                       color: AppColors.primaryColor
-                                          .withOpacity(0.8),
+                                          .withValues(alpha: 0.8),
                                       decoration: TextDecoration.underline,
                                     ),
                               ),

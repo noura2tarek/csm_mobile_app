@@ -28,37 +28,40 @@ abstract class OpenTicketsController extends GetxController {
 class OpenTicketsControllerImp extends OpenTicketsController {
   late TicketsModel openTicketsModel;
   late LocaleController localeController;
-  List<TicketData> ticketsList = [];
+  RxList<TicketData> ticketsList = <TicketData>[].obs;
   late RefreshController refreshController;
-
-  @override
-  void onInit() async {
-    localeController = Get.find<LocaleController>();
-    refreshController = RefreshController(initialRefresh: false);
-   bool networkConnection = await checkInternetC();
-    if (networkConnection == true) {
-      await getOpenTickets();
-    }
+ @override
+  void onInit() {
+   localeController = Get.find<LocaleController>();
+   refreshController = RefreshController(initialRefresh: false);
     super.onInit();
   }
+  @override
+  void onReady() async {
+    bool networkConnection = await checkInternetC();
+    if (networkConnection == true) {
+      getOpenTickets();
+    }
+    super.onReady();
+  }
 
-  bool openTicketsLoading = false;
+  Rx<bool> openTicketsLoading = false.obs;
 
   @override
-  getOpenTickets() async {
-    openTicketsLoading = true;
+  getOpenTickets() {
+    openTicketsLoading(true);
     update();
     DioHelper.getData(
       url: ApiConstants.myOpenTicketsPath,
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      openTicketsLoading = false;
+      openTicketsLoading(false);
       openTicketsModel = TicketsModel.fromJson(value.data);
-      ticketsList = openTicketsModel.data!;
+      ticketsList.value = openTicketsModel.data!;
       update();
     }).catchError((error) {
-      openTicketsLoading = false;
+      openTicketsLoading(false);
       update();
     });
   }
@@ -83,7 +86,7 @@ class OpenTicketsControllerImp extends OpenTicketsController {
     refreshController.refreshCompleted();
   }
 
-   @override
+  @override
   Future<void> onLoading() async {
     await Future.delayed(const Duration(milliseconds: 1000));
     getOpenTickets();
