@@ -41,11 +41,11 @@ class KnowledgeCard extends StatelessWidget {
           ),
           width: Get.width,
           decoration: BoxDecoration(
-            color: AppColors.white.withOpacity(0.8),
+            color: AppColors.white.withValues(alpha: 0.8),
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.2),
+                color: Colors.grey.withValues(alpha: 0.2),
                 spreadRadius: 3,
                 blurRadius: 4,
               ),

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:csm_app/core/utils/app_colors.dart';
+import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,7 @@ import 'package:basic_utils/basic_utils.dart';
 import '../utils/app_images.dart';
 import 'package:intl/intl.dart' as intl;
 
-//Public methods
+//-- Public methods --//
 /*  ------- Get file size method -------- */
 String getFileSizeString({required int bytes, int decimals = 0}) {
   const suffixes = ["B", "KB", "MB", "GB"];
@@ -21,7 +22,7 @@ String getFileSizeString({required int bytes, int decimals = 0}) {
   return ((bytes / math.pow(1024, i)).toStringAsFixed(decimals)) + suffixes[i];
 }
 
-/*  ------- Pick file -------- */
+/*----------- Pick file ------------ */
 Future<List<PlatformFile>?> pickFile() async {
   FilePickerResult? result = await FilePicker.platform.pickFiles(
     allowMultiple: true,
@@ -45,23 +46,15 @@ Future<void> pickFileAttachment(
     required List<String> filesSizes,
     required BuildContext context}) async {
   if (pickedFiles.length == 3) {
-    // attachEnabled(false);
     // Attach only 3 files warning
-    AwesomeDialog(
-      context: context,
-      dialogType: DialogType.warning,
-      animType: AnimType.rightSlide,
-      title: 'Warning',
-      desc: '149'.tr,
-      btnOkOnPress: () {},
-    ).show();
+    customAwesomeDialog(context, '149'.tr).show();
     return;
   }
   await pickFile().then((List<PlatformFile>? files) {
     if (files != null) {
       for (var file in files) {
-        //the file's size must not exceed 5
-        //5000000
+        // The file's size must not exceed 5
+        // 5000000
         if (!(file.size > 5000000)) {
           //-- To make the user pick maximum 3 files for each note --//
           if (pickedFiles.length < 3) {
@@ -70,34 +63,40 @@ Future<void> pickFileAttachment(
             filesSizes.add(formattedSize);
           } else if (pickedFiles.length == 3) {
             // Attach only 3 files warning
-            AwesomeDialog(
-              context: context,
-              dialogType: DialogType.warning,
-              animType: AnimType.rightSlide,
-              title: 'Warning',
-              desc: '149'.tr,
-              btnOkOnPress: () {},
-            ).show();
+            try {
+              customAwesomeDialog(context, '149'.tr).show();
+            } catch (e) {
+              //print(e);
+            }
+          } else {
+            // Show snack bar or dialog to notify the user
+            // that the size of the file must not exceed 5 MB
+            try {
+              customAwesomeDialog(context, '148'.tr).show();
+            } catch (e) {
+              // print(e);
+            }
           }
-        } else {
-          // show snack bar or dialog to notify the user that the size of the file must not exceed 5 MB
-          // defaultSnackBar(
-          //     message: '148'.tr, color: chooseToastColor(ToastStates.ERROR));
-          AwesomeDialog(
-            context: context,
-            dialogType: DialogType.warning,
-            animType: AnimType.rightSlide,
-            title: 'Warning',
-            desc: '148'.tr,
-            btnOkOnPress: () {},
-          ).show();
         }
       }
     }
   });
 }
 
-/*  ------- Remove File attachment -------- */
+///////////////////////////////////////////////////
+/*  ------- Custom Awesome Dialog -------- */
+AwesomeDialog customAwesomeDialog(BuildContext context, String content) {
+  return AwesomeDialog(
+    context: context,
+    dialogType: DialogType.warning,
+    animType: AnimType.rightSlide,
+    title: AppStringsEn.warning,
+    desc: content,
+    btnOkOnPress: () {},
+  );
+}
+
+/*-------- Remove File attachment -------- */
 removeFile(
     {required List pickedFiles,
     required List<String> filesSizes,
@@ -179,7 +178,6 @@ Future<String?> getDownloadPath() async {
       directory = Directory('/storage/emulated/0/Download');
       //storage/emulated/0/Download/Tue Sep 10 2024preview.jpg
       // Put file in global download folder, if for an unknown reason it didn't exist, we fallback
-      // ignore: avoid_slow_async_io
       if (!await directory.exists()) {
         await Directory(directory.path).create(recursive: true);
       }

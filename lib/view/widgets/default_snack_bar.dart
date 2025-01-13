@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/app_colors.dart';
-import '../../core/utils/app_styles.dart';
+import '../../core/utils/app_theme.dart';
 
 SnackbarController defaultSnackBar({
   required String message,

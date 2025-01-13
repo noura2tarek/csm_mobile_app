@@ -15,7 +15,7 @@ class TicketStatusContainer extends StatelessWidget {
       padding:
           const EdgeInsetsDirectional.symmetric(vertical: 4.0, horizontal: 8.0),
       decoration: BoxDecoration(
-        color: AppColors.orange.withOpacity(0.22),
+        color: AppColors.orange.withValues(alpha: 0.22),
         borderRadius: const BorderRadius.all(Radius.circular(2.0)),
       ),
       child: Text(

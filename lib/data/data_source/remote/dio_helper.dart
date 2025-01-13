@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/view/widgets/default_snack_bar.dart';
 import 'package:dio/dio.dart';
-import 'package:get/get.dart' as getOb;
+import 'package:get/get.dart' as get_ob;
 import '../../../core/functions/functions.dart';
 
 class DioHelper {
@@ -36,7 +36,7 @@ class DioHelper {
             switch (e.response!.statusCode) {
               case 400:
                 // log('error: 400 - Bad Request.');
-                getOb.Get.closeAllSnackbars();
+                get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
@@ -45,7 +45,7 @@ class DioHelper {
                 break;
               case 401:
                 // log('error: 401 - Unauthorized.');
-                getOb.Get.closeAllSnackbars();
+                get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
@@ -55,7 +55,7 @@ class DioHelper {
               case 404:
                 // log('error: 404 - Not found');
                 // wrong email or password or no results
-                getOb.Get.closeAllSnackbars();
+                get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.ERROR),
@@ -64,7 +64,7 @@ class DioHelper {
                 break;
               case 409:
                 // log('error: 409 - Conflict with other request.');
-                getOb.Get.closeAllSnackbars();
+                get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
                   color: chooseToastColor(ToastStates.WARNING),
@@ -85,7 +85,7 @@ class DioHelper {
             }
           } else if (e.type == DioExceptionType.connectionError) {
             //log('error: Please check your internet connection.');
-            getOb.Get.closeAllSnackbars();
+            get_ob.Get.closeAllSnackbars();
             defaultSnackBar(
               message: '152'.tr,
               color: chooseToastColor(ToastStates.NOTIFY),

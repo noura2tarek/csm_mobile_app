@@ -1,7 +1,7 @@
 import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:flutter/material.dart';
 import '../utils/app_colors.dart';
-import '../utils/app_styles.dart';
+import '../utils/app_theme.dart';
 
 class CustomErrorScreen extends StatelessWidget {
   const CustomErrorScreen({super.key, required this.errorMessage});

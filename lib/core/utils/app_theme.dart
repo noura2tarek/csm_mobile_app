@@ -1,9 +1,16 @@
-import 'package:csm_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
-/* ---------- English  theme-----------*/
+abstract class AppStyles {
+  ///// --app bar title text style ----//////
+  static const TextStyle mediumStyle18 = TextStyle(
+    color: AppColors.white,
+    fontWeight: FontWeight.w500,
+    fontSize: 18,
+  );
+}
 
+/* ---------- English  theme-----------*/
 ThemeData englishTheme = ThemeData(
   primaryColor: AppColors.primaryColor,
   primaryColorLight: AppColors.primaryColor,

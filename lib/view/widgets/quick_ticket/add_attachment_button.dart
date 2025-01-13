@@ -17,7 +17,7 @@ class AddAttachmentButton extends StatelessWidget {
       condition: attachEnabled,
       builder: (context) =>
           InkWell(
-            splashColor: AppColors.grey.withOpacity(0.2),
+            splashColor: AppColors.grey.withValues(alpha: 0.2),
             onTap: onTab,
             child: SizedBox(
               height: 40.0,

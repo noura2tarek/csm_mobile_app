@@ -14,7 +14,7 @@ import '../../widgets/container_divider.dart';
 import '../../widgets/home/approvals_horizontal_list.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/home/custom_row.dart';
-import '../../widgets/home/tickets_List_h.dart';
+import '../../widgets/home/tickets_list_h.dart';
 import '../../widgets/open_tickets/empty_open_tickets.dart';
 
 class HomeScreen extends StatelessWidget {

@@ -196,10 +196,10 @@ class DescriptionTextField extends StatelessWidget {
       validator: (value) => value!.trim().isEmpty ? '180'.tr : null,
       decoration: InputDecoration(
         border: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.grey.withOpacity(0.7)),
+          borderSide: BorderSide(color: AppColors.grey.withValues(alpha: 0.7)),
         ),
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.grey.withOpacity(0.7)),
+          borderSide: BorderSide(color: AppColors.grey.withValues(alpha: 0.7)),
         ),
       ),
     );
