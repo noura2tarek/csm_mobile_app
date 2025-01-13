@@ -106,22 +106,6 @@ removeFile(
   filesSizes.removeAt(index);
 }
 
-/* --------- Toast -------- */
-// void showToast({
-//   required String message,
-//   required ToastStates state,
-// }) {
-//   Fluttertoast.showToast(
-//     msg: message,
-//     toastLength: Toast.LENGTH_SHORT,
-//     gravity: ToastGravity.BOTTOM,
-//     timeInSecForIosWeb: 2,
-//     backgroundColor: chooseToastColor(state),
-//     textColor: AppColors.lightWhite,
-//     fontSize: 17.0,
-//   );
-// }
-
 enum ToastStates { SUCCESS, WARNING, ERROR, NOTIFY }
 
 /* --------- Choose Toast Color -------- */
@@ -147,10 +131,13 @@ Color chooseToastColor(ToastStates state) {
 // Format date method //
 String formatDate(String date) {
   if (date.isDateTime && date.isNotEmpty) {
-    DateTime dateWithTime = DateTime.parse(date);
+    // Step 1: Parse the UTC time string from api
+    DateTime utcDateTime = DateTime.parse(date);
+    // Step 2: Convert UTC to local time zone
+    DateTime localDateTime = utcDateTime.toLocal();
+    // Step 3: Format the date
     var dateFormat = intl.DateFormat.yMMMd();
-
-    var dateString = dateFormat.add_jm().format(dateWithTime);
+    var dateString = dateFormat.add_jm().format(localDateTime);
     return dateString;
   }
   return date;

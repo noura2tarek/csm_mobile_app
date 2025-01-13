@@ -4,6 +4,7 @@ import '../../data/data_source/local/cache_helper.dart';
 import '../../data/data_source/local/secure_storage.dart';
 import '../../data/data_source/static/values/values.dart';
 import '../utils/app_strings_en.dart';
+import 'package:timezone/data/latest.dart' as tzData;
 
 class MyServices extends GetxService {
   int? currentIndex = 0;
@@ -15,6 +16,7 @@ class MyServices extends GetxService {
     await CacheHelper.init();
     await SecureStorage.init();
     await DioHelper.init();
+    tzData.initializeTimeZones();
     currentIndex =
         CacheHelper.getData(key: AppStringsEn.currentIndexKey) as int?;
     userName = (CacheHelper.getData(key: AppStringsEn.userNameKey) as String?) ?? '';

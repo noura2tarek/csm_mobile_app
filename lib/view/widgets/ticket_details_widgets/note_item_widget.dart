@@ -76,33 +76,12 @@ class NoteItemWidget extends StatelessWidget {
                   //-- note date Row --//
                   Visibility(
                     visible: noteDate.isNotEmpty,
-                    child: Row(
-                      children: [
-                        Text(
-                          noteDate.substring(0, 15),
-                          style:
-                              Theme.of(context).textTheme.bodySmall!.copyWith(
-                                    color: AppColors.grey2,
-                                    fontSize: 10.0,
-                                  ),
-                        ),
-                        Text(
-                          ",",
-                          style:
-                              Theme.of(context).textTheme.bodySmall!.copyWith(
-                                    color: AppColors.grey2,
-                                    fontSize: 10.0,
-                                  ),
-                        ),
-                        Text(
-                          noteDate.substring(15, 21),
-                          style:
-                              Theme.of(context).textTheme.bodySmall!.copyWith(
-                                    color: AppColors.grey2,
-                                    fontSize: 10.0,
-                                  ),
-                        ),
-                      ],
+                    child: Text(
+                      noteDate,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            color: AppColors.grey2,
+                            fontSize: 10.0,
+                          ),
                     ),
                   ),
                 ],
