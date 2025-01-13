@@ -53,8 +53,7 @@ Future<void> pickFileAttachment(
   await pickFile().then((List<PlatformFile>? files) {
     if (files != null) {
       for (var file in files) {
-        // The file's size must not exceed 5
-        // 5000000
+        // The file's size must not exceed 5 MB
         if (!(file.size > 5000000)) {
           //-- To make the user pick maximum 3 files for each note --//
           if (pickedFiles.length < 3) {

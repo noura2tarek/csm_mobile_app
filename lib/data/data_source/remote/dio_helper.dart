@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/view/widgets/default_snack_bar.dart';
 import 'package:dio/dio.dart';
@@ -179,7 +178,7 @@ class DioHelper {
       queryParameters: query,
       data: data,
       onSendProgress: (int sent, int total) {
-        log('$sent bytes of $total bytes sent');
+        //log('$sent bytes of $total bytes sent');
       },
     );
   }
