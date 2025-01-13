@@ -28,7 +28,6 @@ import 'package:csm_app/view/screens/auth/forgot_password/reset_password_screen.
 import 'package:csm_app/view/screens/auth/forgot_password/success_reset_password.dart';
 import 'package:csm_app/view/screens/auth/forgot_password/verify_code_screen.dart';
 import 'package:csm_app/view/screens/auth/login_screen.dart';
-import 'package:csm_app/view/screens/chat/chat_form_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_incident/create_incident_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_request/create_request_screen.dart';
 import 'package:csm_app/view/screens/home/create_ticket/create_request/select_category_item_screen.dart';
@@ -124,7 +123,7 @@ KnowledgeData dummyKnowledge = KnowledgeData(
   technicalNotes: "Technical Notes",
   workAroundFix: "Work Around Fix",
   keywords: ["office", "microsoft"],
- // attachment: [],
+  // attachment: [],
 );
 
 List<KnowledgeData> dummyKnowledgeData = [
@@ -378,10 +377,10 @@ List<GetPage<dynamic>>? getPages = [
     page: () => const SettingsScreen(),
   ),
   // Chat
-  GetPage(
-    name: AppRoutes.chatFormRoute,
-    page: () => ChatFormScreen(),
-  ),
+  // GetPage(
+  //   name: AppRoutes.chatFormRoute,
+  //   page: () => ChatFormScreen(),
+  // ),
   // Search
   GetPage(
     name: AppRoutes.searchRoute,
