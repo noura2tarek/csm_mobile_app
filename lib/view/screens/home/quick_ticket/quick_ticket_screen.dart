@@ -80,8 +80,11 @@ class QuickTicketScreen extends StatelessWidget {
                 },
               ),
             ),
-            const MyDivider(
-              horizontalPadding: 0.0,
+            Padding(
+              padding: const EdgeInsetsDirectional.only(bottom: 6.0),
+              child: const MyDivider(
+                horizontalPadding: 0.0,
+              ),
             ),
             /*--------- List of attachment files --------*/
             GetX<QuickTicketControllerImp>(
@@ -111,9 +114,9 @@ class QuickTicketScreen extends StatelessWidget {
             GetX<QuickTicketControllerImp>(
               builder: (controller) {
                 return Visibility(
-                  visible: controller.pickedFiles.isEmpty,
+                  visible: controller.pickedFiles.isNotEmpty,
                   child: const SizedBox(
-                    height: 20.0,
+                    height: 6.0,
                   ),
                 );
               },

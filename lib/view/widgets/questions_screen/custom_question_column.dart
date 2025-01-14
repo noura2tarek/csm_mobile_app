@@ -48,7 +48,7 @@ class CustomQuestionColumn extends StatelessWidget {
             ),
           ),
           const SizedBox(
-            height: 10.0,
+            height: 12.0,
           ),
           // Answer text form field
           (questionText.contains('date'))

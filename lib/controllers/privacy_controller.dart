@@ -9,7 +9,6 @@ abstract class PrivacyPolicyController extends GetxController {
 }
 
 class PrivacyPolicyControllerImp extends PrivacyPolicyController {
-
   @override
   void onReady() {
     getPrivacyData();
@@ -19,17 +18,24 @@ class PrivacyPolicyControllerImp extends PrivacyPolicyController {
 // model variables
   TermsAndPLModel? privacyModel;
   Data? privacyData;
+  bool isLoading = false;
 
 //-- Get Privacy policy of support company --//
   @override
   getPrivacyData() {
+    isLoading = true;
+    update();
     DioHelper.getData(
       url: ApiConstants.getPoliciesPath,
       token: pToken,
     ).then((value) {
+      isLoading = false;
       privacyModel = TermsAndPLModel.fromJson(value.data);
       privacyData = privacyModel!.data;
       update();
-    }).catchError((_) {});
+    }).catchError((_) {
+      isLoading = false;
+      update();
+    });
   }
 }

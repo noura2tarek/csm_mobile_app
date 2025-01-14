@@ -18,19 +18,24 @@ class TermsAndConditionsControllerImp extends TermsAndConditionsController {
 // model variables
   TermsAndPLModel? termsModel;
   Data? termsData;
+  bool isLoading = false;
 
 //-- Get terms and conditions of support company --//
   @override
   getTermsCond() {
+    isLoading = true;
+    update();
     DioHelper.getData(
       url: ApiConstants.getTermsPath,
       token: pToken,
     ).then((value) {
+      isLoading = false;
       termsModel = TermsAndPLModel.fromJson(value.data);
       termsData = termsModel!.data;
       update();
     }).catchError((error) {
-      //log(error.toString());
+      isLoading = false;
+      update();
     });
   }
 }

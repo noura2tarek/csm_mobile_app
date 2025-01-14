@@ -14,7 +14,7 @@ import '../../../../widgets/questions_screen/please_answer_text.dart';
 class CreateRequestScreen extends StatelessWidget {
   CreateRequestScreen({super.key});
 
-  final formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +49,7 @@ class CreateRequestScreen extends StatelessWidget {
                   PleaseCustomText(text: '68'.tr),
                   /*----------- Item Questions ----------*/
                   Form(
-                    key: formKey,
+                    key: _formKey,
                     child: ListView.builder(
                       shrinkWrap: true,
                       scrollDirection: Axis.vertical,
@@ -64,12 +64,12 @@ class CreateRequestScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(
-                    height: 15.0,
+                    height: 18.0,
                   ),
                   /*----------- Submit Button ----------*/
                   SubmitButton(
                     onPressed: () {
-                      if (formKey.currentState!.validate()) {
+                      if (_formKey.currentState!.validate()) {
                         //---  fill question data model list --//
                         for (var i = 0; i < itemQuestionsList.length; i++) {
                           createRequestController.questionsDataModel.add(
@@ -93,29 +93,27 @@ class CreateRequestScreen extends StatelessWidget {
                 ],
               ),
             ),
-            fallback: (context) => Center(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  /*----- Confirm Request Text ------*/
-                  PleaseCustomText(text: '97'.tr),
-                  const SizedBox(height: 10.0),
-                  /*----------- Submit Button ----------*/
-                  SubmitButton(
-                    onPressed: () {
-                      // add request with empty questions list
-                      createRequestController.addRequest();
-                    },
-                  ),
-                  /*----------- Cancel Button ----------*/
-                  // cancel goes back to home
-                  const Padding(
-                    padding: EdgeInsetsDirectional.only(bottom: 0.0),
-                    child: CancelButton(),
-                  ),
-                ],
-              ),
+            // The item has no questions
+            fallback: (context) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /*----- Confirm Request Text ------*/
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(top: 30.0),
+                  child: PleaseCustomText(text: '97'.tr),
+                ),
+                const SizedBox(height: 20.0),
+                /*----------- Submit Button ----------*/
+                SubmitButton(
+                  onPressed: () {
+                    // add request with empty questions list
+                    createRequestController.addRequest();
+                  },
+                ),
+                /*----------- Cancel Button ----------*/
+                // Cancel return back to home
+                CancelButton(),
+              ],
             ),
           );
         },
