@@ -85,6 +85,7 @@ class TicketColumn extends StatelessWidget {
               // opened date
               Text(
                 openedDate != null ? formatDate(openedDate!) : "NA",
+                // keep text direction in left
                 textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.bodySmall,
               ),

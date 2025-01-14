@@ -8,9 +8,21 @@ class CustomDateText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      '${'98'.tr}$date',
-      style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12),
+    return Row(
+      children: [
+        Text(
+          '98'.tr,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12),
+        ),
+        Directionality(
+          // keep the text direction to ltr (date is in english)
+          textDirection: TextDirection.ltr,
+          child: Text(
+            date,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12),
+          ),
+        ),
+      ],
     );
   }
 }

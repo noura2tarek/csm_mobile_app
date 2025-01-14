@@ -146,12 +146,12 @@ ThemeData arabicTheme = ThemeData(
     headlineLarge: TextStyle(
       fontSize: 25.0,
       fontWeight: FontWeight.w500,
-      color: AppColors.black, //black
+      color: AppColors.black,
     ),
     headlineMedium: TextStyle(
       fontSize: 24.0,
       fontWeight: FontWeight.normal,
-      color: AppColors.primaryColor, //black
+      color: AppColors.primaryColor,
     ),
     headlineSmall: TextStyle(
       color: AppColors.primaryColor,

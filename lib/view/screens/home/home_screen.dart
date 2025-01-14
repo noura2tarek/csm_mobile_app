@@ -135,6 +135,7 @@ class HomeScreen extends StatelessWidget {
                     );
                   },
                   fallback: (context) {
+                    Future.delayed(const Duration(milliseconds: 2000));
                     return const EmptyOpenTickets();
                   },
                 );
@@ -186,6 +187,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       fallback: (context) {
+                        Future.delayed(const Duration(milliseconds: 2000));
                         return const EmptyApprovals();
                       },
                     ),
