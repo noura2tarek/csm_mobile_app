@@ -60,6 +60,7 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   @override
   void onReady() {
     getTicketDetails();
+    getTicketNotes();
     super.onReady();
   }
 
@@ -82,7 +83,8 @@ class TicketDetailsControllerImp extends TicketDetailsController {
     ).then((value) {
       ticketDetailsModel = TicketDetailsModel.fromJson(value.data);
       ticketDetailsData = ticketDetailsModel!.data!.first;
-      getTicketNotes();
+      isLoading = false;
+      update();
     }).catchError((_) {
       isLoading = false;
       update();
@@ -105,7 +107,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      isLoading = false;
       notesLoading = false;
       notesModel = NotesModel.fromJson(value.data);
       ticketNotes = notesModel!.data!;
@@ -179,7 +180,6 @@ class TicketDetailsControllerImp extends TicketDetailsController {
   @override
   reopenTicket({required BuildContext context}) {
     // close the dialog
-    //Get.back();
     Navigator.pop(context);
     DioHelper.patchData(
       url: ticketType == "request"

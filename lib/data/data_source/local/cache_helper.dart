@@ -18,41 +18,30 @@ class CacheHelper {
       return await sharedPreferences.setInt(key, value);
     } else if (value is bool) {
       return await sharedPreferences.setBool(key, value);
-    } else if (value is double){
+    } else if (value is double) {
       return await sharedPreferences.setDouble(key, value);
-    }
-    else{
+    } else {
       return await sharedPreferences.setStringList(key, value);
     }
   }
-//get data with a certain key
+
+  // Get data with a certain key
   static Object? getData({required String key}) {
     return sharedPreferences.get(key);
   }
 
-//save (set) boolean value
-  static Future<bool> putBoolean(
-      {required String key, required bool value}) async {
-    return await sharedPreferences.setBool(key, value);
-  }
-
- // Get boolean value
-  static bool? getBoolean({required String key}) {
-    return sharedPreferences.getBool(key);
-  }
-
   //remove data with a certain key
-  static Future<bool> removeData({required String key}) async{
+  static Future<bool> removeData({required String key}) async {
     return await sharedPreferences.remove(key);
   }
 
   //check if the shared preferences contains a certain value(key) or not
-  static bool checkData({required String key}){
-    return  sharedPreferences.containsKey(key);
+  static bool checkData({required String key}) {
+    return sharedPreferences.containsKey(key);
   }
 
   //clear all data  (clear all the shared preferences)
-  static Future<bool> removeAllData() async{
-    return await  sharedPreferences.clear();
+  static Future<bool> removeAllData() async {
+    return await sharedPreferences.clear();
   }
 }

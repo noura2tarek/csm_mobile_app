@@ -31,22 +31,22 @@ class HomeLayout extends StatelessWidget {
           ),
         ),
         //-- Chat Icon --//
-        leading: Padding(
-          padding: const EdgeInsetsDirectional.only(start: 18.0, top: 3.0),
-          child: IconButton(
-            iconSize: 29.0,
-            tooltip: '178'.tr,
-            onPressed: () {
-              //hController.goToChatPage();
-            },
-            icon: Image.asset(
-              Assets.imagesChat,
-              width: 23.8,
-              height: 22.3,
-              //fit: BoxFit.cover,
-            ),
-          ),
-        ),
+        // leading: Padding(
+        //   padding: const EdgeInsetsDirectional.only(start: 18.0, top: 3.0),
+        //   child: IconButton(
+        //     iconSize: 29.0,
+        //     tooltip: '178'.tr,
+        //     onPressed: () {
+        //       //hController.goToChatPage();
+        //     },
+        //     icon: Image.asset(
+        //       Assets.imagesChat,
+        //       width: 23.8,
+        //       height: 22.3,
+        //       //fit: BoxFit.cover,
+        //     ),
+        //   ),
+        // ),
         actions: [
           // -- User image --//
           GetBuilder<HomeLayoutControllerImp>(

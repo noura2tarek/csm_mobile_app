@@ -69,15 +69,6 @@ class DioHelper {
                   color: chooseToastColor(ToastStates.WARNING),
                 );
                 break;
-              case 500:
-                // log('error: 500 - Internal Server Error.');
-                break;
-              case 501:
-                // log('error: 501 - Not Implemented Server Error.');
-                break;
-              case 502:
-                //log('error: 502 - Bad Gateway Server Error.');
-                break;
               default:
                 //log('error: ${e.response!.statusCode} - ${e.response?.data['message']}');
                 break;
