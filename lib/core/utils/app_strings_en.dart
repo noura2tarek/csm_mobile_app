@@ -87,7 +87,6 @@ class AppStringsEn {
 
   // reject dialog
   static const String writeRejectReason = "Write rejection reason";
-  static const String pleaseWriteRejectReason = 'Please write your rejection reason';
 
   //
   static const String digitalCategories = "Digital Categories";
@@ -153,7 +152,6 @@ class AppStringsEn {
       'Are you sure you want to escalate this incident?';
   static String areYouSureEscalateRequest =
       'Are you sure you want to escalate this request?';
-  static String yesEscalateIt = 'Yes, escalate it';
 
   // cancel dialog
   static String cancelThisIncident = 'Cancel this incident?';
@@ -174,7 +172,7 @@ class AppStringsEn {
   static String reopenThisIncident = 'Reopen this incident?';
   static String reopenThisRequest = 'Reopen this request?';
   static const String reOpeningThisTicket =
-      'Reopening this ticket will reassign it to the assigned with assigned status.';
+      'Reopening this ticket will reassign it to the assignee with assigned status.';
   static String areYouSureReopenIncident =
       'Are you sure you want to reopen this incident?';
   static String areYouSureReopenRequest =
@@ -199,6 +197,7 @@ class AppStringsEn {
   // Otp
   static const String invalidOtpCode = 'Invalid OTP Code';
   static const String noResultsFound = 'No Results Found';
+
   //
   static const String ticketInfo = 'Ticket Info';
   static const String noCategoriesFound = 'No Categories Found';
@@ -239,7 +238,7 @@ class AppStringsEn {
   static const String knowledgeInfo = 'Knowledge Info';
   static const String questionsAndAnswers = 'Questions and answers';
   static const String article = 'Article';
-  static const String published = 'Published';
+  static const String published = 'Published:';
 
   // smart refresh indicator
   static const String pullUpLoad = 'pull up load';
@@ -257,6 +256,7 @@ class AppStringsEn {
   static const String service = 'Service';
   static const String outageInfo = 'Outage Info';
   static const String comingSoon = 'Coming soon';
+
   // Empty note
   static const String emptyNoteDiscarded = 'Empty note discarded';
   static const String thisFieldIsRequired = 'This field is required';
@@ -268,4 +268,18 @@ class AppStringsEn {
   static const String userPasswordKey = "userPassword";
   static const String langKey = "lang";
   static const String userNameKey = 'userName';
+
+  // dialog
+  static const String thankYou = 'THANK YOU! ';
+
+  static String yourRequestSubmitted = 'Your Request Has Been Submitted.';
+  static String yourIncidentSubmitted = 'Your Incident Has Been Submitted.';
+
+  //
+  static const String requestNumber = 'Request Number: ';
+  static const String incidentNumber = 'Incident Number: ';
+  static const String estimatedDelivery = 'Estimated Delivery: ';
+  static const String ok = 'Ok';
+  static const String hour = 'hour';
+  static const String hours = 'hours';
 }

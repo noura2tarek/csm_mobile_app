@@ -76,7 +76,8 @@ class AppStringsAr {
 
   // reject dialog
   static const String writeRejectReason = "اكتب سبب الرفض";
-  static const String pleaseWriteRejectReason = 'يرجى كتابة سبب الرفض';
+
+  //static const String pleaseWriteRejectReason = 'يرجى كتابة سبب الرفض';
 
   //
   static const String digitalCategories = "الفئات الرقمية";
@@ -180,7 +181,6 @@ class AppStringsAr {
       'هل أنت متأكد أنك تريد تصعيد هذه المشكلة؟';
   static String areYouSureEscalateRequest =
       'هل أنت متأكد أنك تريد تصعيد هذا الطلب؟';
-  static String yesEscalateIt = 'نعم، تصعيده';
 
   //-- Reset password
   static const String resetPassword = 'إعادة تعيين كلمة المرور';
@@ -248,4 +248,18 @@ class AppStringsAr {
   // Empty note discarded
   static const String emptyNoteDiscarded = 'تم التخلص من الملاحظة الفارغة';
   static const String thisFieldIsRequired = 'هذه الخانة مطلوبة';
+
+  // dialog
+  static const String thankYou = 'شكرًا لك! ';
+  static const String yourRequestSubmitted = 'لقد تم تقديم طلبك.';
+
+  // static String yourIncidentSubmitted = 'لقد تم تقديم طلبك.';
+  //
+  static const String requestNumber = 'رقم الطلب: ';
+  static const String incidentNumber = 'رقم المشكلة: ';
+
+  static const String estimatedDelivery = 'التسليم المتوقع: ';
+  static const String ok = 'تم';
+  static const String hour = 'ساعة';
+  static const String hours = 'ساعات';
 }
