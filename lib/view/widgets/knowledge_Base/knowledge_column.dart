@@ -79,12 +79,32 @@ class KnowledgeColumn extends StatelessWidget {
         const SizedBox(height: 5.0),
         //--  created from text --//
         if (knowledge.createdFrom != null && knowledge.createdFrom!.isNotEmpty)
-          Text(
-            '${'168'.tr}: ${knowledge.guiId} • ${'169'.tr}: ${knowledge.createdFrom}',
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(fontSize: articleSize),
+          Row(
+            children: [
+              Text(
+                '${'168'.tr}: ${knowledge.guiId} • ',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: articleSize,
+                    ),
+              ),
+              Text(
+                '${'169'.tr} ',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(fontSize: articleSize),
+              ),
+              // keep the text direction to ltr (date is in english)
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  '${knowledge.createdFrom}',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontSize: articleSize,
+                      ),
+                ),
+              ),
+            ],
           ),
       ],
     );

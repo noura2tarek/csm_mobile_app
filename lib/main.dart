@@ -2,6 +2,7 @@ import 'package:csm_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'core/error_handler_ui/error_handler.dart';
 import 'core/localization/locale_controller.dart';
@@ -48,9 +49,17 @@ class CSM extends StatelessWidget {
         // Translations
         translations: MyTranslations(),
         // Default theme in the beginning
-        theme: controller.appTheme,
+        theme: controller.languageValue == 'English'
+            ? controller.appTheme.copyWith(
+                textTheme:
+                    GoogleFonts.poppinsTextTheme(controller.appTheme.textTheme),
+              )
+            : controller.appTheme.copyWith(
+                textTheme:
+                    GoogleFonts.cairoTextTheme(controller.appTheme.textTheme),
+              ),
         // initialRoute: AppRoutes.loginRoute,
-        //  or need to put initialRoute when use "/"
+        // no need to put initialRoute when use "/"
         getPages: getPages,
       ),
     );

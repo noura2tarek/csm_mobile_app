@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/functions/functions.dart';
-import '../../../widgets/quick_ticket/file_row.dart';
+import '../../widgets/quick_ticket/file_row.dart';
 
 DateFormat dateFormat = DateFormat().add_yMd();
 

@@ -7,10 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../data/data_source/static/lists/lists.dart';
-import '../../../widgets/create_ticket/ticket_container.dart';
-import '../../../widgets/custom_appbar.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
-import '../../../widgets/open_tickets/empty_open_tickets.dart';
+import '../../widgets/create_ticket/ticket_container.dart';
+import '../../widgets/custom_appbar.dart';
+import '../../widgets/open_tickets/empty_open_tickets.dart';
 
 class MyOpenTicketsScreen extends StatelessWidget {
   const MyOpenTicketsScreen({super.key});

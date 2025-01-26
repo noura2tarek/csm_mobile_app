@@ -27,7 +27,7 @@ class DetailsInfoRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // first column
+        // First column
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,9 +40,9 @@ class DetailsInfoRow extends StatelessWidget {
           ),
         ),
         const SizedBox(
-          width: 5.0,
+          width: 9.0,
         ),
-        // second column
+        // Second column
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

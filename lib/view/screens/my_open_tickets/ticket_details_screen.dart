@@ -2,6 +2,7 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:csm_app/core/functions/functions.dart';
 import 'package:csm_app/view/widgets/create_ticket/ticket_column.dart';
 import 'package:csm_app/view/widgets/custom_appbar.dart';
+import 'package:csm_app/view/widgets/dialog/default_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -10,15 +11,14 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../data/data_source/static/lists/lists.dart';
 import '../../../../data/models/notes_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
-import '../../../widgets/container_divider.dart';
-import '../../../widgets/default_dialog.dart';
-import '../../../widgets/my_divider.dart';
-import '../../../widgets/ticket_details_widgets/add_note_button.dart';
-import '../../../widgets/ticket_details_widgets/cancel_tickt_button.dart';
-import '../../../widgets/ticket_details_widgets/details_info_row.dart';
-import '../../../widgets/ticket_details_widgets/escalate_button.dart';
-import '../../../widgets/ticket_details_widgets/note_item_widget.dart';
-import '../../../widgets/ticket_details_widgets/reopen_button.dart';
+import '../../widgets/container_divider.dart';
+import '../../widgets/my_divider.dart';
+import '../../widgets/ticket_details_widgets/add_note_button.dart';
+import '../../widgets/ticket_details_widgets/cancel_tickt_button.dart';
+import '../../widgets/ticket_details_widgets/details_info_row.dart';
+import '../../widgets/ticket_details_widgets/escalate_button.dart';
+import '../../widgets/ticket_details_widgets/note_item_widget.dart';
+import '../../widgets/ticket_details_widgets/reopen_button.dart';
 
 class TicketDetailsScreen extends StatelessWidget {
   const TicketDetailsScreen({super.key});
@@ -189,7 +189,7 @@ class TicketDetailsScreen extends StatelessWidget {
                               bodyText: '109'.tr,
                               sureForIncident: '110'.tr,
                               sureForRequest: '111'.tr,
-                              buttonColor: AppColors.primaryColor,
+                              buttonColor: AppColors.redColor,
                               buttonText: '112'.tr,
                               // cancel method
                               confirmPressed: () =>

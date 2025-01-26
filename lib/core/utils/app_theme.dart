@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
 abstract class AppStyles {
-  ///// --app bar title text style ----//////
+  /////-- App bar title text style ----//////
   static const TextStyle mediumStyle18 = TextStyle(
     color: AppColors.white,
     fontWeight: FontWeight.w500,
@@ -33,8 +33,8 @@ ThemeData englishTheme = ThemeData(
       fontSize: 10,
     ),
     titleMedium: TextStyle(
-      color: AppColors.black2,
-      fontWeight: FontWeight.w600,
+      color: AppColors.black,
+      fontWeight: FontWeight.w500,
       fontSize: 18,
     ),
     titleLarge: TextStyle(
@@ -129,8 +129,8 @@ ThemeData arabicTheme = ThemeData(
       fontSize: 10,
     ),
     titleMedium: TextStyle(
-      color: AppColors.black2,
-      fontWeight: FontWeight.w600,
+      color: AppColors.black,
+      fontWeight: FontWeight.w500,
       fontSize: 18,
     ),
     titleLarge: TextStyle(

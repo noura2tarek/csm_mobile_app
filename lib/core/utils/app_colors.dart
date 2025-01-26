@@ -43,10 +43,10 @@ class AppColors {
 
   // request id color
   static const Color grey3 = Color(0xff586a85);
-  static const Color grey4 = Color(0xffeeeeee);
 
   //light grey
   static const Color lightGrey = Color(0xffc4c4c4);
+  static const Color lightGrey2 = Color(0xffdddddd);
 
   // outage color
   static Color outageColor = const Color(0xffffcaca).withValues(alpha: 0.6);

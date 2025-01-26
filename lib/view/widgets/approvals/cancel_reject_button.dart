@@ -9,7 +9,7 @@ class CancelRejectButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomButton(
-      width: 100.0,
+      width: null,
       height: 40.0,
       textColor: AppColors.black,
       bgColor: AppColors.grey300!.withValues(alpha: 0.6),

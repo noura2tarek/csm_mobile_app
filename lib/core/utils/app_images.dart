@@ -20,7 +20,7 @@ class Assets {
 
   /// Assets for imagesChat
   /// assets/images/chat.png
-  static const String imagesChat = "assets/images/chat.png";
+  //static const String imagesChat = "assets/images/chat.png";
 
   /// Assets for imagesIncidentIcon
   /// assets/images/incident_icon.png

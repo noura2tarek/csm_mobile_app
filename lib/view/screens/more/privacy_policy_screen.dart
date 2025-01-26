@@ -33,13 +33,6 @@ class PrivacyPolicy extends StatelessWidget {
                 } else {
                   return ListView(
                     children: [
-                      Text(
-                        '76'.tr.toUpperCase(),
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(
-                        height: 20.0,
-                      ),
                       Directionality(
                         textDirection: TextDirection.ltr,
                         child: Text(

@@ -31,6 +31,11 @@ class HomeLayout extends StatelessWidget {
           ),
         ),
         //-- Chat Icon --//
+        leading: Padding(
+          padding: const EdgeInsetsDirectional.only(start: 18.0, top: 3.0),
+          child: Container(),
+        ),
+
         // leading: Padding(
         //   padding: const EdgeInsetsDirectional.only(start: 18.0, top: 3.0),
         //   child: IconButton(
@@ -150,28 +155,32 @@ class AppBottomNavigationBar extends StatelessWidget {
       },
       items: [
         BottomNavigationBarItem(
+            tooltip: '23'.tr,
             icon: Icon(
               Icons.home_outlined,
               size: 27.0,
               color:
                   currentIndex == 0 ? AppColors.primaryColor : AppColors.grey2,
             ),
-            label: '23'.tr),
+            label: '23'.tr,
+        ),
         BottomNavigationBarItem(
-            icon: Image.asset(
-              Assets.imagesAnnouncementIcon,
-              filterQuality: FilterQuality.high,
-              color:
-                  currentIndex == 1 ? AppColors.primaryColor : AppColors.grey2,
-            ),
-            label: '24'.tr),
+          tooltip: '24'.tr,
+          icon: Image.asset(
+            Assets.imagesAnnouncementIcon,
+            filterQuality: FilterQuality.high,
+            color: currentIndex == 1 ? AppColors.primaryColor : AppColors.grey2,
+          ),
+          label: '24'.tr,
+        ),
         BottomNavigationBarItem(
-            icon: Image.asset(
-              Assets.imagesOutageIcon,
-              color:
-                  currentIndex == 2 ? AppColors.primaryColor : AppColors.grey2,
-            ),
-            label: '25'.tr),
+          tooltip: '25'.tr,
+          icon: Image.asset(
+            Assets.imagesOutageIcon,
+            color: currentIndex == 2 ? AppColors.primaryColor : AppColors.grey2,
+          ),
+          label: '25'.tr,
+        ),
         // BottomNavigationBarItem(
         //     icon: Image.asset(
         //       Assets.imagesNotifyIcon,
@@ -181,6 +190,7 @@ class AppBottomNavigationBar extends StatelessWidget {
         //     ),
         //     label: '26'.tr),
         BottomNavigationBarItem(
+          tooltip: '27'.tr,
           icon: Icon(
             Icons.menu,
             color: currentIndex == 3 ? AppColors.primaryColor : AppColors.grey2,

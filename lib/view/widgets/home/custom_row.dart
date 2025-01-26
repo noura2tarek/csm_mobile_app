@@ -23,15 +23,16 @@ class CustomRow extends StatelessWidget {
         ),
         const Spacer(),
         Visibility(
-          visible: listLength == 0 || listLength == 1 ? false : true,
+          visible: (listLength == 0 || listLength == 1) ? false : true,
           child: TextButton(
             onPressed: onPressed,
             child: Text(
               '15'.tr,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall!
-                  .copyWith(fontSize: 14.0, color: AppColors.primaryColor),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontSize: 14.0,
+                    color: AppColors.primaryColor,
+                    fontWeight: FontWeight.w500,
+                  ),
             ),
           ),
         ),
