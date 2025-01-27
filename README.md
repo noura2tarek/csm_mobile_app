@@ -8,12 +8,13 @@ It is designed to control customer services and needs, allowing issues to be res
 That means improving customer satisfaction. Whether your team in the company needs some requests or general customer, he can make a request and incident using the mobile app and the support team will see his request in the web console and contact him as soon as possible.
 
 The user types include:
-- admin.
-- support.
-- customer.
+- admin.  
+- support.  
+- customer.  
+  
 Every user in this system has a certain authorization starting from the admin to the customer.
-
-# My flutter CSM app is designed for a customer view and his needs.
+           
+My flutter CSM app is designed for a customer view and his needs.
 
 # State management used
   GETX
