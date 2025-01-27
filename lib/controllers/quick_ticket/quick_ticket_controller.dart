@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
+import 'package:csm_app/view/widgets/dialog/custom_dialog.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -10,7 +11,6 @@ import '../../core/utils/app_routes.dart';
 import '../../core/utils/app_strings_en.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
-import '../../view/widgets/default_snack_bar.dart';
 
 abstract class QuickTicketController extends GetxController {
   onChangedUrgency({required String? value});
@@ -73,7 +73,7 @@ class QuickTicketControllerImp extends QuickTicketController {
     postQuickTicket(formData: formData);
   }
 
-  // ------ post Quick ticket ----- //
+  // ------ post Quick ticket request----- //
   @override
   postQuickTicket({required diop.FormData formData}) async {
     // Create a FormData object
@@ -85,11 +85,14 @@ class QuickTicketControllerImp extends QuickTicketController {
       // token from global variables
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
-    ).then((value) {
-      // Show Snack Bar submitted successfully
-      defaultSnackBar(
-        message: "${value.data['message']}",
-        color: chooseToastColor(ToastStates.SUCCESS),
+    ).then((value) async {
+      // Show Dialog when submitted successfully
+      await buildCustomDialog(
+        context: Get.context!,
+        ticketType: ticketTypeValue,
+        ticketNumber: ticketTypeValue == AppStringsEn.request
+            ? value.data['data']['incidentNumber']
+            : value.data['data']['requestNumber'],
       );
       // then nav back to home
       Get.offNamedUntil(AppRoutes.homeLayoutRoute, (route) => false);

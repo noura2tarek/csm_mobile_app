@@ -1,8 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:csm_app/core/utils/app_colors.dart';
-import 'package:csm_app/core/utils/app_strings_en.dart';
+import 'package:csm_app/view/widgets/dialog/warning_dialog.dart';
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -47,7 +46,7 @@ Future<void> pickFileAttachment(
     required BuildContext context}) async {
   if (pickedFiles.length == 3) {
     // Attach only 3 files warning
-    customAwesomeDialog(context, '149'.tr).show();
+    buildWarningDialog(context: Get.context!, contentText: '149'.tr);
     return;
   }
   await pickFile().then((List<PlatformFile>? files) {
@@ -63,36 +62,23 @@ Future<void> pickFileAttachment(
           } else if (pickedFiles.length == 3) {
             // Attach only 3 files warning
             try {
-              customAwesomeDialog(context, '149'.tr).show();
+              buildWarningDialog(context: Get.context!, contentText: '149'.tr);
             } catch (_) {
               //print(e);
             }
-          } else {
-            // Show snack bar or dialog to notify the user
-            // that the size of the file must not exceed 5 MB
-            try {
-              customAwesomeDialog(context, '148'.tr).show();
-            } catch (_) {
-              // print(e);
-            }
+          }
+        } else {
+          // Show snack bar or dialog to notify the user
+          // that the size of the file must not exceed 5
+          try {
+            buildWarningDialog(context: Get.context!, contentText: '148'.tr);
+          } catch (_) {
+            // print(e);
           }
         }
       }
     }
   });
-}
-
-///////////////////////////////////////////////////
-/*  ------- Custom Awesome Dialog -------- */
-AwesomeDialog customAwesomeDialog(BuildContext context, String content) {
-  return AwesomeDialog(
-    context: context,
-    dialogType: DialogType.warning,
-    animType: AnimType.rightSlide,
-    title: AppStringsEn.warning,
-    desc: content,
-    btnOkOnPress: () {},
-  );
 }
 
 /*-------- Remove File attachment -------- */

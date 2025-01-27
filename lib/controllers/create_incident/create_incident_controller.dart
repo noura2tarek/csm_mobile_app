@@ -1,6 +1,7 @@
 import 'package:csm_app/core/localization/locale_controller.dart';
 import 'package:csm_app/core/utils/app_strings_en.dart';
 import 'package:csm_app/data/data_source/remote/api_constants.dart';
+import 'package:csm_app/view/widgets/dialog/custom_dialog.dart';
 import 'package:dio/dio.dart' as diop;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -9,15 +10,17 @@ import '../../../core/utils/app_routes.dart';
 import '../../core/functions/functions.dart';
 import '../../data/data_source/remote/dio_helper.dart';
 import '../../data/data_source/static/values/values.dart';
-import '../../view/widgets/default_snack_bar.dart';
 
 abstract class CreateIncidentController extends GetxController {
   // on changed drop down
   onChanged({required String? value});
+
   // Pick file
   addAttachment({required BuildContext context});
+
   // Remove file
   removeFileAttachment({required int index});
+
   // Add incident method
   addIncident({required String description});
 
@@ -91,12 +94,14 @@ class CreateIncidentControllerImp extends CreateIncidentController {
       // token from global variables
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
-    ).then((value) {
+    ).then((value) async {
       // if success
-      // Show Snack Bar submitted successfully
-      defaultSnackBar(
-          message: "${value.data['message']}",
-          color: chooseToastColor(ToastStates.SUCCESS));
+      // Show Dialog submitted successfully
+      await buildCustomDialog(
+        context: Get.context!,
+        ticketType: AppStringsEn.incident,
+        ticketNumber: value.data['data'][0]['guiId'],
+      );
       // Nav back to home
       Get.offNamedUntil(AppRoutes.homeLayoutRoute, (route) => false);
     }).catchError((_) {});

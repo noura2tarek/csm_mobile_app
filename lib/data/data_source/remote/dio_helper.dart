@@ -70,11 +70,11 @@ class DioHelper {
                 );
                 break;
               default:
-                //log('error: ${e.response!.statusCode} - ${e.response?.data['message']}');
+                // log('error: ${e.response!.statusCode} - ${e.response?.data['message']}');
                 break;
             }
           } else if (e.type == DioExceptionType.connectionError) {
-            //log('error: Please check your internet connection.');
+            // log('error: Please check your internet connection.');
             get_ob.Get.closeAllSnackbars();
             defaultSnackBar(
               message: '152'.tr,

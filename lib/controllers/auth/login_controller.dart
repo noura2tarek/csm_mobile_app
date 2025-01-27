@@ -36,8 +36,6 @@ class LoginControllerImp extends LoginController {
   late bool checkValue;
   Rx<bool> isLoading = false.obs;
 
-  //late HomeLayoutControllerImp homeLayoutController;
-
   @override
   void onInit() {
     emailController = TextEditingController();
@@ -71,8 +69,6 @@ class LoginControllerImp extends LoginController {
       Map<String, dynamic> decodedToken = JwtDecoder.decode(pToken);
       isLoading(false);
       pUserId = decodedToken['id'];
-      //homeLayoutController.getAllItems();
-      //homeLayoutController.getCustomerInfo();
       CacheHelper.savaData(key: AppStringsEn.tokenKey, value: pToken);
       SecureStorage.write(key: AppStringsEn.userIdKey, value: pUserId).then(
         (_) {

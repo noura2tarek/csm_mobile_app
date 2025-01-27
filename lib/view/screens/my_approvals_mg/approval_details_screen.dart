@@ -1,5 +1,6 @@
 import 'package:csm_app/controllers/approvals/approval_details_controller.dart';
 import 'package:csm_app/view/widgets/approvals/reject_button.dart';
+import 'package:csm_app/view/widgets/dialog/custom_dialog_title.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -7,18 +8,18 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../data/data_source/static/lists/lists.dart';
 import '../../../../data/models/questions_and_answers_model.dart';
 import '../../../../data/models/ticket_details_model.dart';
-import '../../../widgets/approvals/cancel_reject_button.dart';
-import '../../../widgets/create_ticket/ticket_column.dart';
-import '../../../widgets/custom_appbar.dart';
-import '../../../widgets/custom_button.dart';
-import '../../../widgets/my_divider.dart';
-import '../../../widgets/approvals/approve_button.dart';
-import '../../../widgets/questions_screen/custom_question_column.dart';
-import '../../../widgets/ticket_details_widgets/column_details.dart';
-import '../../../widgets/ticket_details_widgets/custom_body_text.dart';
-import '../../../widgets/ticket_details_widgets/custom_text.dart';
-import '../../../widgets/ticket_details_widgets/details_info_row.dart';
-import '../../../widgets/ticket_details_widgets/info_custom_text.dart';
+import '../../widgets/approvals/approve_button.dart';
+import '../../widgets/approvals/cancel_reject_button.dart';
+import '../../widgets/create_ticket/ticket_column.dart';
+import '../../widgets/custom_appbar.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/my_divider.dart';
+import '../../widgets/questions_screen/custom_question_column.dart';
+import '../../widgets/ticket_details_widgets/column_details.dart';
+import '../../widgets/ticket_details_widgets/custom_body_text.dart';
+import '../../widgets/ticket_details_widgets/custom_text.dart';
+import '../../widgets/ticket_details_widgets/details_info_row.dart';
+import '../../widgets/ticket_details_widgets/info_custom_text.dart';
 
 class ApprovalDetailsScreen extends StatelessWidget {
   const ApprovalDetailsScreen({super.key});
@@ -195,61 +196,7 @@ class ApprovalDetailsScreen extends StatelessWidget {
                       RejectButton(
                         onPressed: () {
                           // show alert dialog to enter reject reason
-                          Get.defaultDialog(
-                            radius: BorderSide.strokeAlignOutside,
-                            backgroundColor: AppColors.white,
-                            title: '124'.tr,
-                            content: SizedBox(
-                              height: 70.0,
-                              child: TextFormField(
-                                controller: controller.rejectReasonController,
-                                validator: (value) {
-                                  if (value!.trim().isEmpty) {
-                                    return '125'.tr;
-                                  }
-                                  return null;
-                                },
-                                // use controller from approval dt controller
-                                decoration: const InputDecoration(
-                                  enabledBorder: UnderlineInputBorder(),
-                                  border: UnderlineInputBorder(),
-                                  focusedBorder: UnderlineInputBorder(),
-                                ),
-                                keyboardType: TextInputType.text,
-                              ),
-                            ),
-                            titleStyle: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(fontWeight: FontWeight.w500),
-                            contentPadding:
-                                const EdgeInsetsDirectional.all(15.0),
-                            actions: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  // --- cancel --- //
-                                  const CancelRejectButton(),
-                                  const SizedBox(width: 15.0),
-                                  //--  reject --- //
-                                  CustomButton(
-                                    width: 100.0,
-                                    height: 40.0,
-                                    buttonText: '62'.tr,
-                                    onPressed: () {
-                                      // The user can enter reject reason or not
-                                      // reject method
-                                      controller.reject(
-                                        rejectReason: controller
-                                            .rejectReasonController.text,
-                                      );
-                                    },
-                                    bgColor: AppColors.primaryColor,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          );
+                          buildRejectionDialog(context, controller);
                         },
                       ),
                     ],
@@ -262,9 +209,79 @@ class ApprovalDetailsScreen extends StatelessWidget {
       ),
     );
   }
+
+///////////////////////////////////////////////////////
+  /*---------------- Rejection dialog ----------------*/
+  Future<dynamic> buildRejectionDialog(
+      BuildContext context, ApprovalDetailsControllerImp controller) {
+    return showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog.adaptive(
+          backgroundColor: AppColors.white,
+          titlePadding: const EdgeInsetsDirectional.only(
+            top: 16.0,
+            start: 18.0,
+          ),
+          contentPadding: const EdgeInsetsDirectional.symmetric(
+            vertical: 16.0,
+            horizontal: 18.0,
+          ),
+          title: CustomDialogTitle(title: '124'.tr),
+          //-- Reject reason text field
+          content: SizedBox(
+            height: 60.0,
+            child: TextFormField(
+              controller: controller.rejectReasonController,
+              // use controller from approval dt controller
+              decoration: const InputDecoration(
+                fillColor: AppColors.lightWhite,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(4.0),
+                  ),
+                  borderSide: BorderSide(
+                    color: AppColors.lightGrey2,
+                    width: 1.0,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(4.0),
+                  ),
+                  borderSide: BorderSide(
+                    color: AppColors.lightGrey2,
+                    width: 1.0,
+                  ),
+                ),
+              ),
+              keyboardType: TextInputType.text,
+            ),
+          ),
+          actionsAlignment: MainAxisAlignment.end,
+          actions: [
+            const CancelRejectButton(),
+            //--  reject b --- //
+            CustomButton(
+              width: null,
+              height: 40.0,
+              buttonText: '62'.tr,
+              onPressed: () {
+                // The user can enter reject reason or not
+                // reject method
+                controller.reject(
+                  rejectReason: controller.rejectReasonController.text,
+                );
+              },
+              bgColor: AppColors.primaryColor,
+            ),
+          ],
+        );
+      },
+    );
+  }
 }
 
-/////////////////////////////////////////////
 /*----------- Questions and answers list view ----------*/
 class QuestionsAndAnswersList extends StatelessWidget {
   const QuestionsAndAnswersList({

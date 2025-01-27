@@ -77,7 +77,7 @@ class HomeLayout extends StatelessWidget {
             },
           ),
         ],
-        //--------- Search ----------//
+        //--------- Search Container----------//
         bottom: PreferredSize(
           preferredSize: const Size(double.infinity, 60.0),
           child: Container(
