@@ -11,7 +11,7 @@ The user types include:
 - admin.
 - support.
 - customer.
-- Every user in this system has a certain authorization starting from the admin to the customer.
+Every user in this system has a certain authorization starting from the admin to the customer.
 
 # My flutter CSM app is designed for a customer view and his needs.
 
