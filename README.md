@@ -17,7 +17,7 @@ Every user in this system has a certain authorization starting from the admin to
 This flutter CSM app is designed as a Customer View and his needs.
 
 # State management used
-  GETX
+  GetX
 
 # Architecture design
   MVC Architecture
@@ -25,7 +25,7 @@ This flutter CSM app is designed as a Customer View and his needs.
 -------
 
 ## **Packages Used**
-- **get**: For state management using bloc ==> https://pub.dev/packages/get.
+- **get**: For state management using GetX ==> https://pub.dev/packages/get.
 - **SharedPreferences**: For local data storage and offline support ==> https://pub.dev/packages/shared_preferences.
 - **flutter_secure_storage**: For local data storage securely ==> https://pub.dev/packages/flutter_secure_storage.
 - **cached_network_image**: For localization feature ==> https://pub.dev/packages/cached_network_image.
@@ -48,4 +48,3 @@ This flutter CSM app is designed as a Customer View and his needs.
 - **timezone**:
 - **google_fonts**:
 - **flutter_launcher_icons**:
-- **MVC Architecture**: For clean and maintainable code structure.
