@@ -1,7 +1,7 @@
 # CSM
 # Customer services management application
 
-## Description
+## General Description
 Customer Services Management (CSM) solution mobile application.
 The solution consists of a web application (angular and Node.js) and flutter mobile application. 
 It is designed to control customer services and needs, allowing issues to be resolved effectively and quickly.
