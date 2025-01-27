@@ -51,7 +51,6 @@ class QuickTicketControllerImp extends QuickTicketController {
   }
 
   // ------ Submit quick ticket ----- //
-
   @override
   submitQuickTicket({required String description}) {
     // Create a list of MultipartFile
