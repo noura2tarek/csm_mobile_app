@@ -25,7 +25,7 @@ This flutter CSM app is designed as a Customer View and his needs.
 -------
 
 ## **Packages Used**
- **get**: For state management using bloc ==> https://pub.dev/packages/flutter_bloc.
+- **get**: For state management using bloc ==> https://pub.dev/packages/flutter_bloc.
 - **SharedPreferences**: For local data storage and offline support ==> https://pub.dev/packages/shared_preferences.
 - **flutter_secure_storage**: For local data storage and offline support ==> https://pub.dev/packages/shared_preferences.
 - **cached_network_image**: For localization feature ==> https://pub.dev/packages/easy_localization.
