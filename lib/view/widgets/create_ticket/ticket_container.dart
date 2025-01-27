@@ -35,13 +35,11 @@ class TicketContainer extends StatelessWidget {
       onTap: onTab,
       child: Card(
         elevation: 0.0,
-        child: AnimatedContainer(
-          curve: Curves.easeInOut,
+        child: Container(
           height: Get.height * 0.16,
           padding: const EdgeInsetsDirectional.all(15.0),
           // equal to MediaQuery.of(context).size.width
           width: Get.width / 1.25,
-          duration: const Duration(milliseconds: 300),
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),

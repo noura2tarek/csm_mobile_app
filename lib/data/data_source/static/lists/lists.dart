@@ -41,6 +41,7 @@ import 'package:csm_app/view/screens/outages/outages_screen.dart';
 import 'package:csm_app/view/screens/search/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
 import '../../../../core/utils/app_strings_en.dart';
 import '../../../../core/utils/bindings/add_note_bindings.dart';
 import '../../../../core/utils/bindings/announcement_details_bindings.dart';
@@ -52,6 +53,11 @@ import '../../../../core/utils/bindings/reset_password_bindings.dart';
 import '../../../../core/utils/bindings/verify_code_bindings.dart';
 import '../../../../view/screens/more/contact_screen.dart';
 import '../../../../view/screens/more/settings_screen.dart';
+import '../../../../view/screens/my_approvals_mg/approval_details_screen.dart';
+import '../../../../view/screens/my_approvals_mg/my_approvals_screen.dart';
+import '../../../../view/screens/my_open_tickets/add_note_screen.dart';
+import '../../../../view/screens/my_open_tickets/my_open_tickets_screen.dart';
+import '../../../../view/screens/my_open_tickets/ticket_details_screen.dart';
 import '../../../../view/screens/ticket_module/create_ticket/choose_ticket_type.dart';
 import '../../../../view/screens/ticket_module/create_ticket/create_incident/create_incident_screen.dart';
 import '../../../../view/screens/ticket_module/create_ticket/create_incident/select_incident_issue_screen.dart';
@@ -59,11 +65,6 @@ import '../../../../view/screens/ticket_module/create_ticket/create_request/crea
 import '../../../../view/screens/ticket_module/create_ticket/create_request/select_category_item_screen.dart';
 import '../../../../view/screens/ticket_module/create_ticket/select_category/select_category_screen.dart';
 import '../../../../view/screens/ticket_module/create_ticket/select_category/select_sub_category_screen.dart';
-import '../../../../view/screens/ticket_module/my_approvals_mg/approval_details_screen.dart';
-import '../../../../view/screens/ticket_module/my_approvals_mg/my_approvals_screen.dart';
-import '../../../../view/screens/ticket_module/my_open_tickets/add_note_screen.dart';
-import '../../../../view/screens/ticket_module/my_open_tickets/my_open_tickets_screen.dart';
-import '../../../../view/screens/ticket_module/my_open_tickets/ticket_details_screen.dart';
 import '../../../../view/screens/ticket_module/quick_ticket/quick_ticket_screen.dart';
 import '../../../models/announcement_out_model.dart';
 import '../../../models/category_model.dart';
@@ -273,33 +274,50 @@ List<GetPage<dynamic>>? getPages = [
     page: () => const HomeScreen(),
     // binding: HomeBindings(),
   ),
-  // Ticket
+  // Choose Ticket type -- Add animation
   GetPage(
     name: AppRoutes.chooseTicketTypeRoute,
     page: () => const ChooseTicketTypeScreen(),
     binding: TicketTypeBindings(),
+    transitionDuration: const Duration(milliseconds: 550),
+    transition: Transition.rightToLeft,
+    curve: Curves.easeOut,
   ),
+  // Quick Ticket route -- Add animation
   GetPage(
     name: AppRoutes.quickTicketRoute,
     page: () => QuickTicketScreen(),
     binding: QuickTicketBindings(),
+    transitionDuration: const Duration(milliseconds: 550),
+    transition: Transition.rightToLeft,
+    curve: Curves.easeOut,
   ),
+  // Open tickets route -- Add animation
   GetPage(
     name: AppRoutes.myOpenTicketsRoute,
     page: () => const MyOpenTicketsScreen(),
     binding: OpenTicketsBindings(),
+    transitionDuration: const Duration(milliseconds: 550),
+    transition: Transition.leftToRight,
+    curve: Curves.easeInOut,
   ),
-  // Approvals route
+  // Approvals route -- Add animation
   GetPage(
     name: AppRoutes.myApprovalsRoute,
     page: () => const MyApprovalsScreen(),
     binding: ApprovalsBindings(),
+    transitionDuration: const Duration(milliseconds: 550),
+    transition: Transition.leftToRight,
+    curve: Curves.easeInOut,
   ),
-  // Ticket Details Route
+  // Ticket Details Route -- Add animation
   GetPage(
     name: AppRoutes.ticketDetailsRoute,
     page: () => const TicketDetailsScreen(),
     binding: TicketDetailsBindings(),
+    transitionDuration: const Duration(milliseconds: 600),
+    transition: Transition.leftToRight,
+    curve: Curves.easeInOut,
   ),
   // Add Note route
   GetPage(
@@ -307,11 +325,14 @@ List<GetPage<dynamic>>? getPages = [
     page: () => const AddNoteScreen(),
     binding: AddNoteBindings(),
   ),
-  // Approval Details route
+  // Approval Details route -- Add animation
   GetPage(
     name: AppRoutes.approvalDetailsRoute,
     page: () => ApprovalDetailsScreen(),
     binding: ApprovalDetailsBindings(),
+    transitionDuration: const Duration(milliseconds: 600),
+    transition: Transition.leftToRight,
+    curve: Curves.easeInOut,
   ),
   // Category
   GetPage(
@@ -387,11 +408,14 @@ List<GetPage<dynamic>>? getPages = [
     page: () => const SearchScreen(),
     binding: SearchBindings(),
   ),
-  // Knowledge base
+  // Knowledge base route -- Add animation
   GetPage(
     name: AppRoutes.knowledgeBaseRoute,
     page: () => const KnowledgeBaseScreen(),
     binding: KnowledgeBindings(),
+    transitionDuration: const Duration(milliseconds: 550),
+    transition: Transition.rightToLeft,
+    curve: Curves.easeOut,
   ),
   GetPage(
     name: AppRoutes.knowledgeDetailsRoute,
