@@ -21,14 +21,17 @@ This flutter CSM app is designed as a Customer View and his needs.
 
 # Architecture design
   MVC Architecture
-  
+
+# Localization feature added
+ Using GetX
+ 
 -------
 
 ## **Packages Used**
 - **get**: For state management using GetX ==> https://pub.dev/packages/get.
 - **SharedPreferences**: For local data storage and offline support ==> https://pub.dev/packages/shared_preferences.
 - **flutter_secure_storage**: For local data storage securely ==> https://pub.dev/packages/flutter_secure_storage.
-- **cached_network_image**: For localization feature ==> https://pub.dev/packages/cached_network_image.
+- **cached_network_image**: library to load and cache network images ==> https://pub.dev/packages/cached_network_image.
 - **skeletonizer**: For skeleton loading effect and enhance user experience during web or app loading. ==> https://pub.dev/packages/skeletonizer.
 - **conditional_builder_null_safety**:
 - **dio**:
