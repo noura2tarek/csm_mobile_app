@@ -14,7 +14,7 @@ The user types include:
   
 Every user in this system has a certain authorization starting from the admin to the customer.
            
-My flutter CSM app is designed for a customer view and his needs.
+My flutter CSM app is designed as a customer view and his needs.
 
 # State management used
   GETX
