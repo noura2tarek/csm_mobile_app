@@ -1,7 +1,7 @@
 # CSM
 # Customer services management application
 
-## Description
+## General Description
 Customer Services Management (CSM) solution mobile application.
 The solution consists of a web application (angular and Node.js) and flutter mobile application. 
 It is designed to control customer services and needs, allowing issues to be resolved effectively and quickly.
@@ -17,18 +17,21 @@ Every user in this system has a certain authorization starting from the admin to
 This flutter CSM app is designed as a Customer View and his needs.
 
 # State management used
-  GETX
+  GetX
 
 # Architecture design
   MVC Architecture
-  
+
+# Localization feature added
+ Using GetX
+ 
 -------
 
 ## **Packages Used**
-- **get**: For state management using bloc ==> https://pub.dev/packages/get.
+- **get**: For state management using GetX ==> https://pub.dev/packages/get.
 - **SharedPreferences**: For local data storage and offline support ==> https://pub.dev/packages/shared_preferences.
 - **flutter_secure_storage**: For local data storage securely ==> https://pub.dev/packages/flutter_secure_storage.
-- **cached_network_image**: For localization feature ==> https://pub.dev/packages/cached_network_image.
+- **cached_network_image**: library to load and cache network images ==> https://pub.dev/packages/cached_network_image.
 - **skeletonizer**: For skeleton loading effect and enhance user experience during web or app loading. ==> https://pub.dev/packages/skeletonizer.
 - **conditional_builder_null_safety**:
 - **dio**:
@@ -48,4 +51,3 @@ This flutter CSM app is designed as a Customer View and his needs.
 - **timezone**:
 - **google_fonts**:
 - **flutter_launcher_icons**:
-- **MVC Architecture**: For clean and maintainable code structure.
