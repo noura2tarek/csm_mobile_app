@@ -112,7 +112,7 @@ class CreateRequestScreen extends StatelessWidget {
                 ),
                 /*----------- Cancel Button ----------*/
                 // Cancel return back to home
-                CancelButton(),
+                const CancelButton(),
               ],
             ),
           );

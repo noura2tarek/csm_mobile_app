@@ -80,9 +80,9 @@ class QuickTicketScreen extends StatelessWidget {
                 },
               ),
             ),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(bottom: 6.0),
-              child: const MyDivider(
+            const Padding(
+              padding: EdgeInsetsDirectional.only(bottom: 6.0),
+              child: MyDivider(
                 horizontalPadding: 0.0,
               ),
             ),

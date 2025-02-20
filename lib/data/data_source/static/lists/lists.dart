@@ -397,11 +397,6 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.settingsRoute,
     page: () => const SettingsScreen(),
   ),
-  // Chat
-  // GetPage(
-  //   name: AppRoutes.chatFormRoute,
-  //   page: () => ChatFormScreen(),
-  // ),
   // Search
   GetPage(
     name: AppRoutes.searchRoute,

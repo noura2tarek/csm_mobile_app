@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Csm</string>
+	<string>CSM</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>csm</string>
+	<string>CSM</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -45,9 +45,19 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSAllowsLocalNetworking</key>
+    <true/>
+     <key>NSPhotoLibraryUsageDescription</key>
+     <string>We need access to your photos for uploading and saving images.</string>
+
+     <key>NSPhotoLibraryAddUsageDescription</key>
+     <string>Allow this app to save photos to your library.</string>
+
+     <key>NSDocumentsDirectoryUsageDescription</key>
+     <string>We need access to your documents for saving and loading files.</string>
+
     <key>LSApplicationQueriesSchemes</key>
     <array>
-      <string>*/*</string>
       <string>tel</string>
       <string>mailto</string>
     </array>

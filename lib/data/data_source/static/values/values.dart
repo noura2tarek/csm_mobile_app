@@ -1,7 +1,6 @@
 // global variables
 
 bool networkConnection = false;
-//bool isManager = false;
 String pToken = '';
 String? resetToken = '';
 int currentIndex = 0;

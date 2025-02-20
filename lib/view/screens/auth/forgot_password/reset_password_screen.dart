@@ -8,7 +8,7 @@ import '../../../widgets/custom_appbar.dart';
 class ResetPasswordScreen extends StatelessWidget {
   ResetPasswordScreen({super.key});
 
-  final formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class ResetPasswordScreen extends StatelessWidget {
             vertical: 33.0,
           ),
           child: Form(
-            key: formKey,
+            key: _formKey,
             child: Column(
               children: [
                 //-- New password text --//
@@ -91,7 +91,7 @@ class ResetPasswordScreen extends StatelessWidget {
                   margin: const EdgeInsets.only(top: 69.0),
                   child: ContinueButton(
                     onPressed: () {
-                      if (formKey.currentState!.validate()) {
+                      if (_formKey.currentState!.validate()) {
                         controller.resetPassword(
                           password: controller.passwordController.text,
                           confirmPassword:

@@ -27,7 +27,7 @@ class PrivacyPolicy extends StatelessWidget {
               condition: data.isNotEmpty || controller.isLoading,
               builder: (context) {
                 if (controller.isLoading) {
-                  return Center(
+                  return const Center(
                     child: CircularProgressIndicator(),
                   );
                 } else {

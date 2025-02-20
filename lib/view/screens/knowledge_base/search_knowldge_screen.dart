@@ -53,7 +53,7 @@ class SearchKnowledgeScreen extends StatelessWidget {
             GetX<SearchKnControllerImp>(
               builder: (controller) => Visibility(
                   visible: controller.isLoading.value,
-                  child: LinearProgressIndicator()),
+                  child: const LinearProgressIndicator()),
             )
           ],
         ),

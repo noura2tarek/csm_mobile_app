@@ -42,7 +42,7 @@ class LocaleController extends GetxController {
       languageValue = 'English';
     } else {
       initialLanguage = Get.deviceLocale;
-      //the initialLanguage will be the device initialLanguage,
+      // the initialLanguage will be the device initialLanguage,
       // when the user open the application in the first time
       appTheme = englishTheme;
     }

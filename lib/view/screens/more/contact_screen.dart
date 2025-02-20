@@ -4,7 +4,6 @@ import 'package:csm_app/view/widgets/my_divider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 import '../../../core/utils/app_colors.dart';
 
 class ContactScreen extends StatelessWidget {
@@ -48,9 +47,10 @@ class ContactScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 10.0),
               child: InkWell(
-                onTap: () async {
-                  await launchUrlString(
-                      "tel://${contactController.contactData?.phone}");
+                onTap: () {
+                  goToPhoneCaller(
+                    contactController.contactData?.phone ?? "",
+                  );
                 },
                 child: Padding(
                   padding: const EdgeInsetsDirectional.all(8.0),
@@ -67,8 +67,9 @@ class ContactScreen extends StatelessWidget {
                                 .textTheme
                                 .bodyMedium!
                                 .copyWith(
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.black),
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.black,
+                                ),
                           ),
                           // -- Mobile number from database --//
                           GetBuilder<ContactControllerImp>(
@@ -119,13 +120,8 @@ class ContactScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 10.0),
               child: InkWell(
-                onTap: () async {
-                  final email = Uri(
-                    scheme: 'mailto',
-                    path: '${contactController.contactData?.email}',
-                    query: 'subject=Hello&body=Test',
-                  );
-                  await launchUrl(email);
+                onTap: () {
+                  goToEmail('${contactController.contactData?.email}');
                 },
                 child: Padding(
                   padding: const EdgeInsetsDirectional.all(8.0),
@@ -170,5 +166,26 @@ class ContactScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+///////////////////////////
+//-- Go to phone caller method --//
+goToPhoneCaller(String phoneNumber) async {
+  final url = Uri(scheme: 'tel', path: phoneNumber);
+  if (await canLaunchUrl(url)) {
+    await launchUrl(url);
+  }
+}
+
+//-- Go to Email method --//
+goToEmail(String emailA) async {
+  final email = Uri(
+    scheme: 'mailto',
+    path: emailA,
+    query: 'subject=Hello&body=Test',
+  );
+  if (await canLaunchUrl(email)) {
+    await launchUrl(email);
   }
 }

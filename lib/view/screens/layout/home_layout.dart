@@ -36,22 +36,6 @@ class HomeLayout extends StatelessWidget {
           child: Container(),
         ),
 
-        // leading: Padding(
-        //   padding: const EdgeInsetsDirectional.only(start: 18.0, top: 3.0),
-        //   child: IconButton(
-        //     iconSize: 29.0,
-        //     tooltip: '178'.tr,
-        //     onPressed: () {
-        //       //hController.goToChatPage();
-        //     },
-        //     icon: Image.asset(
-        //       Assets.imagesChat,
-        //       width: 23.8,
-        //       height: 22.3,
-        //       //fit: BoxFit.cover,
-        //     ),
-        //   ),
-        // ),
         actions: [
           // -- User image --//
           GetBuilder<HomeLayoutControllerImp>(
@@ -101,7 +85,7 @@ class HomeLayout extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.search,
                       color: AppColors.white,
                     ),
@@ -155,14 +139,13 @@ class AppBottomNavigationBar extends StatelessWidget {
       },
       items: [
         BottomNavigationBarItem(
-            tooltip: '23'.tr,
-            icon: Icon(
-              Icons.home_outlined,
-              size: 27.0,
-              color:
-                  currentIndex == 0 ? AppColors.primaryColor : AppColors.grey2,
-            ),
-            label: '23'.tr,
+          tooltip: '23'.tr,
+          icon: Icon(
+            Icons.home_outlined,
+            size: 27.0,
+            color: currentIndex == 0 ? AppColors.primaryColor : AppColors.grey2,
+          ),
+          label: '23'.tr,
         ),
         BottomNavigationBarItem(
           tooltip: '24'.tr,
@@ -181,14 +164,6 @@ class AppBottomNavigationBar extends StatelessWidget {
           ),
           label: '25'.tr,
         ),
-        // BottomNavigationBarItem(
-        //     icon: Image.asset(
-        //       Assets.imagesNotifyIcon,
-        //       color: currentIndex == 3
-        //           ? AppColors.primaryColor
-        //           : AppColors.grey2,
-        //     ),
-        //     label: '26'.tr),
         BottomNavigationBarItem(
           tooltip: '27'.tr,
           icon: Icon(

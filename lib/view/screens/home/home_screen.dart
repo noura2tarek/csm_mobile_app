@@ -70,9 +70,9 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           // Container divider //
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 25.0),
-            child: const ContainerDivider(height: 14.0),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 25.0),
+            child: ContainerDivider(height: 14.0),
           ),
           /* ------------ My open Tickets & view all Texts ----------- */
           Padding(
@@ -143,9 +143,9 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           //- Container divider -//
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 25.0),
-            child: const ContainerDivider(height: 14.0),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 25.0),
+            child: ContainerDivider(height: 14.0),
           ),
           /*------------- My Approvals Section ------------*/
           Obx(

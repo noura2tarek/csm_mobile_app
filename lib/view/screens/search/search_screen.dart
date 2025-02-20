@@ -56,7 +56,7 @@ class SearchScreen extends StatelessWidget {
             GetX<SearchControllerImp>(
               builder: (controller) => Visibility(
                 visible: controller.isLoading.value,
-                child: LinearProgressIndicator(),
+                child: const LinearProgressIndicator(),
               ),
             ),
           ],
