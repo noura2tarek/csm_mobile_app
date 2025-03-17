@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "711306444688",
+    "project_id": "csm-app-bc939",
+    "storage_bucket": "csm-app-bc939.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:711306444688:android:2d12f84426c9a3eaa33d15",
+        "android_client_info": {
+          "package_name": "com.example.csm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjruk2s6kTKPf0RYERY8Zuv4L3y7Oy9EQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

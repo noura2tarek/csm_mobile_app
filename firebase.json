@@ -1,0 +1,22 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "csm-app-bc939",
+          "appId": "1:711306444688:android:2d12f84426c9a3eaa33d15",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "csm-app-bc939",
+          "configurations": {
+            "android": "1:711306444688:android:2d12f84426c9a3eaa33d15",
+            "ios": "1:711306444688:ios:7e372d59421141b0a33d15"
+          }
+        }
+      }
+    }
+  }
+}
