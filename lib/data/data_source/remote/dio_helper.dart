@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:csm_app/view/widgets/default_snack_bar.dart';
 import 'package:dio/dio.dart';
@@ -18,14 +19,14 @@ class DioHelper {
       InterceptorsWrapper(
         onRequest: (options, handler) {
           // Do something before request is sent
-          // log('Request ${options.method}: ${options.path}');
-          // log('Request body : ${options.data}');
-          // log('Request headers : ${options.headers}');
+           log('Request ${options.method}: ${options.path}');
+           log('Request body : ${options.data}');
+           log('Request headers : ${options.headers}');
           return handler.next(options); // continue with the request
         },
         onResponse: (response, handler) {
           // Do something with the response data
-          // log('Response ${response.statusCode}: ${response.data}');
+           log('Response ${response.statusCode}: ${response.data}');
           // continue with the response
           return handler.next(response);
         },
@@ -34,7 +35,7 @@ class DioHelper {
           if (e.type == DioExceptionType.badResponse) {
             switch (e.response!.statusCode) {
               case 400:
-                // log('error: 400 - Bad Request.');
+                 log('error: 400 - Bad Request.');
                 get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
@@ -43,7 +44,7 @@ class DioHelper {
                 );
                 break;
               case 401:
-                // log('error: 401 - Unauthorized.');
+                 log('error: 401 - Unauthorized.');
                 get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
@@ -52,7 +53,7 @@ class DioHelper {
                 );
                 break;
               case 404:
-                // log('error: 404 - Not found');
+                 log('error: 404 - Not found');
                 // wrong email or password or no results
                 get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
@@ -62,7 +63,7 @@ class DioHelper {
                 );
                 break;
               case 409:
-                // log('error: 409 - Conflict with other request.');
+                 log('error: 409 - Conflict with other request.');
                 get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
                   message: e.response?.data['message'],
@@ -70,11 +71,11 @@ class DioHelper {
                 );
                 break;
               default:
-                // log('error: ${e.response!.statusCode} - ${e.response?.data['message']}');
+                 log('error: ${e.response!.statusCode} - ${e.response?.data['message']}');
                 break;
             }
           } else if (e.type == DioExceptionType.connectionError) {
-            // log('error: Please check your internet connection.');
+             log('error: Please check your internet connection.');
             get_ob.Get.closeAllSnackbars();
             defaultSnackBar(
               message: '152'.tr,
