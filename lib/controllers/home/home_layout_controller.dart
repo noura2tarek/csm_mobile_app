@@ -22,7 +22,6 @@ abstract class HomeLayoutController extends GetxController {
 
   goToSearchPage();
 
-  //goToChatPage();
   changeBottomIndex(int index);
 
   Future<void> checkInternet();

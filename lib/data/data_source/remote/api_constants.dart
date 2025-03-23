@@ -1,5 +1,5 @@
 class ApiConstants {
- // static const String baseUrl = 'https://api.csm.aitbeg.com/api/v1'; // production
+  // static const String baseUrl = 'https://api.csm.aitbeg.com/api/v1'; // production
 //  static const String baseUrl = 'https://test-api.csm.aitbeg.com/api/v1';
   static const String baseUrl = 'http://192.168.1.11:5000/api/v1';
 
@@ -10,7 +10,7 @@ class ApiConstants {
   // type: post - take email in data , verify it and send token to it.
   static const String forgetPasswordApi = '$baseUrl/auth/forgot-password';
 
-  // type: patch - reset p.
+  // Api-type: patch - reset p.
   // need password, confirm password amd email in body and reset token in path
   static String resetPasswordApi({required String code}) =>
       '$baseUrl/auth/reset-password/$code';
@@ -185,8 +185,15 @@ class ApiConstants {
   static String getOutageAttachmentsPath({required String guiId}) =>
       "$baseUrl/outage/$guiId/attachments";
 
-  // Download outage attachment - Get
+  // Download outage attachment - by guiId and attachment
   static String downloadOutageAttachmentPath(
           {required String outGuiId, required String attachment}) =>
       "$baseUrl/outage/download/$outGuiId/$attachment";
+
+  //-------------------------//
+  // Get User Assets Api
+  static const String getUserAssetsPath = "$baseUrl/asset/getAssetsByUser";
+  // Get User Contracts Api
+  static const String getUserContractsPath = "$baseUrl/contract/getContractsByUser";
+
 }

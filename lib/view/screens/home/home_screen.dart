@@ -1,7 +1,9 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
+import 'package:csm_app/controllers/assets/assets_controller.dart';
 import 'package:csm_app/controllers/home/home_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
+import 'package:csm_app/data/models/asset_model.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:csm_app/view/widgets/approvals/empty_approvals.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +12,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../controllers/home/home_layout_controller.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
 import '../../../data/data_source/static/lists/lists.dart';
+import '../../widgets/assets/asset_card.dart';
 import '../../widgets/container_divider.dart';
 import '../../widgets/home/approvals_horizontal_list.dart';
 import '../../widgets/home/custom_column.dart';
@@ -28,8 +31,7 @@ class HomeScreen extends StatelessWidget {
         Get.find<ApprovalsControllerImp>();
     HomeLayoutControllerImp homeLayoutController =
         Get.find<HomeLayoutControllerImp>();
-    OpenTicketsControllerImp openTicketsController =
-        Get.find<OpenTicketsControllerImp>();
+
     return RefreshIndicator(
       onRefresh: hController.onRefresh,
       child: ListView(
@@ -77,7 +79,7 @@ class HomeScreen extends StatelessWidget {
           /* ------------ My open Tickets & view all Texts ----------- */
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-            child: GetX<OpenTicketsControllerImp>(
+            child: GetBuilder<OpenTicketsControllerImp>(
               builder: (controller) => CustomRow(
                 title: '14'.tr,
                 onPressed: () {
@@ -91,45 +93,26 @@ class HomeScreen extends StatelessWidget {
           /* ----------- list view horizontal of my open tickets ---------- */
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
-            child: Obx(
-              () {
+            child: GetBuilder<OpenTicketsControllerImp>(
+              builder: (controller) {
                 List<TicketData> ticketsList = [];
-                if (openTicketsController.ticketsList.isNotEmpty) {
-                  ticketsList = openTicketsController.ticketsList;
+                if (controller.ticketsList.isNotEmpty) {
+                  ticketsList = controller.ticketsList;
                 }
                 return ConditionalBuilder(
-                  condition: ticketsList.isNotEmpty ||
-                      openTicketsController.openTicketsLoading.value,
+                  condition:
+                      ticketsList.isNotEmpty || controller.openTicketsLoading,
                   builder: (context) {
-                    // Check it user is manager or not , if not the list will be vertical
-                    return ConditionalBuilder(
-                      condition: homeLayoutController.isManagerV.value,
-                      builder: (context) => Skeletonizer(
-                        enabled: openTicketsController.openTicketsLoading.value,
-                        child: SizedBox(
-                          height: Get.height * 0.19,
-                          child: TicketsListFilled(
-                            ticketsList: openTicketsController
-                                        .openTicketsLoading.value &&
-                                    ticketsList.isEmpty
-                                ? dummyTicketData
-                                : ticketsList,
-                            controller: openTicketsController,
-                            scrollDirection: Axis.horizontal,
-                          ),
-                        ),
-                      ),
-                      fallback: (context) => Skeletonizer(
-                        enabled: openTicketsController.openTicketsLoading.value,
+                    return Skeletonizer(
+                      enabled: controller.openTicketsLoading,
+                      child: SizedBox(
+                        height: Get.height * 0.19,
                         child: TicketsListFilled(
-                          physics: const NeverScrollableScrollPhysics(),
-                          ticketsList:
-                              openTicketsController.openTicketsLoading.value &&
-                                      ticketsList.isEmpty
-                                  ? dummyTicketData
-                                  : ticketsList,
-                          controller: openTicketsController,
-                          scrollDirection: Axis.vertical,
+                          ticketsList: controller.openTicketsLoading &&
+                                  ticketsList.isEmpty
+                              ? dummyTicketData
+                              : ticketsList,
+                          controller: controller,
                         ),
                       ),
                     );
@@ -192,9 +175,79 @@ class HomeScreen extends StatelessWidget {
                       },
                     ),
                   ),
+                  //- Container divider -//
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 25.0),
+                    child: ContainerDivider(height: 14.0),
+                  ),
                 ],
               ),
             ),
+          ),
+          /*------------- My Assets Section ------------*/
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+            child: GetBuilder<AssetsControllerImp>(
+              builder: (controller) => CustomRow(
+                title: 'My Assets',
+                onPressed: () {
+                  hController.goToMyOpenTickets();
+                },
+                listLength: controller.assetsList.length,
+              ),
+            ),
+          ),
+          const SizedBox(height: 10.0),
+          /* ----------- list view horizontal of my assets ---------- */
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+            child: GetBuilder<AssetsControllerImp>(
+              builder: (controller) {
+                List<AssetData> assetsList = [];
+                if (controller.assetsList.isNotEmpty) {
+                  assetsList = controller.assetsList;
+                }
+                return ConditionalBuilder(
+                  condition: assetsList.isNotEmpty || controller.assetsLoading,
+                  builder: (context) {
+                    return Skeletonizer(
+                      enabled: controller.assetsLoading,
+                      child: SizedBox(
+                        height: Get.height * 0.17,
+                        //-- Assets list view
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: assetsList.isNotEmpty
+                              ? assetsList.length
+                              : dummyAssetsList.length,
+                          itemBuilder: (context, index) {
+                            AssetData asset = assetsList.isNotEmpty
+                                ? assetsList[index]
+                                : dummyAssetsList[index];
+                            //-- Asset card --//
+                            return AssetCard(asset: asset);
+                          },
+                          separatorBuilder: (context, index) {
+                            return const SizedBox(
+                              width: 7,
+                            );
+                          },
+                        ),
+                      ),
+                    );
+                  },
+                  fallback: (context) {
+                    Future.delayed(const Duration(milliseconds: 2000));
+                    return const EmptyOpenTickets();
+                  },
+                );
+              },
+            ),
+          ),
+          //-- Container divider --//
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 25.0),
+            child: ContainerDivider(height: 14.0),
           ),
           const SizedBox(
             height: 20.0,
@@ -204,3 +257,5 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
+/////////////////////////////

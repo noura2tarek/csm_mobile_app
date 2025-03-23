@@ -20,6 +20,7 @@ import 'package:csm_app/core/utils/bindings/success_reset_bindings.dart';
 import 'package:csm_app/core/utils/bindings/terms_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_details_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_type_bindings.dart';
+import 'package:csm_app/data/models/asset_model.dart';
 import 'package:csm_app/data/models/ticket_details_model.dart';
 import 'package:csm_app/view/screens/announcements/announcement_details_screen.dart';
 import 'package:csm_app/view/screens/announcements/announcements_screen.dart';
@@ -169,7 +170,7 @@ TicketData dummyTicket = TicketData(
   guiId: 'testtttttttttttss',
 );
 
-//--  Dummy tickets  --//
+//----  Dummy tickets  ----//
 List<TicketData> dummyTicketData = [
   dummyTicket,
   dummyTicket,
@@ -214,7 +215,7 @@ List<String?> dummyNames = const [
   'Category 3',
   'Category 4'
 ];
-//- Dummy announcements and outages -//
+//---- Dummy announcements and outages ----//
 AnnouncementAndOutData dummyAnnOutage = AnnouncementAndOutData(
   id: 'e86c35cb-1de5-4050-9dbb-60689da17cb9',
   guiId: 'ANN0000000001',
@@ -230,6 +231,24 @@ List<AnnouncementAndOutData> dummyAnnOutList = [
   dummyAnnOutage,
   dummyAnnOutage,
 ];
+
+//----  Dummy Assets  ----//
+AssetData dummyAsset = AssetData(
+  id: '94618fb1-6344-4fe5-aaf6-b9402e055c81',
+  guiId: 'ASSET0000000003',
+  assetName: 'hp server 3008',
+  assetType: 'Infrastructure Hardware',
+  serialNumber: '111111',
+  serviceName: 'A2 Services',
+  imageUrl:
+      "https://ucarecdn.com/58316aea-d771-452e-809d-a653498deb1f/-/preview/500x500/",
+);
+List<AssetData> dummyAssetsList = [
+  dummyAsset,
+  dummyAsset,
+  dummyAsset,
+];
+//----  Dummy Contracts  ----//
 
 // Get pages routes list //
 List<GetPage<dynamic>>? getPages = [

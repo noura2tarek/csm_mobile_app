@@ -13,6 +13,7 @@ class EmptyData extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          // No Data found image
           Padding(
             padding: const EdgeInsetsDirectional.only(top: 15.0),
             child: Image.asset(
@@ -26,6 +27,7 @@ class EmptyData extends StatelessWidget {
           const SizedBox(
             height: 5.0,
           ),
+          // text of empty data
           Text(
             text,
             textAlign: TextAlign.center,

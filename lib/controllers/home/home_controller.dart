@@ -11,7 +11,8 @@ abstract class HomeController extends GetxController {
   goToKnowledgeBase();
   goToMyOpenTickets();
   goToMyApprovals();
-
+  //goto myAssets;
+  //goto myContracts;
   // on refresh
   Future<void> onRefresh();
 }

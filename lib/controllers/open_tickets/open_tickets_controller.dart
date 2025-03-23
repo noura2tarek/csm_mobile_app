@@ -28,14 +28,16 @@ abstract class OpenTicketsController extends GetxController {
 class OpenTicketsControllerImp extends OpenTicketsController {
   late TicketsModel openTicketsModel;
   late LocaleController localeController;
-  RxList<TicketData> ticketsList = <TicketData>[].obs;
+  List<TicketData> ticketsList = [];
   late RefreshController refreshController;
- @override
+
+  @override
   void onInit() {
-   localeController = Get.find<LocaleController>();
-   refreshController = RefreshController(initialRefresh: false);
+    localeController = Get.find<LocaleController>();
+    refreshController = RefreshController(initialRefresh: false);
     super.onInit();
   }
+
   @override
   void onReady() async {
     bool networkConnection = await checkInternetC();
@@ -45,23 +47,23 @@ class OpenTicketsControllerImp extends OpenTicketsController {
     super.onReady();
   }
 
-  Rx<bool> openTicketsLoading = false.obs;
+  bool openTicketsLoading = false;
 
   @override
   getOpenTickets() {
-    openTicketsLoading(true);
+    openTicketsLoading = true;
     update();
     DioHelper.getData(
       url: ApiConstants.myOpenTicketsPath,
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      openTicketsLoading(false);
+      openTicketsLoading = false;
       openTicketsModel = TicketsModel.fromJson(value.data);
-      ticketsList.value = openTicketsModel.data!;
+      ticketsList = openTicketsModel.data!;
       update();
     }).catchError((_) {
-      openTicketsLoading(false);
+      openTicketsLoading = false;
       update();
     });
   }

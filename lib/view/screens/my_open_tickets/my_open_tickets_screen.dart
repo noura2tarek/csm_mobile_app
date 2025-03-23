@@ -58,17 +58,16 @@ class MyOpenTicketsScreen extends StatelessWidget {
               ticketsList = openTicketsController.ticketsList;
               return ConditionalBuilder(
                 condition: ticketsList.isNotEmpty ||
-                    openTicketsController.openTicketsLoading.value,
+                    openTicketsController.openTicketsLoading,
                 builder: (context) => RefreshIndicator(
                   onRefresh: openTicketsController.onRefresh,
                   child: Skeletonizer(
-                    enabled: openTicketsController.openTicketsLoading.value,
+                    enabled: openTicketsController.openTicketsLoading,
                     child: OpenTicketsList(
-                      ticketsList:
-                          openTicketsController.openTicketsLoading.value &&
-                                  ticketsList.isEmpty
-                              ? dummyTicketData
-                              : ticketsList,
+                      ticketsList: openTicketsController.openTicketsLoading &&
+                              ticketsList.isEmpty
+                          ? dummyTicketData
+                          : ticketsList,
                       controller: openTicketsController,
                     ),
                   ),
@@ -102,21 +101,22 @@ class OpenTicketsList extends StatelessWidget {
     return ListView.builder(
       scrollDirection: Axis.vertical,
       itemBuilder: (context, index) {
+        TicketData ticket = ticketsList[index];
         return TicketContainer(
-          ticketType: ticketsList[index].ticketType,
-          digitalItemName: ticketsList[index].digitalCatalogItem,
-          createdFrom: ticketsList[index].createdFrom,
-          status: ticketsList[index].status,
-          description: ticketsList[index].description,
-          summary: ticketsList[index].summary,
-          guiId: ticketsList[index].guiId,
-          openedDate: ticketsList[index].openedDate,
+          ticketType: ticket.ticketType,
+          digitalItemName: ticket.digitalCatalogItem,
+          createdFrom: ticket.createdFrom,
+          status: ticket.status,
+          description: ticket.description,
+          summary: ticket.summary,
+          guiId: ticket.guiId,
+          openedDate: ticket.openedDate,
           beforeDate: '17'.tr,
           onTab: () {
             controller.goToTicketDetails(
-              guiId: ticketsList[index].guiId,
-              id: ticketsList[index].id,
-              ticketType: ticketsList[index].ticketType,
+              guiId: ticket.guiId,
+              id: ticket.id,
+              ticketType: ticket.ticketType,
             );
           },
         );

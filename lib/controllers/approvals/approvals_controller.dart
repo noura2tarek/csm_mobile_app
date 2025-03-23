@@ -29,12 +29,6 @@ class ApprovalsControllerImp extends ApprovalsController {
   void onInit() {
     localeController = Get.find<LocaleController>();
     refreshController = RefreshController(initialRefresh: false);
-    //bool networkConnection = await checkInternetC();
-    //print('is manager public from approvals controller is $isManager');
-
-    // if (networkConnection == true && isManager == true) {
-    //   getApprovals();
-    // }
     super.onInit();
   }
 
@@ -58,8 +52,6 @@ class ApprovalsControllerImp extends ApprovalsController {
       approvalsModel = TicketsModel.fromJson(value.data);
       approvalsList.value = approvalsModel.data!;
       update();
-      // print('done');
-      // print(approvalsList.length);
     }).catchError((_) {
       approvalsLoading(false);
       update();

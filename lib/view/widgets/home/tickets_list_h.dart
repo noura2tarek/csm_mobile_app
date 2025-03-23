@@ -11,19 +11,17 @@ class TicketsListFilled extends StatelessWidget {
     super.key,
     required this.ticketsList,
     required this.controller,
-    required this.scrollDirection,
     this.physics,
   });
 
   final List<TicketData> ticketsList;
   final OpenTicketsControllerImp controller;
-  final Axis scrollDirection;
   final ScrollPhysics? physics;
 
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      scrollDirection: scrollDirection,
+      scrollDirection: Axis.horizontal,
       physics: physics,
       shrinkWrap: true,
       itemBuilder: (context, index) {
@@ -34,16 +32,8 @@ class TicketsListFilled extends StatelessWidget {
         );
       },
       separatorBuilder: (context, index) {
-        double height = 0;
-        double width = 0;
-        if (scrollDirection == Axis.vertical) {
-          height = 5.0;
-        } else {
-          width = 7.0;
-        }
-        return SizedBox(
-          height: height,
-          width: width,
+        return const SizedBox(
+          width: 7,
         );
       },
       itemCount: (ticketsList.length >= 4)
@@ -68,21 +58,22 @@ class TicketContainerFilled extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    TicketData ticket = ticketsList[index];
     return TicketContainer(
-      digitalItemName: ticketsList[index].digitalCatalogItem,
-      ticketType: ticketsList[index].ticketType,
-      createdFrom: ticketsList[index].createdFrom,
-      status: ticketsList[index].status,
-      description: ticketsList[index].description,
-      summary: ticketsList[index].summary,
-      guiId: ticketsList[index].guiId,
-      openedDate: ticketsList[index].openedDate,
+      digitalItemName: ticket.digitalCatalogItem,
+      ticketType: ticket.ticketType,
+      createdFrom: ticket.createdFrom,
+      status: ticket.status,
+      description: ticket.description,
+      summary: ticket.summary,
+      guiId: ticket.guiId,
+      openedDate: ticket.openedDate,
       beforeDate: '17'.tr,
       onTab: () {
         controller.goToTicketDetails(
-          guiId: ticketsList[index].guiId,
-          id: ticketsList[index].id,
-          ticketType: ticketsList[index].ticketType,
+          guiId: ticket.guiId,
+          id: ticket.id,
+          ticketType: ticket.ticketType,
         );
       },
     );
