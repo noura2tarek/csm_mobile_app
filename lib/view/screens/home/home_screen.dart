@@ -213,7 +213,7 @@ class HomeScreen extends StatelessWidget {
                     return Skeletonizer(
                       enabled: controller.assetsLoading,
                       child: SizedBox(
-                        height: Get.height * 0.17,
+                        height: Get.height * 0.20,
                         //-- Assets list view
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,

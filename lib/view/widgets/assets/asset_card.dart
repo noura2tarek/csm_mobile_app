@@ -16,7 +16,7 @@ class AssetCard extends StatelessWidget {
     return Card(
       elevation: 0.0,
       child: Container(
-        height: Get.height * 0.16,
+        height: Get.height * 0.19,
         padding: const EdgeInsetsDirectional.all(15.0),
         // equal to MediaQuery.of(context).size.width
         width: Get.width / 1.25,
@@ -33,7 +33,7 @@ class AssetCard extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 15,
+          spacing: 14,
           children: [
             //-- First row --//
             Row(
@@ -43,9 +43,9 @@ class AssetCard extends StatelessWidget {
                 Text(
                   asset.guiId ?? "NA",
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    fontSize: 14.0,
-                    color: AppColors.grey3,
-                  ),
+                        fontSize: 14.0,
+                        color: AppColors.grey3,
+                      ),
                 ),
               ],
             ),
@@ -59,19 +59,42 @@ class AssetCard extends StatelessWidget {
                   .bodySmall!
                   .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
             ),
-            //---- Service name text row ---//
-            if (asset.serviceName != null)
+
+            //---- Supported text row ----//
+            if (asset.supported != null)
               Row(
                 children: [
                   Text(
-                    'Service Name: ',
+                    'Supported: ',
                     style: Theme.of(context)
                         .textTheme
                         .bodySmall
                         ?.copyWith(fontSize: 12),
                   ),
                   Text(
-                    asset.serviceName ?? "",
+                    asset.supported ?? "",
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(fontSize: 12),
+                  ),
+                ],
+              ),
+            //---- Asset Type text row ----//
+            if (asset.assetType != null)
+              Row(
+                children: [
+                  Text(
+                    'Asset Type: ',
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(fontSize: 12),
+                  ),
+                  Text(
+                    asset.assetType ?? "",
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                     style: Theme.of(context)
