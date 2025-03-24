@@ -262,4 +262,9 @@ class AppStringsAr {
   static const String ok = 'تم';
   static const String hour = 'ساعة';
   static const String hours = 'ساعات';
+  // Assets
+  static const String myAssets = 'اصولي';
+
+  // no assets found
+  static const String noAssetsText = 'لم يتم العثور علي اي اصول.';
 }

@@ -11,8 +11,8 @@ abstract class HomeController extends GetxController {
   goToKnowledgeBase();
   goToMyOpenTickets();
   goToMyApprovals();
-  //goto myAssets;
-  //goto myContracts;
+  goToMyAssets();
+  goToMyContracts();
   // on refresh
   Future<void> onRefresh();
 }
@@ -68,5 +68,17 @@ class HomeControllerImp extends HomeController {
     if (homeLayoutController.isManagerV.value == true) {
       approvalsController.getApprovals();
     }
+  }
+
+  @override
+  goToMyAssets() {
+    // nav to my assets page
+    Get.toNamed(AppRoutes.myAssetsRoute);
+  }
+
+  @override
+  goToMyContracts() {
+    // nav to my contracts page
+    Get.toNamed(AppRoutes.myContractsRoute);
   }
 }

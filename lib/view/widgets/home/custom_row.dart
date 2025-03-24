@@ -23,7 +23,7 @@ class CustomRow extends StatelessWidget {
         ),
         const Spacer(),
         Visibility(
-          visible: (listLength == 0 || listLength == 1) ? false : true,
+          visible: (listLength <= 2) ? false : true,
           child: TextButton(
             onPressed: onPressed,
             child: Text(

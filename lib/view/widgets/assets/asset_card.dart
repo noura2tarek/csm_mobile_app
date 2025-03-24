@@ -1,3 +1,4 @@
+import 'package:csm_app/core/functions/functions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
@@ -35,23 +36,17 @@ class AssetCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 14,
           children: [
-            //-- First row --//
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                //-- Asset guiId --//
-                Text(
-                  asset.guiId ?? "NA",
-                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        fontSize: 14.0,
-                        color: AppColors.grey3,
-                      ),
-                ),
-              ],
+            //-- asset guid --//
+            Text(
+              asset.guiId ?? "NA",
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontSize: 14.0,
+                    color: AppColors.grey3,
+                  ),
             ),
             //-- Asset description or asset name text --//
             Text(
-              asset.assetName ?? "",
+              capitalize(asset.assetName ?? ""),
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               style: Theme.of(context)

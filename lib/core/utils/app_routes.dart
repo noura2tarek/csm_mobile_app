@@ -5,6 +5,7 @@ class AppRoutes {
   static const String verifyCodeRoute = "/verifyCode";
   static const String resetPasswordRoute = "/resetPassword";
   static const String successResetPasswordRoute = "/successReset";
+
   //static const String notAuthorizedRoute = "/notAuthorized";
 
   //home
@@ -12,9 +13,10 @@ class AppRoutes {
   static const String homeRoute = "/home";
 
   //announcements
-   static const String announcementDetailsRoute = "/announcementDetails";
+  static const String announcementDetailsRoute = "/announcementDetails";
+
   // outages
-   static const String outageDetailsRoute = "/outageDetails";
+  static const String outageDetailsRoute = "/outageDetails";
 
   //notifications
   static const String notificationRoute = "/notification";
@@ -55,4 +57,9 @@ class AppRoutes {
   static const String knowledgeDetailsRoute = "/knowledgeDetails";
   static const String searchKnowledgeRoute = "/searchKnowledge";
 
+  // My assets route
+  static const String myAssetsRoute = "/my-assets";
+
+  // My contracts route
+  static const String myContractsRoute = "/my-contracts";
 }

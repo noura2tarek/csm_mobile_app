@@ -23,20 +23,21 @@ class ApprovalsHorizontalList extends StatelessWidget {
       shrinkWrap: true,
       itemCount: approvalsList.length,
       itemBuilder: (context, index) {
+        TicketData item = approvalsList[index];
         return TicketContainer(
-          digitalItemName: approvalsList[index].digitalCatalogItem,
-          ticketType: approvalsList[index].ticketType,
-          createdFrom: approvalsList[index].createdFrom,
-          status: approvalsList[index].status,
-          description: approvalsList[index].description,
-          summary: approvalsList[index].summary,
-          openedDate: approvalsList[index].openedDate,
-          guiId: approvalsList[index].guiId,
+          digitalItemName: item.digitalCatalogItem,
+          ticketType: item.ticketType,
+          createdFrom: item.createdFrom,
+          status: item.status,
+          description: item.description,
+          summary: item.summary,
+          openedDate: item.openedDate,
+          guiId: item.guiId,
           beforeDate: '17'.tr,
           onTab: () {
             controller.goToApprovalDetails(
-              id: approvalsList[index].id ?? "",
-              guiId: approvalsList[index].guiId ?? "",
+              id: item.id ?? "",
+              guiId: item.guiId ?? "",
             );
           },
         );

@@ -6,13 +6,14 @@ import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/data/models/asset_model.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:csm_app/view/widgets/approvals/empty_approvals.dart';
+import 'package:csm_app/view/widgets/assets/empty_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../controllers/home/home_layout_controller.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
 import '../../../data/data_source/static/lists/lists.dart';
-import '../../widgets/assets/asset_card.dart';
+import '../../widgets/assets/assets_list.dart';
 import '../../widgets/container_divider.dart';
 import '../../widgets/home/approvals_horizontal_list.dart';
 import '../../widgets/home/custom_column.dart';
@@ -25,8 +26,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    HomeControllerImp hController =
-        Get.put(HomeControllerImp(), permanent: false);
+    HomeControllerImp hController = Get.put(HomeControllerImp());
     ApprovalsControllerImp approvalsController =
         Get.find<ApprovalsControllerImp>();
     HomeLayoutControllerImp homeLayoutController =
@@ -71,7 +71,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          // Container divider //
+          //-- Container divider --//
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 25.0),
             child: ContainerDivider(height: 14.0),
@@ -118,7 +118,6 @@ class HomeScreen extends StatelessWidget {
                     );
                   },
                   fallback: (context) {
-                    Future.delayed(const Duration(milliseconds: 2000));
                     return const EmptyOpenTickets();
                   },
                 );
@@ -170,7 +169,6 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       fallback: (context) {
-                        Future.delayed(const Duration(milliseconds: 2000));
                         return const EmptyApprovals();
                       },
                     ),
@@ -189,9 +187,9 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: GetBuilder<AssetsControllerImp>(
               builder: (controller) => CustomRow(
-                title: 'My Assets',
+                title: '190'.tr,
                 onPressed: () {
-                  hController.goToMyOpenTickets();
+                  hController.goToMyAssets();
                 },
                 listLength: controller.assetsList.length,
               ),
@@ -215,30 +213,17 @@ class HomeScreen extends StatelessWidget {
                       child: SizedBox(
                         height: Get.height * 0.20,
                         //-- Assets list view
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: assetsList.isNotEmpty
-                              ? assetsList.length
-                              : dummyAssetsList.length,
-                          itemBuilder: (context, index) {
-                            AssetData asset = assetsList.isNotEmpty
-                                ? assetsList[index]
-                                : dummyAssetsList[index];
-                            //-- Asset card --//
-                            return AssetCard(asset: asset);
-                          },
-                          separatorBuilder: (context, index) {
-                            return const SizedBox(
-                              width: 7,
-                            );
-                          },
+                        child: AssetsList(
+                          assetsList:
+                              controller.assetsLoading && assetsList.isEmpty
+                                  ? dummyAssetsList
+                                  : assetsList,
                         ),
                       ),
                     );
                   },
                   fallback: (context) {
-                    Future.delayed(const Duration(milliseconds: 2000));
-                    return const EmptyOpenTickets();
+                    return const EmptyAssets();
                   },
                 );
               },

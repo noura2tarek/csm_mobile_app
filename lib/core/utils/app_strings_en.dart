@@ -49,6 +49,7 @@ class AppStringsEn {
   static const String viewAll = "View All";
   static const String pending = "Pending";
   static const String opened = "Opened Date: ";
+
   //
   static const String myApprovals = "My Approvals";
   static const String home = "Home";
@@ -281,4 +282,10 @@ class AppStringsEn {
   static const String ok = 'Ok';
   static const String hour = 'hour';
   static const String hours = 'hours';
+
+  // Assets
+  static const String myAssets = 'My Assets';
+
+  // no assets found
+  static const String noAssetsText = 'No Assets found.';
 }

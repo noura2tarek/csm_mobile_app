@@ -37,6 +37,8 @@ import 'package:csm_app/view/screens/layout/home_layout.dart';
 import 'package:csm_app/view/screens/more/more_page.dart';
 import 'package:csm_app/view/screens/more/privacy_policy_screen.dart';
 import 'package:csm_app/view/screens/more/terms_conditions_screen.dart';
+import 'package:csm_app/view/screens/my_assets/my_assets_screen.dart';
+import 'package:csm_app/view/screens/my_contracts/my_contracts_screen.dart';
 import 'package:csm_app/view/screens/outages/outage_details_screen.dart';
 import 'package:csm_app/view/screens/outages/outages_screen.dart';
 import 'package:csm_app/view/screens/search/search_screen.dart';
@@ -254,10 +256,11 @@ List<AssetData> dummyAssetsList = [
 List<GetPage<dynamic>>? getPages = [
   // auth
   GetPage(
-      name: AppRoutes.loginRoute,
-      page: () => LoginScreen(),
-      binding: LoginBindings(),
-      middlewares: [AuthMiddleWare()]),
+    name: AppRoutes.loginRoute,
+    page: () => LoginScreen(),
+    binding: LoginBindings(),
+    middlewares: [AuthMiddleWare()],
+  ),
   GetPage(
     name: AppRoutes.forgotPasswordRoute,
     page: () => ForgetPasswordScreen(),
@@ -298,7 +301,7 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.chooseTicketTypeRoute,
     page: () => const ChooseTicketTypeScreen(),
     binding: TicketTypeBindings(),
-    transitionDuration: const Duration(milliseconds: 550),
+    transitionDuration: const Duration(milliseconds: 500),
     transition: Transition.rightToLeft,
     curve: Curves.easeOut,
   ),
@@ -307,7 +310,7 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.quickTicketRoute,
     page: () => QuickTicketScreen(),
     binding: QuickTicketBindings(),
-    transitionDuration: const Duration(milliseconds: 550),
+    transitionDuration: const Duration(milliseconds: 500),
     transition: Transition.rightToLeft,
     curve: Curves.easeOut,
   ),
@@ -316,7 +319,7 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.myOpenTicketsRoute,
     page: () => const MyOpenTicketsScreen(),
     binding: OpenTicketsBindings(),
-    transitionDuration: const Duration(milliseconds: 550),
+    transitionDuration: const Duration(milliseconds: 500),
     transition: Transition.leftToRight,
     curve: Curves.easeInOut,
   ),
@@ -325,7 +328,7 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.myApprovalsRoute,
     page: () => const MyApprovalsScreen(),
     binding: ApprovalsBindings(),
-    transitionDuration: const Duration(milliseconds: 550),
+    transitionDuration: const Duration(milliseconds: 500),
     transition: Transition.leftToRight,
     curve: Curves.easeInOut,
   ),
@@ -334,7 +337,7 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.ticketDetailsRoute,
     page: () => const TicketDetailsScreen(),
     binding: TicketDetailsBindings(),
-    transitionDuration: const Duration(milliseconds: 600),
+    transitionDuration: const Duration(milliseconds: 550),
     transition: Transition.leftToRight,
     curve: Curves.easeInOut,
   ),
@@ -347,9 +350,9 @@ List<GetPage<dynamic>>? getPages = [
   // Approval Details route -- Add animation
   GetPage(
     name: AppRoutes.approvalDetailsRoute,
-    page: () => ApprovalDetailsScreen(),
+    page: () => const ApprovalDetailsScreen(),
     binding: ApprovalDetailsBindings(),
-    transitionDuration: const Duration(milliseconds: 600),
+    transitionDuration: const Duration(milliseconds: 550),
     transition: Transition.leftToRight,
     curve: Curves.easeInOut,
   ),
@@ -382,11 +385,6 @@ List<GetPage<dynamic>>? getPages = [
     page: () => const SelectCategoryItemScreen(),
     binding: CategoryItemBindings(),
   ),
-  // Issues Questions -- delete later
-  // GetPage(
-  //   name: AppRoutes.issueQuestionsRoute,
-  //   page: () => IssueQuestionsScreen(),
-  // ),
   // Create Request route
   GetPage(
     name: AppRoutes.createRequestRoute,
@@ -452,5 +450,21 @@ List<GetPage<dynamic>>? getPages = [
     name: AppRoutes.outageDetailsRoute,
     page: () => const OutageDetailsScreen(),
     binding: OutageDetailsBindings(),
+  ),
+  // My Assets Route
+  GetPage(
+    name: AppRoutes.myAssetsRoute,
+    page: () => const MyAssetsScreen(),
+    transitionDuration: const Duration(milliseconds: 500),
+    transition: Transition.leftToRight,
+    curve: Curves.easeInOut,
+  ),
+  // My Contracts Route
+  GetPage(
+    name: AppRoutes.myContractsRoute,
+    page: () => const MyContractsScreen(),
+    transitionDuration: const Duration(milliseconds: 500),
+    transition: Transition.leftToRight,
+    curve: Curves.easeInOut,
   ),
 ];
