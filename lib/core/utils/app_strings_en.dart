@@ -288,4 +288,9 @@ class AppStringsEn {
 
   // no assets found
   static const String noAssetsText = 'No Assets found.';
+  // Contracts
+  static const String myContracts = 'My Contracts';
+
+  // no contracts found
+  static const String noContractsText = 'No Contracts found.';
 }

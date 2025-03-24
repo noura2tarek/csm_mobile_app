@@ -21,6 +21,7 @@ import 'package:csm_app/core/utils/bindings/terms_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_details_bindings.dart';
 import 'package:csm_app/core/utils/bindings/ticket_type_bindings.dart';
 import 'package:csm_app/data/models/asset_model.dart';
+import 'package:csm_app/data/models/contract_model.dart';
 import 'package:csm_app/data/models/ticket_details_model.dart';
 import 'package:csm_app/view/screens/announcements/announcement_details_screen.dart';
 import 'package:csm_app/view/screens/announcements/announcements_screen.dart';
@@ -251,6 +252,19 @@ List<AssetData> dummyAssetsList = [
   dummyAsset,
 ];
 //----  Dummy Contracts  ----//
+ContractData dummyContract = ContractData(
+  guiId: 'CONTRACT0000000001' ,
+  contractId: "00155",
+  status: 'Active',
+  startDate: "2025-03-13",
+  expirationDate: '2027-03-13',
+  period: '2 Years',
+);
+List<ContractData> dummyContractsList = [
+  dummyContract,
+  dummyContract,
+  dummyContract,
+];
 
 // Get pages routes list //
 List<GetPage<dynamic>>? getPages = [

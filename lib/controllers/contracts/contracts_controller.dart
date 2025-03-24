@@ -19,7 +19,7 @@ abstract class ContractsController extends GetxController {
 class ContractsControllerImp extends ContractsController {
   late ContractModel contractModel;
   late LocaleController localeController;
-  RxList<ContractData> contractsList = <ContractData>[].obs;
+ List<ContractData> contractsList = [];
 
   @override
   void onInit() {
@@ -36,24 +36,24 @@ class ContractsControllerImp extends ContractsController {
     super.onReady();
   }
 
-  Rx<bool> contractsLoading = false.obs;
+  bool contractsLoading = false;
 
   @override
   getUserContracts() {
-    contractsLoading(true);
+    contractsLoading = true;
     update();
     DioHelper.getData(
       url: ApiConstants.getUserContractsPath,
       token: pToken,
       lang: (localeController.languageValue == 'English') ? 'en' : 'ar',
     ).then((value) {
-      contractsLoading(false);
+      contractsLoading = false;
       contractModel = ContractModel.fromJson(value.data);
-      contractsList.value = contractModel.data!;
+      contractsList = contractModel.data!;
       print('log contracts ============================');
       update();
     }).catchError((_) {
-      contractsLoading(false);
+      contractsLoading =false;
       update();
     });
   }

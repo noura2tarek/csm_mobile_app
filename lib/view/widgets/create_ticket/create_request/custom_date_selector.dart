@@ -1,7 +1,7 @@
+import 'package:csm_app/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import '../../../core/utils/app_colors.dart';
 
 DateFormat dateFormat = DateFormat().add_yMd();
 

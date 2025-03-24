@@ -1,10 +1,11 @@
+import 'package:csm_app/core/utils/app_colors.dart';
+import 'package:csm_app/data/models/item_model.dart';
+import 'package:csm_app/view/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_images.dart';
-import '../../../data/models/item_model.dart';
-import '../custom_network_image.dart';
+import '../../../../core/utils/app_images.dart';
+
 
 class CustomItemCard extends StatelessWidget {
   CustomItemCard({

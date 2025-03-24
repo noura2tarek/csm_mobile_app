@@ -76,9 +76,6 @@ class AppStringsAr {
 
   // reject dialog
   static const String writeRejectReason = "اكتب سبب الرفض";
-
-  //static const String pleaseWriteRejectReason = 'يرجى كتابة سبب الرفض';
-
   //
   static const String digitalCategories = "الفئات الرقمية";
 
@@ -253,7 +250,6 @@ class AppStringsAr {
   static const String thankYou = 'شكرًا لك! ';
   static const String yourRequestSubmitted = 'لقد تم تقديم طلبك.';
 
-  // static String yourIncidentSubmitted = 'لقد تم تقديم طلبك.';
   //
   static const String requestNumber = 'رقم الطلب: ';
   static const String incidentNumber = 'رقم المشكلة: ';
@@ -267,4 +263,10 @@ class AppStringsAr {
 
   // no assets found
   static const String noAssetsText = 'لم يتم العثور علي اي اصول.';
+
+  // Contracts
+  static const String myContracts = 'عقودي';
+
+  // no contracts found
+  static const String noContractsText = 'لم يتم العثور علي اي عقود.';
 }

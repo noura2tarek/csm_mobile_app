@@ -184,6 +184,8 @@ class MyTranslations extends Translations {
           '189': AppStringsEn.incidentNumber,
           '190': AppStringsEn.myAssets,
           '191': AppStringsEn.noAssetsText,
+          '192': AppStringsEn.myContracts,
+          '193': AppStringsEn.noContractsText,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -364,6 +366,8 @@ class MyTranslations extends Translations {
           '189': AppStringsAr.incidentNumber,
           '190': AppStringsAr.myAssets,
           '191': AppStringsAr.noAssetsText,
+          '192': AppStringsAr.myContracts,
+          '193': AppStringsAr.noContractsText,
         },
       };
 }

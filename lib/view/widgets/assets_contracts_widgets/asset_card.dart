@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../data/models/asset_model.dart';
+import '../custom_id_text.dart';
 
 class AssetCard extends StatelessWidget {
   const AssetCard({
@@ -17,9 +18,8 @@ class AssetCard extends StatelessWidget {
     return Card(
       elevation: 0.0,
       child: Container(
-        height: Get.height * 0.19,
+        height: Get.height * 0.18,
         padding: const EdgeInsetsDirectional.all(15.0),
-        // equal to MediaQuery.of(context).size.width
         width: Get.width / 1.25,
         decoration: BoxDecoration(
           color: AppColors.white,
@@ -34,25 +34,24 @@ class AssetCard extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 14,
           children: [
             //-- asset guid --//
-            Text(
-              asset.guiId ?? "NA",
-              style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    fontSize: 14.0,
-                    color: AppColors.grey3,
-                  ),
+            CustomIdText(id: asset.guiId ?? ""),
+            const SizedBox(
+              height: 13.0,
             ),
             //-- Asset description or asset name text --//
             Text(
               capitalize(asset.assetName ?? ""),
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall!
-                  .copyWith(fontWeight: FontWeight.w500, fontSize: 14.0),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14.0,
+                  ),
+            ),
+            const SizedBox(
+              height: 11.0,
             ),
 
             //---- Supported text row ----//
@@ -77,6 +76,10 @@ class AssetCard extends StatelessWidget {
                   ),
                 ],
               ),
+            if (asset.supported != null)
+             const SizedBox(
+               height: 11.0,
+             ),
             //---- Asset Type text row ----//
             if (asset.assetType != null)
               Row(

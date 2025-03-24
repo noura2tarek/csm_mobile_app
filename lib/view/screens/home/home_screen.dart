@@ -1,24 +1,28 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
 import 'package:csm_app/controllers/assets/assets_controller.dart';
+import 'package:csm_app/controllers/contracts/contracts_controller.dart';
 import 'package:csm_app/controllers/home/home_controller.dart';
 import 'package:csm_app/core/utils/app_images.dart';
 import 'package:csm_app/data/models/asset_model.dart';
+import 'package:csm_app/data/models/contract_model.dart';
 import 'package:csm_app/data/models/tickets_model.dart';
 import 'package:csm_app/view/widgets/approvals/empty_approvals.dart';
-import 'package:csm_app/view/widgets/assets/empty_assets.dart';
+import 'package:csm_app/view/widgets/assets_contracts_widgets/contracts_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../controllers/home/home_layout_controller.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
 import '../../../data/data_source/static/lists/lists.dart';
-import '../../widgets/assets/assets_list.dart';
+import '../../widgets/assets_contracts_widgets/assets_list.dart';
+import '../../widgets/assets_contracts_widgets/empty_assets.dart';
+import '../../widgets/assets_contracts_widgets/empty_contracts.dart';
 import '../../widgets/container_divider.dart';
 import '../../widgets/home/approvals_horizontal_list.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/home/custom_row.dart';
-import '../../widgets/home/tickets_list_h.dart';
+import '../../widgets/home/tickets_h_list.dart';
 import '../../widgets/open_tickets/empty_open_tickets.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -38,7 +42,10 @@ class HomeScreen extends StatelessWidget {
         children: [
           /* ----------- Choose create ticket, quick ticket or knowledge. row ---------- */
           Padding(
-            padding: const EdgeInsetsDirectional.only(start: 21.0, top: 21.0),
+            padding: const EdgeInsetsDirectional.only(
+              start: 21,
+              top: 21,
+            ),
             child: Row(
               children: [
                 CustomColumn(
@@ -182,7 +189,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
-          /*------------- My Assets Section ------------*/
+          /*--------------- My Assets Section --------------*/
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
             child: GetBuilder<AssetsControllerImp>(
@@ -211,7 +218,7 @@ class HomeScreen extends StatelessWidget {
                     return Skeletonizer(
                       enabled: controller.assetsLoading,
                       child: SizedBox(
-                        height: Get.height * 0.20,
+                        height: Get.height * 0.19,
                         //-- Assets list view
                         child: AssetsList(
                           assetsList:
@@ -234,8 +241,51 @@ class HomeScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 25.0),
             child: ContainerDivider(height: 14.0),
           ),
+          /*--------------- My Contracts Section --------------*/
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+            child: GetBuilder<ContractsControllerImp>(
+              builder: (controller) => CustomRow(
+                title: '192'.tr,
+                onPressed: () {
+                  hController.goToMyContracts();
+                },
+                listLength: controller.contractsList.length,
+              ),
+            ),
+          ),
+          const SizedBox(height: 10.0),
+          /* ----------- list view horizontal of my contracts ---------- */
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(horizontal: 21.0),
+            child: GetBuilder<ContractsControllerImp>(
+              builder: (controller) {
+                List<ContractData> contractsList = [];
+                if (controller.contractsList.isNotEmpty) {
+                  contractsList = controller.contractsList;
+                }
+                return ConditionalBuilder(
+                  condition:
+                      contractsList.isNotEmpty || controller.contractsLoading,
+                  builder: (context) {
+                    return Skeletonizer(
+                      enabled: controller.contractsLoading,
+                      child: SizedBox(
+                        height: Get.height * 0.20,
+                        //---- Contracts list view ----//
+                        child: ContractsList(contractsList: contractsList),
+                      ),
+                    );
+                  },
+                  fallback: (context) {
+                    return const EmptyContracts();
+                  },
+                );
+              },
+            ),
+          ),
           const SizedBox(
-            height: 20.0,
+            height: 25.0,
           ),
         ],
       ),

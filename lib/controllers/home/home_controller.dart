@@ -1,4 +1,6 @@
 import 'package:csm_app/controllers/approvals/approvals_controller.dart';
+import 'package:csm_app/controllers/assets/assets_controller.dart';
+import 'package:csm_app/controllers/contracts/contracts_controller.dart';
 import 'package:csm_app/controllers/home/home_layout_controller.dart';
 import 'package:csm_app/controllers/open_tickets/open_tickets_controller.dart';
 import 'package:get/get.dart';
@@ -19,12 +21,16 @@ abstract class HomeController extends GetxController {
 
 class HomeControllerImp extends HomeController {
   late OpenTicketsControllerImp openTicketsController;
+  late AssetsControllerImp assetsControllerImp;
+  late ContractsControllerImp contractsControllerImp;
   late ApprovalsControllerImp approvalsController;
   late HomeLayoutControllerImp homeLayoutController;
 
   @override
   void onInit() {
     openTicketsController = Get.find<OpenTicketsControllerImp>();
+    assetsControllerImp = Get.find<AssetsControllerImp>();
+    contractsControllerImp = Get.find<ContractsControllerImp>();
     approvalsController = Get.find<ApprovalsControllerImp>();
     homeLayoutController = Get.find<HomeLayoutControllerImp>();
     super.onInit();
@@ -63,8 +69,10 @@ class HomeControllerImp extends HomeController {
   // on refresh
   @override
   Future<void> onRefresh() async {
-    await Future.delayed(const Duration(milliseconds: 1000));
+    await Future.delayed(const Duration(milliseconds: 550));
     openTicketsController.getOpenTickets();
+    assetsControllerImp.getUserAssets();
+    contractsControllerImp.getUserContracts();
     if (homeLayoutController.isManagerV.value == true) {
       approvalsController.getApprovals();
     }

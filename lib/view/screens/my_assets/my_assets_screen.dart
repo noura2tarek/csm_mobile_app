@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../data/data_source/static/lists/lists.dart';
 import '../../../data/models/asset_model.dart';
-import '../../widgets/assets/assets_list.dart';
-import '../../widgets/assets/empty_assets.dart';
+import '../../widgets/assets_contracts_widgets/assets_list.dart';
+import '../../widgets/assets_contracts_widgets/empty_assets.dart';
 import '../../widgets/custom_appbar.dart';
 
 class MyAssetsScreen extends StatelessWidget {

@@ -14,7 +14,7 @@ import '../../../../data/models/ticket_details_model.dart';
 import '../../widgets/container_divider.dart';
 import '../../widgets/my_divider.dart';
 import '../../widgets/ticket_details_widgets/add_note_button.dart';
-import '../../widgets/ticket_details_widgets/cancel_tickt_button.dart';
+import '../../widgets/ticket_details_widgets/cancel_ticket_button.dart';
 import '../../widgets/ticket_details_widgets/details_info_row.dart';
 import '../../widgets/ticket_details_widgets/escalate_button.dart';
 import '../../widgets/ticket_details_widgets/note_item_widget.dart';

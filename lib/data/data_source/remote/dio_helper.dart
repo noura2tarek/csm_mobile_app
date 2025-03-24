@@ -26,7 +26,7 @@ class DioHelper {
         },
         onResponse: (response, handler) {
           // Do something with the response data
-           log('Response ${response.statusCode}: ${response.data}');
+          // log('Response ${response.statusCode}: ${response.data}');
           // continue with the response
           return handler.next(response);
         },

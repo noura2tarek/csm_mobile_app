@@ -1,8 +1,8 @@
 import 'package:csm_app/view/widgets/create_ticket/ticket_status_container.dart';
 import 'package:flutter/material.dart';
 import '../../../core/functions/functions.dart';
-import '../../../core/utils/app_colors.dart';
 import '../ann_outage_widgets/custom_date_row.dart';
+import '../custom_id_text.dart';
 
 class TicketColumn extends StatelessWidget {
   const TicketColumn({
@@ -40,13 +40,7 @@ class TicketColumn extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             //-- Request guiId --//
-            Text(
-              guiId ?? "NA",
-              style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    fontSize: 14.0,
-                    color: AppColors.grey3,
-                  ),
-            ),
+            CustomIdText(id: guiId ?? "NA"),
             // -- Ticket Status --//
             TicketStatusContainer(
               status: status,
