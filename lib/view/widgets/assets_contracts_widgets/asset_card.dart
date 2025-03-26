@@ -18,7 +18,7 @@ class AssetCard extends StatelessWidget {
     return Card(
       elevation: 0.0,
       child: Container(
-        height: Get.height * 0.18,
+        height: Get.height * 0.20,
         padding: const EdgeInsetsDirectional.all(15.0),
         width: Get.width / 1.25,
         decoration: BoxDecoration(

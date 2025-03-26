@@ -60,7 +60,7 @@ class DioHelper {
                  log('error: 409 - Conflict with other request.');
                 get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
-                  message: e.response?.data['message'],
+                  message: e.response?.data['message'] ?? 'error',
                   color: chooseToastColor(ToastStates.WARNING),
                 );
                 break;
