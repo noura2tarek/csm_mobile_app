@@ -15,15 +15,15 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../controllers/home/home_layout_controller.dart';
 import '../../../controllers/open_tickets/open_tickets_controller.dart';
 import '../../../data/data_source/static/lists/lists.dart';
+import '../../widgets/approvals/approvals_list.dart';
 import '../../widgets/assets_contracts_widgets/assets_list.dart';
 import '../../widgets/assets_contracts_widgets/empty_assets.dart';
 import '../../widgets/assets_contracts_widgets/empty_contracts.dart';
 import '../../widgets/container_divider.dart';
-import '../../widgets/home/approvals_horizontal_list.dart';
 import '../../widgets/home/custom_column.dart';
 import '../../widgets/home/custom_row.dart';
-import '../../widgets/home/tickets_h_list.dart';
 import '../../widgets/open_tickets/empty_open_tickets.dart';
+import '../../widgets/open_tickets/open_tickets_list.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -114,7 +114,8 @@ class HomeScreen extends StatelessWidget {
                       enabled: controller.openTicketsLoading,
                       child: SizedBox(
                         height: Get.height * 0.19,
-                        child: TicketsListFilled(
+                        child: OpenTicketsList(
+                          scrollDirection: Axis.horizontal,
                           ticketsList: controller.openTicketsLoading &&
                                   ticketsList.isEmpty
                               ? dummyTicketData
@@ -165,7 +166,8 @@ class HomeScreen extends StatelessWidget {
                         height: Get.height * 0.19,
                         child: Skeletonizer(
                           enabled: approvalsController.approvalsLoading.value,
-                          child: ApprovalsHorizontalList(
+                          child: ApprovalsListD(
+                            scrollDirection: Axis.horizontal,
                             approvalsList: approvalsController
                                         .approvalsLoading.value &&
                                     approvalsController.approvalsList.isEmpty
@@ -271,9 +273,14 @@ class HomeScreen extends StatelessWidget {
                     return Skeletonizer(
                       enabled: controller.contractsLoading,
                       child: SizedBox(
-                        height: Get.height * 0.20,
+                        height: Get.height * 0.18,
                         //---- Contracts list view ----//
-                        child: ContractsList(contractsList: contractsList),
+                        child: ContractsList(
+                          contractsList: controller.contractsLoading &&
+                                  contractsList.isEmpty
+                              ? dummyContractsList
+                              : contractsList,
+                        ),
                       ),
                     );
                   },

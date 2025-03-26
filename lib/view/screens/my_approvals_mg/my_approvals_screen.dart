@@ -8,8 +8,8 @@ import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../data/data_source/static/lists/lists.dart';
 import '../../../../data/models/tickets_model.dart';
+import '../../widgets/approvals/approvals_list.dart';
 import '../../widgets/approvals/empty_approvals.dart';
-import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/custom_appbar.dart';
 
 
@@ -85,41 +85,3 @@ class MyApprovalsScreen extends StatelessWidget {
 }
 
 ////////////////////////////////////////////////////
-/*------------ Approvals list widget ------------*/
-class ApprovalsListD extends StatelessWidget {
-  const ApprovalsListD({
-    super.key,
-    required this.approvalsList,
-    required this.controller,
-  });
-
-  final List<TicketData>? approvalsList;
-  final ApprovalsControllerImp controller;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-      scrollDirection: Axis.vertical,
-      itemBuilder: (context, index) {
-        return TicketContainer(
-          ticketType: approvalsList?[index].ticketType,
-          digitalItemName: approvalsList?[index].digitalCatalogItem,
-          createdFrom: approvalsList?[index].createdFrom,
-          status: approvalsList?[index].status,
-          description: approvalsList?[index].description,
-          summary: approvalsList?[index].summary,
-          guiId: approvalsList?[index].guiId,
-          openedDate: approvalsList?[index].openedDate,
-          beforeDate: '17'.tr,
-          onTab: () {
-            // go to Approval details
-            controller.goToApprovalDetails(
-                guiId: approvalsList![index].guiId!,
-                id: approvalsList![index].id!);
-          },
-        );
-      },
-      itemCount: approvalsList?.length,
-    );
-  }
-}

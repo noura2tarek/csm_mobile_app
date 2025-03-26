@@ -8,9 +8,9 @@ import 'package:get/get.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../data/data_source/static/lists/lists.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as refresh;
-import '../../widgets/create_ticket/ticket_container.dart';
 import '../../widgets/custom_appbar.dart';
 import '../../widgets/open_tickets/empty_open_tickets.dart';
+import '../../widgets/open_tickets/open_tickets_list.dart';
 
 class MyOpenTicketsScreen extends StatelessWidget {
   const MyOpenTicketsScreen({super.key});
@@ -85,43 +85,3 @@ class MyOpenTicketsScreen extends StatelessWidget {
 }
 
 ////////////////////////////////////////////////
-/*---------- Open tickets list widget ----------*/
-class OpenTicketsList extends StatelessWidget {
-  const OpenTicketsList({
-    super.key,
-    required this.ticketsList,
-    required this.controller,
-  });
-
-  final List<TicketData> ticketsList;
-  final OpenTicketsControllerImp controller;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-      scrollDirection: Axis.vertical,
-      itemBuilder: (context, index) {
-        TicketData ticket = ticketsList[index];
-        return TicketContainer(
-          ticketType: ticket.ticketType,
-          digitalItemName: ticket.digitalCatalogItem,
-          createdFrom: ticket.createdFrom,
-          status: ticket.status,
-          description: ticket.description,
-          summary: ticket.summary,
-          guiId: ticket.guiId,
-          openedDate: ticket.openedDate,
-          beforeDate: '17'.tr,
-          onTab: () {
-            controller.goToTicketDetails(
-              guiId: ticket.guiId,
-              id: ticket.id,
-              ticketType: ticket.ticketType,
-            );
-          },
-        );
-      },
-      itemCount: ticketsList.length,
-    );
-  }
-}

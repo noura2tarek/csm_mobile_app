@@ -1,50 +1,63 @@
+/*------------ Approvals list widget ------------*/
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/approvals/approvals_controller.dart';
 import '../../../data/models/tickets_model.dart';
 import '../create_ticket/ticket_container.dart';
 
-/*-------------  Approvals List widget -------------*/
-
-class ApprovalsHorizontalList extends StatelessWidget {
-  const ApprovalsHorizontalList({
+class ApprovalsListD extends StatelessWidget {
+  const ApprovalsListD({
     super.key,
     required this.approvalsList,
     required this.controller,
+    this.scrollDirection = Axis.vertical,
   });
 
   final List<TicketData> approvalsList;
   final ApprovalsControllerImp controller;
+  final Axis scrollDirection;
 
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      scrollDirection: Axis.horizontal,
-      shrinkWrap: true,
-      itemCount: approvalsList.length,
+      scrollDirection: scrollDirection,
       itemBuilder: (context, index) {
         TicketData item = approvalsList[index];
         return TicketContainer(
-          digitalItemName: item.digitalCatalogItem,
           ticketType: item.ticketType,
+          digitalItemName: item.digitalCatalogItem,
           createdFrom: item.createdFrom,
           status: item.status,
           description: item.description,
           summary: item.summary,
-          openedDate: item.openedDate,
           guiId: item.guiId,
+          openedDate: item.openedDate,
           beforeDate: '17'.tr,
           onTab: () {
+            // go to Approval details
             controller.goToApprovalDetails(
-              id: item.id ?? "",
-              guiId: item.guiId ?? "",
+              guiId: item.guiId ?? '',
+              id: item.id ?? '',
             );
           },
         );
       },
+      itemCount: (scrollDirection == Axis.horizontal)
+          ? (approvalsList.length >= 4)
+              ? (approvalsList.length * 0.5).round()
+              : approvalsList.length
+          : approvalsList.length,
       separatorBuilder: (context, index) {
-        return const SizedBox(
-          width: 7.0,
+        double height = 0;
+        double width = 0;
+        if (scrollDirection == Axis.horizontal) {
+          width = 7;
+        } else {
+          height = 1;
+        }
+        return SizedBox(
+          width: width,
+          height: height,
         );
       },
     );
