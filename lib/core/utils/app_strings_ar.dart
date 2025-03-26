@@ -260,12 +260,15 @@ class AppStringsAr {
   static const String hours = 'ساعات';
   // Assets
   static const String myAssets = 'اصولي';
-
+  static const String supported = 'مدعوم: ';
+  static const String assetType =  'نوع الاصول: ';
   // no assets found
   static const String noAssetsText = 'لم يتم العثور علي اي اصول.';
 
   // Contracts
   static const String myContracts = 'عقودي';
+  static const String contractName = 'اسم العقد:';
+  static const String to = 'إلى';
 
   // no contracts found
   static const String noContractsText = 'لم يتم العثور علي اي عقود.';

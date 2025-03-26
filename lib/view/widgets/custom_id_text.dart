@@ -14,7 +14,8 @@ class CustomIdText extends StatelessWidget {
     return Text(
       id,
       style: Theme.of(context).textTheme.bodySmall!.copyWith(
-        fontSize: 14.5,
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
         color: AppColors.grey3,
       ),
     );

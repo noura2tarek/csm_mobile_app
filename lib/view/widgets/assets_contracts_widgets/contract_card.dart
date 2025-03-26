@@ -19,7 +19,7 @@ class ContractCard extends StatelessWidget {
     return Card(
       elevation: 0.0,
       child: Container(
-        height: Get.height * 0.20,
+        height: Get.height * 0.18,
         padding: const EdgeInsetsDirectional.all(15.0),
         width: Get.width / 1.23,
         decoration: BoxDecoration(
@@ -49,11 +49,11 @@ class ContractCard extends StatelessWidget {
               ],
             ),
             const SizedBox(
-              height: 11.0,
+              height: 8.0,
             ),
-            //----- Start & end date -- period row -----//
+            // Contract name or id
             Text(
-              '${contract.startDate} to ${contract.expirationDate}',
+              '${'196'.tr} ${contract.contractId}',
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
@@ -68,17 +68,49 @@ class ContractCard extends StatelessWidget {
                 horizontalPadding: 1,
               ),
             ),
+            //----- Start & end date -- period row -----//
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                if (contract.contractId != null)
-                  CustomContractColumn(
-                    title: 'Contract Name',
-                    subTitle: contract.contractId ?? "",
-                  ),
-                CustomContractColumn(
-                  title: 'Contract Period',
-                  subTitle: contract.period ?? "",
+                // dates row
+                Row(
+                  children: [
+                    Text(
+                      '${contract.startDate}',
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 13.0,
+                          ),
+                    ),
+                    Text(
+                      ' ${'197'.tr} ',
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 13.0,
+                          ),
+                    ),
+                    Text(
+                      '${contract.expirationDate}',
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 13.0,
+                          ),
+                    ),
+                  ],
+                ),
+                Text(
+                  textDirection: TextDirection.ltr,
+                  contract.period ?? "",
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(fontSize: 12),
                 ),
               ],
             ),

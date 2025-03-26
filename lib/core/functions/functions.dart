@@ -172,7 +172,7 @@ Future<String?> getDownloadPath() async {
   return directory?.path;
 }
 
-//-- check internet method --//
+//-- Check internet method --//
 Future<bool> checkInternetC() async {
   bool connection = await InternetConnectionChecker().hasConnection;
   return connection;

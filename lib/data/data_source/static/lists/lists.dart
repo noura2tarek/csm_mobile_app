@@ -238,6 +238,7 @@ List<AnnouncementAndOutData> dummyAnnOutList = [
 //----  Dummy Assets  ----//
 AssetData dummyAsset = AssetData(
   id: '94618fb1-6344-4fe5-aaf6-b9402e055c81',
+  supported: 'Yes',
   guiId: 'ASSET0000000003',
   assetName: 'hp server 3008',
   assetType: 'Infrastructure Hardware',
@@ -256,7 +257,7 @@ ContractData dummyContract = ContractData(
   guiId: 'CONTRACT0000000001' ,
   contractId: "00155",
   status: 'Active',
-  startDate: "2025-03-13",
+  startDate: '2025-03-13',
   expirationDate: '2027-03-13',
   period: '2 Years',
 );

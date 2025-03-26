@@ -24,12 +24,6 @@ class DioHelper {
            log('Request headers : ${options.headers}');
           return handler.next(options); // continue with the request
         },
-        onResponse: (response, handler) {
-          // Do something with the response data
-          // log('Response ${response.statusCode}: ${response.data}');
-          // continue with the response
-          return handler.next(response);
-        },
         onError: (DioException e, ErrorInterceptorHandler handler) {
           // Handle request errors
           if (e.type == DioExceptionType.badResponse) {
@@ -75,8 +69,7 @@ class DioHelper {
                 break;
             }
           } else if (e.type == DioExceptionType.connectionError) {
-             log('error: Please check your internet connection.');
-            get_ob.Get.closeAllSnackbars();
+            log('error: Please check your internet connection.');
             defaultSnackBar(
               message: '152'.tr,
               color: chooseToastColor(ToastStates.NOTIFY),

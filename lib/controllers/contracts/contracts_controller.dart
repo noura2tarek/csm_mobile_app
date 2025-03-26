@@ -8,18 +8,12 @@ import '../../data/models/contract_model.dart';
 
 abstract class ContractsController extends GetxController {
   getUserContracts();
-
-// goToContractDetails({
-//   required String guiId,
-//   required String ticketType,
-//   required String? id,
-// });
 }
 
 class ContractsControllerImp extends ContractsController {
   late ContractModel contractModel;
   late LocaleController localeController;
- List<ContractData> contractsList = [];
+  List<ContractData> contractsList = [];
 
   @override
   void onInit() {
@@ -50,24 +44,10 @@ class ContractsControllerImp extends ContractsController {
       contractsLoading = false;
       contractModel = ContractModel.fromJson(value.data);
       contractsList = contractModel.data!;
-      print('log contracts ============================');
       update();
     }).catchError((_) {
-      contractsLoading =false;
+      contractsLoading = false;
       update();
     });
   }
-
-// @override
-// goToContractDetails(
-//     {required String? guiId,
-//     required String? ticketType,
-//     required String? id}) {
-//   // nav to ticket details screen
-//   Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
-//     'guiId': guiId,
-//     'id': id,
-//     'ticketType': ticketType,
-//   });
-// }
 }

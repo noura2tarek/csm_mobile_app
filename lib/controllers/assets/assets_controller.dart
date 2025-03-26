@@ -8,12 +8,6 @@ import '../../data/data_source/static/values/values.dart';
 
 abstract class AssetsController extends GetxController {
   getUserAssets();
-
-// goToAssetDetails({
-//   required String guiId,
-//   required String ticketType,
-//   required String? id,
-// });
 }
 
 class AssetsControllerImp extends AssetsController {
@@ -50,24 +44,10 @@ class AssetsControllerImp extends AssetsController {
       assetsLoading = false;
       assetsModel = AssetModel.fromJson(value.data);
       assetsList = assetsModel.data!;
-      print('assets log ============================');
       update();
     }).catchError((_) {
       assetsLoading = false;
       update();
     });
   }
-
-// @override
-// goToAssetDetails(
-//     {required String? guiId,
-//     required String? ticketType,
-//     required String? id}) {
-//   // nav to ticket details screen
-//   Get.toNamed(AppRoutes.ticketDetailsRoute, arguments: {
-//     'guiId': guiId,
-//     'id': id,
-//     'ticketType': ticketType,
-//   });
-// }
 }

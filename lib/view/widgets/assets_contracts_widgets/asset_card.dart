@@ -38,7 +38,7 @@ class AssetCard extends StatelessWidget {
             //-- asset guid --//
             CustomIdText(id: asset.guiId ?? ""),
             const SizedBox(
-              height: 13.0,
+              height: 11.0,
             ),
             //-- Asset description or asset name text --//
             Text(
@@ -59,11 +59,11 @@ class AssetCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Supported: ',
+                    '194'.tr,
                     style: Theme.of(context)
                         .textTheme
                         .bodySmall
-                        ?.copyWith(fontSize: 12),
+                        ?.copyWith(fontSize: 13),
                   ),
                   Text(
                     asset.supported ?? "",
@@ -72,7 +72,7 @@ class AssetCard extends StatelessWidget {
                     style: Theme.of(context)
                         .textTheme
                         .bodySmall
-                        ?.copyWith(fontSize: 12),
+                        ?.copyWith(fontSize: 13),
                   ),
                 ],
               ),
@@ -85,20 +85,22 @@ class AssetCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Asset Type: ',
+                    '195'.tr,
                     style: Theme.of(context)
                         .textTheme
                         .bodySmall
-                        ?.copyWith(fontSize: 12),
+                        ?.copyWith(fontSize: 13),
                   ),
-                  Text(
-                    asset.assetType ?? "",
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.copyWith(fontSize: 12),
+                  Expanded(
+                    child: Text(
+                      asset.assetType ?? "",
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodySmall
+                          ?.copyWith(fontSize: 13),
+                    ),
                   ),
                 ],
               ),

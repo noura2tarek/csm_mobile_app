@@ -285,11 +285,15 @@ class AppStringsEn {
 
   // Assets
   static const String myAssets = 'My Assets';
+  static const String supported = 'Supported: ';
+  static const String assetType =  'Asset Type: ';
 
   // no assets found
   static const String noAssetsText = 'No Assets found.';
   // Contracts
   static const String myContracts = 'My Contracts';
+  static const String contractName = 'Contract Name:';
+  static const String to = 'to';
 
   // no contracts found
   static const String noContractsText = 'No Contracts found.';

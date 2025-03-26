@@ -186,6 +186,10 @@ class MyTranslations extends Translations {
           '191': AppStringsEn.noAssetsText,
           '192': AppStringsEn.myContracts,
           '193': AppStringsEn.noContractsText,
+          '194': AppStringsEn.supported,
+          '195': AppStringsEn.assetType,
+          '196': AppStringsEn.contractName,
+          '197': AppStringsEn.to,
         },
         'ar': {
           '1': AppStringsAr.welcomeTo,
@@ -368,6 +372,10 @@ class MyTranslations extends Translations {
           '191': AppStringsAr.noAssetsText,
           '192': AppStringsAr.myContracts,
           '193': AppStringsAr.noContractsText,
+          '194': AppStringsAr.supported,
+          '195': AppStringsAr.assetType,
+          '196': AppStringsAr.contractName,
+          '197': AppStringsAr.to,
         },
       };
 }
