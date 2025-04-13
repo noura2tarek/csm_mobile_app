@@ -1,6 +1,6 @@
 class ApiConstants {
   // static const String baseUrl = 'https://api.csm.aitbeg.com/api/v1'; // production
-//  static const String baseUrl = 'https://test-api.csm.aitbeg.com/api/v1';
+  //  static const String baseUrl = 'https://test-api.csm.aitbeg.com/api/v1';
   static const String baseUrl = 'http://192.168.1.11:5000/api/v1';
 
   //--  Auth APIS --//

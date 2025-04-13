@@ -53,7 +53,7 @@ class ContractCard extends StatelessWidget {
             ),
             // Contract name or id
             Text(
-              '${'196'.tr} ${contract.contractId}',
+              '${contract.contractId}',
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               style: Theme.of(context).textTheme.bodySmall!.copyWith(

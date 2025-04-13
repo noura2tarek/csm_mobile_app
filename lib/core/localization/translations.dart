@@ -188,7 +188,6 @@ class MyTranslations extends Translations {
           '193': AppStringsEn.noContractsText,
           '194': AppStringsEn.supported,
           '195': AppStringsEn.assetType,
-          '196': AppStringsEn.contractName,
           '197': AppStringsEn.to,
         },
         'ar': {
@@ -374,7 +373,6 @@ class MyTranslations extends Translations {
           '193': AppStringsAr.noContractsText,
           '194': AppStringsAr.supported,
           '195': AppStringsAr.assetType,
-          '196': AppStringsAr.contractName,
           '197': AppStringsAr.to,
         },
       };
