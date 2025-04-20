@@ -16,16 +16,20 @@ Every user in this system has a certain authorization starting from the admin to
            
 This flutter CSM app is designed as a Customer View and his needs.
 
-# State management used
+---------------------------------------
+
+# State management
   GetX
 
 # Architecture design
   MVC Architecture
 
-# Localization feature added
+# Localization feature
  Using GetX
  
 -------
+## Notes
+- This branch includes assets and contracts features.
 
 ## **Packages Used**
 - **get**: For state management using GetX ==> https://pub.dev/packages/get.
