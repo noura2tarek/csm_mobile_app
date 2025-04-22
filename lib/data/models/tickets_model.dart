@@ -1,12 +1,10 @@
 class TicketsModel {
   String? status;
-  int? length;
   String? message;
   List<TicketData>? data;
 
   TicketsModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
-    length = json['length'];
     message = json['message'];
     if (json['data'] != null) {
       data = <TicketData>[];
@@ -48,6 +46,7 @@ class TicketData {
       this.createdFrom,
       this.digitalCatalogItem});
 
+  // = constructor(
   TicketData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     reqNumber = json['reqNumber'];

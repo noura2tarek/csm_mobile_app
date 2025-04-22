@@ -41,8 +41,6 @@ class _ReactiveFileWidgetState extends State<ReactiveFileWidget> {
     required String url,
     required String path,
   }) async {
-    isDownloading = true;
-    progress = 0;
     setState(() {
       isDownloading = true;
       progress = 0;
