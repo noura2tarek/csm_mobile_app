@@ -41,7 +41,7 @@ class DioHelper {
                  log('error: 401 - Unauthorized.');
                 get_ob.Get.closeAllSnackbars();
                 defaultSnackBar(
-                  message: e.response?.data['message'],
+                  message: e.response?.data['message'] + 'Please log out and login again',
                   color: chooseToastColor(ToastStates.ERROR),
                   textColor: AppColors.white,
                 );

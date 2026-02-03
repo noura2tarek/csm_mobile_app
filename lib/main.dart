@@ -11,7 +11,7 @@ import 'core/services/services.dart';
 import 'core/utils/app_strings_en.dart';
 import 'data/data_source/static/lists/lists.dart';
 import 'firebase_options.dart';
-
+//
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   FlutterError.onError = ErrorHandler.handleFlutterError;
